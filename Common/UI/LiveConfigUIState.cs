@@ -27,7 +27,7 @@ internal sealed class LiveConfigUIState : UIState
     private UIList entries;
     private UIList modList;
     private IReadOnlyList<ConfigDescriptor> ordered;
-    private readonly Dictionary<(ModConfig Config, ConfigEntry Entry), string> searchIndex = new();
+    private readonly Dictionary<(string ConfigName, ConfigEntry Entry), string> searchIndex = new();
     private ConfigDescriptor selected;
     private string query = "";
     private bool refreshNeeded;
@@ -104,18 +104,20 @@ internal sealed class LiveConfigUIState : UIState
         const string suffix = "…";
         if (font.MeasureString(suffix).X * scale > pixels)
             return string.Empty;
-        int length = value.Length;
-        while (length > 0)
+        // Binary search rather than measuring every possible prefix.
+        // Never split a UTF-16 surrogate pair in the displayed result.
+        int lo = 0, hi = value.Length;
+        while (lo < hi)
         {
-            length--;
-            // Avoid splitting surrogate pairs in localized names.
-            if (length > 0 && char.IsHighSurrogate(value[length - 1]))
-                length--;
-            string candidate = value.Substring(0, length) + suffix;
-            if (font.MeasureString(candidate).X * scale <= pixels)
-                return candidate;
+            int mid = lo + (hi - lo + 1) / 2;
+            if (font.MeasureString(value.Substring(0, mid) + suffix).X * scale <= pixels)
+                lo = mid;
+            else
+                hi = mid - 1;
         }
-        return suffix;
+        if (lo > 0 && lo < value.Length && char.IsHighSurrogate(value[lo - 1]))
+            lo--;
+        return value.Substring(0, lo) + suffix;
     }
 
     public override void OnInitialize()
@@ -226,12 +228,12 @@ internal sealed class LiveConfigUIState : UIState
                     descriptor.Config.Name + " " + descriptor.Config.DisplayName.Value + " " + entry.Member.Name;
                 try
                 {
-                    searchIndex[(descriptor.Config, entry)] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
+                    searchIndex[(descriptor.Config.FullName, entry)] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
                         " " + ConfigLocalization.Text(descriptor.Config, entry.Member, true);
                 }
                 catch (Exception)
                 {
-                    searchIndex[(descriptor.Config, entry)] = prefix;
+                    searchIndex[(descriptor.Config.FullName, entry)] = prefix;
                 }
             }
         }
@@ -288,7 +290,7 @@ internal sealed class LiveConfigUIState : UIState
     }
 
     private bool Matches(ModConfig config, ConfigEntry entry, string[] terms) =>
-        searchIndex.TryGetValue((config, entry), out string value) &&
+        searchIndex.TryGetValue((config.FullName, entry), out string value) &&
         terms.All(term => value.Contains(term, StringComparison.OrdinalIgnoreCase));
 
     private string[] SearchTerms() => query.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);

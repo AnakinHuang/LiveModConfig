@@ -208,8 +208,17 @@ internal sealed class NumericInput : UIPanel
     {
         if (Focused)
         {
-            ClaimInput();
-            Main.instance.HandleIME();
+            // Another UI may have acquired text ownership since UpdateUI.
+            // Drawing must not steal that focus back.
+            if (!Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
+                (Main.CurrentInputTextTakerOverride != null &&
+                 !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+                Cancel();
+            else
+            {
+                ClaimInput();
+                Main.instance.HandleIME();
+            }
         }
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && !Focused)

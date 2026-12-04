@@ -44,6 +44,6 @@ UI: {
 	ColorRGBHint: Enter #RRGGBB. Existing alpha is preserved.
 	ColorRGBAHint: Enter #RRGGBB or #RRGGBBAA. Six digits preserve alpha.
 	InvalidColor: Invalid hex color
-	TextHint: "Edit current text. Enter: apply; Esc or click outside: cancel. Single line, up to 4096 characters."
-	InvalidText: "Invalid text: single line, up to 4096 characters"
+	TextHint: Edit current text. Enter: apply; Esc or click outside: cancel. Single line, up to 4096 characters.
+	InvalidText: Invalid text: single line, up to 4096 characters
 }

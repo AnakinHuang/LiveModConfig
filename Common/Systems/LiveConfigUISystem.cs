@@ -83,10 +83,23 @@ internal sealed class LiveConfigUISystem : ModSystem
         if (ui?.CurrentState is LiveConfigUIState editor &&
             editor.FocusedInput is NumericInput input)
         {
-            if (enterDown)
-                consumeEnter = true;
-            if (!down)
-                input.ProcessInput(enterPressed);
+            bool ownsText = Main.hasFocus && !Main.gameMenu &&
+                !Main.drawingPlayerChat && !Main.editSign && !Main.editChest &&
+                !Main.inFancyUI && !Main.mapFullscreen &&
+                (Main.CurrentInputTextTakerOverride == null ||
+                 ReferenceEquals(Main.CurrentInputTextTakerOverride, input));
+            if (!ownsText)
+            {
+                input.Cancel();
+                consumeEnter = false;
+            }
+            else
+            {
+                if (enterDown)
+                    consumeEnter = true;
+                if (!down)
+                    input.ProcessInput(enterPressed);
+            }
         }
         if (consumeEnter)
         {

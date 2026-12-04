@@ -71,7 +71,7 @@ internal static class ConfigEditor
     // clone of the stale active config while the previous request is in flight.
     // Native server reply messages are shown in chat; no optimistic local write.
     private sealed record PendingRequest(ConfigEntry Entry, object Value, long SentAt);
-    private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new();
+    private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new(ReferenceEqualityComparer.Instance);
 
     internal static void ClearPending() => pendingRequests.Clear();
 
@@ -79,8 +79,8 @@ internal static class ConfigEditor
     {
         if (!pendingRequests.TryGetValue(config, out var request))
             return false;
-        if (Equals(Read(config, request.Entry), request.Value) ||
-            Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5)
+        if (Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5 ||
+            Equals(Read(config, request.Entry), request.Value))
         {
             pendingRequests.Remove(config);
             return false;
@@ -99,14 +99,14 @@ internal static class ConfigEditor
         object proposed, out string status)
     {
         status = "SaveFailed";
-        if (!ConfigAccess.CanEdit(config))
-        {
-            status = "ReadOnly";
-            return false;
-        }
-
         try
         {
+            if (!ConfigAccess.CanEdit(config))
+            {
+                status = "ReadOnly";
+                return false;
+            }
+
             if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current))
                 return false;
 

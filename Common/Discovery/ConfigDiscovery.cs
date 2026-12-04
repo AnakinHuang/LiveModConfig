@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Linq;
 using Newtonsoft.Json;
 using Microsoft.Xna.Framework;
 using LiveModConfig.Common.Editing;
@@ -51,8 +53,16 @@ internal static class ConfigDiscovery
                         var entries = new List<ConfigEntry>();
                         foreach (MemberInfo member in config.GetType().GetMembers(BindingFlags.Public | BindingFlags.Instance))
                         {
-                            if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry))
-                                entries.Add(entry);
+                            try
+                            {
+                                if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry))
+                                    entries.Add(entry);
+                            }
+                            catch (Exception ex)
+                            {
+                                // Invalid third-party metadata should not hide its siblings.
+                                owner.Logger.Warn($"Live Mod Config skipped member {mod.Name}/{config.Name}/{member.Name}: {ex.GetType().Name}");
+                            }
                         }
 
                         if (entries.Count != 0)
@@ -82,7 +92,10 @@ internal static class ConfigFilter
         entry = null;
         if (member.DeclaringType == typeof(ModConfig) ||
             member.IsDefined(typeof(JsonIgnoreAttribute), true) ||
-            member.IsDefined(typeof(ReloadRequiredAttribute), true))
+            member.IsDefined(typeof(ReloadRequiredAttribute), true) ||
+            member.IsDefined(typeof(HideInGameAttribute), true) ||
+            (Main.netMode == NetmodeID.MultiplayerClient &&
+             member.IsDefined(typeof(HideForClientAttribute), true)))
             return false;
 
         Type type;
@@ -93,7 +106,9 @@ internal static class ConfigFilter
                 break;
             case PropertyInfo p when p.GetMethod?.IsPublic == true &&
                                      p.SetMethod?.IsPublic == true &&
-                                     p.GetIndexParameters().Length == 0:
+                                     p.GetIndexParameters().Length == 0 &&
+                                     !p.SetMethod.ReturnParameter.GetRequiredCustomModifiers()
+                                         .Contains(typeof(IsExternalInit)):
                 type = p.PropertyType;
                 break;
             default:

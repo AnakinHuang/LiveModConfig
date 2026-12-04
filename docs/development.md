@@ -72,3 +72,11 @@ Maintainer confirmed all 22 v0.3.4 checks, closing the v0.3.x milestone. Test se
 ## v0.4.1 acceptance gate
 
 v0.4.0 passed all 44 maintainer checks. Verify small icons, standard icon fallback, no-icon layout, full captions/tooltips, client/server grouping and list clicks. Verify outlined favorite star (both states), no clipping or duplicate toggle. Numeric and color input should prefill complete current values, retain validation/step behavior, display the end of long drafts, and not save unchanged values. Search retains the current query. Free-form string fields (e.g. chat title and translation language code) should display and allow editing, empty strings, whitespace and CJK, with Enter applying, Escape/outside click canceling; no chat opening. Test restricted OptionStrings, ReloadRequired/custom UI/read-only filters, host permissions, persistence, and Better Chat. New free-text values are single line and capped at 4096 UTF-16 code units; existing longer values are not truncated. Text editing remains native end-of-string editing, not a full caret/selection editor. No additional dependencies. Compile/runtime pending.
+
+## Localization source format (v0.5.0 onward)
+
+Match the tModLoader-generated HJSON: tab indentation, unquoted ordinary single-line strings, existing ordering/blank lines, and final newline. Quote only when required by HJSON syntax, preserve multiline syntax and placeholders. Do not apply JSON.stringify to ordinary localization text. Check both language files for equivalent keys. Do not ignore Localization/ or commit generated merge markers. After a local build, inspect git diff -- Localization/; if the serializer made legitimate changes, commit canonical formatting deliberately. Pull before building. The maintainer should verify that Build + Reload does not rewrite these files; static checks cannot guarantee the serializer round trip on all tML builds.
+
+## v0.5.0 acceptance gate
+
+v0.4.1 passed all 31 maintainer checks. See review-v0.5.0.md for targeted and release regression checks. No new configuration types, networking protocol or dependencies.

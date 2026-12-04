@@ -1,12 +1,29 @@
 # Changelog
 
+## 0.5.0 — Stability & Compatibility Review
+
+- Isolate malformed member metadata, conservatively respect HideInGame/HideForClient and exclude init-only properties.
+- Protect native text ownership when another UI takes focus; cancel unsubmitted slider previews on focus loss, and bound the slider thumb at narrow sizes.
+- Use binary prefix fitting for long text, stable config-name search keys, and reference identity for pending server requests. Check request expiry before reading a third-party getter.
+- Normalize the four recently quoted HJSON values to the existing unquoted, tab-indented tModLoader format; document the localization workflow.
+- No new dependencies or configuration types. v0.4.1 passed 31/31 maintainer checks; v0.5.0 static review complete, local build/runtime regression pending.
+
+### 中文
+
+- 单成员元数据异常隔离；保守遵守 HideInGame、联机 HideForClient，排除 init-only 属性。
+- 保护文字输入焦点；失焦取消未提交滑块预览，限制狭窄滑块的手柄绘制范围。
+- 长文本二分截断，搜索使用稳定配置名称，服务端待处理请求使用引用身份；先检查请求超时再读取配置。
+- 四条新增 HJSON 文本恢复现有无引号、Tab 缩进格式，并记录本地化维护规范。
+- 不增加依赖或配置类型；v0.4.1 作者验收 31/31，v0.5.0 静态审查完成，待本地编译及回归。
+
+
 ## 0.4.1 — Mod Icons & Text Editing
 
 - Display loaded SmallModIcon (30×30), falling back to ModIcon (80×80 scaled down); omit invalid/missing icons. Use existing tModLoader assets.
 - Add a one-pixel dark outline to the favorite star without changing its hitbox.
 - Prefill editable inputs with their full current value, show the trailing text and caret for long drafts, and avoid saving unchanged drafts.
 - Support ordinary single-line strings (up to 4096 UTF-16 code units for new values), preserving whitespace and Unicode. Retain declared OptionStrings choices; reject malformed option metadata rather than falling back to free text. Existing reload/custom UI/authority filters remain.
-- v0.4.0 passed all 44 maintainer checks. v0.4.1 compilation and runtime testing pending.
+- v0.4.0 passed all 44 maintainer checks. v0.4.1 passed all 31 maintainer checks.
 
 ### 中文
 
@@ -14,7 +31,7 @@
 - 收藏星标增加一像素深色描边，保持点击区域不变。
 - 输入框保留完整原值，长草稿显示尾部及光标，未修改直接确认不会提交配置。
 - 支持普通单行字符串（新值最多 4096 个 UTF-16 代码单元），保留空格及 Unicode；限定选项仍按声明切换，异常选项不降级为自由输入；保留重载、自定义控件及权限过滤。
-- v0.4.0 作者验收 44/44，v0.4.1 待编译及实测。
+- v0.4.0 作者验收 44/44，v0.4.1 作者验收 31/31。
 
 
 ## 0.4.0 — Search, Favorites & Additional Values

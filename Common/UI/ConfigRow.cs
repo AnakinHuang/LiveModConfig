@@ -419,7 +419,7 @@ internal sealed class ConfigRow : UIPanel
         public override void LeftMouseDown(UIMouseEvent evt)
         {
             base.LeftMouseDown(evt);
-            if (Main.drawingPlayerChat || PlayerInput.WritingText)
+            if (!Main.hasFocus || Main.drawingPlayerChat || PlayerInput.WritingText)
                 return;
             dragging = true;
             rejected = false;
@@ -441,6 +441,13 @@ internal sealed class ConfigRow : UIPanel
             base.Update(gameTime);
             if (!dragging)
                 return;
+            // Losing OS focus cancels an unsubmitted preview. Never commit
+            // a slider value using a stale pointer after alt-tab.
+            if (!Main.hasFocus || Main.drawingPlayerChat || PlayerInput.WritingText)
+            {
+                dragging = false;
+                return;
+            }
 
             Main.LocalPlayer.mouseInterface = true;
             PlayerInput.LockVanillaMouseScroll("LiveModConfig/Slider");
@@ -456,7 +463,8 @@ internal sealed class ConfigRow : UIPanel
         {
             if (!dragging)
                 return;
-            Submit(x, true);
+            if (Main.hasFocus && !Main.drawingPlayerChat && !PlayerInput.WritingText)
+                Submit(x, true);
             dragging = false;
         }
 
@@ -503,7 +511,8 @@ internal sealed class ConfigRow : UIPanel
             var pixel = TextureAssets.MagicPixel.Value;
             spriteBatch.Draw(pixel, new Rectangle(x, y - 3, width, 6), new Color(12, 19, 32));
             spriteBatch.Draw(pixel, new Rectangle(x, y - 3, (int)(width * proportion), 6), new Color(72, 149, 225));
-            spriteBatch.Draw(pixel, new Rectangle(x + (int)((width - 6) * proportion), y - 9, 6, 18), Color.LightGoldenrodYellow);
+            int thumbWidth = Math.Min(6, width);
+            spriteBatch.Draw(pixel, new Rectangle(x + (int)((width - thumbWidth) * proportion), y - 9, thumbWidth, 18), Color.LightGoldenrodYellow);
         }
     }
 }
