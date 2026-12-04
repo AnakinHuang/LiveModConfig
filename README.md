@@ -28,7 +28,7 @@ I wanted a small, standalone tool that lets me adjust eligible settings while th
 
 That's why I created Live Mod Config.
 
-## Features
+## ✨ Features
 
 - Non-pausing, in-game floating configuration editor.
 - Automatically discovers eligible settings from loaded mods; no per-mod integration required for ordinary supported controls.
@@ -36,13 +36,13 @@ That's why I created Live Mod Config.
 - Live search by mod, configuration, setting name or tooltip, with multiple keywords.
 - Per-setting favorites across mods, saved locally.
 - Compact checkboxes, bounded sliders, step buttons, precise numeric input, enum and explicit string choices, single-line text and RGB/RGBA hex colors.
-- Native mod icons, localized labels and tooltips when available.
-- Restore defaults for the selected configuration's eligible scalar settings in one confirmed save (including entries hidden by search; not unsupported lists or reload-required settings).
+- Native mod icons, localized labels and tooltips when available; long tooltips wrap automatically to fit the UI viewport, with a line budget for exceptionally long text.
+- Restore defaults for the selected configuration's eligible scalar settings in one confirmed save (including entries hidden by search; not unsupported lists or reload-required settings). The button is hidden on Favorites.
 - Movable, resizable window, adjustable background opacity (20-100%, default 75%), locking and reset; remembers layout and last page.
 - Client-only; Host & Play hosts may request eligible server settings using native server approval.
 - English and Simplified Chinese. No additional mod dependencies.
 
-## Getting started
+## 🎮 Getting started
 
 1. Enable Live Mod Config and enter a world.
 2. Press the grave/tilde key (`OemTilde`, normally left of 1). Change it in Mod Controls if desired; existing custom bindings are retained.
@@ -54,7 +54,7 @@ That's why I created Live Mod Config.
 
 Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with X. The last page, layout, safe-filter preference and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
 
-## Screenshots / 游戏截图
+## 📸 Screenshots / 游戏截图
 
 ### In-game Demonstration / 实机演示
 
@@ -105,15 +105,15 @@ Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowe
 
 Live Mod Config itself does not need to be installed on a server or by other players. Target mods retain their own installation requirements. Remote dedicated-server admin authentication is outside scope. Host visibility is a local UI policy, not server authentication. Actual authorization is controlled by the target mod and tModLoader.
 
-## How it works & compatibility
+## ⚡ How it works & compatibility
 
 The editor discovers active registered configs and submits validated populated clones through the official `ModConfig.SaveChanges()` API. Client/single-player slider writes are throttled to about 200 ms during dragging, with the final changed value submitted on release; remote server sliders preview locally and submit on release only. Native server replies report acceptance or rejection. A best-effort five-second guard limits stale same-config requests; full config snapshots and native packet-size/concurrency limitations still apply.
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-We accepted the 27/27 joint [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/LMC regression, 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered LMC integration. See [technical review](docs/review-v2.0.1.md). We subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. The three-mod joint regression remains separate. No measured profiling is claimed.
+We passed the 27/27 joint regression with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered Live Mod Config integration. See [technical review](docs/review-v2.0.1.md). We subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. We also completed the three-mod joint regression and tooltip validation. No measured profiling is claimed.
 
-## Installation
+## 📦 Installation
 
 - **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384), then enable the mod in tModLoader.
 - **Manual:** Download [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) from the [latest published release](https://github.com/AnakinHuang/LiveModConfig/releases/latest), place it in the tModLoader Mods directory and enable it.
@@ -138,7 +138,7 @@ We accepted the 27/27 joint [MSL](https://steamcommunity.com/sharedfiles/filedet
 - 游戏内实时搜索、跨模组独立收藏及模组图标。
 - 复选框、滑块、加减按钮、精确数值、枚举、限定选项、单行文本和 RGB/RGBA 颜色输入。
 - 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20-100%（默认 75%），自动记忆布局及收藏。
-- 简体中文与英文；兼容性允许时使用原生名称及 Tooltip。
+- 简体中文与英文；兼容性允许时使用原生名称及提示，长提示自动换行。
 - 纯客户端；Host & Play 房主通过原生机制请求修改服务端配置。
 
 ### 使用方式
@@ -153,7 +153,7 @@ We accepted the 27/27 joint [MSL](https://steamcommunity.com/sharedfiles/filedet
 
 需要重载、只读、未知自定义控件（默认）、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。单人及房主可在左侧栏关闭默认开启的「安全过滤」，按字段类型及元数据识别未注册的自定义标量配置；可能绕过其特殊编辑逻辑，但不绕过重载、范围及原生联机授权。普通联机玩家强制开启安全过滤。本地偏好不影响其他客户端。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-我们已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；[PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 与 [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 最终 27/27 验收也覆盖了 LMC 联动。随后我们通过最终发行验收 35/35 及按钮居中验收 10/10，包含发行包及视觉核对；三模组联合回归仍需完成，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
+我们已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；[Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 与 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 最终 27/27 验收也覆盖了 Live Mod Config 联动。随后我们通过最终发行验收 35/35 及按钮居中验收 10/10，包含发行包及视觉核对；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 
 ## Changelog / 更新日志
 
@@ -166,9 +166,9 @@ v2.0.1 整合已验收的标量兼容协议、数值精度修复、安全过滤�
 - [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
 - [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
-All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
+All three mods work independently; integration is optional. / 三个模组均可独立运行，联动为可选功能。
 
-## Feedback & credits / 反馈与致谢
+## 💬 Feedback & credits / 反馈与致谢
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/LiveModConfig/issues).
 

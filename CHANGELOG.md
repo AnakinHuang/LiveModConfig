@@ -6,6 +6,7 @@
 - Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
 - Correct decimal step arithmetic, including exact zero, slider refresh and ordinary float representation, without restricting other mods to a fixed precision.
 - Add confirmed restore defaults for the selected configuration's eligible scalar fields using native defaults and a single native save/approval request. Preserve unsupported lists; hide the button in Favorites.
+- Center button labels and automatically wrap long overlay tooltips according to screen size and UI scale.
 - Consolidate bilingual release resources, series links and static checks. Preserve standalone client-only operation, MIT licensing and no additional mod dependencies.
 
 ### 中文更新日志
@@ -14,6 +15,7 @@
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
 - 修复十进制步进、精确零值、滑块刷新及浮点数显示，不限制其他模组的数值精度。
 - 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值及一次原生保存或授权请求，保留不支持的列表；收藏页隐藏恢复按钮。
+- 统一按钮文字居中，并根据屏幕尺寸及 UI 缩放自动换行悬停提示。
 - 统一双语发行资源、系列交叉链接及静态检查，保留独立纯客户端架构、MIT 许可及无额外前置依赖。
 
 ## 1.1.0 - Scalar Editor Compatibility API (Unpublished Development)
@@ -23,7 +25,7 @@
 - Coordinate with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v2.0.0; older releases without registration do not expose their custom slider in safe mode. No hard dependency.
 - Correct float step arithmetic for exact zero and ordinary decimal values; use canonical float metadata, decimal grid snapping and native range validation.
 - Add a default-on Safe filter toggle in the overlay, available only to single-player users and hosts. Off allows eligible unregistered custom scalar editors; guests always use safe mode and native permissions remain unchanged.
-- We accepted 27/27 combined [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/LMC regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
+- We accepted 27/27 combined [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/Live Mod Config regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
 
 ### 中文更新日志
 
@@ -73,14 +75,14 @@
 - Prepare public bilingual README, in-game and Workshop descriptions, release notes, screenshot capture and packaging checklist.
 - Preserve the accepted v0.5.1 C# and localization files. No new dependencies or configuration types.
 - Add release resource checks; final artwork, screenshots, local package verification and publication remain pending.
-- v0.5.1 passed all 32 we checks.
+- v0.5.1 passed all 32 checks.
 
 ### 中文更新日志
 
 - 完善双语正式 README、游戏内及创意工坊描述、发布说明、截图及打包检查清单。
 - 冻结已验收的 v0.5.1 源码及本地化，无新增配置类型或依赖。
 - 增加发布资源检查，正式图标、实机截图、候选包验证及发布仍待完成。
-- v0.5.1 作者验收 32/32。
+- v0.5.1 我们验收 32/32。
 
 
 ## 0.5.1 - Release Readiness Review
@@ -90,7 +92,7 @@
 - Use UI pointer coordinates and physical mouse release during slider drags and text focus hit testing. Do not save when another text owner or vanilla chat owns input.
 - Cache row favorite keys and avoid redundant numeric field layout recalculation. Use reference identity for selected descriptors.
 - Review native config clone/save, host authorization and full-snapshot limitations. Align build exclusions with gitignore; preserve both canonical HJSON files byte-for-byte.
-- v0.5.0 passed all 36 we checks; v0.5.1 passed all 32 we checks.
+- v0.5.0 passed all 36 checks; v0.5.1 passed all 32 checks.
 
 ### 中文更新日志
 
@@ -99,7 +101,7 @@
 - 滑块和输入框统一 UI 坐标及物理鼠标状态；其他文字焦点或原版聊天占用时不修改配置。
 - 缓存行收藏标识，减少重复布局计算，配置选择使用引用身份。
 - 核对原生克隆、保存、房主权限及完整快照限制；补齐构建排除项，两份 HJSON 原样保留。
-- v0.5.0 作者验收 36/36；v0.5.1 作者验收 32/32。
+- v0.5.0 我们验收 36/36；v0.5.1 我们验收 32/32。
 
 
 ## 0.5.0 - Stability & Compatibility Review
@@ -108,7 +110,7 @@
 - Protect native text ownership when another UI takes focus; cancel unsubmitted slider previews on focus loss, and bound the slider thumb at narrow sizes.
 - Use binary prefix fitting for long text, stable config-name search keys, and reference identity for pending server requests. Check request expiry before reading a third-party getter.
 - Normalize the four recently quoted HJSON values to the existing unquoted, tab-indented tModLoader format; document the localization workflow.
-- No new dependencies or configuration types. v0.4.1 passed 31/31 we checks; v0.5.0 passed all 36 we checks.
+- No new dependencies or configuration types. v0.4.1 passed 31/31 checks; v0.5.0 passed all 36 checks.
 
 ### 中文更新日志
 
@@ -116,7 +118,7 @@
 - 保护文字输入焦点；失焦取消未提交滑块预览，限制狭窄滑块的手柄绘制范围。
 - 长文本二分截断，搜索使用稳定配置名称，服务端待处理请求使用引用身份；先检查请求超时再读取配置。
 - 四条新增 HJSON 文本恢复现有无引号、Tab 缩进格式，并记录本地化维护规范。
-- 不增加依赖或配置类型；v0.4.1 作者验收 31/31，v0.5.0 作者验收 36/36。
+- 不增加依赖或配置类型；v0.4.1 我们验收 31/31，v0.5.0 我们验收 36/36。
 
 
 ## 0.4.1 - Mod Icons & Text Editing
@@ -125,7 +127,7 @@
 - Add a one-pixel dark outline to the favorite star without changing its hitbox.
 - Prefill editable inputs with their full current value, show the trailing text and caret for long drafts, and avoid saving unchanged drafts.
 - Support ordinary single-line strings (up to 4096 UTF-16 code units for new values), preserving whitespace and Unicode. Retain declared OptionStrings choices; reject malformed option metadata rather than falling back to free text. Existing reload/custom UI/authority filters remain.
-- v0.4.0 passed all 44 we checks. v0.4.1 passed all 31 we checks.
+- v0.4.0 passed all 44 checks. v0.4.1 passed all 31 checks.
 
 ### 中文更新日志
 
@@ -133,7 +135,7 @@
 - 收藏星标增加一像素深色描边，保持点击区域不变。
 - 输入框保留完整原值，长草稿显示尾部及光标，未修改直接确认不会提交配置。
 - 支持普通单行字符串（新值最多 4096 个 UTF-16 代码单元），保留空格及 Unicode；限定选项仍按声明切换，异常选项不降级为自由输入；保留重载、自定义控件及权限过滤。
-- v0.4.0 作者验收 44/44，v0.4.1 作者验收 31/31。
+- v0.4.0 我们验收 44/44，v0.4.1 我们验收 31/31。
 
 
 ## 0.4.0 - Search, Favorites & Additional Values
@@ -142,7 +144,7 @@
 - Per-setting pixel star and cross-mod Favorites page; store stable member identifiers and last page in the existing local layout file. Missing/ineligible favorites are not displayed and can reappear when available.
 - Support explicit OptionStrings choices and plain Color values using hex RGB/RGBA input and swatch. Respect ColorNoAlpha; omit HSL-specific color controls and arbitrary strings. Existing save validation and server authorization are reused.
 - Batch list rebuilding with cached search metadata; rebuild only on query/page/favorite changes, not every frame.
-- v0.3.4 passed all 22 we checks; v0.4.0 compile and runtime verification pending.
+- v0.3.4 passed all 22 checks; v0.4.0 compile and runtime verification pending.
 
 ### 中文更新日志
 
@@ -150,7 +152,7 @@
 - 每项设置独立星标，跨模组收藏页，沿用布局文件存储稳定成员标识及上次页面；不可用收藏隐藏，恢复可用时重新显示。
 - 支持明确 OptionStrings 字符串选项及普通 Color 十六进制 RGB/RGBA 输入和色块预览；遵守 ColorNoAlpha，暂不支持 HSL 特殊控件及任意字符串。
 - 缓存搜索文本，批量更新列表，不逐帧重建；复用原生输入焦点、保存验证及服务端授权。
-- v0.3.4 作者验收 22/22，v0.3.x 完成；v0.4.0 待编译及实测。
+- v0.3.4 我们验收 22/22，v0.3.x 完成；v0.4.0 待编译及实测。
 
 ## 0.3.4 - Centered Defaults & Host Config Access
 
@@ -166,19 +168,19 @@
 - 默认快捷键改为 ` / ~，保留原绑定标识及玩家已保存的绑定。
 - 对 Host & Play 房主开放符合条件的服务端配置，普通客户端继续隐藏；提交前重新检查房主标记，由服务器最终授权。
 - 联机服务端滑块松开后提交，使用原生聊天回复。同一配置请求在目标值同步或 5 秒后允许再次提交，降低旧快照覆盖风险。无乐观写入或新增协议。
-- v0.3.3 作者验收 60/60，v0.3.4 待编译及房主/访客联机验证。
+- v0.3.3 我们验收 60/60，v0.3.4 待编译及房主/访客联机验证。
 
 ## 0.3.3 - Wide-range Numeric Controls & Resize Grip
 
 - Use absolute sliders only when a declared range contains at most 10,000 increments; wider ranges use direct numeric input and the original step buttons, with a localized hint and actual limits in the tooltip. No arbitrary change to the author's declared range.
 - Replace the font-dependent resize arrow with a bounded pixel-art grip, hover feedback, and locked-state tooltip.
-- Our reported 23/24 v0.3.2 checks passed, including [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); wide-range sliders remained problematic. [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
+- We reported 23/24 v0.3.2 checks passed, including [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); wide-range sliders remained problematic. [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
 
 ### 中文更新日志
 
 - 仅在声明范围内不超过 10,000 个步进时显示绝对滑块；更宽范围使用数值输入和原有加减按钮，显示双语提示及真实范围/步进，不擅自修改作者声明的范围。
 - 右下角改为有界像素缩放手柄，支持悬停高亮及锁定提示。
-- v0.3.2 作者验收 23/24（含 [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696)），剩余超宽范围滑块问题；[Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) 两个位置配置声明 0..int.MaxValue，步进 10。v0.3.3 待实测。
+- v0.3.2 我们验收 23/24（含 [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696)），剩余超宽范围滑块问题；[Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) 两个位置配置声明 0..int.MaxValue，步进 10。v0.3.3 待实测。
 
 ## 0.3.2 - Input Ownership & Gesture Follow-up
 
@@ -210,7 +212,7 @@
 - 使用固定矩形绘制像素勾号，避免 MagicPixel 旋转缩放造成异常。
 - 标题栏移动和右下角尺寸调整使用独立鼠标按住状态，不改变数值滑块及保存逻辑。
 - Esc 优先取消数值输入草稿，否则关闭窗口；处理期间屏蔽背包触发。
-- v0.3.0 作者反馈编译通过且透明度正常，复选框、拖动及 Esc 待修复；v0.3.1 待实测。
+- v0.3.0 我们反馈编译通过且透明度正常，复选框、拖动及 Esc 待修复；v0.3.1 待实测。
 
 ## 0.3.0 - Floating Window & Input
 
@@ -218,7 +220,7 @@
 - Keep window bounds within the current UI viewport. Persist local layout and the selected config in a separate client file.
 - Compact clickable checkbox rows for boolean fields; keep enum cycling with localized values.
 - Click the numeric value to type a replacement, Enter to submit; Esc or outside click cancels. Validate range/finite value and retain existing step normalization and official save.
-- v0.2.1 passed all 19 we checks. v0.3.0 compilation and runtime tests pending.
+- v0.2.1 passed all 19 checks. v0.3.0 compilation and runtime tests pending.
 
 ### 中文更新日志
 
@@ -226,7 +228,7 @@
 - 窗口限制在当前 UI 可见范围，独立客户端文件记忆布局及上次配置。
 - 布尔选项改为紧凑复选框整行可点击，枚举保留本地化切换。
 - 点击数值输入，回车应用，Esc 或点击外部取消；校验范围及有限值，沿用原有步进与官方保存。
-- v0.2.1 作者验收 19/19，v0.3.0 待编译及实测。
+- v0.2.1 我们验收 19/19，v0.3.0 待编译及实测。
 
 ## 0.2.1 - Localization & Ordering Fix
 
@@ -234,7 +236,7 @@
 - Preserve UIList insertion order, sort by mod internal name A-Z, then client/server scope and config name, and select the first visible configuration.
 - Display client/server scope explicitly; measure localized text widths and avoid label/value overlap.
 - Display the current localized boolean/enum value directly on the toggle/cycle button.
-- Preserve tested config discovery, saving, input isolation and multiplayer behavior. v0.2.0 passed 26/27 checks (we report); localization remained open.
+- Preserve tested config discovery, saving, input isolation and multiplayer behavior. v0.2.0 passed 26/27 checks (our report); localization remained open.
 
 ### 中文更新日志
 
@@ -242,7 +244,7 @@
 - 保留列表插入顺序，按 Mod 内部名称 A-Z 排序，同 Mod 本地配置在前、服务端在后，再按配置内部名称排序。
 - 明确标记配置作用域，按实际字体宽度截断，避免标签与数值重叠。
 - 开关及枚举按钮直接显示当前本地化值。
-- 保留已测试的发现、保存、输入隔离和联机逻辑；v0.2.0 作者验收 26/27，通过全部非本地化项目。
+- 保留已测试的发现、保存、输入隔离和联机逻辑；v0.2.0 我们验收 26/27，通过全部非本地化项目。
 
 ## 0.2.0 - First Floating Editor
 
@@ -258,18 +260,18 @@
 - 支持开关、普通枚举和显式范围数值；通过官方克隆与保存接口修改。
 - 滑块拖动每 200ms 限频保存，松开提交最终值。
 - 保留重载筛选、自定义控件筛选及联机服务端限制。
-- 增加双语界面和 Git 排除规则。v0.1.0 已通过验收，v0.2.0 编译通过，作者验收 26/27，本地化问题待修复。
+- 增加双语界面和 Git 排除规则。v0.1.0 已通过验收，v0.2.0 编译通过，我们验收 26/27，本地化问题待修复。
 
 ## 0.1.0 - Development Scaffold
 
 - Initial client-side project structure and bilingual metadata.
 - Read-only registered-config discovery and conservative candidate filtering.
 - Rebindable F8 diagnostic scan; no configuration writes or editing UI.
-- Compilation and all ten discovery acceptance checks passed (we report).
+- Compilation and all ten discovery acceptance checks passed (our report).
 
 ### 中文更新日志
 
 - 初始化客户端项目结构及双语资源。
 - 实现只读配置发现及保守候选筛选。
 - F8 诊断扫描，不修改配置，暂未实现编辑窗口。
-- 作者确认编译及全部十项发现原型验收通过。
+- 我们确认编译及全部十项发现原型验收通过。

@@ -4,6 +4,7 @@ v2.0.1 - Series Integration
 - Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
 - Correct decimal step arithmetic, including exact zero, slider refresh and ordinary float representation, without restricting other mods to a fixed precision.
 - Add confirmed restore defaults for the selected configuration's eligible scalar fields using native defaults and a single native save/approval request. Preserve unsupported lists; hide the button in Favorites.
+- Center button labels and automatically wrap long overlay tooltips according to screen size and UI scale.
 - Consolidate bilingual release resources, series links and static checks. Preserve standalone client-only operation, MIT licensing and no additional mod dependencies.
 
 v2.0.1 - 系列整合
@@ -12,6 +13,7 @@ v2.0.1 - 系列整合
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
 - 修复十进制步进、精确零值、滑块刷新及浮点数显示，不限制其他模组的数值精度。
 - 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值及一次原生保存或授权请求，保留不支持的列表；收藏页隐藏恢复按钮。
+- 统一按钮文字居中，并根据屏幕尺寸及 UI 缩放自动换行悬停提示。
 - 统一双语发行资源、系列交叉链接及静态检查，保留独立纯客户端架构、MIT 许可及无额外前置依赖。
 
 Related mods / 相关模组 (optional / 可选):

@@ -4,14 +4,17 @@
 
 A lightweight, open-source quality-of-life mod for Terraria and tModLoader 1.4.4.
 
-[h2] Why I Made This Mod[/h2]
+[h2]💡 Why I Made This Mod[/h2]
 In heavily modded Terraria, finding and adjusting a setting can mean opening several menus, scrolling through long configuration pages, and returning to the world to see the result.
 
 I wanted a small, standalone tool that lets me fine-tune eligible settings while the world keeps running, without replacing Terraria's native mod configuration system.
 
 That's why I created Live Mod Config.
 
-[h2] Features[/h2]
+[h2]⚡ What Makes It Different?[/h2]
+The editor uses native configuration discovery and saving, with no custom network packets or additional mod dependencies. It keeps the world running while respecting supported setting types and native authorization.
+
+[h2]✨ Features[/h2]
 [list]
 [*]Non-pausing, in-game floating configuration editor.
 [*]Automatically discovers eligible settings from loaded mods.
@@ -19,35 +22,40 @@ That's why I created Live Mod Config.
 [*]Restore eligible native defaults for the selected config, with a second click within five seconds; hidden on Favorites.
 [*]Live search by mod, setting name or tooltip; cross-mod per-setting favorites.
 [*]Checkboxes, sliders, precise numeric input, step buttons, enums, string choices, single-line text and hex colors.
-[*]Native mod icons and localized labels/tooltips when available.
+[*]Native mod icons and localized labels/tooltips when available; automatic wrapping for long overlay tooltips.
 [*]Move, resize, lock and reset the window; adjust background opacity from 20-100% (default 75%).
-[*]Remembers layout, favorites and the last selected page.
+[*]Remembers layout, Safe filter preference, favorites and the last selected page.
 [*]Client-only, English and Simplified Chinese, no additional mod dependencies.
 [/list]
 
-[h2] Getting Started[/h2]
+[h2]🎮 Getting Started[/h2]
 Enter a world and press the grave/tilde key (normally left of 1; rebindable in Mod Controls). Select a configuration or search for a setting. Click its star to favorite it. Drag sliders or click a value to edit it in place; Enter applies, Esc or clicking outside cancels an unsubmitted value draft.
 
 Drag the title bar to move the window, or the bottom-right grip to resize it. Press the configured hotkey, Esc or X to close.
 
-[h2] Multiplayer & Compatibility[/h2]
+[h2]🛠️ Multiplayer & Compatibility[/h2]
 Live Mod Config itself is client-only. Other players and the server do not need to install it; target mods retain their own requirements. Host & Play hosts can request eligible server config changes via tModLoader's native server approval. Ordinary clients do not see server settings in this editor. The server and target mod determine actual authorization.
 
 Eligible settings use the native save API. Client/single-player sliders apply periodically while dragging; remote server sliders submit on release. Reload-required, read-only, unsupported complex types and custom reload predicates remain excluded. Single-player users and hosts may disable Safe filter to discover eligible unregistered custom scalar fields; this may bypass editor-specific logic. Guests always use safe mode. Native authorization, range and reload checks remain active. Numeric steps use decimal grid arithmetic where possible. Restore defaults does not reset unsupported lists, other configs or the window layout. Third-party mods may defer or reject changes; universal compatibility and zero performance impact are not guaranteed.
+
+We completed the v2.0.1 release, joint gameplay and multiplayer regression, and tooltip checks.
 
 [hr][/hr]
 [h1]模组实时配置器[/h1]
 [b]你的设置，由你掌控。[/b]
 [i]不中断游戏，自由微调。[/i]
 
-[h2] 开发初衷[/h2]
+[h2]💡 开发初衷[/h2]
 在安装了大量模组的泰拉瑞亚中，修改一个小设置往往需要层层打开菜单、翻找配置，再回到游戏观察效果。战斗、探索或联机时反复切换界面并不方便。
 
 我只是想要一个轻量、独立的工具，能在世界继续运行时微调符合条件的设置，而不替代原生配置系统。
 
 于是，Live Mod Config 诞生了。
 
-[h2] 主要功能[/h2]
+[h2]⚡ 它有什么不同？[/h2]
+本工具复用原生配置发现及保存机制，无自定义网络包及额外前置依赖。在世界继续运行时调整符合条件的设置，保留原生授权机制。
+
+[h2]✨ 主要功能[/h2]
 [list]
 [*]非暂停式游戏内浮动配置窗口。
 [*]自动发现已加载模组的可编辑设置。
@@ -55,26 +63,28 @@ Eligible settings use the native save API. Client/single-player sliders apply pe
 [*]五秒内二次确认恢复当前配置符合条件的原生默认值，收藏页隐藏按钮。
 [*]实时搜索模组、设置名称及提示，跨模组独立收藏。
 [*]支持复选框、滑块、精确数值、加减按钮、枚举、限定选项、单行文本及十六进制颜色。
-[*]显示可用模组图标，并使用原生本地化名称及提示。
+[*]显示可用模组图标，使用原生本地化名称及提示，长提示自动换行。
 [*]窗口可拖动、缩放、锁定及重置，背景不透明度 20-100%（默认 75%）。
-[*]自动记忆布局、收藏及上次选中的页面。
+[*]自动记忆布局、安全过滤偏好、收藏及上次选中的页面。
 [*]纯客户端，简体中文与英文，无额外前置模组依赖。
 [/list]
 
-[h2] 使用方式[/h2]
+[h2]🎮 使用方式[/h2]
 进入世界后按数字 1 左侧的反引号 / 波浪号键（可在模组按键设置修改）。选择配置或搜索设置，点击星标收藏。拖动滑块或点击数值在原值上编辑，回车应用，Esc 或点击外部取消未提交草稿。
 
 拖动标题栏移动窗口，右下角调整大小。按已绑定快捷键、Esc 或 X 关闭。
 
-[h2] 联机与兼容性[/h2]
+[h2]🛠️ 联机与兼容性[/h2]
 本工具为纯客户端模组，其他玩家及服务器无需安装；目标模组自身的联机要求不变。Host & Play 房主可以通过原生机制请求修改符合条件的服务端配置，普通客户端在本工具内不显示服务端设置。最终授权由服务器及目标模组决定。
 
 使用原生配置保存机制。客户端及单人滑块拖动期间限频生效，联机服务端滑块仅松开时提交。需要重载、只读、复杂类型和自定义重载判定仍被过滤。单人及房主可关闭安全过滤以识别符合条件的未注册自定义标量设置，但可能绕过控件特殊逻辑；普通联机玩家强制开启，原生授权、范围及重载检查不变。普通十进制数值采用精确步进，恢复默认值不重置不支持的列表、其他配置或窗口布局。第三方模组可能延迟应用或拒绝修改，不保证兼容所有模组或零性能开销。
 
+我们已通过 v2.0.1 发行验收、联合游戏与联机回归及提示优化验收。
+
 [hr][/hr]
-[h2] Feedback & Project Links / 反馈与项目链接[/h2]
+[h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub / 开源项目主页[/url]
-[url=https://github.com/AnakinHuang/LiveModConfig/releases]Releases / 版本发布[/url]
+[url=https://github.com/AnakinHuang/LiveModConfig/releases]Releases / 正式版本[/url]
 [url=https://github.com/AnakinHuang/LiveModConfig/issues]Issues / 问题反馈[/url]
 [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
 [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/LICENSE]MIT License / 开源协议[/url]

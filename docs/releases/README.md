@@ -1,6 +1,6 @@
 # Release metadata / 发行文档规范
 
-Use `Live Mod Config vX.Y.Z - Update theme` and the same bilingual sections used by [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589). Historical notes retain version-specific behavior and assets.
+Use `Live Mod Config vX.Y.Z - Update theme` and the same bilingual sections used by [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589). Historical notes retain version-specific behavior and assets.
 
 | Version | Title | Notes |
 | --- | --- | --- |
