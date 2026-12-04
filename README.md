@@ -20,6 +20,12 @@ Part of Anakin's QoL Collection.
 
 </div>
 
+## Development branch
+
+This branch contains the v1.0.1 compatibility candidate for Movement Speed Limiter v2.0.0. It is not a published update. The stable release remains v1.0.0. See [compatibility test gate](docs/release-v1.0.1.md).
+
+本分支为适配 Movement Speed Limiter v2.0.0 的 v1.0.1 候选版，尚未正式发布。
+
 ## Why this mod?
 
 In heavily modded Terraria, finding a particular setting can mean opening several menus, scrolling through long configuration pages and returning to the game just to see the result. During a boss fight or while exploring with friends, that interruption makes fine-tuning more cumbersome than it needs to be.
@@ -83,7 +89,7 @@ All screenshots were captured in-game by the maintainer and may show earlier sav
 | Single-line string | Current-value text input, up to 4096 UTF-16 code units for new values |
 | Plain Color | RGB/RGBA hex input and swatch |
 
-Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls, flags enums, HSL-specific colors, complex collections and nested objects. The known Movement Speed Limiter scalar controls are narrowly supported. Numeric limits and increments follow declared metadata; no guessed range is introduced.
+Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls, flags enums, HSL-specific colors, complex collections and nested objects. The known Movement Speed Limiter scalar controls are narrowly supported; the v1.0.1 candidate extends this to all six v2.0.0 adjustment fields without allowing unrelated custom editors. Numeric limits and increments follow declared metadata; no guessed range is introduced.
 
 ## Multiplayer
 

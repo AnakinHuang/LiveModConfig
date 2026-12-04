@@ -110,15 +110,11 @@ internal static class ConfigFilter
                 return false;
         }
 
-        // Do not substitute arbitrary custom UI semantics. Allow only the known
-        // scalar movement-speed field as a deliberately narrow integration case.
+        // Do not substitute arbitrary custom UI semantics. Only the known
+        // Movement Speed Limiter scalar slider is a supported integration.
         bool customUI = Attribute.IsDefined(member, typeof(CustomModConfigItemAttribute), true) ||
                         type.IsDefined(typeof(CustomModConfigItemAttribute), true);
-        bool knownSpeed = config.Mod.Name == "MovementSpeedLimiter" &&
-                          (config.GetType().Name == "MovementSpeedClientConfig" ||
-                           config.GetType().Name == "MovementSpeedServerConfig") &&
-                          member.Name == "SpeedAdjustment" && type == typeof(float);
-        if (customUI && !knownSpeed)
+        if (customUI && !IsKnownMovementAdjustment(config, member, type))
             return false;
 
         if (type != typeof(bool) && !type.IsEnum && type != typeof(int) &&
@@ -146,5 +142,25 @@ internal static class ConfigFilter
 
         entry = candidate;
         return true;
+    }
+
+    private static bool IsKnownMovementAdjustment(ModConfig config, MemberInfo member, Type type)
+    {
+        Type configType = config.GetType();
+        if (config.Mod.Name != "MovementSpeedLimiter" ||
+            (configType.FullName != "MovementSpeedLimiter.Common.MovementSpeedClientConfig" &&
+             configType.FullName != "MovementSpeedLimiter.Common.MovementSpeedServerConfig") ||
+            type != typeof(float) || member is not FieldInfo ||
+            member.DeclaringType != configType)
+            return false;
+
+        Type editorType = member.GetCustomAttribute<CustomModConfigItemAttribute>(true)?.Type;
+        if (editorType?.FullName != "MovementSpeedLimiter.Common.UI.MovementSpeedAdjustmentElement" ||
+            editorType.Assembly != configType.Assembly)
+            return false;
+
+        return member.Name is "SpeedAdjustment" or "AccelerationAdjustment" or
+            "JumpHeightAdjustment" or "JumpSpeedAdjustment" or
+            "FlightHeightAdjustment" or "FlightSpeedAdjustment";
     }
 }

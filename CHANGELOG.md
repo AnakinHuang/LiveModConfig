@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 — Compatibility Candidate
+
+- Extend narrow Movement Speed Limiter integration to the six known float fields using its existing scalar adjustment editor. Keep explicit numeric metadata validation and existing access checks; do not permit unrelated custom UI.
+- Compatible with the original v1.x SpeedAdjustment field. Local build and integration tests pending.
+
+### 中文
+
+- 将 Movement Speed Limiter 的特定标量控件兼容范围扩展至六项运动属性，保留数值元数据及访问权限检查，不开放其他自定义控件。
+- 保留旧版 SpeedAdjustment 字段兼容性；本地构建与联合测试待完成。
+
 ## 1.0.0 — Initial Stable Release
 
 - Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by the maintainer (19/19 final checks).
