@@ -20,7 +20,7 @@ namespace LiveModConfig.Common.UI;
 internal sealed class LiveConfigUIState : UIState
 {
     private readonly Mod owner;
-    private readonly IReadOnlyList<ConfigDescriptor> configs;
+    private readonly IReadOnlyList<ConfigDescriptor> initialConfigs;
     private readonly Action close;
     private readonly Func<Vector2> mousePosition;
     private UIPanel panel;
@@ -33,6 +33,9 @@ internal sealed class LiveConfigUIState : UIState
     private bool refreshNeeded;
     private bool rowsRefreshNeeded;
     private UITextPanel<string> favoritePage;
+    private SafetyFilterButton safetyButton;
+    private bool discoveredRelaxed;
+    private int lastSafetyButtonState = -1;
     private UIText title;
     private UIText status;
     private readonly WindowLayout layout;
@@ -77,6 +80,8 @@ internal sealed class LiveConfigUIState : UIState
             close();
     }
     internal float BackgroundOpacity => layout.Opacity / 100f;
+    internal bool AllowUnverifiedCustomEditors =>
+        !layout.SafeCustomEditors && ConfigAccess.CanChangeSafetyFilter();
     internal void Persist()
     {
         FocusInput(null);
@@ -84,13 +89,15 @@ internal sealed class LiveConfigUIState : UIState
         layout.Save(owner);
     }
 
-    internal LiveConfigUIState(Mod owner, IReadOnlyList<ConfigDescriptor> configs, Action close, Func<Vector2> mousePosition)
+    internal LiveConfigUIState(Mod owner, IReadOnlyList<ConfigDescriptor> configs,
+        WindowLayout layout, Action close, Func<Vector2> mousePosition)
     {
         this.owner = owner;
-        this.configs = configs;
+        initialConfigs = configs;
+        this.layout = layout;
         this.close = close;
         this.mousePosition = mousePosition;
-        layout = WindowLayout.Load(owner);
+        discoveredRelaxed = AllowUnverifiedCustomEditors;
     }
 
     internal static string L(string key) => Language.GetTextValue("Mods.LiveModConfig.UI." + key);
@@ -198,7 +205,27 @@ internal sealed class LiveConfigUIState : UIState
         clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };
         panel.Append(clear);
 
-        modList = AddList(0, 104, 186, -136, 0);
+        // One fixed sidebar control, separate from favorites and search results.
+        // Guests see the effective safe state but cannot change the preference.
+        safetyButton = new SafetyFilterButton(
+            () => L(!ConfigAccess.CanChangeSafetyFilter() ? "SafetyFilterLockedHint" : "SafetyFilterHint"));
+        safetyButton.Top.Set(104, 0);
+        safetyButton.Width.Set(186, 0);
+        safetyButton.Height.Set(34, 0);
+        safetyButton.SetPadding(3);
+        safetyButton.OnLeftClick += (_, _) =>
+        {
+            if (!ConfigAccess.CanChangeSafetyFilter())
+                return;
+            FocusInput(null);
+            layout.SafeCustomEditors = !layout.SafeCustomEditors;
+            layout.Save(owner);
+            // Rediscover on the next UI update, not during a mouse callback.
+        };
+        panel.Append(safetyButton);
+        UpdateSafetyButton();
+
+        modList = AddList(0, 144, 186, -176, 0);
         entries = AddList(210, 136, -230, -168, 1);
         panel.Append(grip);
 
@@ -212,6 +239,13 @@ internal sealed class LiveConfigUIState : UIState
         status.Top.Set(-22, 1);
         panel.Append(status);
 
+        IndexConfigs(initialConfigs);
+        RebuildSearch();
+    }
+
+    private void IndexConfigs(IReadOnlyList<ConfigDescriptor> configs)
+    {
+        searchIndex.Clear();
         // Stable ordering independent of translation/culture: mod internal name
         // A–Z, then client before server, then config internal name.
         ordered = configs.OrderBy(c => c.Config.Mod.Name, StringComparer.OrdinalIgnoreCase)
@@ -240,7 +274,36 @@ internal sealed class LiveConfigUIState : UIState
         }
 
         selected = ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? ordered.FirstOrDefault();
+    }
+
+    private void UpdateSafetyButton()
+    {
+        bool canChange = ConfigAccess.CanChangeSafetyFilter();
+        bool relaxed = AllowUnverifiedCustomEditors;
+        int buttonState = !canChange ? 0 : relaxed ? 2 : 1;
+        if (buttonState == lastSafetyButtonState)
+            return;
+        lastSafetyButtonState = buttonState;
+        safetyButton.SetText(Fit(L(relaxed ? "SafetyFilterOff" : "SafetyFilterOn"), 176, 0.78f));
+        safetyButton.BackgroundColor = !canChange ? new Color(42, 48, 60) :
+            relaxed ? new Color(116, 89, 40) : new Color(48, 67, 103);
+    }
+
+    private void RefreshSafetyDiscovery()
+    {
+        bool relaxed = AllowUnverifiedCustomEditors;
+        if (relaxed == discoveredRelaxed)
+            return;
+
+        FocusInput(null);
+        discoveredRelaxed = relaxed;
+        bool success = ConfigDiscovery.TryCollect(owner, out List<ConfigDescriptor> configs, relaxed);
+        // If discovery fails, clear stale rows rather than retaining
+        // unverified rows after a return to safe mode.
+        IndexConfigs(success ? configs : Array.Empty<ConfigDescriptor>());
         RebuildSearch();
+        if (!success)
+            SetStatus("SaveFailed");
     }
 
     private UIList AddList(float left, float top, float width, float height, float widthPercent)
@@ -516,6 +579,8 @@ internal sealed class LiveConfigUIState : UIState
     public override void Update(GameTime gameTime)
     {
         ApplyLayout();
+        UpdateSafetyButton();
+        RefreshSafetyDiscovery();
         if (refreshNeeded)
             RebuildSearch();
         else if (rowsRefreshNeeded)
@@ -560,6 +625,19 @@ internal sealed class LiveConfigUIState : UIState
                 title.SetText(Fit(selectedTitle, width, 0.8f));
                 lastTitleWidth = width;
             }
+        }
+    }
+
+    private sealed class SafetyFilterButton : UITextPanel<string>
+    {
+        private readonly Func<string> hint;
+        internal SafetyFilterButton(Func<string> hint) : base("", 0.78f) => this.hint = hint;
+
+        protected override void DrawSelf(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch)
+        {
+            base.DrawSelf(spriteBatch);
+            if (IsMouseHovering)
+                UICommon.TooltipMouseText(hint());
         }
     }
 

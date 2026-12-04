@@ -16,6 +16,7 @@ internal sealed class WindowLayout
     public float Height = 500;
     public int Opacity = 75;
     public bool Locked;
+    public bool SafeCustomEditors = true; // Missing in old layouts: default to safe.
     public string SelectedConfig = "";
     public bool ShowFavorites;
     public HashSet<string> Favorites = new(StringComparer.Ordinal);
@@ -75,6 +76,6 @@ internal sealed class WindowLayout
         Height = 500;
         Opacity = 75;
         Locked = false;
-        // Preserve selected configuration when resetting the window.
+        // Preserve selected configuration, favorites and compatibility preference.
     }
 }

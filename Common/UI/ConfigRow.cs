@@ -268,7 +268,8 @@ internal sealed class ConfigRow : UIPanel
             (Main.CurrentInputTextTakerOverride != null &&
              !ReferenceEquals(Main.CurrentInputTextTakerOverride, state.FocusedInput)))
             return false;
-        bool success = ConfigEditor.TrySave(owner, config, entry, value, out string result);
+        bool success = ConfigEditor.TrySave(owner, config, entry, value, out string result,
+            state.AllowUnverifiedCustomEditors);
         status(result);
         RefreshValue();
         return success;

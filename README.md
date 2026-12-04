@@ -89,7 +89,7 @@ All screenshots were captured in-game by the maintainer and may show earlier sav
 | Single-line string | Current-value text input, up to 4096 UTF-16 code units for new values |
 | Plain Color | RGB/RGBA hex input and swatch |
 
-Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls, flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/scalar-editor-api.md); unregistered custom editors remain excluded. Numeric limits and increments follow declared metadata; no guessed range is introduced.
+Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls (by default), flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/scalar-editor-api.md); unregistered custom editors remain excluded by default. Single-player users and Host & Play hosts can turn off **Safe filter** in the overlay sidebar to discover eligible unregistered custom scalar fields by type and metadata. This may bypass editor-specific logic, not native saving or server permissions. Guests always use safe filtering, even with a saved off preference; the preference is local and does not affect other clients. Numeric limits and increments follow declared metadata; no guessed range is introduced.
 
 ## Multiplayer
 
@@ -144,7 +144,7 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 
 ### 兼容性与限制
 
-需要重载、只读、未知自定义控件、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
+需要重载、只读、未知自定义控件（默认）、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。单人及房主可在左侧栏关闭默认开启的「安全过滤」，按字段类型及元数据识别未注册的自定义标量配置；可能绕过其特殊编辑逻辑，但不绕过重载、范围及原生联机授权。普通联机玩家强制开启安全过滤。本地偏好不影响其他客户端。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
 v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 已通过全部 19 项最终验收，包括构建、联机及候选发行包验证。v1.0.0 在此基础上晋升为首个正式版本，不修改已验收的 C# 源码、本地化及视觉资源。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 

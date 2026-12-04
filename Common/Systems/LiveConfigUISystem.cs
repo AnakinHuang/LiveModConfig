@@ -38,7 +38,9 @@ internal sealed class LiveConfigUISystem : ModSystem
             return;
         }
 
-        if (!ConfigDiscovery.TryCollect(Mod, out List<ConfigDescriptor> configs))
+        var layout = WindowLayout.Load(Mod);
+        bool relaxed = !layout.SafeCustomEditors && ConfigAccess.CanChangeSafetyFilter();
+        if (!ConfigDiscovery.TryCollect(Mod, out List<ConfigDescriptor> configs, relaxed))
         {
             Main.NewText(Language.GetTextValue("Mods.LiveModConfig.Diagnostics.Unavailable"));
             return;
@@ -46,7 +48,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
         try
         {
-            ui.SetState(new LiveConfigUIState(Mod, configs, Close, () => ui.MousePosition));
+            ui.SetState(new LiveConfigUIState(Mod, configs, layout, Close, () => ui.MousePosition));
         }
         catch (Exception ex)
         {

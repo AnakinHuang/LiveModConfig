@@ -3,18 +3,20 @@
 ## 1.1.0 — Scalar Editor Compatibility API (Development)
 
 - Add a versioned optional Mod.Call registration protocol for compatible scalar editors, scoped to the owning loaded mod, exact editor type and exact supported value type.
-- Remove the hard-coded Movement Speed Limiter exception. Unregistered custom UI is still excluded. Existing supported types, permissions, metadata validation and native saving remain unchanged.
-- Coordinate with Movement Speed Limiter v2.0.0; older releases without registration will not expose their custom slider in v1.1.0. No hard dependency.
+- Remove the hard-coded Movement Speed Limiter exception. Unregistered custom UI is excluded by default. Existing supported types, permissions, metadata validation and native saving remain unchanged.
+- Coordinate with Movement Speed Limiter v2.0.0; older releases without registration do not expose their custom slider in safe mode. No hard dependency.
 - Correct float step arithmetic for exact zero and ordinary decimal values; use canonical float metadata, decimal grid snapping and native range validation.
-- Local compilation and integration validation pending.
+- Add a default-on Safe filter toggle in the overlay, available only to single-player users and hosts. Off allows eligible unregistered custom scalar editors; guests always use safe mode and native permissions remain unchanged.
+- Maintainer accepted 27/27 combined MSL/LMC regression checks on the previous candidate; the new toggle still requires local validation.
 
 ### 中文
 
 - 增加版本化的可选 Mod.Call 标量控件兼容协议，以所属模组、精确控件类型及值类型为注册范围。
-- 移除 Movement Speed Limiter 专属硬编码例外；未注册的自定义控件仍被过滤，原有权限、元数据校验及保存机制保持不变。
-- 与 Movement Speed Limiter v2.0.0 协同升级；未注册的旧版自定义控件不再显示。无硬依赖。
+- 移除 Movement Speed Limiter 专属硬编码例外；未注册的自定义控件默认被过滤，原有权限、元数据校验及保存机制保持不变。
+- 与 Movement Speed Limiter v2.0.0 协同升级；未注册的旧版自定义控件在安全模式下不再显示。无硬依赖。
 - 修复浮点步进导致的零值残差及普通十进制值显示异常，保留原生范围校验。
-- 本地构建及联合验收待完成。
+- 增加默认开启的安全过滤开关，仅单人及房主可修改；关闭后按标量类型和元数据识别，访客始终开启，原生权限不变。
+- 上一候选版已由维护者联合验收 27/27；新增开关仍需本地验证。
 
 ## 1.0.0 — Initial Stable Release
 

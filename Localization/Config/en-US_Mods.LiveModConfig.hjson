@@ -24,6 +24,10 @@ UI: {
 	Lock: Lock
 	Unlock: Unlock
 	ResetLayout: Reset layout
+	SafetyFilterOn: Safe filter: On
+	SafetyFilterOff: Safe filter: Off
+	SafetyFilterHint: When off, eligible unregistered custom scalar editors are shown. Their custom behavior may be bypassed. Range, reload and permission checks remain active.
+	SafetyFilterLockedHint: Safe filter is required for multiplayer guests. Only single-player or the host can change this local preference.
 	NumericHint: Click to enter a number. Enter: apply; Esc or click outside: cancel.
 	InvalidNumber: Invalid number or outside allowed range
 	PreciseMode: Direct input

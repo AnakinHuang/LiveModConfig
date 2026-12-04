@@ -1,6 +1,6 @@
 # v1.1.0 development validation gate
 
-Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c5976073d5f0cdf592082b6). Replaces the unpublished v1.0.1 field whitelist candidate; keep that branch as historical work. No changes to core editor, UI, network, localization or artwork.
+Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c5976073d5f0cdf592082b6). Replaces the unpublished v1.0.1 field whitelist candidate; keep that branch as historical work. The compatibility protocol, decimal precision fix and optional Safe filter toggle change discovery, numeric editing, UI and localization; no network or artwork changes.
 
 - [ ] Build + Reload, no warnings, HJSON unchanged.
 - [ ] Native ordinary settings remain discoverable; unregistered custom editor and mismatched owner/editor/value type remain hidden.
@@ -19,3 +19,16 @@ See [protocol](scalar-editor-api.md). Static review is not a compilation or runt
 - [ ] Other numeric types/ranges: int, double, fractional offset grid, non-divisible endpoints, small legitimate values, wide range and invalid input. Never globally round all values to a fixed decimal precision.
 
 Float metadata and float values are canonicalized through their shortest round-trip representation before double arithmetic; ordinary decimal grids snap using decimal arithmetic. Extreme ranges fall back to double. No fixed epsilon or MSL special case. Existing saved off-grid values are not rewritten until edited.
+
+## Accepted regression baseline (2026-12-04, maintainer reported)
+
+MSL dev/v2.0.0 174eaaf and LMC dev/v1.1.0 9562eac: 27/27 combined incremental regression checks passed. MSL 12/12 (clean build, both scopes' ranges and 0.1 steps, original speed, jump speed and meter, independent jump height, negative factors, endpoints, neutral settings, multiplayer, localized tooltips); LMC 12/12 (clean build, all six discovered fields, -1, exact zero from both sides, +/-0.1, slider refresh and zero crossing, drag precision, endpoints, other mod precision, persistence); common 3/3 (logs, localization formatting, clean working trees). This records the maintainer's actual report, not independently executed tests. The broader protocol test cases above remain separate, including a distinct third-party registration test.
+
+## Safe filter toggle — pending incremental gate
+
+- [ ] Fresh or legacy layout defaults to safe mode; registered and ordinary fields remain visible, unregistered custom fields hidden.
+- [ ] Single-player and Host & Play host can disable/re-enable from the fixed sidebar; rediscovery updates search, favorites and visible rows without reopening. Hidden favorites are retained and reappear when eligible.
+- [ ] Relaxed mode allows eligible unregistered scalar editors, not unsupported types, invalid numeric metadata, reload-required or read-only members. Native save and approval remain active.
+- [ ] Close/reopen, restart and layout reset retain the local preference, selected config and favorites. Guest with saved Off sees effective On, cannot toggle or use unregistered rows, and cannot edit server configs; next single-player/host session restores preference.
+- [ ] Permission change while open triggers rediscovery; save path rechecks permission and filter. No packets or server dependency added.
+- [ ] Bilingual tooltip warns of bypassed custom editor semantics; narrow/minimum window layout, text focus, no build warnings or log exceptions. Check actual .tmod and HJSON formatting before publication.

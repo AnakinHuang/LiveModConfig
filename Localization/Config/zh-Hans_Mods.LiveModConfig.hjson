@@ -24,6 +24,10 @@ UI: {
 	Lock: 锁定
 	Unlock: 解锁
 	ResetLayout: 重置窗口
+	SafetyFilterOn: 安全过滤：开启
+	SafetyFilterOff: 安全过滤：关闭
+	SafetyFilterHint: 关闭后显示符合条件但未注册的自定义标量配置，可能绕过目标控件的特殊行为。数值范围、重载限制及权限检查仍然有效。
+	SafetyFilterLockedHint: 普通联机玩家必须使用安全过滤。仅单人游戏或房主可修改此本地偏好。
 	NumericHint: 点击输入数值，回车应用；Esc 或点击外部取消。
 	InvalidNumber: 数值无效或超出允许范围
 	PreciseMode: 精确输入

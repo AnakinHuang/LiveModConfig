@@ -15,7 +15,8 @@ internal static class ConfigDiscovery
 {
     // The 1.4.4 registry is internal. Isolate this dependency here; fail closed
     // if a future tModLoader build changes its layout. Never instantiate configs.
-    internal static bool TryCollect(Mod owner, out List<ConfigDescriptor> result)
+    internal static bool TryCollect(Mod owner, out List<ConfigDescriptor> result,
+        bool allowUnverifiedCustomEditors = false)
     {
         result = new List<ConfigDescriptor>();
         try
@@ -53,7 +54,7 @@ internal static class ConfigDiscovery
                         {
                             try
                             {
-                                if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry))
+                                if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry, allowUnverifiedCustomEditors))
                                     entries.Add(entry);
                             }
                             catch (Exception ex)
@@ -85,7 +86,8 @@ internal static class ConfigDiscovery
 
 internal static class ConfigFilter
 {
-    internal static bool TryDescribe(ModConfig config, MemberInfo member, out ConfigEntry entry)
+    internal static bool TryDescribe(ModConfig config, MemberInfo member, out ConfigEntry entry,
+        bool allowUnverifiedCustomEditors = false)
     {
         entry = null;
         if (member.DeclaringType == typeof(ModConfig) ||
@@ -110,12 +112,16 @@ internal static class ConfigFilter
                 return false;
         }
 
-        // tML resolves a member-level editor before a value-type editor.
-        // Opt-in is by exact editor, owning mod and value type, never by name.
-        var customUI = member.GetCustomAttribute<CustomModConfigItemAttribute>(true) ??
-                       type.GetCustomAttribute<CustomModConfigItemAttribute>(true);
-        if (customUI != null && !ScalarEditorRegistry.IsRegistered(config.Mod, customUI.Type, type))
-            return false;
+        // Only this custom-editor compatibility gate is optional. Ordinary
+        // guests always use it, even if a saved local preference is relaxed.
+        if (!allowUnverifiedCustomEditors || !ConfigAccess.CanChangeSafetyFilter())
+        {
+            // tML resolves member-level editor before value-type editor.
+            var customUI = member.GetCustomAttribute<CustomModConfigItemAttribute>(true) ??
+                           type.GetCustomAttribute<CustomModConfigItemAttribute>(true);
+            if (customUI != null && !ScalarEditorRegistry.IsRegistered(config.Mod, customUI.Type, type))
+                return false;
+        }
 
         if (type != typeof(bool) && !type.IsEnum && type != typeof(int) &&
             type != typeof(float) && type != typeof(double) &&

@@ -154,7 +154,7 @@ internal static class ConfigEditor
         };
 
     internal static bool TrySave(Mod owner, ModConfig config, ConfigEntry entry,
-        object proposed, out string status)
+        object proposed, out string status, bool allowUnverifiedCustomEditors = false)
     {
         status = "SaveFailed";
         try
@@ -165,7 +165,7 @@ internal static class ConfigEditor
                 return false;
             }
 
-            if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current))
+            if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current, allowUnverifiedCustomEditors))
                 return false;
 
             bool remote = ConfigAccess.IsRemoteServerConfig(config);
