@@ -34,6 +34,11 @@ internal sealed class LiveConfigUIState : UIState
     private bool rowsRefreshNeeded;
     private UITextPanel<string> favoritePage;
     private SafetyFilterButton safetyButton;
+    private SafetyFilterButton resetDefaultsButton;
+    private ConfigDescriptor resetTarget;
+    private long resetDeadline;
+    private bool resetRelaxed;
+    private int lastResetButtonState = -1;
     private bool discoveredRelaxed;
     private int lastSafetyButtonState = -1;
     private UIText title;
@@ -234,6 +239,15 @@ internal sealed class LiveConfigUIState : UIState
         title.Top.Set(106, 0);
         panel.Append(title);
 
+        resetDefaultsButton = new SafetyFilterButton(() => L("RestoreDefaultsHint"));
+        resetDefaultsButton.HAlign = 1f;
+        resetDefaultsButton.Top.Set(101, 0);
+        resetDefaultsButton.Width.Set(116, 0);
+        resetDefaultsButton.Height.Set(30, 0);
+        resetDefaultsButton.SetPadding(2);
+        resetDefaultsButton.OnLeftClick += (_, _) => RestoreDefaultsClick();
+        panel.Append(resetDefaultsButton);
+
         status = new UIText(L("Ready"), 0.75f);
         status.Left.Set(4, 0);
         status.Top.Set(-22, 1);
@@ -241,6 +255,7 @@ internal sealed class LiveConfigUIState : UIState
 
         IndexConfigs(initialConfigs);
         RebuildSearch();
+        UpdateRestoreDefaultsButton();
     }
 
     private void IndexConfigs(IReadOnlyList<ConfigDescriptor> configs)
@@ -411,12 +426,13 @@ internal sealed class LiveConfigUIState : UIState
 
     private void RebuildRows(string[] terms)
     {
+        resetTarget = null;
         rowsRefreshNeeded = false;
         entries.Clear();
         var rows = new List<UIElement>();
         selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
             L("ChooseConfig") : selected.Config.Mod.DisplayName + " / " + selected.Config.DisplayName.Value;
-        title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.8f));
+        title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 350), 0.8f));
 
         if (layout.ShowFavorites)
         {
@@ -459,6 +475,57 @@ internal sealed class LiveConfigUIState : UIState
         {
             owner.Logger.Warn($"Live Mod Config skipped UI row {descriptor.Config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
         }
+    }
+
+    private bool CanRestoreDefaults() =>
+        !layout.ShowFavorites && selected != null && !refreshNeeded && !rowsRefreshNeeded &&
+        ConfigAccess.CanEdit(selected.Config);
+
+    private void UpdateRestoreDefaultsButton()
+    {
+        bool allowed = CanRestoreDefaults();
+        if (resetTarget != null && (!allowed || !ReferenceEquals(resetTarget, selected) ||
+            resetRelaxed != AllowUnverifiedCustomEditors || Environment.TickCount64 >= resetDeadline ||
+            !Main.hasFocus))
+        {
+            resetTarget = null;
+            if (statusKey == "ConfirmDefaults")
+                SetStatus("Ready");
+        }
+
+        int buttonState = !allowed ? 0 : resetTarget != null ? 2 : 1;
+        if (buttonState == lastResetButtonState)
+            return;
+        lastResetButtonState = buttonState;
+        resetDefaultsButton.SetText(Fit(L(buttonState == 2 ? "ConfirmDefaultsButton" : "RestoreDefaults"), 108, 0.78f));
+        resetDefaultsButton.BackgroundColor = buttonState == 0 ? new Color(42, 48, 60) :
+            buttonState == 2 ? new Color(116, 89, 40) : new Color(48, 67, 103);
+    }
+
+    private void RestoreDefaultsClick()
+    {
+        if (!CanRestoreDefaults() || !Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
+            (Main.CurrentInputTextTakerOverride != null &&
+             !ReferenceEquals(Main.CurrentInputTextTakerOverride, FocusedInput)))
+            return;
+
+        FocusInput(null);
+        bool relaxed = AllowUnverifiedCustomEditors;
+        if (!ReferenceEquals(resetTarget, selected) || resetRelaxed != relaxed ||
+            Environment.TickCount64 >= resetDeadline)
+        {
+            resetTarget = selected;
+            resetRelaxed = relaxed;
+            resetDeadline = Environment.TickCount64 + 5000;
+            SetStatus("ConfirmDefaults");
+            UpdateRestoreDefaultsButton();
+            return;
+        }
+
+        resetTarget = null;
+        ConfigEditor.TryRestoreDefaults(owner, selected, out string result, relaxed);
+        SetStatus(result);
+        UpdateRestoreDefaultsButton();
     }
 
     private void SetStatus(string key)
@@ -585,6 +652,7 @@ internal sealed class LiveConfigUIState : UIState
             RebuildSearch();
         else if (rowsRefreshNeeded)
             RebuildRows(SearchTerms());
+        UpdateRestoreDefaultsButton();
         if (FocusedInput != null && PlayerInput.ScrollWheelDeltaForUI != 0)
             FocusInput(null);
 
@@ -619,7 +687,7 @@ internal sealed class LiveConfigUIState : UIState
         base.Update(gameTime);
         if (title != null && !string.IsNullOrEmpty(selectedTitle))
         {
-            float width = Math.Max(0, panel.GetInnerDimensions().Width - 230);
+            float width = Math.Max(0, panel.GetInnerDimensions().Width - 350);
             if (width != lastTitleWidth)
             {
                 title.SetText(Fit(selectedTitle, width, 0.8f));

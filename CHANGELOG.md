@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.1 — Series Integration Candidate
+
+- Add a confirmed restore-defaults action for eligible scalar settings in the selected configuration. Use native default generation and one native save/approval request; preserve unsupported fields and lists by design.
+- The accepted 1.1.0 baseline is frozen except for this final requested feature. Updated screenshots are supplied by the maintainer; final integration and local reset validation pending.
+
+### 中文
+
+- 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值生成及一次原生保存/授权请求；不主动修改不支持字段或列表。
+- 已验收的 1.1.0 基线除本次最终新增功能外保持冻结，最终整合及恢复功能验收待完成。
+
 ## 1.1.0 — Scalar Editor Compatibility API (Development)
 
 - Add a versioned optional Mod.Call registration protocol for compatible scalar editors, scoped to the owning loaded mod, exact editor type and exact supported value type.
@@ -7,7 +17,7 @@
 - Coordinate with Movement Speed Limiter v2.0.0; older releases without registration do not expose their custom slider in safe mode. No hard dependency.
 - Correct float step arithmetic for exact zero and ordinary decimal values; use canonical float metadata, decimal grid snapping and native range validation.
 - Add a default-on Safe filter toggle in the overlay, available only to single-player users and hosts. Off allows eligible unregistered custom scalar editors; guests always use safe mode and native permissions remain unchanged.
-- Maintainer accepted 27/27 combined MSL/LMC regression checks on the previous candidate; the new toggle still requires local validation.
+- Maintainer accepted 27/27 combined MSL/LMC regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature requires separate validation.
 
 ### 中文
 
@@ -16,7 +26,7 @@
 - 与 Movement Speed Limiter v2.0.0 协同升级；未注册的旧版自定义控件在安全模式下不再显示。无硬依赖。
 - 修复浮点步进导致的零值残差及普通十进制值显示异常，保留原生范围校验。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改；关闭后按标量类型和元数据识别，访客始终开启，原生权限不变。
-- 上一候选版已由维护者联合验收 27/27；新增开关仍需本地验证。
+- 维护者已通过 27/27 联合回归及 19/19 安全过滤验收；后续恢复默认值功能需独立验收。
 
 ## 1.0.0 — Initial Stable Release
 

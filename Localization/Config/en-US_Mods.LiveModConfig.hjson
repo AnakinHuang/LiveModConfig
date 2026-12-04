@@ -24,6 +24,12 @@ UI: {
 	Lock: Lock
 	Unlock: Unlock
 	ResetLayout: Reset layout
+	RestoreDefaults: Restore defaults
+	ConfirmDefaultsButton: Confirm reset
+	ConfirmDefaults: Click again within 5 seconds to restore this configuration's eligible settings
+	RestoreDefaultsHint: Restore this configuration's eligible scalar settings to native defaults, including settings hidden by search. Unsupported settings and lists are not reset. Click twice to confirm.
+	DefaultsRestored: Eligible defaults restored
+	ResetInvalidDefault: Reset cancelled; a default cannot be safely applied
 	SafetyFilterOn: Safe filter: On
 	SafetyFilterOff: Safe filter: Off
 	SafetyFilterHint: When off, eligible unregistered custom scalar editors are shown. Their custom behavior may be bypassed. Range, reload and permission checks remain active.

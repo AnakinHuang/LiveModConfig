@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Xna.Framework;
 using System.Linq;
+using Newtonsoft.Json;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
@@ -128,7 +129,7 @@ internal static class ConfigEditor
     // Native SaveChanges sends the entire pending config. Avoid sending a second
     // clone of the stale active config while the previous request is in flight.
     // Native server reply messages are shown in chat; no optimistic local write.
-    private sealed record PendingRequest(ConfigEntry Entry, object Value, long SentAt);
+    private sealed record PendingRequest(IReadOnlyList<(ConfigEntry Entry, object Value)> Changes, long SentAt);
     private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new(ReferenceEqualityComparer.Instance);
 
     internal static void ClearPending() => pendingRequests.Clear();
@@ -138,7 +139,7 @@ internal static class ConfigEditor
         if (!pendingRequests.TryGetValue(config, out var request))
             return false;
         if (Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5 ||
-            Equals(Read(config, request.Entry), request.Value))
+            request.Changes.All(change => Equals(Read(config, change.Entry), change.Value)))
         {
             pendingRequests.Remove(config);
             return false;
@@ -175,45 +176,7 @@ internal static class ConfigEditor
                 return false;
             }
 
-            object value;
-            if (NumericSpec.TryCreate(current, out NumericSpec numeric))
-            {
-                if (proposed is not int && proposed is not float && proposed is not double)
-                    return false;
-                double number = NumericSpec.ToNumber(proposed);
-                if (!double.IsFinite(number) || number < numeric.Min || number > numeric.Max)
-                {
-                    status = "InvalidNumber";
-                    return false;
-                }
-                value = numeric.Normalize(number, current.ValueType);
-            }
-            else if (current.ValueType == typeof(bool) && proposed is bool)
-                value = proposed;
-            else if (current.ValueType == typeof(string) && proposed is string text)
-            {
-                if (AdditionalValueTypes.HasStringOptions(current))
-                {
-                    if (!AdditionalValueTypes.Options(current).Contains(text, StringComparer.Ordinal))
-                        return false;
-                }
-                else if (!AdditionalValueTypes.IsValidText(text))
-                {
-                    status = "InvalidText";
-                    return false;
-                }
-                value = text;
-            }
-            else if (current.ValueType == typeof(Color) && proposed is Color color)
-            {
-                if (AdditionalValueTypes.NoAlpha(current) && Read(config, current) is Color existing)
-                    color.A = existing.A;
-                value = color;
-            }
-            else if (current.ValueType.IsEnum && proposed != null &&
-                proposed.GetType() == current.ValueType && Enum.IsDefined(current.ValueType, proposed))
-                value = proposed;
-            else
+            if (!TryValidateValue(config, current, proposed, false, out object value, out status))
                 return false;
 
             if (Equals(Read(config, current), value))
@@ -243,7 +206,7 @@ internal static class ConfigEditor
             ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: remote);
             if (result == ConfigSaveResult.RequestSentToServer)
             {
-                pendingRequests[config] = new PendingRequest(current, value, Stopwatch.GetTimestamp());
+                pendingRequests[config] = new PendingRequest(new[] { (current, value) }, Stopwatch.GetTimestamp());
                 status = "RequestSent";
                 return true; // submitted, not accepted; active value is refreshed from the server
             }
@@ -261,6 +224,160 @@ internal static class ConfigEditor
             // A third-party setter/OnChanged can throw, including after persistence.
             // Do not retry automatically or claim rollback; UI reads the active value.
             owner.Logger.Warn($"Live Mod Config edit failed: {config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
+            return false;
+        }
+    }
+
+    private static bool TryValidateValue(ModConfig config, ConfigEntry current, object proposed,
+        bool restoringDefault, out object value, out string status)
+    {
+        value = null;
+        status = "SaveFailed";
+        if (NumericSpec.TryCreate(current, out NumericSpec numeric))
+        {
+            if (proposed is not int && proposed is not float && proposed is not double)
+                return false;
+            double number = NumericSpec.ToNumber(proposed);
+            if (!double.IsFinite(number) || number < numeric.Min || number > numeric.Max)
+            {
+                status = "InvalidNumber";
+                return false;
+            }
+            // Native author defaults need not sit on the slider step grid.
+            value = restoringDefault ? proposed : numeric.Normalize(number, current.ValueType);
+        }
+        else if (current.ValueType == typeof(bool) && proposed is bool)
+            value = proposed;
+        else if (current.ValueType == typeof(string) && proposed is string text)
+        {
+            if (AdditionalValueTypes.HasStringOptions(current))
+            {
+                if (!AdditionalValueTypes.Options(current).Contains(text, StringComparer.Ordinal))
+                    return false;
+            }
+            else if (!AdditionalValueTypes.IsValidText(text))
+            {
+                status = "InvalidText";
+                return false;
+            }
+            value = text;
+        }
+        else if (current.ValueType == typeof(Color) && proposed is Color color)
+        {
+            if (AdditionalValueTypes.NoAlpha(current) && Read(config, current) is Color existing)
+                color.A = existing.A;
+            value = color;
+        }
+        else if (current.ValueType.IsEnum && proposed != null &&
+            proposed.GetType() == current.ValueType && Enum.IsDefined(current.ValueType, proposed))
+            value = proposed;
+        else
+            return false;
+
+        return true;
+    }
+
+    // Restore only the selected configuration's currently eligible scalar
+    // members, not the whole mod or the search/favorites subset.
+    internal static bool TryRestoreDefaults(Mod owner, ConfigDescriptor descriptor,
+        out string status, bool allowUnverifiedCustomEditors)
+    {
+        status = "SaveFailed";
+        ModConfig config = descriptor.Config;
+        try
+        {
+            if (!ConfigAccess.CanEdit(config))
+            {
+                status = "ReadOnly";
+                return false;
+            }
+
+            if (ConfigAccess.IsRemoteServerConfig(config) && IsWaiting(config))
+            {
+                status = "WaitingForServer";
+                return false;
+            }
+
+            // Same populated clone and serializer as native tML Reset().
+            // Do not reset the active config or the clone we will submit.
+            ModConfig defaults = ConfigManager.GeneratePopulatedClone(config);
+            ModConfig pending = ConfigManager.GeneratePopulatedClone(config);
+            if (defaults == null || pending == null || ReferenceEquals(defaults, config) ||
+                ReferenceEquals(pending, config) || ReferenceEquals(defaults, pending))
+                return false;
+            JsonConvert.PopulateObject("{}", defaults, ConfigManager.serializerSettings);
+
+            var changes = new List<(ConfigEntry Entry, object Value)>();
+            foreach (ConfigEntry entry in descriptor.Entries)
+            {
+                // Recheck every member and effective filter at commit time.
+                if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current,
+                        allowUnverifiedCustomEditors))
+                    return false;
+
+                object proposed = Read(defaults, current);
+                if (!TryValidateValue(config, current, proposed, true, out object value, out _))
+                {
+                    status = "ResetInvalidDefault";
+                    return false;
+                }
+                if (!Equals(Read(config, current), value))
+                    changes.Add((current, value));
+            }
+
+            if (changes.Count == 0)
+            {
+                status = "DefaultsRestored";
+                return true;
+            }
+
+            foreach (var change in changes)
+            {
+                switch (change.Entry.Member)
+                {
+                    case FieldInfo field:
+                        field.SetValue(pending, change.Value);
+                        break;
+                    case PropertyInfo property:
+                        property.SetValue(pending, change.Value);
+                        break;
+                    default:
+                        return false;
+                }
+            }
+
+            // Detect a setter that rejects or changes a requested value.
+            // Do not submit a partially applied batch.
+            if (changes.Any(change => !Equals(Read(pending, change.Entry), change.Value)))
+            {
+                status = "ResetInvalidDefault";
+                return false;
+            }
+            if (!ConfigAccess.CanEdit(config))
+            {
+                status = "ReadOnly";
+                return false;
+            }
+
+            bool remote = ConfigAccess.IsRemoteServerConfig(config);
+            ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: remote);
+            if (result == ConfigSaveResult.RequestSentToServer)
+            {
+                pendingRequests[config] = new PendingRequest(changes, Stopwatch.GetTimestamp());
+                status = "RequestSent";
+                return true;
+            }
+            if (result == ConfigSaveResult.Success)
+            {
+                status = "DefaultsRestored";
+                return true;
+            }
+            status = result == ConfigSaveResult.NeedsReload ? "NeedsReload" : "SaveFailed";
+            return false;
+        }
+        catch (Exception ex)
+        {
+            owner.Logger.Warn($"Live Mod Config restore defaults failed: {config.FullName}: {ex.GetType().Name}");
             return false;
         }
     }

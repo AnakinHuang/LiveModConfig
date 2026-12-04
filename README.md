@@ -42,6 +42,7 @@ That's why I created Live Mod Config.
 - Per-setting favorites across mods, saved locally.
 - Compact checkboxes, bounded sliders, step buttons, precise numeric input, enum and explicit string choices, single-line text and RGB/RGBA hex colors.
 - Native mod icons, localized labels and tooltips when available.
+- Restore defaults for the selected configuration's eligible scalar settings in one confirmed save (including entries hidden by search; not unsupported lists or reload-required settings).
 - Movable, resizable window, adjustable background opacity (20–100%, default 75%), locking and reset; remembers layout and last page.
 - Client-only; Host & Play hosts may request eligible server settings using native server approval.
 - English and Simplified Chinese. No additional mod dependencies.
@@ -52,7 +53,8 @@ That's why I created Live Mod Config.
 2. Press the grave/tilde key (`OemTilde`, normally left of 1). Change it in Mod Controls if desired; existing custom bindings are retained.
 3. Select a configuration on the left or use the search box. Click a star to add an individual setting to Favorites.
 4. Drag a slider, use step buttons, or click a value to edit its current text. Enter applies; Esc or clicking outside cancels unsubmitted value drafts.
-5. Drag the title bar or bottom-right grip to move or resize. Adjust opacity or lock the window; Reset restores the centered default layout without deleting favorites.
+5. Select a configuration (not Favorites), click **Restore defaults**, then click **Confirm reset** within five seconds. This restores eligible values using native defaults and the same save/approval pipeline; it does not reset other configurations or unsupported fields.
+6. Drag the title bar or bottom-right grip to move or resize. Adjust opacity or lock the window; Reset restores the centered default layout without deleting favorites.
 6. Press the bound hotkey, Esc (after releasing active text focus), or × to close.
 
 Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with ×. The last page, layout and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
@@ -74,7 +76,7 @@ Search updates while typing, matches the current language and internal names, an
 <tr><td><img src="docs/screenshots/setting_zh_1.png" width="400" alt="中文配置界面 1"></td><td><img src="docs/screenshots/setting_zh_2.png" width="400" alt="中文配置界面 2"></td></tr>
 </table>
 
-All screenshots were captured in-game by the maintainer and may show earlier saved window preferences.
+All screenshots were captured in-game by the maintainer; updated demonstrations show the accepted pre-reset candidate. Refresh the relevant screenshots after the new restore-defaults UI is accepted.
 
 以上均为维护者提供的游戏内实机截图，可能展示此前保存的窗口偏好。
 
@@ -143,6 +145,8 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 客户端和单人配置滑块约每 200ms 限频保存，松开时提交最终值；联机服务端滑块仅松开后发送请求。普通联机玩家不显示服务端配置，最终授权仍取决于服务器和目标模组。其他玩家及服务器无需安装本工具，但目标模组本身的联机要求不变。
 
 ### 兼容性与限制
+
+选择配置页后，可点击「恢复默认值」并在五秒内再次确认，一次恢复该配置中符合条件的标量设置（包括搜索隐藏项）。不重置其他配置、不支持的列表或需重载字段；收藏页不可批量恢复。
 
 需要重载、只读、未知自定义控件（默认）、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。单人及房主可在左侧栏关闭默认开启的「安全过滤」，按字段类型及元数据识别未注册的自定义标量配置；可能绕过其特殊编辑逻辑，但不绕过重载、范围及原生联机授权。普通联机玩家强制开启安全过滤。本地偏好不影响其他客户端。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 

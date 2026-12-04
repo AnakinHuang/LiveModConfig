@@ -10,3 +10,5 @@ These six PNG files were supplied by the maintainer and are displayed in the roo
 - [setting_zh_2.png](setting_zh_2.png) — Simplified Chinese configuration interface 2.
 
 Before publication, visually confirm readability, correct language, representative search/favorites and absence of personal or server details. Use native game screenshots, not mockups. These docs are excluded from the runtime package.
+
+The two demonstration PNGs were updated by the maintainer on dev/v1.1.0 and carried over byte-for-byte. The new restore-defaults control requires a fresh UI screenshot after local acceptance.

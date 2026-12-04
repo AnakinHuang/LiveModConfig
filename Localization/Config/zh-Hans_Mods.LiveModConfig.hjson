@@ -24,6 +24,12 @@ UI: {
 	Lock: 锁定
 	Unlock: 解锁
 	ResetLayout: 重置窗口
+	RestoreDefaults: 恢复默认值
+	ConfirmDefaultsButton: 确认恢复
+	ConfirmDefaults: 5 秒内再次点击，恢复当前配置中符合条件的设置
+	RestoreDefaultsHint: 恢复当前配置中符合条件的标量设置，包括被搜索隐藏的设置；不重置不支持的设置及列表。再次点击确认。
+	DefaultsRestored: 已恢复符合条件的默认值
+	ResetInvalidDefault: 已取消恢复，存在无法安全应用的默认值
 	SafetyFilterOn: 安全过滤：开启
 	SafetyFilterOff: 安全过滤：关闭
 	SafetyFilterHint: 关闭后显示符合条件但未注册的自定义标量配置，可能绕过目标控件的特殊行为。数值范围、重载限制及权限检查仍然有效。
