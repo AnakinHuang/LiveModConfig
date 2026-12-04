@@ -37,8 +37,8 @@ internal static class ConfigDiscovery
                 {
                     try
                     {
-                        // Server-side editing is supported only in singleplayer for now.
-                        if (config.Mode == ConfigScope.ServerSide && Main.netMode != NetmodeID.SinglePlayer)
+                        // Only the local Host & Play host gets the server editor in multiplayer.
+                        if (!ConfigAccess.CanEdit(config))
                             continue;
 
                         // A custom reload predicate cannot be inferred from attributes.

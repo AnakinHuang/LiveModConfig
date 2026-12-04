@@ -31,4 +31,7 @@ UI: {
 	Step: Step
 	ResizeHint: Drag to resize window
 	ResizeLocked: Window is locked
+	RequestSent: "Request sent · see server reply in chat"
+	WaitingForServer: "Waiting for server · try again after reply or 5 seconds"
+	HostServerHint: "Host server config: slider commits on release; server decides whether to accept."
 }

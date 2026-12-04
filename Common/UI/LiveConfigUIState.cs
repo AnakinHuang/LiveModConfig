@@ -287,7 +287,7 @@ internal sealed class LiveConfigUIState : UIState
         float maxH = Math.Max(1, Math.Min(1400, view.Y - 16));
         float width = Math.Clamp(layout.Width, Math.Min(480, maxW), maxW);
         float height = Math.Clamp(layout.Height, Math.Min(320, maxH), maxH);
-        float x = Math.Clamp(layout.X < 0 ? view.X - width - 12 : layout.X, 0, Math.Max(0, view.X - width));
+        float x = Math.Clamp(layout.X < 0 ? (view.X - width) / 2 : layout.X, 0, Math.Max(0, view.X - width));
         float y = Math.Clamp(layout.Y < 0 ? (view.Y - height) / 2 : layout.Y, 0, Math.Max(0, view.Y - height));
         panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;
         if (panel.Left.Pixels == x && panel.Top.Pixels == y &&

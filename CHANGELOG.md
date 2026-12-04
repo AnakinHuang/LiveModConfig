@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.4 — Centered Defaults & Host Config Access
+
+- Center initial/reset layout while retaining saved custom positions.
+- Default to OemTilde (` / ~); preserve existing keybind ID and saved bindings.
+- Expose eligible ServerSide configs to the native Host & Play host, keep them hidden for ordinary clients, and recheck the host flag before editing. Server remains authoritative.
+- Submit remote server sliders on release; retain native response messages in chat. Guard against repeated stale full-config requests for the same config until the requested value arrives or five seconds pass. No optimistic server config writes, no new networking protocol.
+- v0.3.3 passed all 60 reported checks (45 general, 15 targeted). v0.3.4 pending compilation and host/guest runtime verification.
+
+### 中文
+
+- 首次打开及重置默认居中，保留已保存的位置。
+- 默认快捷键改为 ` / ~，保留原绑定标识及玩家已保存的绑定。
+- 对 Host & Play 房主开放符合条件的服务端配置，普通客户端继续隐藏；提交前重新检查房主标记，由服务器最终授权。
+- 联机服务端滑块松开后提交，使用原生聊天回复。同一配置请求在目标值同步或 5 秒后允许再次提交，降低旧快照覆盖风险。无乐观写入或新增协议。
+- v0.3.3 作者验收 60/60，v0.3.4 待编译及房主/访客联机验证。
+
 ## 0.3.3 — Wide-range Numeric Controls & Resize Grip
 
 - Use absolute sliders only when a declared range contains at most 10,000 increments; wider ranges use direct numeric input and the original step buttons, with a localized hint and actual limits in the tooltip. No arbitrary change to the author's declared range.

@@ -7,6 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.UI;
 
 namespace LiveModConfig.Common.Systems;
@@ -52,11 +53,16 @@ internal sealed class LiveConfigUISystem : ModSystem
         ui?.SetState(null);
     }
 
-    public override void OnWorldUnload() => Close();
+    public override void OnWorldUnload()
+    {
+        Close();
+        ConfigEditor.ClearPending();
+    }
 
     public override void Unload()
     {
         Close();
+        ConfigEditor.ClearPending();
         consumeEnter = consumeEscape = false;
         ui = null;
     }

@@ -31,4 +31,7 @@ UI: {
 	Step: 步进
 	ResizeHint: 拖动调整窗口大小
 	ResizeLocked: 窗口已锁定
+	RequestSent: "请求已发送 · 请查看聊天框中的服务器回复"
+	WaitingForServer: "等待服务器回复 · 回复后或 5 秒后再试"
+	HostServerHint: "房主服务端配置：滑块松开后提交，由服务器决定是否接受。"
 }

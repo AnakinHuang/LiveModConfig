@@ -1,3 +1,3 @@
-Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. Rebindable F8, draggable/resizable window, adjustable background opacity, remembered layout, checkboxes and precise numeric input. Multiplayer client settings only.
+Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. Default hotkey: ` / ~ (rebindable). Draggable/resizable window, adjustable background opacity, remembered layout, checkboxes and precise numeric input. Multiplayer server settings available to the Host & Play host, subject to server approval.
 
-模组实时配置器——独立非暂停式游戏内配置工具。F8 打开浮动窗口，可拖动、调整尺寸及背景透明度，记忆布局，支持复选框和精确数值输入。联机仅允许客户端配置。
+模组实时配置器——独立非暂停式游戏内配置工具。默认快捷键 ` / ~（可修改），窗口可拖动、调整尺寸及背景不透明度，记忆布局，支持复选框和精确数值输入。联机时房主可请求修改服务端配置，由服务器决定是否接受。

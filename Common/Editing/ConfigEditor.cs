@@ -1,5 +1,7 @@
 using System;
 using System.Globalization;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection;
 using Terraria;
 using Terraria.ID;
@@ -63,6 +65,26 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
 
 internal static class ConfigEditor
 {
+    // Native SaveChanges sends the entire pending config. Avoid sending a second
+    // clone of the stale active config while the previous request is in flight.
+    // Native server reply messages are shown in chat; no optimistic local write.
+    private sealed record PendingRequest(ConfigEntry Entry, object Value, long SentAt);
+    private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new();
+
+    internal static void ClearPending() => pendingRequests.Clear();
+
+    private static bool IsWaiting(ModConfig config)
+    {
+        if (!pendingRequests.TryGetValue(config, out var request))
+            return false;
+        if (Equals(Read(config, request.Entry), request.Value) ||
+            Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5)
+        {
+            pendingRequests.Remove(config);
+            return false;
+        }
+        return true;
+    }
     internal static object Read(ModConfig config, ConfigEntry entry) =>
         entry.Member switch
         {
@@ -75,8 +97,7 @@ internal static class ConfigEditor
         object proposed, out string status)
     {
         status = "SaveFailed";
-        if (Main.gameMenu || (config.Mode == ConfigScope.ServerSide &&
-            Main.netMode != NetmodeID.SinglePlayer))
+        if (!ConfigAccess.CanEdit(config))
         {
             status = "ReadOnly";
             return false;
@@ -86,6 +107,13 @@ internal static class ConfigEditor
         {
             if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current))
                 return false;
+
+            bool remote = ConfigAccess.IsRemoteServerConfig(config);
+            if (remote && IsWaiting(config))
+            {
+                status = "WaitingForServer";
+                return false;
+            }
 
             object value;
             if (NumericSpec.TryCreate(current, out NumericSpec numeric))
@@ -123,7 +151,13 @@ internal static class ConfigEditor
                     return false;
             }
 
-            ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: false);
+            ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: remote);
+            if (result == ConfigSaveResult.RequestSentToServer)
+            {
+                pendingRequests[config] = new PendingRequest(current, value, Stopwatch.GetTimestamp());
+                status = "RequestSent";
+                return true; // submitted, not accepted; active value is refreshed from the server
+            }
             if (result == ConfigSaveResult.Success)
             {
                 status = "Saved";

@@ -74,7 +74,7 @@ internal sealed class ConfigRow : UIPanel
             {
                 var slider = new LiveSlider(numeric, entry.ValueType,
                     () => Convert.ToDouble(current, CultureInfo.InvariantCulture),
-                    Apply);
+                    Apply, ConfigAccess.IsRemoteServerConfig(config));
                 slider.Left.Set(38, 0);
                 slider.Top.Set(25, 0);
                 slider.Width.Set(-76, 1);
@@ -255,6 +255,8 @@ internal sealed class ConfigRow : UIPanel
             string text = label + ": " + Format(current);
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
+            if (ConfigAccess.IsRemoteServerConfig(config))
+                text += "\n" + LiveConfigUIState.L("HostServerHint");
             if (isNumeric && !useSlider)
                 text += "\n" + LiveConfigUIState.L("WideRangeHint") + "\n" +
                     numeric.Min.ToString("G", CultureInfo.InvariantCulture) + " – " +
@@ -304,16 +306,19 @@ internal sealed class ConfigRow : UIPanel
         private readonly Func<double> read;
         private readonly Func<object, bool> apply;
         private readonly Stopwatch timer = Stopwatch.StartNew();
+        private readonly bool releaseOnly;
+        private float previewFraction;
         private bool dragging;
         private bool rejected;
         private object lastSubmitted;
 
-        internal LiveSlider(NumericSpec spec, Type type, Func<double> read, Func<object, bool> apply)
+        internal LiveSlider(NumericSpec spec, Type type, Func<double> read, Func<object, bool> apply, bool releaseOnly)
         {
             this.spec = spec;
             this.type = type;
             this.read = read;
             this.apply = apply;
+            this.releaseOnly = releaseOnly;
         }
 
         public override void LeftMouseDown(UIMouseEvent evt)
@@ -324,7 +329,10 @@ internal sealed class ConfigRow : UIPanel
             dragging = true;
             rejected = false;
             lastSubmitted = null;
-            Submit(evt.MousePosition.X, true);
+            if (releaseOnly)
+                Preview(evt.MousePosition.X);
+            else
+                Submit(evt.MousePosition.X, true);
         }
 
         public override void LeftMouseUp(UIMouseEvent evt)
@@ -343,6 +351,8 @@ internal sealed class ConfigRow : UIPanel
             PlayerInput.LockVanillaMouseScroll("LiveModConfig/Slider");
             if (!Main.mouseLeft)
                 Finish(Main.MouseScreen.X);
+            else if (releaseOnly)
+                Preview(Main.MouseScreen.X);
             else
                 Submit(Main.MouseScreen.X, false);
         }
@@ -353,6 +363,13 @@ internal sealed class ConfigRow : UIPanel
                 return;
             Submit(x, true);
             dragging = false;
+        }
+
+        private void Preview(float x)
+        {
+            var area = GetDimensions();
+            if (area.Width > 0)
+                previewFraction = Math.Clamp((x - area.X) / area.Width, 0f, 1f);
         }
 
         private void Submit(float x, bool force)
@@ -383,6 +400,8 @@ internal sealed class ConfigRow : UIPanel
             double current = read();
             float proportion = double.IsFinite(current)
                 ? (float)Math.Clamp((current - spec.Min) / (spec.Max - spec.Min), 0d, 1d) : 0f;
+            if (releaseOnly && dragging)
+                proportion = previewFraction;
             int width = Math.Max(1, (int)area.Width);
             int x = (int)area.X;
             int y = (int)(area.Y + area.Height / 2);
