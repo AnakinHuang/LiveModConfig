@@ -11,6 +11,6 @@ These eight PNG files were supplied by the maintainer and are displayed in the r
 - [setting_zh_1.png](setting_zh_1.png) - Simplified Chinese configuration interface 1.
 - [setting_zh_2.png](setting_zh_2.png) - Simplified Chinese configuration interface 2.
 
-The maintainer reported 8/35 release checks passed before the final text-centering change. The two new screenshots on 590c781 currently share Git blob ac82c32a34c398d6d2fa37052239a6555b610ed6; verify and replace the unintended duplicate. Both are retained without modification. The final checker covers all eight images and rejects duplicates.
+The maintainer corrected the duplicate demo_3_zh.png at 6bc7254. All eight screenshot blobs are distinct, and the maintainer reported the visual and static resource checks passed. Images are preserved byte-for-byte.
 
 Before publication, confirm readability, language, correct reset-button visibility, centered button text and absence of personal or server details. Refresh only images needed to represent the final UI. These docs are excluded from the runtime package.
