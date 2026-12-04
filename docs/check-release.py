@@ -96,7 +96,7 @@ if args.final:
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/README.md", "docs/scalar-editor-api.md"):
         require(bool(read(name).strip()), "Empty " + name)
-    expected = ["demo_1.png", "demo_2.png", "setting_en_1.png", "setting_en_2.png", "setting_zh_1.png", "setting_zh_2.png"]
+    expected = ["demo_1.png", "demo_2.png", "demo_3_en.png", "demo_3_zh.png", "setting_en_1.png", "setting_en_2.png", "setting_zh_1.png", "setting_zh_2.png"]
     seen = {}
     for name in expected:
         rel = "docs/screenshots/" + name

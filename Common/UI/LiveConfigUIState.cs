@@ -32,7 +32,7 @@ internal sealed class LiveConfigUIState : UIState
     private string query = "";
     private bool refreshNeeded;
     private bool rowsRefreshNeeded;
-    private UITextPanel<string> favoritePage;
+    private UIAutoScaleTextTextPanel<string> favoritePage;
     private SafetyFilterButton safetyButton;
     private SafetyFilterButton resetDefaultsButton;
     private ConfigDescriptor resetTarget;
@@ -45,8 +45,8 @@ internal sealed class LiveConfigUIState : UIState
     private UIText status;
     private readonly WindowLayout layout;
     private UIText opacityLabel;
-    private UITextPanel<string> lockButton;
-    private UITextPanel<string> heading;
+    private UIAutoScaleTextTextPanel<string> lockButton;
+    private UIAutoScaleTextTextPanel<string> heading;
     private ResizeGrip grip;
     private bool mouseWasDown;
     private int gesture; // 0 idle, 1 move, 2 resize
@@ -144,7 +144,7 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
 
         // Only the title bar starts a move. Close and toolbar controls are separate.
-        heading = new UITextPanel<string>(L("Title"), 1f);
+        heading = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f);
         heading.SetPadding(3);
         heading.Width.Set(-42, 1);
         heading.Height.Set(30, 0);
@@ -152,7 +152,7 @@ internal sealed class LiveConfigUIState : UIState
         heading.OnLeftMouseUp += (evt, _) => FinishGesture(evt.MousePosition);
         panel.Append(heading);
 
-        var dismiss = new UITextPanel<string>("×", 1f);
+        var dismiss = new UIAutoScaleTextTextPanel<string>("×", 1f);
         dismiss.Width.Set(32, 0);
         dismiss.Height.Set(30, 0);
         dismiss.HAlign = 1f;
@@ -201,7 +201,7 @@ internal sealed class LiveConfigUIState : UIState
         search.Height.Set(26, 0);
         panel.Append(search);
 
-        var clear = new UITextPanel<string>("×", 0.85f);
+        var clear = new UIAutoScaleTextTextPanel<string>("×", 0.85f);
         clear.SetPadding(2);
         clear.HAlign = 1;
         clear.Top.Set(69, 0);
@@ -385,7 +385,7 @@ internal sealed class LiveConfigUIState : UIState
 
         modList.Clear();
         var buttons = new List<UIElement>();
-        favoritePage = new UITextPanel<string>(L("Favorites"), 0.82f);
+        favoritePage = new UIAutoScaleTextTextPanel<string>(L("Favorites"), 0.82f);
         favoritePage.Width.Set(0, 1);
         favoritePage.Height.Set(34, 0);
         favoritePage.SetPadding(3);
@@ -549,9 +549,9 @@ internal sealed class LiveConfigUIState : UIState
         status?.SetText(Fit(L(key), Math.Max(0, panel.GetInnerDimensions().Width - 36), 0.75f));
     }
 
-    private UITextPanel<string> ToolButton(string text, float left, float width, Action action)
+    private UIAutoScaleTextTextPanel<string> ToolButton(string text, float left, float width, Action action)
     {
-        var button = new UITextPanel<string>(text, 0.75f);
+        var button = new UIAutoScaleTextTextPanel<string>(text, 0.75f);
         button.SetPadding(2);
         button.Left.Set(left, 0);
         button.Top.Set(35, 0);
@@ -711,7 +711,7 @@ internal sealed class LiveConfigUIState : UIState
         }
     }
 
-    private sealed class SafetyFilterButton : UITextPanel<string>
+    private sealed class SafetyFilterButton : UIAutoScaleTextTextPanel<string>
     {
         private readonly Func<string> hint;
         internal SafetyFilterButton(Func<string> hint) : base("", 0.78f) => this.hint = hint;
@@ -766,13 +766,19 @@ internal sealed class LiveConfigUIState : UIState
                 inset = 38;
             }
 
-            var caption = new UIText(Fit(name, 174 - inset, 0.67f) + "\n" +
+            // Center the two-line label in the available area beside the
+            // icon, not over the icon. Use the native centered text renderer.
+            var caption = new UIAutoScaleTextTextPanel<string>(
+                Fit(name, 174 - inset, 0.67f) + "\n" +
                 Fit(scope, 174 - inset, 0.67f), 0.67f)
             {
                 IgnoresMouseInteraction = true,
-                VAlign = 0.5f
+                DrawPanel = false
             };
+            caption.SetPadding(0);
             caption.Left.Set(inset, 0);
+            caption.Width.Set(-inset, 1f);
+            caption.Height.Set(0, 1f);
             Append(caption);
             OnLeftClick += (_, _) => choose();
         }

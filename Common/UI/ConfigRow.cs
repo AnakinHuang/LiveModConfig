@@ -36,7 +36,7 @@ internal sealed class ConfigRow : UIPanel
     private UIText precisionHint;
     private NumericInput numericInput;
     private UIText nameLabel;
-    private UITextPanel<string> choiceButton;
+    private UIAutoScaleTextTextPanel<string> choiceButton;
     private float lastWidth = -1;
     private object current;
     private bool failed;
@@ -164,9 +164,9 @@ internal sealed class ConfigRow : UIPanel
         }
     }
 
-    private UITextPanel<string> AddButton(string text, float left, Action click)
+    private UIAutoScaleTextTextPanel<string> AddButton(string text, float left, Action click)
     {
-        var button = new UITextPanel<string>(text, 0.8f);
+        var button = new UIAutoScaleTextTextPanel<string>(text, 0.8f);
         button.Left.Set(left, 0);
         button.Top.Set(25, 0);
         button.Width.Set(32, 0);

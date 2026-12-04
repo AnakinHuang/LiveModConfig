@@ -62,6 +62,13 @@ Search updates while typing, matches the current language and internal names, an
 <tr><td><img src="docs/screenshots/demo_1.png" width="400" alt="In-game demonstration 1"></td><td><img src="docs/screenshots/demo_2.png" width="400" alt="In-game demonstration 2"></td></tr>
 </table>
 
+### Restore Defaults / 恢复默认值
+
+<table>
+<tr><th>English</th><th>简体中文</th></tr>
+<tr><td><img src="docs/screenshots/demo_3_en.png" width="400" alt="English restore defaults demonstration"></td><td><img src="docs/screenshots/demo_3_zh.png" width="400" alt="中文恢复默认值演示"></td></tr>
+</table>
+
 ### Configuration Interface / 配置界面
 
 <table>
@@ -71,9 +78,9 @@ Search updates while typing, matches the current language and internal names, an
 <tr><td><img src="docs/screenshots/setting_zh_1.png" width="400" alt="中文配置界面 1"></td><td><img src="docs/screenshots/setting_zh_2.png" width="400" alt="中文配置界面 2"></td></tr>
 </table>
 
-All screenshots were captured in-game by the maintainer. The currently committed images predate the final restore-defaults UI; updated screenshots are required before publication.
+All screenshots were captured in-game by the maintainer, including the new restore-defaults demonstrations. Some images may show earlier UI alignment or saved window preferences.
 
-以上为维护者提供的实机截图；当前提交中的截图早于最终恢复默认值界面，正式发布前需更新相关截图。
+以上为维护者提供的实机截图，新增恢复默认值演示；部分截图可能展示此前的文字对齐方式或已保存的窗口偏好。
 
 ## Supported settings
 
