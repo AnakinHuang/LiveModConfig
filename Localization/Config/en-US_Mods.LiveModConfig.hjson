@@ -1,0 +1,8 @@
+DisplayName: Live Mod Config
+Keybinds: {
+    ScanConfigs.DisplayName: Scan live configuration candidates
+}
+Diagnostics: {
+    Unavailable: "Live Mod Config: registry unavailable. See client.log."
+    ScanComplete: "Live Mod Config: {0} mods, {1} configs, {2} candidate settings. See client.log for details."
+}

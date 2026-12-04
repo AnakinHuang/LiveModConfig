@@ -1,0 +1,8 @@
+DisplayName: 模组实时配置器
+Keybinds: {
+    ScanConfigs.DisplayName: 扫描实时配置候选项
+}
+Diagnostics: {
+    Unavailable: "模组实时配置器：无法读取配置注册表，请查看 client.log。"
+    ScanComplete: "模组实时配置器：发现 {0} 个模组、{1} 个配置、{2} 个候选设置，详情见 client.log。"
+}

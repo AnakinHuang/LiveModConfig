@@ -1,0 +1,3 @@
+Live Mod Config — development scaffold for non-pausing in-game configuration. v0.1.0 discovers candidate settings only; editing is not implemented yet.
+
+模组实时配置器——非暂停式游戏内配置工具开发骨架。v0.1.0 仅扫描候选配置，暂不支持编辑。
