@@ -6,7 +6,7 @@
 
 A standalone client-side utility for tModLoader 1.4.4, part of Anakin's QoL Collection. MIT; no additional mod dependencies.
 
-## Development v0.2.0 — First Floating Editor
+## Development v0.2.1 — Localization & Ordering Fix
 
 Enter a world and press F8 (rebindable in Controls). Choose a registered configuration on the left. Use toggles, enum cycling, or bounded numeric sliders and step buttons on the right. Changes are applied via the official configuration save API. Press F8 or the close button to dismiss the window.
 
@@ -14,9 +14,9 @@ Only eligible configurations are shown. The discovery registry is accessed via o
 
 Slider writes are throttled during dragging (200 ms) and the final changed value is submitted on release. Closing the editor during a drag retains already saved values; no unsaved preview is written. Each save uses a fresh populated clone, validates the value, and respects SaveChanges results. Third-party callbacks can still throw or defer their own behavior; universal live compatibility is not guaranteed. An exception after persistence does not guarantee rollback.
 
-Native localization keys and explicit LabelKey/TooltipKey attributes are used when available; raw member names are fallback. Full label argument formatting, typed numeric entry, window dragging/resizing/opacity, search, favorites and complex controls are planned, not implemented.
+The native label/tooltip resolver is used through an isolated adapter, including enum labels and formatting arguments when available; localization keys and raw member names are fallback. Configurations are sorted by mod internal name (A–Z), client scope before server scope, then config name. Typed numeric entry, window dragging/resizing/opacity, search, favorites and complex controls are planned, not implemented.
 
-v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 source is pending compilation and gameplay testing.
+v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintainer checks, with localization and ordering feedback. v0.2.1 fixes those issues; rebuild and regression testing pending.
 
 ## 中文说明
 
@@ -26,7 +26,7 @@ v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 source is pending com
 
 只显示已加载且有符合条件设置的模组。过滤需重载、只读、隐藏、复杂类型及不明自定义控件；现有移动速度限制器的数值字段例外。无有效范围的数值与 Flags 枚举暂不显示。联机仅可编辑客户端配置，不修改服务端权限或添加同步协议。第三方模组是否真正即时应用仍取决于其实现。
 
-原生配置名称及 Tooltip 尽可能本地化。精确数字键入、窗口拖动/缩放/透明度、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 尚待编译及实测。
+优先使用原生配置名称、枚举翻译及 Tooltip 解析，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后。精确数字键入、窗口拖动/缩放/透明度、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 作者验收 26/27，本地化及排序问题在 v0.2.1 修复，尚待重新编译及实测。
 
 ## Build / 编译
 

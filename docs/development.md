@@ -26,3 +26,11 @@ The maintainer reported all ten v0.1.0 acceptance checks passed. Verify this new
 7. Observe client.log for getter/setter failures; verify failed saves do not repeatedly retry. Check UI at common resolutions and UI scales.
 
 Next: typed numeric input, draggable/resizable window, background opacity and persisted layout; then search/favorites and broader compatibility testing. Multiplayer server editing remains deferred.
+
+## v0.2.1 regression gate
+
+- Maintainer confirmed 26/27 v0.2.0 checks; localization/ordering feedback remains.
+- Pull before building. tModLoader can rewrite source HJSON automatically; inspect git status/diff before pulling again. Do not commit generated conflict markers or duplicate localization keys.
+- Test both languages, including MovementSpeedControlMode Server/Local labels and tooltips, long CJK/English labels, scope indicators and numeric values.
+- Confirm mod internal names are sorted A–Z, configurations of the same mod are adjacent and client comes before server. Confirm first displayed entry is selected and order does not change on reopening.
+- Repeat core slider, toggle, save and multiplayer checks. No changes intended to persistence or networking. Native localization resolver is internal and falls back if unavailable.

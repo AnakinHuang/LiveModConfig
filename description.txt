@@ -1,3 +1,3 @@
-Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. F8 opens the floating window. Development v0.2.0: bounded numeric sliders, toggles and enum cycling; multiplayer client settings only.
+Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. F8 opens the floating window. Development v0.2.1: bounded numeric sliders, toggles and enum cycling; multiplayer client settings only.
 
-模组实时配置器——独立非暂停式游戏内配置工具。F8 打开浮动窗口。v0.2.0 开发版：支持有范围的数值滑块、开关和枚举切换，联机仅允许客户端配置。
+模组实时配置器——独立非暂停式游戏内配置工具。F8 打开浮动窗口。v0.2.1 开发版：支持有范围的数值滑块、开关和枚举切换，联机仅允许客户端配置。

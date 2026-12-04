@@ -1,12 +1,28 @@
 # Changelog
 
+## 0.2.1 — Localization & Ordering Fix
+
+- Use the native config label/tooltip resolver through an isolated reflection adapter, including localized enum labels and enum tooltips; retain fallback.
+- Preserve UIList insertion order, sort by mod internal name A–Z, then client/server scope and config name, and select the first visible configuration.
+- Display client/server scope explicitly; measure localized text widths and avoid label/value overlap.
+- Display the current localized boolean/enum value directly on the toggle/cycle button.
+- Preserve tested config discovery, saving, input isolation and multiplayer behavior. v0.2.0 passed 26/27 checks (maintainer report); localization remained open.
+
+### 中文
+
+- 通过独立适配器使用原生配置文本解析，支持枚举名称及提示本地化，并保留回退。
+- 保留列表插入顺序，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后，再按配置内部名称排序。
+- 明确标记配置作用域，按实际字体宽度截断，避免标签与数值重叠。
+- 开关及枚举按钮直接显示当前本地化值。
+- 保留已测试的发现、保存、输入隔离和联机逻辑；v0.2.0 作者验收 26/27，通过全部非本地化项目。
+
 ## 0.2.0 — First Floating Editor
 
 - Reuse the F8 binding for an in-game UIState with scrollable configuration and setting lists.
 - Edit booleans, non-flags enums and explicitly ranged int/float/double fields using official clone and SaveChanges APIs.
 - Throttle slider saves to 200 ms per active drag and submit the final changed value on mouse release.
 - Respect the existing reload/custom UI filters; exclude multiplayer server configs and unsupported numeric metadata.
-- Add bilingual interface and root Git ignore rules. v0.1.0 acceptance passed; v0.2.0 compile/runtime tests pending.
+- Add bilingual interface and root Git ignore rules. v0.1.0 acceptance passed; v0.2.0 compiled and passed 26/27 maintainer acceptance checks; localization/order fixes follow.
 
 ### 中文
 
@@ -14,7 +30,7 @@
 - 支持开关、普通枚举和显式范围数值；通过官方克隆与保存接口修改。
 - 滑块拖动每 200ms 限频保存，松开提交最终值。
 - 保留重载筛选、自定义控件筛选及联机服务端限制。
-- 增加双语界面和 Git 排除规则。v0.1.0 已通过验收，v0.2.0 待测试。
+- 增加双语界面和 Git 排除规则。v0.1.0 已通过验收，v0.2.0 编译通过，作者验收 26/27，本地化问题待修复。
 
 ## 0.1.0 — Development Scaffold
 

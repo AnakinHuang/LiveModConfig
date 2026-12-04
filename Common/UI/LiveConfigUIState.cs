@@ -5,6 +5,7 @@ using System.Reflection;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
+using Terraria.GameContent;
 using Terraria.GameInput;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -34,30 +35,31 @@ internal sealed class LiveConfigUIState : UIState
 
     internal static string L(string key) => Language.GetTextValue("Mods.LiveModConfig.UI." + key);
 
-    // Use standard tML localization keys and explicit LabelKey / TooltipKey
-    // constructor arguments without reflecting into internal localization methods.
-    internal static string MemberText(ModConfig config, MemberInfo member, bool tooltip = false)
+    internal static string Fit(string value, float pixels, float scale)
     {
-        var attributeType = tooltip ? typeof(TooltipKeyAttribute) : typeof(LabelKeyAttribute);
-        var attribute = member.GetCustomAttributesData().FirstOrDefault(a => a.AttributeType == attributeType);
-        string key = attribute?.ConstructorArguments.Count > 0
-            ? attribute.ConstructorArguments[0].Value as string : null;
-        if (!string.IsNullOrEmpty(key))
-            key = key.TrimStart('$');
-        else
-            key = $"Mods.{config.Mod.Name}.Configs.{member.DeclaringType?.Name}.{member.Name}.{(tooltip ? "Tooltip" : "Label")}";
-
-        if (Language.Exists(key))
+        if (string.IsNullOrEmpty(value) || pixels <= 0)
+            return string.Empty;
+        var font = FontAssets.MouseText.Value;
+        if (font.MeasureString(value).X * scale <= pixels)
+            return value;
+        const string suffix = "…";
+        if (font.MeasureString(suffix).X * scale > pixels)
+            return string.Empty;
+        int length = value.Length;
+        while (length > 0)
         {
-            string value = Language.GetTextValue(key);
-            if (!string.IsNullOrWhiteSpace(value))
-                return value;
+            length--;
+            // Avoid splitting surrogate pairs in localized names.
+            if (length > 0 && char.IsHighSurrogate(value[length - 1]))
+                length--;
+            string candidate = value.Substring(0, length) + suffix;
+            if (font.MeasureString(candidate).X * scale <= pixels)
+                return candidate;
         }
-        return tooltip ? string.Empty : member.Name;
+        return suffix;
     }
 
-    internal static string Short(string value, int max) =>
-        value.Length <= max ? value : value.Substring(0, max - 1) + "…";
+    private string selectedTitle = "";
 
     public override void OnInitialize()
     {
@@ -87,11 +89,11 @@ internal sealed class LiveConfigUIState : UIState
         dismiss.OnLeftClick += (_, _) => close();
         panel.Append(dismiss);
 
-        var list = AddList(0, 46, 166, -78, 0);
-        entries = AddList(190, 78, -210, -110, 1);
+        var list = AddList(0, 46, 186, -78, 0);
+        entries = AddList(210, 78, -230, -110, 1);
 
         title = new UIText(L("ChooseConfig"), 0.8f);
-        title.Left.Set(190, 0);
+        title.Left.Set(210, 0);
         title.Top.Set(48, 0);
         panel.Append(title);
 
@@ -100,23 +102,29 @@ internal sealed class LiveConfigUIState : UIState
         status.Top.Set(-22, 1);
         panel.Append(status);
 
-        foreach (ConfigDescriptor descriptor in configs.OrderBy(c => c.Config.Mod.DisplayName)
-                     .ThenBy(c => c.Config.Name))
-        {
-            string caption = descriptor.Config.Mod.DisplayName + "\n" + descriptor.Config.DisplayName.Value;
-            var button = new ConfigButton(caption, descriptor, () => Select(descriptor));
-            list.Add(button);
-        }
+        // Stable ordering independent of translation/culture: mod internal name
+        // A–Z, then client before server, then config internal name.
+        var ordered = configs.OrderBy(c => c.Config.Mod.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(c => c.Config.Mod.Name, StringComparer.Ordinal)
+            .ThenBy(c => c.Config.Mode == ConfigScope.ClientSide ? 0 : 1)
+            .ThenBy(c => c.Config.Name, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(c => c.Config.Name, StringComparer.Ordinal)
+            .ToList();
 
-        if (configs.Count > 0)
-            Select(configs[0]);
+        foreach (ConfigDescriptor descriptor in ordered)
+            list.Add(new ConfigButton(descriptor, () => Select(descriptor)));
+
+        if (ordered.Count > 0)
+            Select(ordered[0]);
         else
             SetStatus("Empty");
     }
 
     private UIList AddList(float left, float top, float width, float height, float widthPercent)
     {
-        var list = new UIList { ListPadding = 4 };
+        // UIList otherwise sorts again using UIElement.CompareTo (default 0).
+        // Preserve the insertion order of the already sorted descriptors and rows.
+        var list = new UIList { ListPadding = 4, ManualSortMethod = _ => { } };
         list.Left.Set(left, 0);
         list.Top.Set(top, 0);
         list.Width.Set(width, widthPercent);
@@ -135,7 +143,8 @@ internal sealed class LiveConfigUIState : UIState
     private void Select(ConfigDescriptor descriptor)
     {
         entries.Clear();
-        title.SetText(Short(descriptor.Config.DisplayName.Value, 34));
+        selectedTitle = descriptor.Config.Mod.DisplayName + " / " + descriptor.Config.DisplayName.Value;
+        title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.8f));
         foreach (ConfigEntry entry in descriptor.Entries)
         {
             try
@@ -160,17 +169,31 @@ internal sealed class LiveConfigUIState : UIState
             PlayerInput.LockVanillaMouseScroll("LiveModConfig");
         }
         base.Update(gameTime);
+        if (title != null && !string.IsNullOrEmpty(selectedTitle))
+        {
+            float width = Math.Max(0, panel.GetInnerDimensions().Width - 230);
+            if (width != lastTitleWidth)
+            {
+                title.SetText(Fit(selectedTitle, width, 0.8f));
+                lastTitleWidth = width;
+            }
+        }
     }
+
+    private float lastTitleWidth = -1;
 
     private sealed class ConfigButton : UITextPanel<string>
     {
         private readonly string fullCaption;
 
-        internal ConfigButton(string caption, ConfigDescriptor descriptor, Action selected)
-            : base(Short(descriptor.Config.Mod.DisplayName, 22) + "\n" +
-                   Short(descriptor.Config.DisplayName.Value, 22), 0.67f)
+        internal ConfigButton(ConfigDescriptor descriptor, Action selected)
+            : base(Fit(descriptor.Config.Mod.DisplayName, 174, 0.67f) + "\n" +
+                   Fit(L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
+                       + " · " + descriptor.Config.DisplayName.Value, 174, 0.67f), 0.67f)
         {
-            fullCaption = caption;
+            fullCaption = descriptor.Config.Mod.DisplayName + "\n" +
+                L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
+                + " · " + descriptor.Config.DisplayName.Value;
             Width.Set(0, 1);
             Height.Set(50, 0);
             SetPadding(3);

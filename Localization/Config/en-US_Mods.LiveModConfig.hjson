@@ -10,12 +10,14 @@ Diagnostics: {
 UI: {
     Title: "Live Mod Config"
     ChooseConfig: "Select a configuration"
-    Ready: "Live changes · F8 to close"
+    Ready: "Live changes · Use hotkey to close"
     Empty: "No eligible settings"
     Saved: "Saved"
     SaveFailed: "Edit failed; see client.log"
     NeedsReload: "Change requires a reload"
     ReadOnly: "Read-only in this session"
+    ClientScope: Client
+    ServerScope: Server
     Change: "Change"
     On: "On"
     Off: "Off"

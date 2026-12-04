@@ -27,6 +27,9 @@ internal sealed class ConfigRow : UIPanel
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
     private UIText valueLabel;
+    private UIText nameLabel;
+    private UITextPanel<string> choiceButton;
+    private float lastWidth = -1;
     private object current;
     private bool failed;
 
@@ -36,8 +39,8 @@ internal sealed class ConfigRow : UIPanel
         this.config = config;
         this.entry = entry;
         this.status = status;
-        label = LiveConfigUIState.MemberText(config, entry.Member);
-        tooltip = LiveConfigUIState.MemberText(config, entry.Member, true);
+        label = ConfigLocalization.Text(config, entry.Member);
+        tooltip = ConfigLocalization.Text(config, entry.Member, true);
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
 
@@ -46,13 +49,16 @@ internal sealed class ConfigRow : UIPanel
         SetPadding(5);
         BackgroundColor = new Color(38, 53, 81, 230);
 
-        var name = new UIText(LiveConfigUIState.Short(label, 34), 0.78f);
-        Append(name);
+        nameLabel = new UIText(label, 0.78f);
+        Append(nameLabel);
 
-        valueLabel = new UIText(Format(current), 0.78f);
-        valueLabel.HAlign = 1;
-        valueLabel.Top.Set(2, 0);
-        Append(valueLabel);
+        if (isNumeric)
+        {
+            valueLabel = new UIText(Format(current), 0.78f);
+            valueLabel.HAlign = 1;
+            valueLabel.Top.Set(2, 0);
+            Append(valueLabel);
+        }
 
         if (isNumeric)
         {
@@ -70,8 +76,8 @@ internal sealed class ConfigRow : UIPanel
         }
         else
         {
-            var button = AddButton(LiveConfigUIState.L("Change"), 0, Cycle);
-            button.Width.Set(0, 1);
+            choiceButton = AddButton(Format(current), 0, Cycle);
+            choiceButton.Width.Set(0, 1);
         }
     }
 
@@ -114,6 +120,7 @@ internal sealed class ConfigRow : UIPanel
     private string Format(object value) =>
         value is bool boolean ? LiveConfigUIState.L(boolean ? "On" : "Off") :
         value is float or double ? Convert.ToDouble(value).ToString("0.########", CultureInfo.InvariantCulture) :
+        entry.ValueType.IsEnum ? ConfigLocalization.EnumText(config, entry.ValueType, value) :
         value?.ToString() ?? "—";
 
     private bool Apply(object value)
@@ -136,15 +143,38 @@ internal sealed class ConfigRow : UIPanel
             if (!Equals(next, current))
             {
                 current = next;
-                valueLabel.SetText(Format(current));
+                UpdateLabels(true);
             }
         }
         catch (Exception ex)
         {
             failed = true;
             owner.Logger.Warn($"Live Mod Config stopped reading {config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
-            valueLabel.SetText("—");
+            valueLabel?.SetText("—");
+            choiceButton?.SetText("—");
             status("SaveFailed");
+        }
+    }
+
+    private void UpdateLabels(bool force = false)
+    {
+        float width = GetInnerDimensions().Width;
+        if (!force && width == lastWidth)
+            return;
+        lastWidth = width;
+
+        string value = failed ? "—" : Format(current);
+        if (isNumeric)
+        {
+            float valueWidth = Math.Min(width * 0.38f,
+                FontAssets.MouseText.Value.MeasureString(value).X * 0.78f + 8);
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 10), 0.78f));
+            valueLabel.SetText(LiveConfigUIState.Fit(value, Math.Max(0, valueWidth), 0.78f));
+        }
+        else
+        {
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width), 0.78f));
+            choiceButton.SetText(LiveConfigUIState.Fit(value, Math.Max(0, width - 10), 0.8f));
         }
     }
 
@@ -152,13 +182,25 @@ internal sealed class ConfigRow : UIPanel
     {
         RefreshValue();
         base.Update(gameTime);
+        UpdateLabels();
     }
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering)
-            UICommon.TooltipMouseText(string.IsNullOrEmpty(tooltip) ? label : label + "\n" + tooltip);
+        {
+            string text = label + ": " + Format(current);
+            if (!string.IsNullOrEmpty(tooltip))
+                text += "\n" + tooltip;
+            if (entry.ValueType.IsEnum)
+            {
+                string enumTooltip = ConfigLocalization.EnumText(config, entry.ValueType, current, true);
+                if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
+                    text += "\n" + enumTooltip;
+            }
+            UICommon.TooltipMouseText(text);
+        }
     }
 
     // Draw only the track; use normal Terraria UI hit testing and events.
