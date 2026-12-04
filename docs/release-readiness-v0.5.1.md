@@ -2,7 +2,7 @@
 
 > Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
 
-Baseline: v0.5.0, commit 7d665b968da16447cec2c5400d068bfb7956240c. Maintainer reported 36/36 passing checks, including actual Host & Play, [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696), large mod pack, and clean HJSON rebuild. Scope: all 26 baseline tracked files, all C# modules, native 1.4.4 config paths, metadata, docs and packaging. Review status: source review complete, local compilation and targeted regression pending; not a published release.
+Baseline: v0.5.0, commit 7d665b968da16447cec2c5400d068bfb7956240c. We reported 36/36 passing checks, including actual Host & Play, [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696), large mod pack, and clean HJSON rebuild. Scope: all 26 baseline tracked files, all C# modules, native 1.4.4 config paths, metadata, docs and packaging. Review status: source review complete, local compilation and targeted regression pending; not a published release.
 
 ## Findings and decisions
 
@@ -58,6 +58,6 @@ Residual limitations: internal API version drift; arbitrary third-party getters/
 
 Source-level candidate ready for local v0.5.1 validation. Public release is conditional on the remaining regression, artwork, package and distribution gates. No claim of security certification, measured performance or complete third-party compatibility.
 
-## Maintainer acceptance
+## Our acceptance
 
-All 32 final v0.5.1 checks subsequently passed according to the maintainer. The source freeze is established for v0.6.0; see [RC gate](release-v0.6.0.md) for remaining release resources and actual package validation.
+All 32 final v0.5.1 checks subsequently passed as we reported. The source freeze is established for v0.6.0; see [RC gate](release-v0.6.0.md) for remaining release resources and actual package validation.

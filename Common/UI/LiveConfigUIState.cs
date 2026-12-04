@@ -114,7 +114,7 @@ internal sealed class LiveConfigUIState : UIState
         var font = FontAssets.MouseText.Value;
         if (font.MeasureString(value).X * scale <= pixels)
             return value;
-        const string suffix = "…";
+        const string suffix = "...";
         if (font.MeasureString(suffix).X * scale > pixels)
             return string.Empty;
         // Binary search rather than measuring every possible prefix.
@@ -152,14 +152,14 @@ internal sealed class LiveConfigUIState : UIState
         heading.OnLeftMouseUp += (evt, _) => FinishGesture(evt.MousePosition);
         panel.Append(heading);
 
-        var dismiss = new UIAutoScaleTextTextPanel<string>("×", 1f);
+        var dismiss = new UIAutoScaleTextTextPanel<string>("X", 1f);
         dismiss.Width.Set(32, 0);
         dismiss.Height.Set(30, 0);
         dismiss.HAlign = 1f;
         dismiss.OnLeftClick += (_, _) => close();
         panel.Append(dismiss);
 
-        ToolButton("−", 0, 28, () => ChangeOpacity(-5));
+        ToolButton("-", 0, 28, () => ChangeOpacity(-5));
         opacityLabel = new UIText("", 0.75f) { IgnoresMouseInteraction = true };
         opacityLabel.Left.Set(36, 0);
         opacityLabel.Top.Set(41, 0);
@@ -201,7 +201,7 @@ internal sealed class LiveConfigUIState : UIState
         search.Height.Set(26, 0);
         panel.Append(search);
 
-        var clear = new UIAutoScaleTextTextPanel<string>("×", 0.85f);
+        var clear = new UIAutoScaleTextTextPanel<string>("X", 0.85f);
         clear.SetPadding(2);
         clear.HAlign = 1;
         clear.Top.Set(69, 0);
@@ -720,7 +720,7 @@ internal sealed class LiveConfigUIState : UIState
         {
             base.DrawSelf(spriteBatch);
             if (IsMouseHovering)
-                UICommon.TooltipMouseText(hint());
+                TooltipText.Show(hint());
         }
     }
 
@@ -736,7 +736,7 @@ internal sealed class LiveConfigUIState : UIState
             Descriptor = descriptor;
             string name = descriptor.Config.Mod.DisplayName;
             string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
-                + " · " + descriptor.Config.DisplayName.Value;
+                + " / " + descriptor.Config.DisplayName.Value;
             fullCaption = name + "\n" + scope;
             Width.Set(0, 1);
             Height.Set(50, 0);
@@ -788,7 +788,7 @@ internal sealed class LiveConfigUIState : UIState
             BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);
             base.DrawSelf(spriteBatch);
             if (IsMouseHovering)
-                UICommon.TooltipMouseText(fullCaption);
+                TooltipText.Show(fullCaption);
         }
     }
 }

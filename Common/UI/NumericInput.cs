@@ -122,7 +122,7 @@ internal sealed class NumericInput : UIPanel
         var font = Terraria.GameContent.FontAssets.MouseText.Value;
         if (font.MeasureString(value).X * 0.76f <= width)
             return value;
-        if (font.MeasureString("…|").X * 0.76f > width)
+        if (font.MeasureString("...|").X * 0.76f > width)
             return LiveConfigUIState.Fit("|", width, 0.76f);
 
         // Binary search the suffix rather than measuring thousands of
@@ -131,14 +131,14 @@ internal sealed class NumericInput : UIPanel
         while (lo < hi)
         {
             int mid = lo + (hi - lo) / 2;
-            if (font.MeasureString("…" + value.Substring(mid)).X * 0.76f <= width)
+            if (font.MeasureString("..." + value.Substring(mid)).X * 0.76f <= width)
                 hi = mid;
             else
                 lo = mid + 1;
         }
         if (lo < value.Length && char.IsLowSurrogate(value[lo]))
             lo++;
-        return "…" + value.Substring(lo);
+        return "..." + value.Substring(lo);
     }
 
     private void ClaimInput()

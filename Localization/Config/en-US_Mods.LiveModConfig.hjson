@@ -9,7 +9,7 @@ Diagnostics: {
 UI: {
 	Title: Live Mod Config
 	ChooseConfig: Select a configuration
-	Ready: Live changes · Use hotkey to close
+	Ready: Live changes / Use hotkey to close
 	Empty: No eligible settings
 	Saved: Saved
 	SaveFailed: Edit failed; see client.log
@@ -37,15 +37,15 @@ UI: {
 	NumericHint: Click to enter a number. Enter: apply; Esc or click outside: cancel.
 	InvalidNumber: Invalid number or outside allowed range
 	PreciseMode: Direct input
-	WideRangeHint: Wide range: click the value to type, or use + / −.
+	WideRangeHint: Wide range: click the value to type, or use + / -.
 	Step: Step
 	ResizeHint: Drag to resize window
 	ResizeLocked: Window is locked
-	RequestSent: Request sent · see server reply in chat
-	WaitingForServer: Waiting for server · try again after reply or 5 seconds
+	RequestSent: Request sent / see server reply in chat
+	WaitingForServer: Waiting for server / try again after reply or 5 seconds
 	HostServerHint: Host server config: slider commits on release; server decides whether to accept.
-	SearchPlaceholder: Search mods or settings…
-	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; × clears the filter.
+	SearchPlaceholder: Search mods or settings...
+	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; X clears the filter.
 	Favorites: Favorites
 	Favorite: Add to favorites
 	Unfavorite: Remove from favorites

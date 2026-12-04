@@ -2,7 +2,7 @@
 
 > Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
 
-Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32 checks reported by maintainer). v0.7.0 completes source-side release preparation. The only intended C# change from this baseline is WindowLayout.cs default/reset background opacity, 85 to 75; both HJSON files and all other C# files remain unchanged. Existing layout preferences are retained. No new features or dependencies.
+Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32 checks reported by us). v0.7.0 completes source-side release preparation. The only intended C# change from this baseline is WindowLayout.cs default/reset background opacity, 85 to 75; both HJSON files and all other C# files remain unchanged. Existing layout preferences are retained. No new features or dependencies.
 
 ## Repository preparation
 
@@ -24,7 +24,7 @@ Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32
 - [x] Install candidate .tmod in separate client/profile; no new client.log exceptions.
 - [x] Clean git status and record final candidate results.
 
-Maintainer acceptance: all 19/19 final validation checks passed against v0.7.0 (commit 7a75d84c22ecb12fd8a4169c90b525a88a4a8f04), as reported on 2026-12-04. The report confirms README rendering, static checks, clean Build + Reload, unchanged HJSON, icons/description, fresh/reset/saved opacity, steps/bounds, clear button, restart persistence, search/favorites/sliders, numeric/text inputs, host/guest permissions, joining without the utility, actual package inspection, independent client installation, no new client.log exceptions and clean git status. These are maintainer-reported results, not remotely executed runtime tests. The v1.0.0 binary must still be built and verified separately.
+Our acceptance: all 19/19 final validation checks passed against v0.7.0 (commit 7a75d84c22ecb12fd8a4169c90b525a88a4a8f04), as reported on 2026-12-04. The report confirms README rendering, static checks, clean Build + Reload, unchanged HJSON, icons/description, fresh/reset/saved opacity, steps/bounds, clear button, restart persistence, search/favorites/sliders, numeric/text inputs, host/guest permissions, joining without the utility, actual package inspection, independent client installation, no new client.log exceptions and clean git status. These are our reported results, not remotely executed runtime tests. The v1.0.0 binary must still be built and verified separately.
 
 ## v1.0.0 publication
 

@@ -85,7 +85,7 @@ internal sealed class ConfigRow : UIPanel
 
         if (isNumeric)
         {
-            AddButton("−", 0, () => Step(-1));
+            AddButton("-", 0, () => Step(-1));
             if (useSlider)
             {
                 var slider = new LiveSlider(numeric, entry.ValueType,
@@ -356,7 +356,7 @@ internal sealed class ConfigRow : UIPanel
                 if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
                     text += "\n" + enumTooltip;
             }
-            UICommon.TooltipMouseText(text);
+            TooltipText.Show(text);
         }
     }
 

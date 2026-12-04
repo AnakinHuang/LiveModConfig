@@ -26,7 +26,7 @@ Client-only; other players and servers do not need LMC. Target mods retain their
 
 纯客户端，其他玩家及服务器无需安装 LMC，目标模组的安装要求不变。最终授权遵循原生机制。关闭安全过滤可能绕过自定义界面逻辑，但不绕过权限或重载检查。旧版 [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v1.x 自定义控件在安全模式下被过滤，v2 系列通过协议注册。恢复仅涉及符合条件的标量默认值，第三方回调仍可能产生副作用。不保证兼容所有模组或零性能开销。
 
-[Technical review / 技术审查](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/review-v2.0.1.md) · [Scalar editor API / 开发者协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/scalar-editor-api.md)
+[Technical review / 技术审查](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/review-v2.0.1.md) / [Scalar editor API / 开发者协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/scalar-editor-api.md)
 
 ## Installation / 安装
 
@@ -36,6 +36,6 @@ Client-only; other players and servers do not need LMC. Target mods retain their
 
 ## Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/CHANGELOG.md) · [MIT License / 开源协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/LICENSE)
+[GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) / [Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/CHANGELOG.md) / [MIT License / 开源协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/LICENSE)
 
 Thanks to the tModLoader community, [Quick Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375) and [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634) for inspiration. / 感谢 tModLoader 社区、[Quick Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375) 与 [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634) 带来的启发。

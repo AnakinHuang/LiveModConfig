@@ -1,6 +1,6 @@
 # Anakin's QoL Collection v2.0.1 - joint release regression
 
-All three individual RC gates were accepted by the maintainer: [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 27/27, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 35/35 (the previously unchecked [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration item was confirmed as passed, not a defect), [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) button alignment 10/10, [PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33. Earlier feature gates remain historical. No independently executed runtime or measured benchmark is claimed.
+All three individual RC gates were accepted by us: [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 27/27, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 35/35 (the previously unchecked [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration item was confirmed as passed, not a defect), [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) button alignment 10/10, [PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33. Earlier feature gates remain historical. No independently executed runtime or measured benchmark is claimed.
 
 ## Release candidates
 
@@ -22,3 +22,7 @@ All three individual RC gates were accepted by the maintainer: [MSL](https://ste
 - [ ] Only after this gate, merge and tag tested source, attach tested binaries, update existing Workshop items and verify subscriptions, then collection.
 
 Links are informational, not dependencies. No new release or tag is created by this document.
+
+## Latest joint test and final text pass
+
+We reported 27/31 joint checks passed before this tooltip and typography refinement: all 8 source/package, 10 combined feature and 9 multiplayer/stability checks. The four publication preparation items remain open. Retest tooltip display and both static checks, rebuild the packages after resource changes, and complete the four remaining items before release. No new gameplay feature or publication.

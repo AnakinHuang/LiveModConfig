@@ -14,7 +14,7 @@ Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c597
 
 See [protocol](scalar-editor-api.md). Static review is not a compilation or runtime test.
 
-## Numeric precision regression (maintainer report, [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration)
+## Numeric precision regression (our report, [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration)
 
 - [ ] Enter 0 from negative and positive values for float ranges -5..10 and -0.9..5, step 0.1: stored float is exactly zero; text and slider reflect the accepted value.
 - [ ] Enter -1, 0.1, -0.1, 1.3, endpoints; no residual scientific notation for ordinary tenths. Repeat plus/minus across zero and drag/release. Check server approval and persistence.
@@ -22,9 +22,9 @@ See [protocol](scalar-editor-api.md). Static review is not a compilation or runt
 
 Float metadata and float values are canonicalized through their shortest round-trip representation before double arithmetic; ordinary decimal grids snap using decimal arithmetic. Extreme ranges fall back to double. No fixed epsilon or [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) special case. Existing saved off-grid values are not rewritten until edited.
 
-## Accepted regression baseline (2026-12-04, maintainer reported)
+## Accepted regression baseline (2026-12-04, as we reported)
 
-[MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) dev/v2.0.0 174eaaf and LMC dev/v1.1.0 9562eac: 27/27 combined incremental regression checks passed. [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 12/12 (clean build, both scopes' ranges and 0.1 steps, original speed, jump speed and meter, independent jump height, negative factors, endpoints, neutral settings, multiplayer, localized tooltips); LMC 12/12 (clean build, all six discovered fields, -1, exact zero from both sides, +/-0.1, slider refresh and zero crossing, drag precision, endpoints, other mod precision, persistence); common 3/3 (logs, localization formatting, clean working trees). This records the maintainer's actual report, not independently executed tests. The broader protocol test cases above remain separate, including a distinct third-party registration test.
+[MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) dev/v2.0.0 174eaaf and LMC dev/v1.1.0 9562eac: 27/27 combined incremental regression checks passed. [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 12/12 (clean build, both scopes' ranges and 0.1 steps, original speed, jump speed and meter, independent jump height, negative factors, endpoints, neutral settings, multiplayer, localized tooltips); LMC 12/12 (clean build, all six discovered fields, -1, exact zero from both sides, +/-0.1, slider refresh and zero crossing, drag precision, endpoints, other mod precision, persistence); common 3/3 (logs, localization formatting, clean working trees). This records our actual report, not independently executed tests. The broader protocol test cases above remain separate, including a distinct third-party registration test.
 
 ## Safe filter toggle - pending incremental gate
 
@@ -37,4 +37,4 @@ Float metadata and float values are canonicalized through their shortest round-t
 
 ## Subsequent acceptance
 
-The maintainer reported 19/19 Safe filter checks on 3692f3d, then accepted the later restore-defaults and final UI revisions. Independent third-party registration and exceptional mid-session role transition scenarios are separate final test cases; no claim that every item of the historical gate was exercised. See [final review](review-v2.0.1.md).
+We reported 19/19 Safe filter checks on 3692f3d, then accepted the later restore-defaults and final UI revisions. Independent third-party registration and exceptional mid-session role transition scenarios are separate final test cases; no claim that every item of the historical gate was exercised. See [final review](review-v2.0.1.md).

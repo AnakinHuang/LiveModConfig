@@ -9,7 +9,7 @@ Diagnostics: {
 UI: {
 	Title: 模组实时配置器
 	ChooseConfig: 请选择配置
-	Ready: 实时应用 · 按快捷键关闭
+	Ready: 实时应用 / 按快捷键关闭
 	Empty: 没有可实时编辑的配置
 	Saved: 已保存
 	SaveFailed: 修改失败，请查看 client.log
@@ -41,11 +41,11 @@ UI: {
 	Step: 步进
 	ResizeHint: 拖动调整窗口大小
 	ResizeLocked: 窗口已锁定
-	RequestSent: 请求已发送 · 请查看聊天框中的服务器回复
-	WaitingForServer: 等待服务器回复 · 回复后或 5 秒后再试
+	RequestSent: 请求已发送 / 请查看聊天框中的服务器回复
+	WaitingForServer: 等待服务器回复 / 回复后或 5 秒后再试
 	HostServerHint: 房主服务端配置：滑块松开后提交，由服务器决定是否接受。
-	SearchPlaceholder: 搜索模组或设置…
-	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，× 清空筛选。
+	SearchPlaceholder: 搜索模组或设置...
+	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，X 清空筛选。
 	Favorites: 收藏
 	Favorite: 添加收藏
 	Unfavorite: 取消收藏

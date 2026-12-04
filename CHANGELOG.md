@@ -23,7 +23,7 @@
 - Coordinate with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v2.0.0; older releases without registration do not expose their custom slider in safe mode. No hard dependency.
 - Correct float step arithmetic for exact zero and ordinary decimal values; use canonical float metadata, decimal grid snapping and native range validation.
 - Add a default-on Safe filter toggle in the overlay, available only to single-player users and hosts. Off allows eligible unregistered custom scalar editors; guests always use safe mode and native permissions remain unchanged.
-- Maintainer accepted 27/27 combined [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/LMC regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
+- We accepted 27/27 combined [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/LMC regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
 
 ### 中文更新日志
 
@@ -32,11 +32,11 @@
 - 与 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v2.0.0 协同升级；未注册的旧版自定义控件在安全模式下不再显示。无硬依赖。
 - 修复浮点步进导致的零值残差及普通十进制值显示异常，保留原生范围校验。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改；关闭后按标量类型和元数据识别，访客始终开启，原生权限不变。
-- 维护者已通过 27/27 联合回归及 19/19 安全过滤验收；后续恢复默认值功能在 v2.0.1 整合阶段独立通过验收。
+- 我们已通过 27/27 联合回归及 19/19 安全过滤验收；后续恢复默认值功能在 v2.0.1 整合阶段独立通过验收。
 
 ## 1.0.0 - Initial Stable Release
 
-- Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by the maintainer (19/19 final checks).
+- Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by us (19/19 final checks).
 - Non-pausing configuration editor with search, cross-mod favorites, native mod icons and localized controls.
 - Supported scalar settings, precise numeric and single-line text input, enum/declared choices and plain hex colors.
 - Movable, resizable, lockable window with persistent layout and 75% default background opacity.
@@ -45,7 +45,7 @@
 
 ### 中文更新日志
 
-- Live Mod Config 首个正式版本，基于维护者最终验收 19/19 通过的 v0.7.0 晋升。
+- Live Mod Config 首个正式版本，基于我们最终验收 19/19 通过的 v0.7.0 晋升。
 - 非暂停式游戏内配置窗口，支持实时搜索、跨模组收藏、原生模组图标及本地化控件。
 - 支持符合条件的标量配置、精确数值及单行文本输入、枚举与限定选项及普通十六进制颜色。
 - 窗口可拖动、缩放、锁定，记忆布局，默认背景不透明度 75%。
@@ -73,7 +73,7 @@
 - Prepare public bilingual README, in-game and Workshop descriptions, release notes, screenshot capture and packaging checklist.
 - Preserve the accepted v0.5.1 C# and localization files. No new dependencies or configuration types.
 - Add release resource checks; final artwork, screenshots, local package verification and publication remain pending.
-- v0.5.1 passed all 32 maintainer checks.
+- v0.5.1 passed all 32 we checks.
 
 ### 中文更新日志
 
@@ -90,7 +90,7 @@
 - Use UI pointer coordinates and physical mouse release during slider drags and text focus hit testing. Do not save when another text owner or vanilla chat owns input.
 - Cache row favorite keys and avoid redundant numeric field layout recalculation. Use reference identity for selected descriptors.
 - Review native config clone/save, host authorization and full-snapshot limitations. Align build exclusions with gitignore; preserve both canonical HJSON files byte-for-byte.
-- v0.5.0 passed all 36 maintainer checks; v0.5.1 passed all 32 maintainer checks.
+- v0.5.0 passed all 36 we checks; v0.5.1 passed all 32 we checks.
 
 ### 中文更新日志
 
@@ -108,7 +108,7 @@
 - Protect native text ownership when another UI takes focus; cancel unsubmitted slider previews on focus loss, and bound the slider thumb at narrow sizes.
 - Use binary prefix fitting for long text, stable config-name search keys, and reference identity for pending server requests. Check request expiry before reading a third-party getter.
 - Normalize the four recently quoted HJSON values to the existing unquoted, tab-indented tModLoader format; document the localization workflow.
-- No new dependencies or configuration types. v0.4.1 passed 31/31 maintainer checks; v0.5.0 passed all 36 maintainer checks.
+- No new dependencies or configuration types. v0.4.1 passed 31/31 we checks; v0.5.0 passed all 36 we checks.
 
 ### 中文更新日志
 
@@ -121,15 +121,15 @@
 
 ## 0.4.1 - Mod Icons & Text Editing
 
-- Display loaded SmallModIcon (30×30), falling back to ModIcon (80×80 scaled down); omit invalid/missing icons. Use existing tModLoader assets.
+- Display loaded SmallModIcon (30X30), falling back to ModIcon (80X80 scaled down); omit invalid/missing icons. Use existing tModLoader assets.
 - Add a one-pixel dark outline to the favorite star without changing its hitbox.
 - Prefill editable inputs with their full current value, show the trailing text and caret for long drafts, and avoid saving unchanged drafts.
 - Support ordinary single-line strings (up to 4096 UTF-16 code units for new values), preserving whitespace and Unicode. Retain declared OptionStrings choices; reject malformed option metadata rather than falling back to free text. Existing reload/custom UI/authority filters remain.
-- v0.4.0 passed all 44 maintainer checks. v0.4.1 passed all 31 maintainer checks.
+- v0.4.0 passed all 44 we checks. v0.4.1 passed all 31 we checks.
 
 ### 中文更新日志
 
-- 模组列表优先显示 30×30 小图标，缺失时缩小 80×80 图标；无有效图标时省略。
+- 模组列表优先显示 30X30 小图标，缺失时缩小 80X80 图标；无有效图标时省略。
 - 收藏星标增加一像素深色描边，保持点击区域不变。
 - 输入框保留完整原值，长草稿显示尾部及光标，未修改直接确认不会提交配置。
 - 支持普通单行字符串（新值最多 4096 个 UTF-16 代码单元），保留空格及 Unicode；限定选项仍按声明切换，异常选项不降级为自由输入；保留重载、自定义控件及权限过滤。
@@ -142,7 +142,7 @@
 - Per-setting pixel star and cross-mod Favorites page; store stable member identifiers and last page in the existing local layout file. Missing/ineligible favorites are not displayed and can reappear when available.
 - Support explicit OptionStrings choices and plain Color values using hex RGB/RGBA input and swatch. Respect ColorNoAlpha; omit HSL-specific color controls and arbitrary strings. Existing save validation and server authorization are reused.
 - Batch list rebuilding with cached search metadata; rebuild only on query/page/favorite changes, not every frame.
-- v0.3.4 passed all 22 maintainer checks; v0.4.0 compile and runtime verification pending.
+- v0.3.4 passed all 22 we checks; v0.4.0 compile and runtime verification pending.
 
 ### 中文更新日志
 
@@ -172,7 +172,7 @@
 
 - Use absolute sliders only when a declared range contains at most 10,000 increments; wider ranges use direct numeric input and the original step buttons, with a localized hint and actual limits in the tooltip. No arbitrary change to the author's declared range.
 - Replace the font-dependent resize arrow with a bounded pixel-art grip, hover feedback, and locked-state tooltip.
-- Maintainer reported 23/24 v0.3.2 checks passed, including [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); wide-range sliders remained problematic. [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
+- Our reported 23/24 v0.3.2 checks passed, including [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); wide-range sliders remained problematic. [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
 
 ### 中文更新日志
 
@@ -202,7 +202,7 @@
 - Draw the check mark using bounded destination rectangles instead of rotating/scaling MagicPixel.
 - Poll physical left-button transitions for title-bar movement and grip resizing, without changing the normal slider/input path.
 - Handle Escape in PostUpdateInput: cancel a focused numeric draft first, otherwise close the overlay; suppress the inventory trigger for handled Escape.
-- Maintainer reported v0.3.0 compiled and opacity worked, but checkbox, dragging and Escape needed fixes. v0.3.1 runtime verification pending.
+- Our reported v0.3.0 compiled and opacity worked, but checkbox, dragging and Escape needed fixes. v0.3.1 runtime verification pending.
 
 ### 中文更新日志
 
@@ -218,7 +218,7 @@
 - Keep window bounds within the current UI viewport. Persist local layout and the selected config in a separate client file.
 - Compact clickable checkbox rows for boolean fields; keep enum cycling with localized values.
 - Click the numeric value to type a replacement, Enter to submit; Esc or outside click cancels. Validate range/finite value and retain existing step normalization and official save.
-- v0.2.1 passed all 19 maintainer checks. v0.3.0 compilation and runtime tests pending.
+- v0.2.1 passed all 19 we checks. v0.3.0 compilation and runtime tests pending.
 
 ### 中文更新日志
 
@@ -234,7 +234,7 @@
 - Preserve UIList insertion order, sort by mod internal name A-Z, then client/server scope and config name, and select the first visible configuration.
 - Display client/server scope explicitly; measure localized text widths and avoid label/value overlap.
 - Display the current localized boolean/enum value directly on the toggle/cycle button.
-- Preserve tested config discovery, saving, input isolation and multiplayer behavior. v0.2.0 passed 26/27 checks (maintainer report); localization remained open.
+- Preserve tested config discovery, saving, input isolation and multiplayer behavior. v0.2.0 passed 26/27 checks (we report); localization remained open.
 
 ### 中文更新日志
 
@@ -250,7 +250,7 @@
 - Edit booleans, non-flags enums and explicitly ranged int/float/double fields using official clone and SaveChanges APIs.
 - Throttle slider saves to 200 ms per active drag and submit the final changed value on mouse release.
 - Respect the existing reload/custom UI filters; exclude multiplayer server configs and unsupported numeric metadata.
-- Add bilingual interface and root Git ignore rules. v0.1.0 acceptance passed; v0.2.0 compiled and passed 26/27 maintainer acceptance checks; localization/order fixes follow.
+- Add bilingual interface and root Git ignore rules. v0.1.0 acceptance passed; v0.2.0 compiled and passed 26/27 our acceptance checks; localization/order fixes follow.
 
 ### 中文更新日志
 
@@ -265,7 +265,7 @@
 - Initial client-side project structure and bilingual metadata.
 - Read-only registered-config discovery and conservative candidate filtering.
 - Rebindable F8 diagnostic scan; no configuration writes or editing UI.
-- Compilation and all ten discovery acceptance checks passed (maintainer report).
+- Compilation and all ten discovery acceptance checks passed (we report).
 
 ### 中文更新日志
 
