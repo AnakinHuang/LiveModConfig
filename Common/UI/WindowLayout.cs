@@ -14,7 +14,7 @@ internal sealed class WindowLayout
     public float Y = -1;
     public float Width = 620;
     public float Height = 500;
-    public int Opacity = 85;
+    public int Opacity = 75;
     public bool Locked;
     public string SelectedConfig = "";
     public bool ShowFavorites;
@@ -73,7 +73,7 @@ internal sealed class WindowLayout
         X = Y = -1;
         Width = 620;
         Height = 500;
-        Opacity = 85;
+        Opacity = 75;
         Locked = false;
         // Preserve selected configuration when resetting the window.
     }
