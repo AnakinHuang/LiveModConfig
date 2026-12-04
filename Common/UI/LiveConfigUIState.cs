@@ -1,12 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameContent;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameInput;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -27,7 +25,7 @@ internal sealed class LiveConfigUIState : UIState
     private UIText title;
     private UIText status;
     private readonly WindowLayout layout;
-    private UITextPanel<string> opacityButton;
+    private UIText opacityLabel;
     private UITextPanel<string> lockButton;
     private int gesture; // 0 idle, 1 move, 2 resize
     private Vector2 gestureMouse;
@@ -38,7 +36,12 @@ internal sealed class LiveConfigUIState : UIState
     internal NumericInput FocusedInput { get; private set; }
     internal void FocusInput(NumericInput input) => FocusedInput = input;
     internal float BackgroundOpacity => layout.Opacity / 100f;
-    internal void Persist() { FocusInput(null); gesture = 0; layout.Save(owner); }
+    internal void Persist()
+    {
+        FocusInput(null);
+        EndGesture();
+        layout.Save(owner);
+    }
 
     internal LiveConfigUIState(Mod owner, IReadOnlyList<ConfigDescriptor> configs, Action close)
     {
@@ -100,8 +103,11 @@ internal sealed class LiveConfigUIState : UIState
         dismiss.OnLeftClick += (_, _) => close();
         panel.Append(dismiss);
 
-        var minus = ToolButton("−", 0, 28, () => ChangeOpacity(-5));
-        opacityButton = ToolButton("", 32, 142, () => ChangeOpacity(5));
+        ToolButton("−", 0, 28, () => ChangeOpacity(-5));
+        opacityLabel = new UIText("", 0.75f) { IgnoresMouseInteraction = true };
+        opacityLabel.Left.Set(36, 0);
+        opacityLabel.Top.Set(41, 0);
+        panel.Append(opacityLabel);
         ToolButton("+", 178, 28, () => ChangeOpacity(5));
         lockButton = ToolButton("", 214, 100, () =>
         {
@@ -223,7 +229,7 @@ internal sealed class LiveConfigUIState : UIState
 
     private void UpdateToolbar()
     {
-        opacityButton?.SetText(L("Opacity") + " " + layout.Opacity + "%");
+        opacityLabel?.SetText(Fit(L("Opacity") + " " + layout.Opacity + "%", 136, 0.75f));
         lockButton?.SetText(L(layout.Locked ? "Unlock" : "Lock"));
     }
 
@@ -311,6 +317,8 @@ internal sealed class LiveConfigUIState : UIState
     public override void Update(GameTime gameTime)
     {
         ApplyLayout();
+        if (FocusedInput != null && PlayerInput.ScrollWheelDeltaForUI != 0)
+            FocusInput(null);
         if (gesture != 0)
         {
             Main.LocalPlayer.mouseInterface = true;

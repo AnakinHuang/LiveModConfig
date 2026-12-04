@@ -21,7 +21,7 @@ UI: {
     Change: "切换"
     On: "开启"
     Off: "关闭"
-    Opacity: "背景透明度"
+    Opacity: "背景不透明度"
     Lock: "锁定"
     Unlock: "解锁"
     ResetLayout: "重置窗口"
