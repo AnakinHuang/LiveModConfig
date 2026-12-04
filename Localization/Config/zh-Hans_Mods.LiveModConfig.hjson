@@ -1,8 +1,22 @@
 DisplayName: 模组实时配置器
 Keybinds: {
-    ScanConfigs.DisplayName: 扫描实时配置候选项
+    ScanConfigs.DisplayName: "打开 / 关闭模组实时配置器"
 }
 Diagnostics: {
     Unavailable: "模组实时配置器：无法读取配置注册表，请查看 client.log。"
     ScanComplete: "模组实时配置器：发现 {0} 个模组、{1} 个配置、{2} 个候选设置，详情见 client.log。"
+}
+
+UI: {
+    Title: "模组实时配置器"
+    ChooseConfig: "请选择配置"
+    Ready: "实时应用 · F8 关闭"
+    Empty: "没有可实时编辑的配置"
+    Saved: "已保存"
+    SaveFailed: "修改失败，请查看 client.log"
+    NeedsReload: "此修改需要重载"
+    ReadOnly: "当前环境不可修改"
+    Change: "切换"
+    On: "开启"
+    Off: "关闭"
 }

@@ -1,0 +1,144 @@
+using System;
+using System.Globalization;
+using System.Reflection;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.Config;
+using LiveModConfig.Common.Discovery;
+
+namespace LiveModConfig.Common.Editing;
+
+internal readonly record struct NumericSpec(double Min, double Max, double Step)
+{
+    internal static bool TryCreate(ConfigEntry entry, out NumericSpec spec)
+    {
+        spec = default;
+        if (entry.ValueType != typeof(int) && entry.ValueType != typeof(float) &&
+            entry.ValueType != typeof(double))
+            return false;
+
+        // Only expose numbers with an explicitly declared finite range in v0.2.
+        // A generic editor must not invent a potentially unsafe range.
+        var range = entry.Member.GetCustomAttribute<RangeAttribute>();
+        if (range == null)
+            return false;
+
+        double min = Convert.ToDouble(range.Min, CultureInfo.InvariantCulture);
+        double max = Convert.ToDouble(range.Max, CultureInfo.InvariantCulture);
+        var increment = entry.Member.GetCustomAttribute<IncrementAttribute>();
+        double step = increment == null
+            ? (entry.ValueType == typeof(int) ? 1d : 0.01d)
+            : Convert.ToDouble(increment.Increment, CultureInfo.InvariantCulture);
+
+        if (!double.IsFinite(min) || !double.IsFinite(max) || !double.IsFinite(step) ||
+            !double.IsFinite(max - min) || max <= min || step <= 0 ||
+            !double.IsFinite((max - min) / step) ||
+            (entry.ValueType == typeof(int) &&
+             (min < int.MinValue || max > int.MaxValue || min != Math.Truncate(min) ||
+              max != Math.Truncate(max) || step != Math.Truncate(step))) ||
+            (entry.ValueType == typeof(float) &&
+             (min < -float.MaxValue || max > float.MaxValue)))
+            return false;
+
+        spec = new NumericSpec(min, max, step);
+        return true;
+    }
+
+    internal object Normalize(double value, Type type)
+    {
+        if (!double.IsFinite(value))
+            throw new ArgumentOutOfRangeException(nameof(value));
+        value = Math.Clamp(value, Min, Max);
+        double snapped = Min + Math.Round((value - Min) / Step,
+            MidpointRounding.AwayFromZero) * Step;
+        value = Math.Clamp(snapped, Min, Max);
+        if (type == typeof(int))
+            return checked((int)Math.Round(value));
+        if (type == typeof(float))
+            return (float)value;
+        return value;
+    }
+}
+
+internal static class ConfigEditor
+{
+    internal static object Read(ModConfig config, ConfigEntry entry) =>
+        entry.Member switch
+        {
+            FieldInfo field => field.GetValue(config),
+            PropertyInfo property => property.GetValue(config),
+            _ => throw new NotSupportedException()
+        };
+
+    internal static bool TrySave(Mod owner, ModConfig config, ConfigEntry entry,
+        object proposed, out string status)
+    {
+        status = "SaveFailed";
+        if (Main.gameMenu || (config.Mode == ConfigScope.ServerSide &&
+            Main.netMode != NetmodeID.SinglePlayer))
+        {
+            status = "ReadOnly";
+            return false;
+        }
+
+        try
+        {
+            if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current))
+                return false;
+
+            object value;
+            if (NumericSpec.TryCreate(current, out NumericSpec numeric))
+                value = numeric.Normalize(Convert.ToDouble(proposed, CultureInfo.InvariantCulture),
+                    current.ValueType);
+            else if (current.ValueType == typeof(bool) && proposed is bool)
+                value = proposed;
+            else if (current.ValueType.IsEnum && proposed != null &&
+                proposed.GetType() == current.ValueType && Enum.IsDefined(current.ValueType, proposed))
+                value = proposed;
+            else
+                return false;
+
+            if (Equals(Read(config, current), value))
+            {
+                status = "Saved";
+                return true;
+            }
+
+            // Never modify the active instance directly. SaveChanges checks the
+            // load-time snapshot, persists accepted values and calls OnChanged.
+            ModConfig pending = ConfigManager.GeneratePopulatedClone(config);
+            if (ReferenceEquals(pending, config))
+                return false;
+
+            switch (current.Member)
+            {
+                case FieldInfo field:
+                    field.SetValue(pending, value);
+                    break;
+                case PropertyInfo property:
+                    property.SetValue(pending, value);
+                    break;
+                default:
+                    return false;
+            }
+
+            ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: false);
+            if (result == ConfigSaveResult.Success)
+            {
+                status = "Saved";
+                return true;
+            }
+
+            status = result == ConfigSaveResult.NeedsReload ? "NeedsReload" : "SaveFailed";
+            return false;
+        }
+        catch (Exception ex)
+        {
+            // A third-party setter/OnChanged can throw, including after persistence.
+            // Do not retry automatically or claim rollback; UI reads the active value.
+            owner.Logger.Warn($"Live Mod Config edit failed: {config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
+            return false;
+        }
+    }
+}

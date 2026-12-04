@@ -12,3 +12,17 @@
 ## Next gate
 
 Implement native UserInterface/UIState overlay and scalar editors; use fresh populated clones and official SaveChanges. Validate ranges, increments, finite numeric values, enum values, and save results before enabling edits. Do not bypass custom reload logic or server authorization. Cache descriptors only for a loaded session. Refresh on world/UI changes and dispose state on unload. Keep the world running; consume mouse interactions over the panel, not global keyboard input. Add drag, resize, opacity, search and favorites incrementally. Do not implement unsupported placeholder controls.
+
+## v0.2.0 acceptance gate
+
+The maintainer reported all ten v0.1.0 acceptance checks passed. Verify this new revision independently:
+
+1. Build + Reload, no errors/warnings. Enter a world and toggle F8 repeatedly; no pause or stale UI after world exit/reload.
+2. Choose ProjectileEffectOpacity; toggle Enabled and test all eight sliders. Verify values, appearance, native config screen and persistence after restart.
+3. Singleplayer MovementSpeedLimiter: test server/local mode, -5 to 10 range, 0.1 step. Multiplayer: client configuration only, verify existing synchronization in local mode.
+4. Test third-party bool, non-flags enum and ranged number controls; confirm omitted reload-required/unsupported options and empty mods. Verify Chinese/English labels.
+5. Drag sliders, release outside the track; verify final saved value and no repeated saves for unchanged values. Test close during drag (already saved values retained).
+6. Scroll over lists without changing hotbar; click controls without firing a weapon. Test map, fancy UI, chat and world exit. Verify normal gameplay outside panel.
+7. Observe client.log for getter/setter failures; verify failed saves do not repeatedly retry. Check UI at common resolutions and UI scales.
+
+Next: typed numeric input, draggable/resizable window, background opacity and persisted layout; then search/favorites and broader compatibility testing. Multiplayer server editing remains deferred.

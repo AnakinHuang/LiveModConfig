@@ -4,33 +4,33 @@
 
 *Fine-tune without interruption.*
 
-A planned standalone, client-side utility for tModLoader 1.4.4, part of Anakin's QoL Collection. No additional mod dependencies.
+A standalone client-side utility for tModLoader 1.4.4, part of Anakin's QoL Collection. MIT; no additional mod dependencies.
 
-## Current status — v0.1.0 development scaffold
+## Development v0.2.0 — First Floating Editor
 
-This is a read-only discovery prototype, not a working floating editor. Bind F8 (or change the binding in Controls), enter a world, and press it to print candidate counts. Inspect `client.log` for config names and member names. No config values are changed or logged. The prototype has not been compiled or tested in tModLoader yet.
+Enter a world and press F8 (rebindable in Controls). Choose a registered configuration on the left. Use toggles, enum cycling, or bounded numeric sliders and step buttons on the right. Changes are applied via the official configuration save API. Press F8 or the close button to dismiss the window.
 
-Discovery reads registered config instances via a narrowly isolated reflection lookup of the internal `ConfigManager.Configs` registry. It excludes reload-required members, configs with custom `NeedsReload` overrides, non-editable members, JSON-ignored members, unsupported types, and multiplayer server-side configs. Arbitrary custom UI members are excluded, with a narrow exception for the existing Movement Speed Limiter scalar speed settings. Candidates are bool, int, float, double and enum; numeric ranges, enum validation and conditional options will be addressed before editing is enabled. No eligible entries means the config is omitted. Eligibility is preliminary and does not guarantee a third-party mod applies a setting live.
+Only eligible configurations are shown. The discovery registry is accessed via one isolated reflection lookup. ReloadRequired, custom NeedsReload overrides, JSON-ignored/read-only members, complex types and unknown custom UI are omitted; the known Movement Speed Limiter scalar fields are an exception. Numeric members must declare a valid finite Range; flags enums are omitted. Server configurations are available in singleplayer only. No new networking protocol. No per-frame registry scan.
 
-## Planned
+Slider writes are throttled during dragging (200 ms) and the final changed value is submitted on release. Closing the editor during a drag retains already saved values; no unsaved preview is written. Each save uses a fresh populated clone, validates the value, and respects SaveChanges results. Third-party callbacks can still throw or defer their own behavior; universal live compatibility is not guaranteed. An exception after persistence does not guarantee rollback.
 
-- Non-pausing draggable/resizable floating window, configurable background opacity and UI scale.
-- Search, favorites, native localization and last position/page persistence.
-- Official `GeneratePopulatedClone` and `SaveChanges` workflow, with validation and throttled saves.
-- Preserve server authority; multiplayer server config editing is deferred.
-- No required changes to existing mods.
+Native localization keys and explicit LabelKey/TooltipKey attributes are used when available; raw member names are fallback. Full label argument formatting, typed numeric entry, window dragging/resizing/opacity, search, favorites and complex controls are planned, not implemented.
+
+v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 source is pending compilation and gameplay testing.
 
 ## 中文说明
 
 **你的设置，由你掌控。**
 
-当前为 v0.1.0 只读发现原型，尚未实现浮动编辑窗口。进入游戏后按 F8（可在按键设置中修改），查看聊天框中的候选数量及 `client.log` 内的配置成员名称。不读取输出配置值，不修改任何配置。尚未进行实际编译与运行测试。
+进入世界后按 F8 打开非暂停式浮动配置窗口（可在按键设置修改绑定）。左侧选择配置，右侧调整开关、枚举、有显式范围的数值滑块或加减按钮。通过官方 SaveChanges 保存，拖动时约每 200ms 限频提交，松开提交最终值。按 F8 或关闭按钮退出。
 
-只发现已注册的配置实例，过滤需要重载、只读、JsonIgnore、暂不支持的类型及多人联机中的服务端设置。自定义重载条件保守排除；自定义控件默认排除，现有移动速度限制器的数值字段例外。后续实现窗口拖动、缩放、透明度、搜索、收藏、官方配置保存和限频机制。
+只显示已加载且有符合条件设置的模组。过滤需重载、只读、隐藏、复杂类型及不明自定义控件；现有移动速度限制器的数值字段例外。无有效范围的数值与 Flags 枚举暂不显示。联机仅可编辑客户端配置，不修改服务端权限或添加同步协议。第三方模组是否真正即时应用仍取决于其实现。
+
+原生配置名称及 Tooltip 尽可能本地化。精确数字键入、窗口拖动/缩放/透明度、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 尚待编译及实测。
 
 ## Build / 编译
 
-Place this folder in `Documents/My Games/Terraria/tModLoader/ModSources/LiveModConfig`. Open the project in Rider or run tModLoader **Workshop → Develop Mods → Build + Reload**. The csproj uses the adjacent `tModLoader.targets` generated/provided by tModLoader. The default key is F8.
+Place the project in `Documents/My Games/Terraria/tModLoader/ModSources/LiveModConfig`. Use **Workshop → Develop Mods → Build + Reload** or Rider with the adjacent tModLoader.targets.
 
 ## References / 技术参考
 

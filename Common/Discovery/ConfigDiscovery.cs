@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Newtonsoft.Json;
+using LiveModConfig.Common.Editing;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -113,7 +114,17 @@ internal static class ConfigFilter
             type != typeof(float) && type != typeof(double))
             return false;
 
-        entry = new ConfigEntry(member, type);
+        if (type.IsEnum && type.IsDefined(typeof(FlagsAttribute), false))
+            return false;
+
+        var candidate = new ConfigEntry(member, type);
+        if (type == typeof(int) || type == typeof(float) || type == typeof(double))
+        {
+            if (!NumericSpec.TryCreate(candidate, out _))
+                return false;
+        }
+
+        entry = candidate;
         return true;
     }
 }
