@@ -1,13 +1,17 @@
-v0.7.0 — Final Release Candidate
+v1.0.0 — Initial Stable Release
 
-- Integrate the three official blue/gold icons and six real in-game screenshots; finalize the bilingual README and release resource checks.
-- Set default/reset background opacity to 75% (previously 85%); retain saved user preferences and restore the search clear button's original text scale.
-- Preserve all other accepted v0.5.1 C# source and both HJSON files; no new dependencies, configuration types or networking changes.
-- Final local build, targeted regression and package validation remain required before v1.0.0.
+- Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by the maintainer (19/19 final checks).
+- Non-pausing configuration editor with search, cross-mod favorites, native mod icons and localized controls.
+- Supported scalar settings, precise numeric and single-line text input, enum/declared choices and plain hex colors.
+- Movable, resizable, lockable window with persistent layout and 75% default background opacity.
+- Client-only, native Host & Play approval for eligible server settings, English and Simplified Chinese, MIT, no additional mod dependencies.
+- No C# source, HJSON or artwork changes from v0.7.0.
 
-v0.7.0 — 最终发布候选版本
+v1.0.0 — 首个正式版本
 
-- 整合三个正式蓝金系列图标及六张实机截图，完善双语 README 与发布资源检查。
-- 窗口默认及重置背景不透明度由 85% 调整为 75%，保留已有布局偏好，恢复搜索清除按钮原有文字缩放。
-- 其余已验收的 v0.5.1 C# 源码及两份 HJSON 保持不变；无新增依赖、配置类型或联机机制变更。
-- 正式发布 v1.0.0 前仍需完成最新本地构建、增量回归及发行包验证。
+- Live Mod Config 首个正式版本，基于维护者最终验收 19/19 通过的 v0.7.0 晋升。
+- 非暂停式游戏内配置窗口，支持实时搜索、跨模组收藏、原生模组图标及本地化控件。
+- 支持符合条件的标量配置、精确数值及单行文本输入、枚举与限定选项及普通十六进制颜色。
+- 窗口可拖动、缩放、锁定，记忆布局，默认背景不透明度 75%。
+- 纯客户端；房主通过原生机制请求符合条件的服务端配置。简体中文与英文，MIT，无额外前置依赖。
+- 相较 v0.7.0，C# 源码、HJSON 及视觉资源完全不变。

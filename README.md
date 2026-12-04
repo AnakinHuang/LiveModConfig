@@ -8,7 +8,7 @@
 
 *Fine-tune without interruption.*
 
-![Version](https://img.shields.io/badge/version-0.7.0%20RC-2563eb)
+![Version](https://img.shields.io/badge/version-1.0.0-2563eb)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -19,8 +19,6 @@
 Part of Anakin's QoL Collection.
 
 </div>
-
-> Final release candidate v0.7.0. The v0.5.1 core was accepted by the maintainer; official artwork, screenshots and release documentation are integrated. Final candidate build and targeted regression verification remain before v1.0.0 publication.
 
 ## Why this mod?
 
@@ -103,7 +101,7 @@ The editor discovers active registered configs and submits validated populated c
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better Chat, large mod pack and persistence regression tests. The accepted C# and HJSON files remain unchanged except for the two default/reset background opacity values (85% to 75%). Existing saved preferences are retained. See the [release readiness review](docs/release-readiness-v0.5.1.md) and [final RC checklist](docs/release-v0.7.0.md).
+The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better Chat, large mod pack and persistence regression tests. The accepted C# and HJSON files remain unchanged except for the two default/reset background opacity values (85% to 75%). Existing saved preferences are retained. The maintainer also passed all 19 final v0.7.0 checks, including build, multiplayer and candidate package validation. v1.0.0 promotes that accepted implementation without C# or HJSON changes. See the [release readiness review](docs/release-readiness-v0.5.1.md) and [final RC validation](docs/release-v0.7.0.md).
 
 ## 📦 Installation
 
@@ -141,13 +139,13 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 
 需要重载、只读、未知自定义控件、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 为最终发布候选版本，已整合正式图标、实机截图及发布文档；除窗口默认及重置背景不透明度调整为 75% 外，已验收的核心源码及本地化保持不变，已有布局偏好不受影响。正式发布前仍需验证最新候选包。源码编译方法见上方 Installation。
+v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 已通过全部 19 项最终验收，包括构建、联机及候选发行包验证。v1.0.0 在此基础上晋升为首个正式版本，不修改已验收的 C# 源码、本地化及视觉资源。默认及重置背景不透明度为 75%，已有布局偏好不受影响。源码编译方法见上方 Installation。
 
 ## Changelog / 更新日志
 
-v0.7.0 finalizes release artwork and documentation, aligns the static checker with the six actual screenshots, and sets default/reset background opacity to 75%. No new configuration types, dependencies or networking changes. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [review](docs/release-readiness-v0.5.1.md).
+v1.0.0 is the initial stable version, promoted from the accepted v0.7.0 candidate without implementation or artwork changes. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [review](docs/release-readiness-v0.5.1.md).
 
-v0.7.0 完成正式视觉资源及文档整合，同步六张实机截图的静态检查，并将窗口默认及重置背景不透明度调整为 75%。无新增配置类型、依赖或联机机制变更。
+v1.0.0 为首个正式版本，基于已通过验收的 v0.7.0 晋升，不修改核心实现及视觉资源。
 
 ## 💬 Feedback & credits / 反馈与致谢
 

@@ -1,41 +1,51 @@
-# Live Mod Config v0.7.0 — Final Release Candidate
+# Live Mod Config v1.0.0 — Initial Stable Release
 
 **Your settings. Your control.**
 
 *Fine-tune without interruption.*
 
-This is the final release candidate before v1.0.0, not a published Steam or GitHub binary release.
+A lightweight, standalone, non-pausing configuration editor for Terraria and tModLoader 1.4.4. Part of Anakin's QoL Collection.
 
 ## Highlights
 
-- In-game, non-pausing editor for eligible loaded mod settings.
-- Search, cross-mod favorites, native icons, movable/resizable window, opacity and persistent layout.
-- Checkboxes, numeric controls, enums, declared string choices, single-line strings and plain hex colors.
-- Native saving and Host & Play server requests; client-only, no additional dependencies.
-- English and Simplified Chinese.
+- Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by the maintainer (19/19 final checks).
+- Non-pausing configuration editor with search, cross-mod favorites, native mod icons and localized controls.
+- Supported scalar settings, precise numeric and single-line text input, enum/declared choices and plain hex colors.
+- Movable, resizable, lockable window with persistent layout and 75% default background opacity.
+- Client-only, native Host & Play approval for eligible server settings, English and Simplified Chinese, MIT, no additional mod dependencies.
+- No C# source, HJSON or artwork changes from v0.7.0.
 
-## What's new in v0.7.0
+## Getting started
 
-- Integrate the three official blue/gold icons and six real in-game screenshots; finalize the bilingual README and release resource checks.
-- Set default/reset background opacity to 75% (previously 85%); retain saved user preferences and restore the search clear button's original text scale.
-- Preserve all other accepted v0.5.1 C# source and both HJSON files; no new dependencies, configuration types or networking changes.
-- Final local build, targeted regression and package validation remain required before v1.0.0.
+Enable the mod and enter a world. Press the grave/tilde key (normally left of 1; rebindable in Mod Controls). Select a configuration or search for a setting, click a star to favorite it, and use the supported controls to edit eligible values. Enter applies a text draft; Esc or clicking outside cancels it.
+
+## Multiplayer & compatibility
+
+Live Mod Config itself is client-only; other players and the server do not need to install it. Target mods retain their own requirements. Host & Play hosts may request eligible server changes through native approval; ordinary clients do not see server settings in this editor. Reload-required and unsupported complex settings are omitted. Actual application depends on the target mod and tModLoader; universal compatibility and zero performance impact are not claimed.
 
 ## Validation
 
-v0.5.0 passed the maintainer's 36-item regression gate; v0.5.1 passed all 32 final checks. Relative to v0.5.1, only two default-value lines in WindowLayout.cs differ among C# and HJSON files. Final v0.7.0 build, regression and package checks remain separate local gates. No performance benchmark or universal compatibility claim.
+The maintainer reported 36/36 v0.5.0 checks, 32/32 v0.5.1 checks, and 19/19 final v0.7.0 checks, including clean builds, layout persistence, multiplayer behavior and candidate package inspection. v1.0.0 is a metadata/documentation promotion of the accepted candidate. See [final RC validation](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/release-v0.7.0.md).
 
 ## 中文说明
 
-v0.7.0 为正式发布前的最终候选版本。
+**你的设置，由你掌控。**
 
-- 整合三个正式蓝金系列图标及六张实机截图，完善双语 README 与发布资源检查。
-- 窗口默认及重置背景不透明度由 85% 调整为 75%，保留已有布局偏好，恢复搜索清除按钮原有文字缩放。
-- 其余已验收的 v0.5.1 C# 源码及两份 HJSON 保持不变；无新增依赖、配置类型或联机机制变更。
-- 正式发布 v1.0.0 前仍需完成最新本地构建、增量回归及发行包验证。
+*不中断游戏，自由微调。*
+
+- Live Mod Config 首个正式版本，基于维护者最终验收 19/19 通过的 v0.7.0 晋升。
+- 非暂停式游戏内配置窗口，支持实时搜索、跨模组收藏、原生模组图标及本地化控件。
+- 支持符合条件的标量配置、精确数值及单行文本输入、枚举与限定选项及普通十六进制颜色。
+- 窗口可拖动、缩放、锁定，记忆布局，默认背景不透明度 75%。
+- 纯客户端；房主通过原生机制请求符合条件的服务端配置。简体中文与英文，MIT，无额外前置依赖。
+- 相较 v0.7.0，C# 源码、HJSON 及视觉资源完全不变。
+
+进入世界后按反引号 / 波浪号键（可改键），选择配置或实时搜索，点击星标收藏。使用相应控件调整符合条件的设置。回车应用文本草稿，Esc 或点击外部取消未提交草稿。
+
+本工具本身为纯客户端模组，其他玩家及服务器无需安装；目标模组自身的联机要求不变。需要重载及不支持的复杂配置不会显示，实际应用与授权取决于目标模组及 tModLoader。不保证兼容所有模组或零性能开销。
 
 ## Installation / 安装
 
-Build from source using tModLoader 1.4.4 as described in [README](README.md). Published packages will appear under [GitHub Releases](https://github.com/AnakinHuang/LiveModConfig/releases) only after publication.
+See the [README](https://github.com/AnakinHuang/LiveModConfig#readme) for installation, usage and known limitations. Distribution links are provided as packages become available.
 
-See [known limitations](README.md#-how-it-works--compatibility) and [final RC checklist](docs/release-v0.7.0.md).
+[Source / 开源项目](https://github.com/AnakinHuang/LiveModConfig) · [Issues / 反馈](https://github.com/AnakinHuang/LiveModConfig/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/main/CHANGELOG.md) · [MIT License](https://github.com/AnakinHuang/LiveModConfig/blob/main/LICENSE)

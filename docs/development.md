@@ -91,4 +91,8 @@ Maintainer reported v0.5.1 passed all 32 final checks. Freeze C# and canonical H
 
 ## v0.7.0 final release candidate
 
-See [final RC gate](release-v0.7.0.md). Integrate official artwork and six real screenshots, finalize README and static checker, and change only the WindowLayout default/reset opacity from 85 to 75 relative to v0.5.1. Existing layout preferences are retained; search clear text scale remains 0.85f. No new functionality or dependencies. Local candidate build, targeted regression and package verification remain required.
+See [final RC gate](release-v0.7.0.md). Integrate official artwork and six real screenshots, finalize README and static checker, and change only the WindowLayout default/reset opacity from 85 to 75 relative to v0.5.1. Existing layout preferences are retained; search clear text scale remains 0.85f. No new functionality or dependencies. The maintainer subsequently reported 19/19 final validation checks passed, including the actual candidate build, regression and package verification.
+
+## v1.0.0 initial stable release
+
+Promote accepted v0.7.0 to v1.0.0 by updating version metadata and public release documents only. C# source, HJSON, artwork, Workshop description, build exclusions and static checker are unchanged. Build the actual v1.0.0 package from the clean matching commit, verify it, tag the source and publish to GitHub and Steam. Record actual distribution links after publication.
