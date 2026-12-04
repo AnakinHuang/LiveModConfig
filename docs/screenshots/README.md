@@ -1,12 +1,12 @@
 # Real in-game screenshots
 
-Capture from the accepted v0.6.0 candidate, with personal/server details hidden and UI text readable. Do not use development mockups as screenshots.
+These six PNG files were supplied by the maintainer and are displayed in the root [README](../../README.md). They may show earlier saved window preferences.
 
-Suggested PNG files:
+- [demo_1.png](demo_1.png) — In-game demonstration 1.
+- [demo_2.png](demo_2.png) — In-game demonstration 2.
+- [setting_en_1.png](setting_en_1.png) — English configuration interface 1.
+- [setting_en_2.png](setting_en_2.png) — English configuration interface 2.
+- [setting_zh_1.png](setting_zh_1.png) — Simplified Chinese configuration interface 1.
+- [setting_zh_2.png](setting_zh_2.png) — Simplified Chinese configuration interface 2.
 
-- `editor-en.png` — English editor, a representative config with icon, search and slider.
-- `editor-zh.png` — Simplified Chinese editor, same or comparable page.
-- `favorites.png` — cross-mod favorites showing at least two mods.
-- `search.png` — search with filtered results.
-
-Crop only as needed; use native game screenshots rather than photographing the monitor. Add verified image references to the README when files exist. These docs are excluded from the runtime package.
+Before publication, visually confirm readability, correct language, representative search/favorites and absence of personal or server details. Use native game screenshots, not mockups. These docs are excluded from the runtime package.

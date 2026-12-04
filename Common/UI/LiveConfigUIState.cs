@@ -189,7 +189,7 @@ internal sealed class LiveConfigUIState : UIState
         search.Height.Set(26, 0);
         panel.Append(search);
 
-        var clear = new UITextPanel<string>("×", 0.75f);
+        var clear = new UITextPanel<string>("×", 0.85f);
         clear.SetPadding(2);
         clear.HAlign = 1;
         clear.Top.Set(69, 0);

@@ -88,3 +88,7 @@ Maintainer confirmed all 36 v0.5.0 checks, including canonical HJSON first-build
 ## v0.6.0 release candidate
 
 Maintainer reported v0.5.1 passed all 32 final checks. Freeze C# and canonical HJSON. See [RC gate](release-v0.6.0.md). Public docs and metadata are prepared; actual artwork, screenshots and build/distribution verification are separate gates. No Steam publication or Git tag performed.
+
+## v0.7.0 final release candidate
+
+See [final RC gate](release-v0.7.0.md). Integrate official artwork and six real screenshots, finalize README and static checker, and change only the WindowLayout default/reset opacity from 85 to 75 relative to v0.5.1. Existing layout preferences are retained; search clear text scale remains 0.85f. No new functionality or dependencies. Local candidate build, targeted regression and package verification remain required.

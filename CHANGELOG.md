@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 — Final Release Candidate
+
+- Integrate the three official blue/gold icons and six real in-game screenshots; finalize the bilingual README and release resource checks.
+- Set default/reset background opacity to 75% (previously 85%); retain saved user preferences and restore the search clear button's original text scale.
+- Preserve all other accepted v0.5.1 C# source and both HJSON files; no new dependencies, configuration types or networking changes.
+- Final local build, targeted regression and package validation remain required before v1.0.0.
+
+### 中文
+
+- 整合三个正式蓝金系列图标及六张实机截图，完善双语 README 与发布资源检查。
+- 窗口默认及重置背景不透明度由 85% 调整为 75%，保留已有布局偏好，恢复搜索清除按钮原有文字缩放。
+- 其余已验收的 v0.5.1 C# 源码及两份 HJSON 保持不变；无新增依赖、配置类型或联机机制变更。
+- 正式发布 v1.0.0 前仍需完成最新本地构建、增量回归及发行包验证。
+
+
 ## 0.6.0 — Release Candidate
 
 - Prepare public bilingual README, in-game and Workshop descriptions, release notes, screenshot capture and packaging checklist.

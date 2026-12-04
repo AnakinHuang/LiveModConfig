@@ -1,14 +1,18 @@
 <div align="center">
 
+<img src="./icon.png" width="80" alt="Live Mod Config icon">
+
 # Live Mod Config
 
 **Your settings. Your control.**
 
 *Fine-tune without interruption.*
 
-![Version](https://img.shields.io/badge/version-0.6.0%20RC-2563eb)
+![Version](https://img.shields.io/badge/version-0.7.0%20RC-2563eb)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+<img src="./icon_workshop.png" width="480" alt="Live Mod Config artwork">
 
 [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
 
@@ -16,7 +20,7 @@ Part of Anakin's QoL Collection.
 
 </div>
 
-> Release candidate v0.6.0. Core functionality was accepted by the maintainer in v0.5.1; final artwork, screenshots, package verification and publication are pending.
+> Final release candidate v0.7.0. The v0.5.1 core was accepted by the maintainer; official artwork, screenshots and release documentation are integrated. Final candidate build and targeted regression verification remain before v1.0.0 publication.
 
 ## Why this mod?
 
@@ -34,7 +38,7 @@ That's why I created Live Mod Config.
 - Per-setting favorites across mods, saved locally.
 - Compact checkboxes, bounded sliders, step buttons, precise numeric input, enum and explicit string choices, single-line text and RGB/RGBA hex colors.
 - Native mod icons, localized labels and tooltips when available.
-- Movable, resizable window, adjustable background opacity (20–100%), locking and reset; remembers layout and last page.
+- Movable, resizable window, adjustable background opacity (20–100%, default 75%), locking and reset; remembers layout and last page.
 - Client-only; Host & Play hosts may request eligible server settings using native server approval.
 - English and Simplified Chinese. No additional mod dependencies.
 
@@ -51,7 +55,24 @@ Search updates while typing, matches the current language and internal names, an
 
 ## 📸 Screenshots / 游戏截图
 
-Real v0.6 screenshots will be added before the stable release. See [capture checklist](docs/screenshots/README.md). No mockups are presented as game screenshots.
+### In-game Demonstration / 实机演示
+
+<table>
+<tr><td><img src="docs/screenshots/demo_1.png" width="400" alt="In-game demonstration 1"></td><td><img src="docs/screenshots/demo_2.png" width="400" alt="In-game demonstration 2"></td></tr>
+</table>
+
+### Configuration Interface / 配置界面
+
+<table>
+<tr><th colspan="2">English</th></tr>
+<tr><td><img src="docs/screenshots/setting_en_1.png" width="400" alt="English configuration interface 1"></td><td><img src="docs/screenshots/setting_en_2.png" width="400" alt="English configuration interface 2"></td></tr>
+<tr><th colspan="2">简体中文</th></tr>
+<tr><td><img src="docs/screenshots/setting_zh_1.png" width="400" alt="中文配置界面 1"></td><td><img src="docs/screenshots/setting_zh_2.png" width="400" alt="中文配置界面 2"></td></tr>
+</table>
+
+All screenshots were captured in-game by the maintainer and may show earlier saved window preferences.
+
+以上均为维护者提供的游戏内实机截图，可能展示此前保存的窗口偏好。
 
 ## Supported settings
 
@@ -82,7 +103,7 @@ The editor discovers active registered configs and submits validated populated c
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better Chat, large mod pack and persistence regression tests. This RC freezes the tested C# and HJSON files. See the [release readiness review](docs/release-readiness-v0.5.1.md) and [RC checklist](docs/release-v0.6.0.md).
+The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better Chat, large mod pack and persistence regression tests. The accepted C# and HJSON files remain unchanged except for the two default/reset background opacity values (85% to 75%). Existing saved preferences are retained. See the [release readiness review](docs/release-readiness-v0.5.1.md) and [final RC checklist](docs/release-v0.7.0.md).
 
 ## 📦 Installation
 
@@ -106,7 +127,7 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 - 自动发现已加载模组的可编辑配置，无额外前置依赖。
 - 游戏内实时搜索、跨模组独立收藏及模组图标。
 - 复选框、滑块、加减按钮、精确数值、枚举、限定选项、单行文本和 RGB/RGBA 颜色输入。
-- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20–100%，自动记忆布局及收藏。
+- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20–100%（默认 75%），自动记忆布局及收藏。
 - 简体中文与英文；兼容性允许时使用原生名称及 Tooltip。
 - 纯客户端；Host & Play 房主通过原生机制请求修改服务端配置。
 
@@ -120,13 +141,13 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 
 需要重载、只读、未知自定义控件、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.6.0 为候选版本，正式图标、截图、发行包验证及发布仍待完成。源码编译方法见上方 Installation。
+v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 为最终发布候选版本，已整合正式图标、实机截图及发布文档；除窗口默认及重置背景不透明度调整为 75% 外，已验收的核心源码及本地化保持不变，已有布局偏好不受影响。正式发布前仍需验证最新候选包。源码编译方法见上方 Installation。
 
 ## Changelog / 更新日志
 
-v0.6.0 is a release preparation milestone, not a new gameplay feature update. Core C# and localization are unchanged from the accepted v0.5.1. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [review](docs/release-readiness-v0.5.1.md).
+v0.7.0 finalizes release artwork and documentation, aligns the static checker with the six actual screenshots, and sets default/reset background opacity to 75%. No new configuration types, dependencies or networking changes. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [review](docs/release-readiness-v0.5.1.md).
 
-v0.6.0 主要完善发布资源与文档，冻结已验收的核心源码及本地化。
+v0.7.0 完成正式视觉资源及文档整合，同步六张实机截图的静态检查，并将窗口默认及重置背景不透明度调整为 75%。无新增配置类型、依赖或联机机制变更。
 
 ## 💬 Feedback & credits / 反馈与致谢
 

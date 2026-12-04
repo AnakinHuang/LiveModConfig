@@ -1,13 +1,13 @@
-v0.6.0 — Release Candidate
+v0.7.0 — Final Release Candidate
 
-- Prepared bilingual public documentation and Workshop description.
-- Added release notes, screenshot capture and packaging checklist.
-- Preserved the accepted v0.5.1 configuration, UI and multiplayer source and localization.
-- Final artwork, real screenshots, package verification and publication remain pending.
+- Integrate the three official blue/gold icons and six real in-game screenshots; finalize the bilingual README and release resource checks.
+- Set default/reset background opacity to 75% (previously 85%); retain saved user preferences and restore the search clear button's original text scale.
+- Preserve all other accepted v0.5.1 C# source and both HJSON files; no new dependencies, configuration types or networking changes.
+- Final local build, targeted regression and package validation remain required before v1.0.0.
 
-v0.6.0 — 发布候选版本
+v0.7.0 — 最终发布候选版本
 
-- 完善双语正式文档及创意工坊描述。
-- 新增发布说明、截图及打包检查清单。
-- 原样保留已验收的 v0.5.1 核心源码及本地化。
-- 正式图标、实机截图、发行包验证及发布仍待完成。
+- 整合三个正式蓝金系列图标及六张实机截图，完善双语 README 与发布资源检查。
+- 窗口默认及重置背景不透明度由 85% 调整为 75%，保留已有布局偏好，恢复搜索清除按钮原有文字缩放。
+- 其余已验收的 v0.5.1 C# 源码及两份 HJSON 保持不变；无新增依赖、配置类型或联机机制变更。
+- 正式发布 v1.0.0 前仍需完成最新本地构建、增量回归及发行包验证。

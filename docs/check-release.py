@@ -55,7 +55,7 @@ for p in root.rglob("*.cs"):
     if any(part in {"bin", "obj", ".git"} for part in p.relative_to(root).parts):
         continue
     require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8"), re.M), "no merge markers: " + str(p.relative_to(root)))
-for path in ("description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/release-v0.6.0.md"):
+for path in ("description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/release-v0.7.0.md"):
     require((root / path).is_file() and bool(read(path).strip()), "release resource " + path)
 require("description_workshop.txt" in build["buildIgnore"].split(", "), "Workshop draft excluded from package")
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
@@ -67,10 +67,14 @@ for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png
     data = path.read_bytes()
     require(len(data) >= 33 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "PNG header: " + name)
     require(struct.unpack(">II", data[16:24]) == (size, size), "icon dimensions: " + name)
-for name in ("editor-en.png", "editor-zh.png", "favorites.png", "search.png"):
+    if "--final" in sys.argv and name != "icon_small.png":
+        require(name in read("README.md"), "README icon reference: " + name)
+for name in ("demo_1.png", "demo_2.png", "setting_en_1.png", "setting_en_2.png", "setting_zh_1.png", "setting_zh_2.png"):
     rel = "docs/screenshots/" + name
     if "--final" in sys.argv:
         require((root / rel).is_file() and rel in read("README.md"), "screenshot and README reference: " + name)
+        data = (root / rel).read_bytes()
+        require(len(data) >= 33 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "screenshot PNG header: " + name)
     elif not (root / rel).is_file():
         print("PENDING: " + rel)
 print("Static checks passed; compile, image review and runtime gates remain separate.")
