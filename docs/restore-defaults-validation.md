@@ -16,3 +16,7 @@ References: [ConfigManager.cs](https://github.com/tModLoader/tModLoader/blob/1.4
 - [ ] Search-hidden eligible fields reset, favorites page disabled, favorites retained; unsupported, reload-required, read-only and unregistered custom fields remain unchanged in safe mode.
 - [ ] Guest can reset own eligible client settings only; safe mode remains forced; host remote reset submits one request; pending guard prevents stale second save, server rejection/reload honored without optimistic writes.
 - [ ] Rows refresh immediately on local save or after server acceptance; persistence, no new log exceptions, HJSON formatting, clean Git. Actual package validation follows final integration.
+
+## Maintainer acceptance and final visual adjustment
+
+The maintainer reported all 24 restore-defaults checks passed on 15e381d, including build, confirmation, default values, preservation of PEOC rule lists, search/favorites, permissions, persistence, layout, logs and localization. The final requested cosmetic change detaches the restore button on Favorites, reattaches it on config pages, and restores title width there. No reset, save, permission or discovery behavior changed. Pending: verify the button is absent (including hit area/tooltip) in Favorites, returns on config pages, and an armed confirmation is cancelled when switching. This is maintainer-reported acceptance; the cosmetic patch has not been built locally.

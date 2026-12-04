@@ -432,7 +432,7 @@ internal sealed class LiveConfigUIState : UIState
         var rows = new List<UIElement>();
         selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
             L("ChooseConfig") : selected.Config.Mod.DisplayName + " / " + selected.Config.DisplayName.Value;
-        title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 350), 0.8f));
+        title.SetText(Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
 
         if (layout.ShowFavorites)
         {
@@ -477,6 +477,9 @@ internal sealed class LiveConfigUIState : UIState
         }
     }
 
+    private float ConfigTitleWidth() =>
+        Math.Max(0, panel.GetInnerDimensions().Width - (layout.ShowFavorites ? 230 : 350));
+
     private bool CanRestoreDefaults() =>
         !layout.ShowFavorites && selected != null && !refreshNeeded && !rowsRefreshNeeded &&
         ConfigAccess.CanEdit(selected.Config);
@@ -492,6 +495,18 @@ internal sealed class LiveConfigUIState : UIState
             if (statusKey == "ConfirmDefaults")
                 SetStatus("Ready");
         }
+
+        // Favorites can span multiple configs; do not show a reset action there.
+        // Detaching also removes hit testing and tooltip drawing.
+        if (layout.ShowFavorites)
+        {
+            if (resetDefaultsButton.Parent != null)
+                resetDefaultsButton.Remove();
+            lastResetButtonState = -1;
+            return;
+        }
+        if (resetDefaultsButton.Parent == null)
+            panel.Append(resetDefaultsButton);
 
         int buttonState = !allowed ? 0 : resetTarget != null ? 2 : 1;
         if (buttonState == lastResetButtonState)
@@ -687,7 +702,7 @@ internal sealed class LiveConfigUIState : UIState
         base.Update(gameTime);
         if (title != null && !string.IsNullOrEmpty(selectedTitle))
         {
-            float width = Math.Max(0, panel.GetInnerDimensions().Width - 350);
+            float width = ConfigTitleWidth();
             if (width != lastTitleWidth)
             {
                 title.SetText(Fit(selectedTitle, width, 0.8f));
