@@ -27,12 +27,12 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
         if (range == null)
             return false;
 
-        double min = Convert.ToDouble(range.Min, CultureInfo.InvariantCulture);
-        double max = Convert.ToDouble(range.Max, CultureInfo.InvariantCulture);
+        double min = ToNumber(range.Min);
+        double max = ToNumber(range.Max);
         var increment = entry.Member.GetCustomAttribute<IncrementAttribute>();
         double step = increment == null
             ? (entry.ValueType == typeof(int) ? 1d : 0.01d)
-            : Convert.ToDouble(increment.Increment, CultureInfo.InvariantCulture);
+            : ToNumber(increment.Increment);
 
         if (!double.IsFinite(min) || !double.IsFinite(max) || !double.IsFinite(step) ||
             !double.IsFinite(max - min) || max <= min || step <= 0 ||
@@ -41,11 +41,65 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
              (min < int.MinValue || max > int.MaxValue || min != Math.Truncate(min) ||
               max != Math.Truncate(max) || step != Math.Truncate(step))) ||
             (entry.ValueType == typeof(float) &&
-             (min < -float.MaxValue || max > float.MaxValue)))
+             (!float.IsFinite((float)min) || !float.IsFinite((float)max))))
             return false;
 
         spec = new NumericSpec(min, max, step);
         return true;
+    }
+
+    // A float attribute such as 0.1f means the decimal step 0.1, not
+    // the longer binary approximation obtained by widening it to double.
+    // Round-trip text preserves the original float, including tiny values.
+    internal static double ToNumber(object value) =>
+        value is float single
+            ? double.Parse(single.ToString("R", CultureInfo.InvariantCulture),
+                NumberStyles.Float, CultureInfo.InvariantCulture)
+            : Convert.ToDouble(value, CultureInfo.InvariantCulture);
+
+    private static bool TryExactDecimal(double value, out decimal result) =>
+        decimal.TryParse(value.ToString("R", CultureInfo.InvariantCulture),
+            NumberStyles.Float, CultureInfo.InvariantCulture, out result) &&
+        (double)result == value;
+
+    private double Snap(double value)
+    {
+        // For ordinary decimal ranges, snap exactly on the declared grid.
+        // Do not use an arbitrary epsilon: small legitimate steps must survive.
+        if (TryExactDecimal(Min, out decimal min) &&
+            TryExactDecimal(Max, out decimal max) &&
+            TryExactDecimal(Step, out decimal step) && step > 0 &&
+            TryExactDecimal(value, out decimal number))
+        {
+            try
+            {
+                decimal snapped = min + decimal.Round((number - min) / step,
+                    0, MidpointRounding.AwayFromZero) * step;
+                return (double)Math.Clamp(snapped, min, max);
+            }
+            catch (OverflowException)
+            {
+                // Valid extreme ranges may exceed decimal arithmetic.
+            }
+        }
+
+        // Preserve support for finite ranges/steps outside decimal's domain.
+        return Math.Clamp(Min + Math.Round((value - Min) / Step,
+            MidpointRounding.AwayFromZero) * Step, Min, Max);
+    }
+
+    internal double Next(double value, int direction)
+    {
+        if (TryExactDecimal(value, out decimal number) &&
+            TryExactDecimal(Step, out decimal step) && step > 0)
+        {
+            try
+            {
+                return Math.Clamp((double)(number + direction * step), Min, Max);
+            }
+            catch (OverflowException) { }
+        }
+        return Math.Clamp(value + direction * Step, Min, Max);
     }
 
     internal object Normalize(double value, Type type)
@@ -60,11 +114,7 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
         else if (value >= Max)
             value = Max;
         else
-        {
-            double snapped = Min + Math.Round((value - Min) / Step,
-                MidpointRounding.AwayFromZero) * Step;
-            value = Math.Clamp(snapped, Min, Max);
-        }
+            value = Snap(value);
         if (type == typeof(int))
             return checked((int)Math.Round(value));
         if (type == typeof(float))
@@ -130,7 +180,7 @@ internal static class ConfigEditor
             {
                 if (proposed is not int && proposed is not float && proposed is not double)
                     return false;
-                double number = Convert.ToDouble(proposed, CultureInfo.InvariantCulture);
+                double number = NumericSpec.ToNumber(proposed);
                 if (!double.IsFinite(number) || number < numeric.Min || number > numeric.Max)
                 {
                     status = "InvalidNumber";

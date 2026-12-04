@@ -89,7 +89,7 @@ internal sealed class ConfigRow : UIPanel
             if (useSlider)
             {
                 var slider = new LiveSlider(numeric, entry.ValueType,
-                    () => Convert.ToDouble(current, CultureInfo.InvariantCulture),
+                    () => NumericSpec.ToNumber(current),
                     Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition);
                 slider.Left.Set(38, 0);
                 slider.Top.Set(25, 0);
@@ -212,14 +212,16 @@ internal sealed class ConfigRow : UIPanel
     {
         if (failed)
             return;
-        double value = Convert.ToDouble(current, CultureInfo.InvariantCulture);
+        double value = NumericSpec.ToNumber(current);
         if (!double.IsFinite(value))
         {
             // A broken third-party value can still be repaired through direct input.
             status("InvalidNumber");
             return;
         }
-        double next = Math.Clamp(value + direction * numeric.Step, numeric.Min, numeric.Max);
+        // Advance using decimal step arithmetic when available, then snap.
+        // Canonical float conversion avoids widening endpoints out of range.
+        double next = numeric.Next(value, direction);
         Apply(numeric.Normalize(next, entry.ValueType));
     }
 

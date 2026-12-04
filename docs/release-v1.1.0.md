@@ -11,3 +11,11 @@ Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c597
 - [ ] Final public docs, release notes, changelog and package validation after functional acceptance. Do not publish before both mods are ready.
 
 See [protocol](scalar-editor-api.md). Static review is not a compilation or runtime test.
+
+## Numeric precision regression (maintainer report, MSL integration)
+
+- [ ] Enter 0 from negative and positive values for float ranges -5..10 and -0.9..5, step 0.1: stored float is exactly zero; text and slider reflect the accepted value.
+- [ ] Enter -1, 0.1, -0.1, 1.3, endpoints; no residual scientific notation for ordinary tenths. Repeat plus/minus across zero and drag/release. Check server approval and persistence.
+- [ ] Other numeric types/ranges: int, double, fractional offset grid, non-divisible endpoints, small legitimate values, wide range and invalid input. Never globally round all values to a fixed decimal precision.
+
+Float metadata and float values are canonicalized through their shortest round-trip representation before double arithmetic; ordinary decimal grids snap using decimal arithmetic. Extreme ranges fall back to double. No fixed epsilon or MSL special case. Existing saved off-grid values are not rewritten until edited.
