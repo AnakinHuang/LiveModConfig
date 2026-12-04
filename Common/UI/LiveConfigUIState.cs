@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameContent;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameInput;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -25,12 +26,26 @@ internal sealed class LiveConfigUIState : UIState
     private UIList entries;
     private UIText title;
     private UIText status;
+    private readonly WindowLayout layout;
+    private UITextPanel<string> opacityButton;
+    private UITextPanel<string> lockButton;
+    private int gesture; // 0 idle, 1 move, 2 resize
+    private Vector2 gestureMouse;
+    private Rectangle gestureBounds;
+    private string selectedTitle = "";
+    private string statusKey = "Ready";
+    private float lastTitleWidth = -1;
+    internal NumericInput FocusedInput { get; private set; }
+    internal void FocusInput(NumericInput input) => FocusedInput = input;
+    internal float BackgroundOpacity => layout.Opacity / 100f;
+    internal void Persist() { FocusInput(null); gesture = 0; layout.Save(owner); }
 
     internal LiveConfigUIState(Mod owner, IReadOnlyList<ConfigDescriptor> configs, Action close)
     {
         this.owner = owner;
         this.configs = configs;
         this.close = close;
+        layout = WindowLayout.Load(owner);
     }
 
     internal static string L(string key) => Language.GetTextValue("Mods.LiveModConfig.UI." + key);
@@ -59,27 +74,23 @@ internal sealed class LiveConfigUIState : UIState
         return suffix;
     }
 
-    private string selectedTitle = "";
-
     public override void OnInitialize()
     {
         panel = new UIPanel
         {
-            BackgroundColor = new Color(23, 34, 56, 232),
-            BorderColor = new Color(190, 155, 75),
-            HAlign = 0.97f,
-            VAlign = 0.5f
+            BorderColor = new Color(190, 155, 75)
         };
         panel.SetPadding(8);
-        panel.Width.Set(620, 0);
-        panel.MaxWidth.Set(-24, 1);
-        panel.Height.Set(500, 0);
-        panel.MaxHeight.Set(-40, 1);
         Append(panel);
+        ApplyLayout();
 
-        var heading = new UIText(L("Title"), 1f);
-        heading.Left.Set(4, 0);
-        heading.Top.Set(4, 0);
+        // Only the title bar starts a move. Close and toolbar controls are separate.
+        var heading = new UITextPanel<string>(L("Title"), 1f);
+        heading.SetPadding(3);
+        heading.Width.Set(-42, 1);
+        heading.Height.Set(30, 0);
+        heading.OnLeftMouseDown += (evt, _) => StartGesture(1, evt.MousePosition);
+        heading.OnLeftMouseUp += (_, _) => EndGesture();
         panel.Append(heading);
 
         var dismiss = new UITextPanel<string>("×", 1f);
@@ -89,12 +100,42 @@ internal sealed class LiveConfigUIState : UIState
         dismiss.OnLeftClick += (_, _) => close();
         panel.Append(dismiss);
 
-        var list = AddList(0, 46, 186, -78, 0);
-        entries = AddList(210, 78, -230, -110, 1);
+        var minus = ToolButton("−", 0, 28, () => ChangeOpacity(-5));
+        opacityButton = ToolButton("", 32, 142, () => ChangeOpacity(5));
+        ToolButton("+", 178, 28, () => ChangeOpacity(5));
+        lockButton = ToolButton("", 214, 100, () =>
+        {
+            layout.Locked = !layout.Locked;
+            EndGesture();
+            UpdateToolbar();
+            layout.Save(owner);
+        });
+        ToolButton(L("ResetLayout"), 322, 108, () =>
+        {
+            gesture = 0;
+            layout.Reset();
+            ApplyLayout();
+            UpdateToolbar();
+            layout.Save(owner);
+        });
+        UpdateToolbar();
+
+        var grip = new UITextPanel<string>("↘", 0.85f);
+        grip.SetPadding(0);
+        grip.Width.Set(24, 0);
+        grip.Height.Set(23, 0);
+        grip.HAlign = 1f;
+        grip.VAlign = 1f;
+        grip.OnLeftMouseDown += (evt, _) => StartGesture(2, evt.MousePosition);
+        grip.OnLeftMouseUp += (_, _) => EndGesture();
+
+        var list = AddList(0, 74, 186, -106, 0);
+        entries = AddList(210, 106, -230, -138, 1);
+        panel.Append(grip);
 
         title = new UIText(L("ChooseConfig"), 0.8f);
         title.Left.Set(210, 0);
-        title.Top.Set(48, 0);
+        title.Top.Set(76, 0);
         panel.Append(title);
 
         status = new UIText(L("Ready"), 0.75f);
@@ -115,7 +156,7 @@ internal sealed class LiveConfigUIState : UIState
             list.Add(new ConfigButton(descriptor, () => Select(descriptor)));
 
         if (ordered.Count > 0)
-            Select(ordered[0]);
+            Select(ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? ordered[0]);
         else
             SetStatus("Empty");
     }
@@ -142,14 +183,16 @@ internal sealed class LiveConfigUIState : UIState
 
     private void Select(ConfigDescriptor descriptor)
     {
+        FocusInput(null);
         entries.Clear();
+        layout.SelectedConfig = descriptor.Config.FullName;
         selectedTitle = descriptor.Config.Mod.DisplayName + " / " + descriptor.Config.DisplayName.Value;
         title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.8f));
         foreach (ConfigEntry entry in descriptor.Entries)
         {
             try
             {
-                entries.Add(new ConfigRow(owner, descriptor.Config, entry, SetStatus));
+                entries.Add(new ConfigRow(this, owner, descriptor.Config, entry, SetStatus));
             }
             catch (Exception ex)
             {
@@ -159,10 +202,125 @@ internal sealed class LiveConfigUIState : UIState
         SetStatus("Ready");
     }
 
-    private void SetStatus(string key) => status.SetText(L(key));
+    private void SetStatus(string key)
+    {
+        statusKey = key;
+        status?.SetText(Fit(L(key), Math.Max(0, panel.GetInnerDimensions().Width - 36), 0.75f));
+    }
+
+    private UITextPanel<string> ToolButton(string text, float left, float width, Action action)
+    {
+        var button = new UITextPanel<string>(text, 0.75f);
+        button.SetPadding(2);
+        button.Left.Set(left, 0);
+        button.Top.Set(35, 0);
+        button.Width.Set(width, 0);
+        button.Height.Set(26, 0);
+        button.OnLeftClick += (_, _) => action();
+        panel.Append(button);
+        return button;
+    }
+
+    private void UpdateToolbar()
+    {
+        opacityButton?.SetText(L("Opacity") + " " + layout.Opacity + "%");
+        lockButton?.SetText(L(layout.Locked ? "Unlock" : "Lock"));
+    }
+
+    private void ChangeOpacity(int delta)
+    {
+        layout.Opacity = Math.Clamp(layout.Opacity + delta, 20, 100);
+        ApplyLayout();
+        UpdateToolbar();
+        layout.Save(owner);
+    }
+
+    private Vector2 ViewSize()
+    {
+        var area = GetDimensions();
+        return new Vector2(area.Width > 0 ? area.Width : Main.screenWidth / Main.UIScale,
+            area.Height > 0 ? area.Height : Main.screenHeight / Main.UIScale);
+    }
+
+    private void ApplyLayout()
+    {
+        Vector2 view = ViewSize();
+        float maxW = Math.Max(1, Math.Min(1800, view.X - 16));
+        float maxH = Math.Max(1, Math.Min(1400, view.Y - 16));
+        float width = Math.Clamp(layout.Width, Math.Min(480, maxW), maxW);
+        float height = Math.Clamp(layout.Height, Math.Min(320, maxH), maxH);
+        float x = Math.Clamp(layout.X < 0 ? view.X - width - 12 : layout.X, 0, Math.Max(0, view.X - width));
+        float y = Math.Clamp(layout.Y < 0 ? (view.Y - height) / 2 : layout.Y, 0, Math.Max(0, view.Y - height));
+        panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;
+        if (panel.Left.Pixels == x && panel.Top.Pixels == y &&
+            panel.Width.Pixels == width && panel.Height.Pixels == height)
+            return;
+        panel.Left.Set(x, 0);
+        panel.Top.Set(y, 0);
+        panel.Width.Set(width, 0);
+        panel.Height.Set(height, 0);
+        panel.Recalculate();
+        if (status != null)
+            SetStatus(statusKey);
+    }
+
+    private void StartGesture(int kind, Vector2 mouse)
+    {
+        if (layout.Locked || !Main.hasFocus)
+            return;
+        FocusInput(null);
+        gesture = kind;
+        gestureMouse = mouse;
+        gestureBounds = panel.GetDimensions().ToRectangle();
+    }
+
+    private void UpdateGesture(Vector2 mouse)
+    {
+        Vector2 delta = mouse - gestureMouse;
+        if (gesture == 1)
+        {
+            layout.X = Math.Max(0, gestureBounds.X + delta.X);
+            layout.Y = Math.Max(0, gestureBounds.Y + delta.Y);
+        }
+        else if (gesture == 2)
+        {
+            layout.X = gestureBounds.X;
+            layout.Y = gestureBounds.Y;
+            // Keep the top-left fixed whenever possible.
+            Vector2 view = ViewSize();
+            float maxW = Math.Max(1, Math.Min(1800, view.X - layout.X));
+            float maxH = Math.Max(1, Math.Min(1400, view.Y - layout.Y));
+            layout.Width = Math.Clamp(gestureBounds.Width + delta.X, Math.Min(480, maxW), maxW);
+            layout.Height = Math.Clamp(gestureBounds.Height + delta.Y, Math.Min(320, maxH), maxH);
+        }
+        ApplyLayout();
+    }
+
+    private void EndGesture()
+    {
+        if (gesture == 0)
+            return;
+        gesture = 0;
+        layout.X = panel.Left.Pixels;
+        layout.Y = panel.Top.Pixels;
+        layout.Width = panel.Width.Pixels;
+        layout.Height = panel.Height.Pixels;
+        layout.Save(owner);
+    }
 
     public override void Update(GameTime gameTime)
     {
+        ApplyLayout();
+        if (gesture != 0)
+        {
+            Main.LocalPlayer.mouseInterface = true;
+            PlayerInput.LockVanillaMouseScroll("LiveModConfig/Window");
+            if (Main.hasFocus)
+                UpdateGesture(Main.MouseScreen);
+            if (!Main.mouseLeft || !Main.hasFocus)
+                EndGesture();
+        }
+
         if (panel != null && panel.ContainsPoint(Main.MouseScreen))
         {
             Main.LocalPlayer.mouseInterface = true;
@@ -179,8 +337,6 @@ internal sealed class LiveConfigUIState : UIState
             }
         }
     }
-
-    private float lastTitleWidth = -1;
 
     private sealed class ConfigButton : UITextPanel<string>
     {

@@ -34,3 +34,14 @@ Next: typed numeric input, draggable/resizable window, background opacity and pe
 - Test both languages, including MovementSpeedControlMode Server/Local labels and tooltips, long CJK/English labels, scope indicators and numeric values.
 - Confirm mod internal names are sorted A–Z, configurations of the same mod are adjacent and client comes before server. Confirm first displayed entry is selected and order does not change on reopening.
 - Repeat core slider, toggle, save and multiplayer checks. No changes intended to persistence or networking. Native localization resolver is internal and falls back if unavailable.
+
+## v0.3.0 acceptance gate
+
+v0.2.1 passed all 19 checks according to the maintainer. Repeat core discovery, ordering, localization, server restrictions, and save tests. New tests:
+
+- Move by title only; resize by grip only; release outside window, alt-tab during drag, and ensure controls do not fire weapons or switch hotbar. Lock prevents both gestures, unlock restores them; reset restores 620x500, 85% opacity, default position (clamped to viewport).
+- Test 20–100% background opacity, readable text and sliders, no change to projectile opacity. Change screen resolution/UI scale, ensure window remains recoverable. Reopen and restart; verify position, size, opacity, lock and last eligible config; missing config falls back. Corrupt layout JSON should warn and load defaults.
+- Boolean rows are compact; clicking once changes one value, native config remains synchronized. Enum localization unchanged. Numeric input accepts finite in-range values, respects step, Enter commits and Esc/outside click cancels; invalid/out-of-range input does not save. Test decimals, negative numbers, input focus loss, IME, chat and closing the overlay while editing. Keyboard skill suppression by third-party mods is not guaranteed.
+- Confirm no change to config discovery, save API, server rules or 200 ms throttle. No writes to layout on every drag frame; check client.log for warnings.
+
+Independent UI/font scaling remains deferred; resize adjusts layout dimensions, not Terraria's global UI scale. Search and favorites follow after UI regression tests.

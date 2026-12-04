@@ -21,4 +21,10 @@ UI: {
     Change: "切换"
     On: "开启"
     Off: "关闭"
+    Opacity: "背景透明度"
+    Lock: "锁定"
+    Unlock: "解锁"
+    ResetLayout: "重置窗口"
+    NumericHint: "点击输入数值，回车应用；Esc 或点击外部取消。"
+    InvalidNumber: "数值无效或超出允许范围"
 }

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — Floating Window & Input
+
+- Drag the title bar, resize from the bottom-right, lock/unlock position and size, reset layout and change background opacity (20–100%, 5% steps).
+- Keep window bounds within the current UI viewport. Persist local layout and the selected config in a separate client file.
+- Compact clickable checkbox rows for boolean fields; keep enum cycling with localized values.
+- Click the numeric value to type a replacement, Enter to submit; Esc or outside click cancels. Validate range/finite value and retain existing step normalization and official save.
+- v0.2.1 passed all 19 maintainer checks. v0.3.0 compilation and runtime tests pending.
+
+### 中文
+
+- 标题栏拖动、右下角调整大小、锁定/解锁位置及尺寸、重置布局，背景不透明度 20–100%（步进 5%）。
+- 窗口限制在当前 UI 可见范围，独立客户端文件记忆布局及上次配置。
+- 布尔选项改为紧凑复选框整行可点击，枚举保留本地化切换。
+- 点击数值输入，回车应用，Esc 或点击外部取消；校验范围及有限值，沿用原有步进与官方保存。
+- v0.2.1 作者验收 19/19，v0.3.0 待编译及实测。
+
 ## 0.2.1 — Localization & Ordering Fix
 
 - Use the native config label/tooltip resolver through an isolated reflection adapter, including localized enum labels and enum tooltips; retain fallback.

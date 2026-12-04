@@ -18,6 +18,7 @@ namespace LiveModConfig.Common.UI;
 
 internal sealed class ConfigRow : UIPanel
 {
+    private readonly LiveConfigUIState state;
     private readonly Mod owner;
     private readonly ModConfig config;
     private readonly ConfigEntry entry;
@@ -26,15 +27,16 @@ internal sealed class ConfigRow : UIPanel
     private readonly string tooltip;
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
-    private UIText valueLabel;
+    private NumericInput numericInput;
     private UIText nameLabel;
     private UITextPanel<string> choiceButton;
     private float lastWidth = -1;
     private object current;
     private bool failed;
 
-    internal ConfigRow(Mod owner, ModConfig config, ConfigEntry entry, Action<string> status)
+    internal ConfigRow(LiveConfigUIState state, Mod owner, ModConfig config, ConfigEntry entry, Action<string> status)
     {
+        this.state = state;
         this.owner = owner;
         this.config = config;
         this.entry = entry;
@@ -45,19 +47,19 @@ internal sealed class ConfigRow : UIPanel
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
 
         Width.Set(0, 1);
-        Height.Set(66, 0);
+        Height.Set(entry.ValueType == typeof(bool) ? 36 : 66, 0);
         SetPadding(5);
-        BackgroundColor = new Color(38, 53, 81, 230);
+        BackgroundColor = new Color(38, 53, 81) * state.BackgroundOpacity;
 
         nameLabel = new UIText(label, 0.78f);
+        nameLabel.IgnoresMouseInteraction = true;
         Append(nameLabel);
 
         if (isNumeric)
         {
-            valueLabel = new UIText(Format(current), 0.78f);
-            valueLabel.HAlign = 1;
-            valueLabel.Top.Set(2, 0);
-            Append(valueLabel);
+            numericInput = new NumericInput(state, () => failed ? "—" : Format(current),
+                SubmitNumber, status);
+            Append(numericInput);
         }
 
         if (isNumeric)
@@ -73,6 +75,23 @@ internal sealed class ConfigRow : UIPanel
             Append(slider);
             var plus = AddButton("+", 0, () => Step(1));
             plus.HAlign = 1;
+        }
+        else if (entry.ValueType == typeof(bool))
+        {
+            nameLabel.VAlign = 0.5f;
+            var checkbox = new CheckMark(() => !failed && current is true);
+            checkbox.Width.Set(22, 0);
+            checkbox.Height.Set(22, 0);
+            checkbox.HAlign = 1f;
+            checkbox.VAlign = 0.5f;
+            checkbox.IgnoresMouseInteraction = true;
+            Append(checkbox);
+            // One handler for the whole row (including the checkbox).
+            OnLeftClick += (_, _) =>
+            {
+                if (!Main.drawingPlayerChat && !PlayerInput.WritingText)
+                    Cycle();
+            };
         }
         else
         {
@@ -92,6 +111,16 @@ internal sealed class ConfigRow : UIPanel
         button.OnLeftClick += (_, _) => click();
         Append(button);
         return button;
+    }
+
+    private bool SubmitNumber(double value)
+    {
+        if (failed || !double.IsFinite(value) || value < numeric.Min || value > numeric.Max)
+        {
+            status("InvalidNumber");
+            return false;
+        }
+        return Apply(numeric.Normalize(value, entry.ValueType));
     }
 
     private void Step(int direction)
@@ -119,7 +148,8 @@ internal sealed class ConfigRow : UIPanel
 
     private string Format(object value) =>
         value is bool boolean ? LiveConfigUIState.L(boolean ? "On" : "Off") :
-        value is float or double ? Convert.ToDouble(value).ToString("0.########", CultureInfo.InvariantCulture) :
+        value is float single ? single.ToString("G", CultureInfo.InvariantCulture) :
+        value is double number ? number.ToString("G", CultureInfo.InvariantCulture) :
         entry.ValueType.IsEnum ? ConfigLocalization.EnumText(config, entry.ValueType, value) :
         value?.ToString() ?? "—";
 
@@ -150,7 +180,7 @@ internal sealed class ConfigRow : UIPanel
         {
             failed = true;
             owner.Logger.Warn($"Live Mod Config stopped reading {config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
-            valueLabel?.SetText("—");
+            numericInput?.Cancel();
             choiceButton?.SetText("—");
             status("SaveFailed");
         }
@@ -166,11 +196,13 @@ internal sealed class ConfigRow : UIPanel
         string value = failed ? "—" : Format(current);
         if (isNumeric)
         {
-            float valueWidth = Math.Min(width * 0.38f,
-                FontAssets.MouseText.Value.MeasureString(value).X * 0.78f + 8);
+            float valueWidth = Math.Max(48, Math.Min(112, width * 0.38f));
+            numericInput.Width.Set(valueWidth, 0);
+            numericInput.Recalculate();
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 10), 0.78f));
-            valueLabel.SetText(LiveConfigUIState.Fit(value, Math.Max(0, valueWidth), 0.78f));
         }
+        else if (entry.ValueType == typeof(bool))
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 30), 0.78f));
         else
         {
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width), 0.78f));
@@ -181,6 +213,7 @@ internal sealed class ConfigRow : UIPanel
     public override void Update(GameTime gameTime)
     {
         RefreshValue();
+        BackgroundColor = new Color(38, 53, 81) * state.BackgroundOpacity;
         base.Update(gameTime);
         UpdateLabels();
     }
@@ -188,7 +221,7 @@ internal sealed class ConfigRow : UIPanel
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
-        if (IsMouseHovering)
+        if (IsMouseHovering && state.FocusedInput == null)
         {
             string text = label + ": " + Format(current);
             if (!string.IsNullOrEmpty(tooltip))
@@ -200,6 +233,37 @@ internal sealed class ConfigRow : UIPanel
                     text += "\n" + enumTooltip;
             }
             UICommon.TooltipMouseText(text);
+        }
+    }
+
+    private sealed class CheckMark : UIElement
+    {
+        private readonly Func<bool> read;
+        internal CheckMark(Func<bool> read) => this.read = read;
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            Rectangle r = GetDimensions().ToRectangle();
+            var pixel = TextureAssets.MagicPixel.Value;
+            bool active = read();
+            spriteBatch.Draw(pixel, r, active ? new Color(88, 166, 128) : new Color(96, 111, 138));
+            var inner = r;
+            inner.Inflate(-2, -2);
+            spriteBatch.Draw(pixel, inner, active ? new Color(38, 93, 70) : new Color(17, 25, 39));
+            if (!active)
+                return;
+            Vector2 a = new(r.X + 5, r.Y + 11);
+            Vector2 b = new(r.X + 9, r.Y + 15);
+            Vector2 c = new(r.X + 17, r.Y + 6);
+            Line(a, b);
+            Line(b, c);
+
+            void Line(Vector2 from, Vector2 to)
+            {
+                Vector2 delta = to - from;
+                spriteBatch.Draw(pixel, from, null, Color.White, (float)Math.Atan2(delta.Y, delta.X),
+                    new Vector2(0, 0.5f), new Vector2(delta.Length(), 2.5f), SpriteEffects.None, 0f);
+            }
         }
     }
 

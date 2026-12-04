@@ -39,7 +39,12 @@ internal sealed class LiveConfigUISystem : ModSystem
         ui.SetState(new LiveConfigUIState(Mod, configs, Close));
     }
 
-    private void Close() => ui?.SetState(null);
+    private void Close()
+    {
+        if (ui?.CurrentState is LiveConfigUIState state)
+            state.Persist();
+        ui?.SetState(null);
+    }
 
     public override void OnWorldUnload() => Close();
 

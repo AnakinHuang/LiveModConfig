@@ -21,4 +21,10 @@ UI: {
     Change: "Change"
     On: "On"
     Off: "Off"
+    Opacity: "Opacity"
+    Lock: "Lock"
+    Unlock: "Unlock"
+    ResetLayout: "Reset layout"
+    NumericHint: "Click to enter a number. Enter: apply; Esc or click outside: cancel."
+    InvalidNumber: "Invalid number or outside allowed range"
 }
