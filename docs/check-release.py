@@ -80,6 +80,16 @@ require("MIT License" in read("LICENSE"), "Missing MIT license")
 require("## 2.0.1 " in read("CHANGELOG.md"), "Changelog version")
 for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review-v2.0.1.md"):
     require(bool(read(name).strip()), "Empty " + name)
+
+# Steam Workshop descriptions are limited to 8000 UTF-8 bytes, not characters.
+# Account for both the on-disk file and a Windows CRLF copy with a UTF-8 BOM.
+workshop_path = root / "description_workshop.txt"
+workshop_text = read("description_workshop.txt")
+workshop_bytes = max(
+    workshop_path.stat().st_size if workshop_path.is_file() else 0,
+    len(workshop_text.replace("\n", "\r\n").encode("utf-8")) + 3,
+)
+require(workshop_bytes <= 8000, f"Workshop description exceeds 8000 UTF-8 bytes: {workshop_bytes}")
 for p in root.rglob("*.cs"):
     if not any(x in (".git", "bin", "obj") for x in p.relative_to(root).parts):
         require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8-sig"), re.M), "Merge markers " + str(p))
