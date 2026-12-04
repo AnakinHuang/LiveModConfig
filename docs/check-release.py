@@ -1,38 +1,48 @@
-"""Static repository checks; run with Python 3 from any directory.
-
-Not a tML build, HJSON parser, package inspector, or runtime test.
-"""
+#!/usr/bin/env python3
+"""Static repository checks only; not a build, profiler or package inspector."""
+import argparse
+import hashlib
 from pathlib import Path
 import re
-import sys
 import struct
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--final", action="store_true")
+args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-def read(path):
-    return (root / path).read_text(encoding="utf-8")
-def require(condition, message):
-    if not condition:
-        raise SystemExit("FAIL: " + message)
-    print("OK: " + message)
+errors = []
+
+def require(ok, message):
+    if not ok:
+        errors.append(message)
+
+def read(name):
+    p = root / name
+    require(p.is_file(), "Missing " + name)
+    return p.read_text(encoding="utf-8-sig") if p.is_file() else ""
+
+def png_size(name):
+    p = root / name
+    if not p.is_file():
+        return None
+    with p.open("rb") as file:
+        h = file.read(24)
+    if len(h) != 24 or h[:8] != bytes.fromhex("89504e470d0a1a0a") or h[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", h[16:24])
 
 build = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
-require(re.fullmatch(r"\d+\.\d+\.\d+", build.get("version", "")), "version format")
-require(build.get("side") == "Client", "client-only metadata")
-require(not any(build.get(key) for key in ("modReferences", "weakReferences")), "no external mod dependencies")
-require(build.get("homepage") == "https://github.com/AnakinHuang/LiveModConfig", "source homepage")
-require("MIT License" in read("LICENSE"), "MIT license")
-require("## " + build["version"] + " " in read("CHANGELOG.md"), "version in changelog")
-require("v" + build["version"] in read("README.md"), "version in README")
-for pattern in ("docs/*", "*.csproj", "Properties/*", "bin/*", "obj/*", "*.tmod", ".git/*"):
-    require(pattern in build["buildIgnore"].split(", "), "build exclusion " + pattern)
-
+require(build.get("version") == "2.0.1", "Expected v2.0.1")
+require(build.get("side") == "Client", "Expected Client side")
+require(build.get("homepage") == "https://github.com/AnakinHuang/LiveModConfig", "Source homepage")
+require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
+for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
+    require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
+# LMC-specific HJSON structure: one-line values and two top-level groups.
 def keys(lang):
-    path = "Localization/Config/" + lang + "_Mods.LiveModConfig.hjson"
-    data = read(path)
-    require(data.endswith("\n"), lang + " trailing newline")
-    require(not re.search(r"^ +\w", data, re.M), lang + " tabs, not spaces")
-    # This repository uses ordinary one-line values and two top-level groups.
-    # Do not generalize this check to arbitrary HJSON syntax.
+    data = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
+    require(data.endswith("\n"), lang + ": trailing newline")
+    require(not re.search(r"^ +\w", data, re.M), lang + ": tabs, not spaces")
     group = ""
     result = []
     for line in data.splitlines():
@@ -42,39 +52,62 @@ def keys(lang):
             group = ""
             continue
         key, sep, value = line.strip().partition(":")
-        require(bool(sep), lang + " key syntax: " + key)
+        require(bool(sep), lang + ": key syntax " + key)
         if value.strip() == "{":
             group = key + "."
         else:
             result.append(group + key)
-    require(len(set(result)) == len(result), lang + " unique keys")
+    require(len(set(result)) == len(result), lang + ": unique keys")
+    for key in ("UI.SafetyFilterOn", "UI.SafetyFilterOff", "UI.SafetyFilterHint",
+                "UI.SafetyFilterLockedHint", "UI.RestoreDefaults", "UI.ConfirmDefaults",
+                "UI.ConfirmDefaultsButton", "UI.RestoreDefaultsHint",
+                "UI.DefaultsRestored", "UI.ResetInvalidDefault"):
+        require(key in result, lang + ": missing " + key)
     return result
 
-require(keys("en-US") == keys("zh-Hans"), "matching localization keys and order")
-for p in root.rglob("*.cs"):
-    if any(part in {"bin", "obj", ".git"} for part in p.relative_to(root).parts):
-        continue
-    require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8"), re.M), "no merge markers: " + str(p.relative_to(root)))
-for path in ("description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/release-v0.7.0.md"):
-    require((root / path).is_file() and bool(read(path).strip()), "release resource " + path)
-require("description_workshop.txt" in build["buildIgnore"].split(", "), "Workshop draft excluded from package")
+require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+api = read("LiveModConfig.cs")
+require("GetScalarEditorApiVersion" in api and "RegisterScalarEditor" in api, "Scalar API commands")
+require("ApiVersion = 1" in read("Common/Discovery/ScalarEditorRegistry.cs"), "Scalar API version")
+require("MovementSpeedLimiter" not in read("Common/Discovery/ConfigDiscovery.cs"), "Mod-specific discovery whitelist")
+require("SafeCustomEditors = true" in read("Common/UI/WindowLayout.cs"), "Default safe filter")
+require("TryRestoreDefaults" in read("Common/Editing/ConfigEditor.cs"), "Restore defaults action")
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
-    path = root / name
-    if not path.exists() and "--final" not in sys.argv:
-        print("PENDING: " + name)
+    require(png_size(name) == (size, size), "Invalid icon " + name)
+readme = read("README.md")
+require("version-2.0.1-" in readme, "README version")
+require("MIT License" in read("LICENSE"), "Missing MIT license")
+require("## 2.0.1 " in read("CHANGELOG.md"), "Changelog version")
+for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review-v2.0.1.md"):
+    require(bool(read(name).strip()), "Empty " + name)
+for p in root.rglob("*.cs"):
+    if not any(x in (".git", "bin", "obj") for x in p.relative_to(root).parts):
+        require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8-sig"), re.M), "Merge markers " + str(p))
+# Reject long dash typography across tracked-style text resources; keep
+# mathematical minus glyphs and Chinese punctuation unchanged.
+for path in root.rglob("*"):
+    if not path.is_file() or any(part in {".git", ".idea", ".vs", ".vscode", "bin", "obj", "__pycache__"} for part in path.relative_to(root).parts):
         continue
-    require(path.is_file(), "icon exists: " + name)
-    data = path.read_bytes()
-    require(len(data) >= 33 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "PNG header: " + name)
-    require(struct.unpack(">II", data[16:24]) == (size, size), "icon dimensions: " + name)
-    if "--final" in sys.argv and name != "icon_small.png":
-        require(name in read("README.md"), "README icon reference: " + name)
-for name in ("demo_1.png", "demo_2.png", "setting_en_1.png", "setting_en_2.png", "setting_zh_1.png", "setting_zh_2.png"):
-    rel = "docs/screenshots/" + name
-    if "--final" in sys.argv:
-        require((root / rel).is_file() and rel in read("README.md"), "screenshot and README reference: " + name)
-        data = (root / rel).read_bytes()
-        require(len(data) >= 33 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "screenshot PNG header: " + name)
-    elif not (root / rel).is_file():
-        print("PENDING: " + rel)
-print("Static checks passed; compile, image review and runtime gates remain separate.")
+    if path.suffix in {".cs", ".hjson", ".md", ".txt", ".py", ".json", ".csproj"} or path.name in {".gitignore", "LICENSE"}:
+        require(not any(chr(cp) in read(str(path.relative_to(root))) for cp in (0x2013, 0x2014)),
+                "Non-ASCII dash: " + str(path.relative_to(root)))
+if args.final:
+    for name in ("icon.png", "icon_workshop.png"):
+        require(name in readme, "Missing README icon reference " + name)
+    for name in ("docs/releases/v1.0.0.md", "docs/releases/README.md", "docs/scalar-editor-api.md"):
+        require(bool(read(name).strip()), "Empty " + name)
+    expected = ["demo_1.png", "demo_2.png", "setting_en_1.png", "setting_en_2.png", "setting_zh_1.png", "setting_zh_2.png"]
+    seen = {}
+    for name in expected:
+        rel = "docs/screenshots/" + name
+        require(png_size(rel) is not None and rel in readme, "Missing screenshot/reference " + rel)
+        if (root / rel).is_file():
+            digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+            if digest in seen:
+                require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
+            seen[digest] = name
+for error in errors:
+    print("ERROR:", error)
+if errors:
+    raise SystemExit(1)
+print("Static checks passed; compilation, visual review and package inspection remain separate.")

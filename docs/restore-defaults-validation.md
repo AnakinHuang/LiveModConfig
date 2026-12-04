@@ -1,4 +1,4 @@
-# Restore defaults — final incremental validation
+# Restore defaults - final incremental validation
 
 Baseline LMC 3692f3d (19/19 filter acceptance) and 9562eac (27/27 joint regression), PEOC 33/33, reported by maintainer. New action on dev/v2.0.1; not independently built/tested.
 
@@ -20,3 +20,7 @@ References: [ConfigManager.cs](https://github.com/tModLoader/tModLoader/blob/1.4
 ## Maintainer acceptance and final visual adjustment
 
 The maintainer reported all 24 restore-defaults checks passed on 15e381d, including build, confirmation, default values, preservation of PEOC rule lists, search/favorites, permissions, persistence, layout, logs and localization. The final requested cosmetic change detaches the restore button on Favorites, reattaches it on config pages, and restores title width there. No reset, save, permission or discovery behavior changed. Pending: verify the button is absent (including hit area/tooltip) in Favorites, returns on config pages, and an armed confirmation is cancelled when switching. This is maintainer-reported acceptance; the cosmetic patch has not been built locally.
+
+## Final UI acceptance
+
+The maintainer reported 4/4 on e68c9ca: clean Build + Reload, restore button absent on Favorites, present on config pages, and confirmation cancelled when changing pages. Together with the reported 24/24 restore acceptance, this closes feature development. Exceptional third-party setter and serializer behaviors remain limitations. Final v2.0.1 resource/package checks are separate.

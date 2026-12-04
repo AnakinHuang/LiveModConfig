@@ -8,23 +8,17 @@
 
 *Fine-tune without interruption.*
 
-![Version](https://img.shields.io/badge/version-1.0.0-2563eb)
+![Version](https://img.shields.io/badge/version-2.0.1-2563eb)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="./icon_workshop.png" width="480" alt="Live Mod Config artwork">
 
-[Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
+[Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
 
 Part of Anakin's QoL Collection.
 
 </div>
-
-## Development branch
-
-This branch contains the v1.1.0 scalar editor compatibility API candidate. The stable published version remains v1.0.0. See [developer API](docs/scalar-editor-api.md) and [validation gate](docs/release-v1.1.0.md).
-
-本分支为 v1.1.0 通用标量控件兼容协议开发版，尚未正式发布。
 
 ## Why this mod?
 
@@ -38,12 +32,13 @@ That's why I created Live Mod Config.
 
 - Non-pausing, in-game floating configuration editor.
 - Automatically discovers eligible settings from loaded mods; no per-mod integration required for ordinary supported controls.
+- Versioned optional scalar editor compatibility API and a default-on Safe filter, adjustable only in single-player or by the Host & Play host.
 - Live search by mod, configuration, setting name or tooltip, with multiple keywords.
 - Per-setting favorites across mods, saved locally.
 - Compact checkboxes, bounded sliders, step buttons, precise numeric input, enum and explicit string choices, single-line text and RGB/RGBA hex colors.
 - Native mod icons, localized labels and tooltips when available.
 - Restore defaults for the selected configuration's eligible scalar settings in one confirmed save (including entries hidden by search; not unsupported lists or reload-required settings).
-- Movable, resizable window, adjustable background opacity (20–100%, default 75%), locking and reset; remembers layout and last page.
+- Movable, resizable window, adjustable background opacity (20-100%, default 75%), locking and reset; remembers layout and last page.
 - Client-only; Host & Play hosts may request eligible server settings using native server approval.
 - English and Simplified Chinese. No additional mod dependencies.
 
@@ -53,11 +48,11 @@ That's why I created Live Mod Config.
 2. Press the grave/tilde key (`OemTilde`, normally left of 1). Change it in Mod Controls if desired; existing custom bindings are retained.
 3. Select a configuration on the left or use the search box. Click a star to add an individual setting to Favorites.
 4. Drag a slider, use step buttons, or click a value to edit its current text. Enter applies; Esc or clicking outside cancels unsubmitted value drafts.
-5. Select a configuration (not Favorites), click **Restore defaults**, then click **Confirm reset** within five seconds. This restores eligible values using native defaults and the same save/approval pipeline; it does not reset other configurations or unsupported fields.
+5. Select a configuration (not Favorites, where the button is hidden), click **Restore defaults**, then click **Confirm reset** within five seconds. This restores eligible values using native defaults and the same save/approval pipeline; it does not reset other configurations or unsupported fields.
 6. Drag the title bar or bottom-right grip to move or resize. Adjust opacity or lock the window; Reset restores the centered default layout without deleting favorites.
-6. Press the bound hotkey, Esc (after releasing active text focus), or × to close.
+7. Press the bound hotkey, Esc (after releasing active text focus), or × to close.
 
-Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with ×. The last page, layout and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
+Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with ×. The last page, layout, safe-filter preference and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
 
 ## 📸 Screenshots / 游戏截图
 
@@ -76,9 +71,9 @@ Search updates while typing, matches the current language and internal names, an
 <tr><td><img src="docs/screenshots/setting_zh_1.png" width="400" alt="中文配置界面 1"></td><td><img src="docs/screenshots/setting_zh_2.png" width="400" alt="中文配置界面 2"></td></tr>
 </table>
 
-All screenshots were captured in-game by the maintainer; updated demonstrations show the accepted pre-reset candidate. Refresh the relevant screenshots after the new restore-defaults UI is accepted.
+All screenshots were captured in-game by the maintainer. The currently committed images predate the final restore-defaults UI; updated screenshots are required before publication.
 
-以上均为维护者提供的游戏内实机截图，可能展示此前保存的窗口偏好。
+以上为维护者提供的实机截图；当前提交中的截图早于最终恢复默认值界面，正式发布前需更新相关截图。
 
 ## Supported settings
 
@@ -91,7 +86,7 @@ All screenshots were captured in-game by the maintainer; updated demonstrations 
 | Single-line string | Current-value text input, up to 4096 UTF-16 code units for new values |
 | Plain Color | RGB/RGBA hex input and swatch |
 
-Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls (by default), flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/scalar-editor-api.md); unregistered custom editors remain excluded by default. Single-player users and Host & Play hosts can turn off **Safe filter** in the overlay sidebar to discover eligible unregistered custom scalar fields by type and metadata. This may bypass editor-specific logic, not native saving or server permissions. Guests always use safe filtering, even with a saved off preference; the preference is local and does not affect other clients. Numeric limits and increments follow declared metadata; no guessed range is introduced.
+Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls (by default), flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/scalar-editor-api.md); unregistered custom editors remain excluded by default. Single-player users and Host & Play hosts can turn off **Safe filter** in the overlay sidebar to discover eligible unregistered custom scalar fields by type and metadata. This may bypass editor-specific logic, not native saving or server permissions. Guests always use safe filtering, even with a saved off preference; the preference is local and does not affect other clients. Numeric limits require an explicit finite Range. Declared increments are used when present; otherwise the default step is 1 for int and 0.01 for float/double. No guessed range is introduced.
 
 ## Multiplayer
 
@@ -109,7 +104,7 @@ The editor discovers active registered configs and submits validated populated c
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better Chat, large mod pack and persistence regression tests. The accepted C# and HJSON files remain unchanged except for the two default/reset background opacity values (85% to 75%). Existing saved preferences are retained. The maintainer also passed all 19 final v0.7.0 checks, including build, multiplayer and candidate package validation. v1.0.0 promotes that accepted implementation without C# or HJSON changes. See the [release readiness review](docs/release-readiness-v0.5.1.md) and [final RC validation](docs/release-v0.7.0.md).
+The maintainer accepted the 27/27 joint MSL/LMC regression, 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. PEOC's 33/33 acceptance and MSL's final 27/27 acceptance also covered LMC integration. See [technical review](docs/review-v2.0.1.md). Independent third-party API stress tests, final package inspection and visual review remain separate. No measured profiling is claimed.
 
 ## 📦 Installation
 
@@ -132,9 +127,10 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 ### 主要功能
 
 - 自动发现已加载模组的可编辑配置，无额外前置依赖。
+- 可选通用标量控件协议、默认开启的安全过滤，以及当前配置的二次确认恢复默认值功能。
 - 游戏内实时搜索、跨模组独立收藏及模组图标。
 - 复选框、滑块、加减按钮、精确数值、枚举、限定选项、单行文本和 RGB/RGBA 颜色输入。
-- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20–100%（默认 75%），自动记忆布局及收藏。
+- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20-100%（默认 75%），自动记忆布局及收藏。
 - 简体中文与英文；兼容性允许时使用原生名称及 Tooltip。
 - 纯客户端；Host & Play 房主通过原生机制请求修改服务端配置。
 
@@ -146,26 +142,30 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 
 ### 兼容性与限制
 
-选择配置页后，可点击「恢复默认值」并在五秒内再次确认，一次恢复该配置中符合条件的标量设置（包括搜索隐藏项）。不重置其他配置、不支持的列表或需重载字段；收藏页不可批量恢复。
+选择配置页后，可点击「恢复默认值」并在五秒内再次确认，一次恢复该配置中符合条件的标量设置（包括搜索隐藏项）。不重置其他配置、不支持的列表或需重载字段；收藏页隐藏恢复按钮，不支持跨模组批量恢复。
 
 需要重载、只读、未知自定义控件（默认）、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。单人及房主可在左侧栏关闭默认开启的「安全过滤」，按字段类型及元数据识别未注册的自定义标量配置；可能绕过其特殊编辑逻辑，但不绕过重载、范围及原生联机授权。普通联机玩家强制开启安全过滤。本地偏好不影响其他客户端。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 已通过全部 19 项最终验收，包括构建、联机及候选发行包验证。v1.0.0 在此基础上晋升为首个正式版本，不修改已验收的 C# 源码、本地化及视觉资源。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
+维护者已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；PEOC 33/33 与 MSL 最终 27/27 验收也覆盖了 LMC 联动。最终发行包与视觉验收仍需独立完成，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 
 ## Changelog / 更新日志
 
-v1.0.0 is the initial stable version, promoted from the accepted v0.7.0 candidate without implementation or artwork changes. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [review](docs/release-readiness-v0.5.1.md).
+v2.0.1 consolidates the accepted scalar compatibility API, numeric precision, Safe filter, restore-defaults workflow and series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [historical release notes](docs/releases/README.md).
 
-v1.0.0 为首个正式版本，基于已通过验收的 v0.7.0 晋升，不修改核心实现及视觉资源。
+v2.0.1 整合已验收的标量兼容协议、数值精度修复、安全过滤、恢复默认值及系列发行资源。
+
+## Anakin's QoL Collection / 同系列模组
+
+- Movement Speed Limiter - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- Projectile & Effect Opacity Controller - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+
+All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
 
 ## 💬 Feedback & credits / 反馈与致谢
 
-Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/LiveModConfig/issues). Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) for conceptual inspiration, and [Quality of Terraria](https://github.com/487666123/ImproveGame) for native UI interaction patterns. Controls were independently implemented; no third-party source copied.
+Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/LiveModConfig/issues).
 
-Other mods in the series (optional, not dependencies):
-
-- Movement Speed Limiter — [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter)
-- Projectile & Effect Opacity Controller — [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity)
+Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) for conceptual inspiration, and [Quality of Terraria](https://github.com/487666123/ImproveGame) for native UI interaction patterns. Controls were independently implemented; no third-party source copied.
 
 ## License / 开源协议
 

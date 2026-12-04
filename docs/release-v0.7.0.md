@@ -1,5 +1,7 @@
 # v0.7.0 final release candidate gate
 
+> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
+
 Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32 checks reported by maintainer). v0.7.0 completes source-side release preparation. The only intended C# change from this baseline is WindowLayout.cs default/reset background opacity, 85 to 75; both HJSON files and all other C# files remain unchanged. Existing layout preferences are retained. No new features or dependencies.
 
 ## Repository preparation
@@ -15,7 +17,7 @@ Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32
 
 - [x] Clean Build + Reload without errors/warnings; no HJSON changes.
 - [x] Fresh layout starts at 75%; Reset restores 75% without deleting favorites.
-- [x] Existing saved opacity is retained; +/- steps of 5, bounds 20–100%, restart persistence.
+- [x] Existing saved opacity is retained; +/- steps of 5, bounds 20-100%, restart persistence.
 - [x] Clear-search button original scale and functionality; search/favorites, slider and numeric/free text input smoke test.
 - [x] Host & Play host and ordinary guest permissions; other clients without this utility can join.
 - [x] In-game mod icons/description correct; inspect actual .tmod contents and verify exclusions.

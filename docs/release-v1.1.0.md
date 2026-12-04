@@ -1,5 +1,7 @@
 # v1.1.0 development validation gate
 
+> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
+
 Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c5976073d5f0cdf592082b6). Replaces the unpublished v1.0.1 field whitelist candidate; keep that branch as historical work. The compatibility protocol, decimal precision fix and optional Safe filter toggle change discovery, numeric editing, UI and localization; no network or artwork changes.
 
 - [ ] Build + Reload, no warnings, HJSON unchanged.
@@ -24,7 +26,7 @@ Float metadata and float values are canonicalized through their shortest round-t
 
 MSL dev/v2.0.0 174eaaf and LMC dev/v1.1.0 9562eac: 27/27 combined incremental regression checks passed. MSL 12/12 (clean build, both scopes' ranges and 0.1 steps, original speed, jump speed and meter, independent jump height, negative factors, endpoints, neutral settings, multiplayer, localized tooltips); LMC 12/12 (clean build, all six discovered fields, -1, exact zero from both sides, +/-0.1, slider refresh and zero crossing, drag precision, endpoints, other mod precision, persistence); common 3/3 (logs, localization formatting, clean working trees). This records the maintainer's actual report, not independently executed tests. The broader protocol test cases above remain separate, including a distinct third-party registration test.
 
-## Safe filter toggle — pending incremental gate
+## Safe filter toggle - pending incremental gate
 
 - [ ] Fresh or legacy layout defaults to safe mode; registered and ordinary fields remain visible, unregistered custom fields hidden.
 - [ ] Single-player and Host & Play host can disable/re-enable from the fixed sidebar; rediscovery updates search, favorites and visible rows without reopening. Hidden favorites are retained and reappear when eligible.
@@ -32,3 +34,7 @@ MSL dev/v2.0.0 174eaaf and LMC dev/v1.1.0 9562eac: 27/27 combined incremental re
 - [ ] Close/reopen, restart and layout reset retain the local preference, selected config and favorites. Guest with saved Off sees effective On, cannot toggle or use unregistered rows, and cannot edit server configs; next single-player/host session restores preference.
 - [ ] Permission change while open triggers rediscovery; save path rechecks permission and filter. No packets or server dependency added.
 - [ ] Bilingual tooltip warns of bypassed custom editor semantics; narrow/minimum window layout, text focus, no build warnings or log exceptions. Check actual .tmod and HJSON formatting before publication.
+
+## Subsequent acceptance
+
+The maintainer reported 19/19 Safe filter checks on 3692f3d, then accepted the later restore-defaults and final UI revisions. Independent third-party registration and exceptional mid-session role transition scenarios are separate final test cases; no claim that every item of the historical gate was exercised. See [final review](review-v2.0.1.md).

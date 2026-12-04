@@ -78,7 +78,7 @@ internal sealed class ConfigRow : UIPanel
 
         if (isNumeric)
         {
-            numericInput = new NumericInput(state, () => failed ? "—" : Format(current),
+            numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
                 SubmitNumber, status, initialDraft: () => Format(current));
             Append(numericInput);
         }
@@ -131,7 +131,7 @@ internal sealed class ConfigRow : UIPanel
         }
         else if (isColor)
         {
-            numericInput = new NumericInput(state, () => failed ? "—" : Format(current),
+            numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
                 null, status, textSubmit: SubmitColor, initialDraft: () => Format(current),
                 hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
             numericInput.Top.Set(25, 0);
@@ -147,7 +147,7 @@ internal sealed class ConfigRow : UIPanel
         }
         else if (isFreeText)
         {
-            numericInput = new NumericInput(state, () => failed ? "—" :
+            numericInput = new NumericInput(state, () => failed ? "-" :
                 (current as string ?? ""), null, status, textSubmit: SubmitText,
                 initialDraft: () => current as string ?? "", hintKey: "TextHint",
                 maxLength: AdditionalValueTypes.MaxTextLength);
@@ -260,7 +260,7 @@ internal sealed class ConfigRow : UIPanel
         value is float single ? single.ToString("G", CultureInfo.InvariantCulture) :
         value is double number ? number.ToString("G", CultureInfo.InvariantCulture) :
         entry.ValueType.IsEnum ? ConfigLocalization.EnumText(config, entry.ValueType, value) :
-        value?.ToString() ?? "—";
+        value?.ToString() ?? "-";
 
     private bool Apply(object value)
     {
@@ -293,7 +293,7 @@ internal sealed class ConfigRow : UIPanel
             failed = true;
             owner.Logger.Warn($"Live Mod Config stopped reading {config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
             numericInput?.Cancel();
-            choiceButton?.SetText("—");
+            choiceButton?.SetText("-");
             status("SaveFailed");
         }
     }
@@ -323,7 +323,7 @@ internal sealed class ConfigRow : UIPanel
         else
         {
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
-            choiceButton.SetText(LiveConfigUIState.Fit(failed ? "—" : Format(current), Math.Max(0, width - 10), 0.8f));
+            choiceButton.SetText(LiveConfigUIState.Fit(failed ? "-" : Format(current), Math.Max(0, width - 10), 0.8f));
         }
     }
 
@@ -347,7 +347,7 @@ internal sealed class ConfigRow : UIPanel
                 text += "\n" + LiveConfigUIState.L("HostServerHint");
             if (isNumeric && !useSlider)
                 text += "\n" + LiveConfigUIState.L("WideRangeHint") + "\n" +
-                    numeric.Min.ToString("G", CultureInfo.InvariantCulture) + " – " +
+                    numeric.Min.ToString("G", CultureInfo.InvariantCulture) + " - " +
                     numeric.Max.ToString("G", CultureInfo.InvariantCulture) + "  |  " +
                     LiveConfigUIState.L("Step") + ": " + numeric.Step.ToString("G", CultureInfo.InvariantCulture);
             if (entry.ValueType.IsEnum)

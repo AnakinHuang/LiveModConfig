@@ -1,4 +1,6 @@
-# Release Readiness Review — Live Mod Config v0.5.1
+# Release Readiness Review - Live Mod Config v0.5.1
+
+> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
 
 Baseline: v0.5.0, commit 7d665b968da16447cec2c5400d068bfb7956240c. Maintainer reported 36/36 passing checks, including actual Host & Play, Better Chat, large mod pack, and clean HJSON rebuild. Scope: all 26 baseline tracked files, all C# modules, native 1.4.4 config paths, metadata, docs and packaging. Review status: source review complete, local compilation and targeted regression pending; not a published release.
 

@@ -1,17 +1,15 @@
-v1.0.0 — Initial Stable Release
+v2.0.1 - Series Integration
 
-- Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by the maintainer (19/19 final checks).
-- Non-pausing configuration editor with search, cross-mod favorites, native mod icons and localized controls.
-- Supported scalar settings, precise numeric and single-line text input, enum/declared choices and plain hex colors.
-- Movable, resizable, lockable window with persistent layout and 75% default background opacity.
-- Client-only, native Host & Play approval for eligible server settings, English and Simplified Chinese, MIT, no additional mod dependencies.
-- No C# source, HJSON or artwork changes from v0.7.0.
+- Add a versioned optional scalar editor compatibility API; remove the Movement Speed Limiter-specific whitelist.
+- Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
+- Correct decimal step arithmetic, including exact zero, slider refresh and ordinary float representation, without restricting other mods to a fixed precision.
+- Add confirmed restore defaults for the selected configuration's eligible scalar fields using native defaults and a single native save/approval request. Preserve unsupported lists; hide the button in Favorites.
+- Consolidate bilingual release resources, series links and static checks. Preserve standalone client-only operation, MIT licensing and no additional mod dependencies.
 
-v1.0.0 — 首个正式版本
+v2.0.1 - 系列整合
 
-- Live Mod Config 首个正式版本，基于维护者最终验收 19/19 通过的 v0.7.0 晋升。
-- 非暂停式游戏内配置窗口，支持实时搜索、跨模组收藏、原生模组图标及本地化控件。
-- 支持符合条件的标量配置、精确数值及单行文本输入、枚举与限定选项及普通十六进制颜色。
-- 窗口可拖动、缩放、锁定，记忆布局，默认背景不透明度 75%。
-- 纯客户端；房主通过原生机制请求符合条件的服务端配置。简体中文与英文，MIT，无额外前置依赖。
-- 相较 v0.7.0，C# 源码、HJSON 及视觉资源完全不变。
+- 新增版本化可选标量控件兼容协议，移除 Movement Speed Limiter 专属白名单。
+- 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
+- 修复十进制步进、精确零值、滑块刷新及浮点数显示，不限制其他模组的数值精度。
+- 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值及一次原生保存或授权请求，保留不支持的列表；收藏页隐藏恢复按钮。
+- 统一双语发行资源、系列交叉链接及静态检查，保留独立纯客户端架构、MIT 许可及无额外前置依赖。

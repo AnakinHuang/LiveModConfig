@@ -2,10 +2,10 @@ Live Mod Config
 Your settings. Your control.
 Fine-tune without interruption.
 
-A lightweight, standalone, non-pausing mod configuration editor for tModLoader 1.4.4. Press the grave/tilde key (rebindable) in a world. Search eligible settings, favorite individual options across mods, and adjust them in a movable, resizable window. Client-only, no additional mod dependencies. Host & Play server settings use native server approval.
+A lightweight, standalone, non-pausing configuration editor for tModLoader 1.4.4. Press the grave/tilde key (rebindable) in a world. Search, favorite and edit eligible scalar settings, optionally relax custom-editor filtering as single-player/host, or restore eligible native defaults. Movable, resizable window. Client-only, no additional dependencies; host server settings use native approval.
 
 模组实时配置器
 你的设置，由你掌控。
 不中断游戏，自由微调。
 
-进入世界后按反引号 / 波浪号键（可改键），实时搜索、收藏并调整符合条件的模组设置。支持窗口拖动、缩放及背景不透明度。纯客户端，无额外前置依赖。房主可通过原生机制请求修改服务端配置。
+进入世界后按反引号 / 波浪号键（可改键），实时搜索、收藏并调整符合条件的标量配置，支持可选安全过滤及恢复默认值。窗口可拖动、缩放。纯客户端，无额外前置依赖；房主通过原生机制请求修改服务端配置。

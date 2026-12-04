@@ -1,5 +1,7 @@
 # v0.6.0 release candidate gate
 
+> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
+
 > Historical RC checklist. Superseded by the [v0.7.0 final release candidate gate](release-v0.7.0.md); its targeted default-value change is documented there.
 
 Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d, maintainer reported 32/32 final checks. Freeze every C# and HJSON file; changes to version, public docs and artwork are allowed. No new features or dependencies.

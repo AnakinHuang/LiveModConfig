@@ -262,7 +262,7 @@ internal sealed class LiveConfigUIState : UIState
     {
         searchIndex.Clear();
         // Stable ordering independent of translation/culture: mod internal name
-        // A–Z, then client before server, then config internal name.
+        // A-Z, then client before server, then config internal name.
         ordered = configs.OrderBy(c => c.Config.Mod.Name, StringComparer.OrdinalIgnoreCase)
             .ThenBy(c => c.Config.Mod.Name, StringComparer.Ordinal)
             .ThenBy(c => c.Config.Mode == ConfigScope.ClientSide ? 0 : 1)

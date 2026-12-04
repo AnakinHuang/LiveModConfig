@@ -1,6 +1,6 @@
 # Scalar editor compatibility API v1
 
-Optional developer interoperability for Live Mod Config v1.1.0. No references, weak references or dependency required. Call once from a ModSystem.PostSetupContent, after all mods have loaded:
+Optional developer interoperability introduced during Live Mod Config v1.1.0 development and shipped with v2.0.1. No references, weak references or dependency required. Call once from a ModSystem.PostSetupContent, after all mods have loaded:
 
 ```csharp
 if (ModLoader.TryGetMod("LiveModConfig", out Mod liveConfig) &&
@@ -15,4 +15,4 @@ if (ModLoader.TryGetMod("LiveModConfig", out Mod liveConfig) &&
 
 Opt in only if all members in your mod using that editor and value type are safely editable as independent scalar values, with validation and side effects in the config/OnChanged/native approval rather than editor-only code. Live Mod Config does not construct or run the custom editor. It resolves member attribute before type attribute, matches exact owner/editor/value, and uses its own existing controls and native SaveChanges. Registration does not bypass explicit numeric ranges, supported type checks, reload predicates, read-only/JsonIgnore, host/guest restrictions or target mod server approval. It is a compatibility declaration, not authentication or proof of safety; in-process mods are trusted code.
 
-Unregistered custom editors remain hidden in default Safe filter mode. Single-player users and hosts may opt out of this gate only, at their own discretion; the generic editor cannot reproduce arbitrary custom editor semantics. Guests always use safe filtering. Legacy Movement Speed Limiter v1.x has no registration and is no longer special-cased; upgrade to v2.0.0 for verified-by-declaration compatibility in safe mode. No change to its native config behavior.
+Unregistered custom editors remain hidden in default Safe filter mode. Single-player users and hosts may opt out of this gate only, at their own discretion; the generic editor cannot reproduce arbitrary custom editor semantics. Guests always use safe filtering. Legacy Movement Speed Limiter v1.x has no registration and is no longer special-cased; upgrade to the v2.0.x series for verified-by-declaration compatibility in safe mode. No change to its native config behavior.

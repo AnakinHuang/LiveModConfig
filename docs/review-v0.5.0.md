@@ -1,4 +1,6 @@
-# Live Mod Config — v0.5.0 static review
+# Live Mod Config - v0.5.0 static review
+
+> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
 
 Baseline: e67491c166d5cc475204416e10beacbb2ff7450a (v0.4.1, all 31 acceptance checks passed per maintainer). Scope: all C# modules, build metadata, localization, docs and license; cross-check tModLoader 1.4.4 config and localization API. This is a source review, not a compiled or measured runtime audit.
 
