@@ -30,6 +30,7 @@ internal sealed class ConfigRow : UIPanel
     private readonly bool isNumeric;
     private readonly bool useSlider;
     private readonly bool isColor;
+    private readonly bool isFreeText;
     private readonly string[] options;
     private readonly bool noAlpha;
     private UIText precisionHint;
@@ -52,6 +53,7 @@ internal sealed class ConfigRow : UIPanel
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
         isColor = entry.ValueType == typeof(Color);
+        isFreeText = AdditionalValueTypes.IsFreeText(entry);
         noAlpha = isColor && AdditionalValueTypes.NoAlpha(entry);
         options = entry.ValueType == typeof(string) ? AdditionalValueTypes.Options(entry) : Array.Empty<string>();
         // A finite declared range is not necessarily practical for an absolute
@@ -76,7 +78,7 @@ internal sealed class ConfigRow : UIPanel
         if (isNumeric)
         {
             numericInput = new NumericInput(state, () => failed ? "—" : Format(current),
-                SubmitNumber, status);
+                SubmitNumber, status, initialDraft: () => Format(current));
             Append(numericInput);
         }
 
@@ -129,7 +131,8 @@ internal sealed class ConfigRow : UIPanel
         else if (isColor)
         {
             numericInput = new NumericInput(state, () => failed ? "—" : Format(current),
-                null, status, textSubmit: SubmitColor, hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
+                null, status, textSubmit: SubmitColor, initialDraft: () => Format(current),
+                hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
             numericInput.Top.Set(25, 0);
             numericInput.Width.Set(-38, 1);
             numericInput.Height.Set(26, 0);
@@ -140,6 +143,18 @@ internal sealed class ConfigRow : UIPanel
             swatch.Height.Set(26, 0);
             swatch.IgnoresMouseInteraction = true;
             Append(swatch);
+        }
+        else if (isFreeText)
+        {
+            numericInput = new NumericInput(state, () => failed ? "—" :
+                (current as string ?? ""), null, status, textSubmit: SubmitText,
+                initialDraft: () => current as string ?? "", hintKey: "TextHint",
+                maxLength: AdditionalValueTypes.MaxTextLength);
+            numericInput.HAlign = 0;
+            numericInput.Top.Set(25, 0);
+            numericInput.Width.Set(0, 1);
+            numericInput.Height.Set(26, 0);
+            Append(numericInput);
         }
         else
         {
@@ -159,6 +174,16 @@ internal sealed class ConfigRow : UIPanel
         button.OnLeftClick += (_, _) => click();
         Append(button);
         return button;
+    }
+
+    private bool SubmitText(string text)
+    {
+        if (failed || !AdditionalValueTypes.IsValidText(text))
+        {
+            status("InvalidText");
+            return false;
+        }
+        return Apply(text);
     }
 
     private bool SubmitColor(string text)
@@ -277,7 +302,7 @@ internal sealed class ConfigRow : UIPanel
         }
         else if (entry.ValueType == typeof(bool))
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 56), 0.78f));
-        else if (isColor)
+        else if (isColor || isFreeText)
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
         else
         {

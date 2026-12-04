@@ -559,25 +559,56 @@ internal sealed class LiveConfigUIState : UIState
         }
     }
 
-    private sealed class ConfigButton : UITextPanel<string>
+    private sealed class ConfigButton : UIPanel
     {
         private readonly string fullCaption;
         private readonly Func<bool> selected;
         internal ConfigDescriptor Descriptor { get; }
 
         internal ConfigButton(ConfigDescriptor descriptor, Action choose, Func<bool> selected)
-            : base(Fit(descriptor.Config.Mod.DisplayName, 174, 0.67f) + "\n" +
-                   Fit(L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
-                       + " · " + descriptor.Config.DisplayName.Value, 174, 0.67f), 0.67f)
         {
             this.selected = selected;
             Descriptor = descriptor;
-            fullCaption = descriptor.Config.Mod.DisplayName + "\n" +
-                L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
+            string name = descriptor.Config.Mod.DisplayName;
+            string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
                 + " · " + descriptor.Config.DisplayName.Value;
+            fullCaption = name + "\n" + scope;
             Width.Set(0, 1);
             Height.Set(50, 0);
             SetPadding(3);
+
+            // Assets are owned and already loaded by tModLoader. No image
+            // decoding, disk access, texture allocation or disposal here.
+            Mod mod = descriptor.Config.Mod;
+            var asset = mod.SmallModIcon;
+            if (asset == null && mod.ModIcon != null &&
+                !ReferenceEquals(mod.ModIcon, Mod.PlaceholderModIcon))
+                asset = mod.ModIcon;
+
+            float inset = 0;
+            if (asset != null)
+            {
+                var icon = new UIImage(asset)
+                {
+                    ScaleToFit = true,
+                    IgnoresMouseInteraction = true,
+                    VAlign = 0.5f
+                };
+                icon.Width.Set(30, 0);
+                icon.Height.Set(30, 0);
+                icon.Left.Set(2, 0);
+                Append(icon);
+                inset = 38;
+            }
+
+            var caption = new UIText(Fit(name, 174 - inset, 0.67f) + "\n" +
+                Fit(scope, 174 - inset, 0.67f), 0.67f)
+            {
+                IgnoresMouseInteraction = true,
+                VAlign = 0.5f
+            };
+            caption.Left.Set(inset, 0);
+            Append(caption);
             OnLeftClick += (_, _) => choose();
         }
 

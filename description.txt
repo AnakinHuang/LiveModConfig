@@ -1,3 +1,3 @@
-Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. Default hotkey: ` / ~ (rebindable). Search, cross-mod favorites, draggable/resizable window, opacity and remembered layout. Checkboxes, numeric controls, enums, explicit string choices and hex colors. Host & Play server settings subject to server approval.
+Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. Default hotkey: ` / ~ (rebindable). Search, cross-mod favorites, mod icons, draggable/resizable window, opacity and remembered layout. Checkboxes, numeric controls, enums, strings and hex colors. Host & Play server settings subject to server approval.
 
-模组实时配置器——独立非暂停式游戏内配置工具。默认快捷键 ` / ~（可修改），支持搜索、跨模组收藏、窗口拖动/尺寸/不透明度及布局记忆，支持复选框、数值、枚举、明确字符串选项和十六进制颜色。房主可请求调整服务端配置。
+模组实时配置器——独立非暂停式游戏内配置工具。默认快捷键 ` / ~（可修改），支持搜索、跨模组收藏、模组图标、窗口拖动/尺寸/不透明度及布局记忆，支持复选框、数值、枚举、字符串及十六进制颜色。房主可请求调整服务端配置。

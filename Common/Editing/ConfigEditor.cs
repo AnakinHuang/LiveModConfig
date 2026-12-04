@@ -123,9 +123,20 @@ internal static class ConfigEditor
                     current.ValueType);
             else if (current.ValueType == typeof(bool) && proposed is bool)
                 value = proposed;
-            else if (current.ValueType == typeof(string) && proposed is string option &&
-                AdditionalValueTypes.Options(current).Contains(option, StringComparer.Ordinal))
-                value = option;
+            else if (current.ValueType == typeof(string) && proposed is string text)
+            {
+                if (AdditionalValueTypes.HasStringOptions(current))
+                {
+                    if (!AdditionalValueTypes.Options(current).Contains(text, StringComparer.Ordinal))
+                        return false;
+                }
+                else if (!AdditionalValueTypes.IsValidText(text))
+                {
+                    status = "InvalidText";
+                    return false;
+                }
+                value = text;
+            }
             else if (current.ValueType == typeof(Color) && proposed is Color color)
             {
                 if (AdditionalValueTypes.NoAlpha(current) && Read(config, current) is Color existing)

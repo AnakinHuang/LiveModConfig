@@ -44,4 +44,6 @@ UI: {
 	ColorRGBHint: 输入 #RRGGBB，保留原有 Alpha。
 	ColorRGBAHint: 输入 #RRGGBB 或 #RRGGBBAA，六位保留 Alpha。
 	InvalidColor: 无效的十六进制颜色
+	TextHint: "在原值上编辑，回车应用；Esc 或点击外部取消。单行文本，最多 4096 字符。"
+	InvalidText: "文本无效：仅支持单行，最多 4096 字符"
 }

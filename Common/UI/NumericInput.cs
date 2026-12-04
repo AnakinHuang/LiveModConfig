@@ -25,6 +25,7 @@ internal sealed class NumericInput : UIPanel
     private readonly string hintKey;
     private readonly int maxLength;
     private string draft = "";
+    private string originalDraft = "";
     private string displayed = "";
     private float displayedWidth = -1;
 
@@ -66,8 +67,9 @@ internal sealed class NumericInput : UIPanel
             if (!Focused)
             {
                 state.FocusInput(this);
-                // Start empty so users can type a replacement immediately.
-                draft = initialDraft?.Invoke() ?? "";
+                // Edit the complete current value, never the truncated label.
+                draft = initialDraft?.Invoke() ?? read() ?? "";
+                originalDraft = draft;
                 Main.clrInput();
                 Main.inputTextEnter = false;
                 Main.inputTextEscape = false;
@@ -101,13 +103,41 @@ internal sealed class NumericInput : UIPanel
 
     private void RefreshDisplay()
     {
-        string value = Focused ? draft + "|" : read();
+        string value = Focused ? draft + "|" : read() ?? "";
         float width = GetInnerDimensions().Width;
         if (value == displayed && width == displayedWidth)
             return;
         displayed = value;
         displayedWidth = width;
-        text.SetText(LiveConfigUIState.Fit(value, Math.Max(0, width - 2), 0.76f));
+        float available = Math.Max(0, width - 2);
+        text.SetText(Focused ? FitTail(value, available) :
+            LiveConfigUIState.Fit(value, available, 0.76f));
+    }
+
+    // Terraria's native GetInputText appends at the end. Show the end of
+    // long drafts (and caret) while editing, without truncating stored text.
+    private static string FitTail(string value, float width)
+    {
+        var font = Terraria.GameContent.FontAssets.MouseText.Value;
+        if (font.MeasureString(value).X * 0.76f <= width)
+            return value;
+        if (font.MeasureString("…|").X * 0.76f > width)
+            return LiveConfigUIState.Fit("|", width, 0.76f);
+
+        // Binary search the suffix rather than measuring thousands of
+        // progressively shorter strings for long third-party titles.
+        int lo = 0, hi = value.Length - 1;
+        while (lo < hi)
+        {
+            int mid = lo + (hi - lo) / 2;
+            if (font.MeasureString("…" + value.Substring(mid)).X * 0.76f <= width)
+                hi = mid;
+            else
+                lo = mid + 1;
+        }
+        if (lo < value.Length && char.IsLowSurrogate(value[lo]))
+            lo++;
+        return "…" + value.Substring(lo);
     }
 
     private void ClaimInput()
@@ -133,7 +163,8 @@ internal sealed class NumericInput : UIPanel
         }
         ClaimInput();
         string next = Main.GetInputText(draft);
-        if (next.Length <= maxLength && next != draft)
+        // Existing over-limit values remain intact; users may shorten them.
+        if ((next.Length <= maxLength || next.Length < draft.Length) && next != draft)
         {
             draft = next;
             changed?.Invoke(draft);
@@ -148,6 +179,14 @@ internal sealed class NumericInput : UIPanel
         {
             Main.inputTextEnter = false;
             Main.chatRelease = false;
+            // Enter without edits must not normalize an existing off-step
+            // number, turn null into empty text, or send a server request.
+            if (draft == originalDraft)
+            {
+                Cancel();
+                RefreshDisplay();
+                return;
+            }
             if (textSubmit != null)
             {
                 if (textSubmit(draft))

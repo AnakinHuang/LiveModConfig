@@ -10,6 +10,19 @@ namespace LiveModConfig.Common.Editing;
 
 internal static class AdditionalValueTypes
 {
+    internal const int MaxTextLength = 4096;
+
+    internal static bool HasStringOptions(ConfigEntry entry) =>
+        entry.Member.IsDefined(typeof(OptionStringsAttribute), true);
+
+    internal static bool IsFreeText(ConfigEntry entry) =>
+        entry.ValueType == typeof(string) && !HasStringOptions(entry);
+
+    // A single-line editor: preserve all ordinary whitespace and Unicode,
+    // but reject control characters and excessively long new values.
+    internal static bool IsValidText(string text) =>
+        text != null && text.Length <= MaxTextLength && !text.Any(char.IsControl);
+
     internal static string[] Options(ConfigEntry entry)
     {
         string[] values = entry.Member.GetCustomAttribute<OptionStringsAttribute>(true)?.OptionLabels;

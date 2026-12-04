@@ -120,8 +120,10 @@ internal static class ConfigFilter
             return false;
 
         var candidate = new ConfigEntry(member, type);
-        // Preserve explicit string choices; do not invent arbitrary text input.
-        if (type == typeof(string) && AdditionalValueTypes.Options(candidate).Length == 0)
+        // Free-form strings are supported, but a malformed explicit choice
+        // list must not silently become an unrestricted text field.
+        if (type == typeof(string) && AdditionalValueTypes.HasStringOptions(candidate) &&
+            AdditionalValueTypes.Options(candidate).Length == 0)
             return false;
         // Hue-only and other HSL-specific editors have different semantics.
         if (type == typeof(Color) && member.IsDefined(typeof(ColorHSLSliderAttribute), true))

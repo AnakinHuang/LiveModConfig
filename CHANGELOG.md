@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.1 — Mod Icons & Text Editing
+
+- Display loaded SmallModIcon (30×30), falling back to ModIcon (80×80 scaled down); omit invalid/missing icons. Use existing tModLoader assets.
+- Add a one-pixel dark outline to the favorite star without changing its hitbox.
+- Prefill editable inputs with their full current value, show the trailing text and caret for long drafts, and avoid saving unchanged drafts.
+- Support ordinary single-line strings (up to 4096 UTF-16 code units for new values), preserving whitespace and Unicode. Retain declared OptionStrings choices; reject malformed option metadata rather than falling back to free text. Existing reload/custom UI/authority filters remain.
+- v0.4.0 passed all 44 maintainer checks. v0.4.1 compilation and runtime testing pending.
+
+### 中文
+
+- 模组列表优先显示 30×30 小图标，缺失时缩小 80×80 图标；无有效图标时省略。
+- 收藏星标增加一像素深色描边，保持点击区域不变。
+- 输入框保留完整原值，长草稿显示尾部及光标，未修改直接确认不会提交配置。
+- 支持普通单行字符串（新值最多 4096 个 UTF-16 代码单元），保留空格及 Unicode；限定选项仍按声明切换，异常选项不降级为自由输入；保留重载、自定义控件及权限过滤。
+- v0.4.0 作者验收 44/44，v0.4.1 待编译及实测。
+
+
 ## 0.4.0 — Search, Favorites & Additional Values
 
 - Search eligible configuration names, member labels, internal names and localized tooltips; case-insensitive, whitespace-separated terms. Filter the left list and selected configuration rows live. Search uses the existing native input ownership path.

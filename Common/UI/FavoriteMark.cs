@@ -32,6 +32,14 @@ internal sealed class FavoriteMark : UIElement
         bool active = selected();
         Color color = active ? new Color(255, 210, 91) :
             IsMouseHovering ? new Color(225, 228, 239) : new Color(113, 132, 163);
+        // Draw the complete silhouette outline first, then its fill.
+        // A 4x4 rectangle around every 2x2 pixel creates a continuous
+        // one-pixel border and stays inside the existing 22x22 hitbox.
+        Color outline = new Color(12, 18, 29);
+        for (int y = 0; y < Pixels.Length; y++)
+            for (int x = 0; x < Pixels[y].Length; x++)
+                if (Pixels[y][x] == '1')
+                    spriteBatch.Draw(pixel, new Rectangle(r.X + 1 + x * 2, r.Y + 1 + y * 2, 4, 4), outline);
         for (int y = 0; y < Pixels.Length; y++)
             for (int x = 0; x < Pixels[y].Length; x++)
                 if (Pixels[y][x] == '1')
