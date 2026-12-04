@@ -14,7 +14,7 @@
 
 <img src="./icon_workshop.png" width="480" alt="Live Mod Config artwork">
 
-[English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
+[Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
 
 Part of Anakin's QoL Collection.
 
@@ -105,8 +105,9 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 
 ## 📦 Installation
 
+- **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384), then enable the mod in tModLoader.
+- **Manual:** Download [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) from the [latest published release](https://github.com/AnakinHuang/LiveModConfig/releases/latest), place it in the tModLoader Mods directory and enable it.
 - **From source:** Place the source folder named `LiveModConfig` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Open **Workshop → Develop Mods → Build + Reload**, then enable it.
-- **Compiled package:** Check [GitHub Releases](https://github.com/AnakinHuang/LiveModConfig/releases) once an actual release is published. The final Steam Workshop link will be added after publication.
 
 ## 中文介绍
 
@@ -139,7 +140,7 @@ The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better C
 
 需要重载、只读、未知自定义控件、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 已通过全部 19 项最终验收，包括构建、联机及候选发行包验证。v1.0.0 在此基础上晋升为首个正式版本，不修改已验收的 C# 源码、本地化及视觉资源。默认及重置背景不透明度为 75%，已有布局偏好不受影响。源码编译方法见上方 Installation。
+v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.7.0 已通过全部 19 项最终验收，包括构建、联机及候选发行包验证。v1.0.0 在此基础上晋升为首个正式版本，不修改已验收的 C# 源码、本地化及视觉资源。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 
 ## Changelog / 更新日志
 
@@ -153,8 +154,8 @@ Feedback and contributions are welcome through [GitHub Issues](https://github.co
 
 Other mods in the series (optional, not dependencies):
 
-- [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- Movement Speed Limiter — [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter)
+- Projectile & Effect Opacity Controller — [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) · [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity)
 
 ## License / 开源协议
 
