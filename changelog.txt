@@ -13,3 +13,6 @@ v2.0.1 - 系列整合
 - 修复十进制步进、精确零值、滑块刷新及浮点数显示，不限制其他模组的数值精度。
 - 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值及一次原生保存或授权请求，保留不支持的列表；收藏页隐藏恢复按钮。
 - 统一双语发行资源、系列交叉链接及静态检查，保留独立纯客户端架构、MIT 许可及无额外前置依赖。
+
+Related mods / 相关模组 (optional / 可选):
+Movement Speed Limiter: https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589

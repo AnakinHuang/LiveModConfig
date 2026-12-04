@@ -2,7 +2,7 @@
 
 > Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
 
-Baseline: v0.5.0, commit 7d665b968da16447cec2c5400d068bfb7956240c. Maintainer reported 36/36 passing checks, including actual Host & Play, Better Chat, large mod pack, and clean HJSON rebuild. Scope: all 26 baseline tracked files, all C# modules, native 1.4.4 config paths, metadata, docs and packaging. Review status: source review complete, local compilation and targeted regression pending; not a published release.
+Baseline: v0.5.0, commit 7d665b968da16447cec2c5400d068bfb7956240c. Maintainer reported 36/36 passing checks, including actual Host & Play, [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696), large mod pack, and clean HJSON rebuild. Scope: all 26 baseline tracked files, all C# modules, native 1.4.4 config paths, metadata, docs and packaging. Review status: source review complete, local compilation and targeted regression pending; not a published release.
 
 ## Findings and decisions
 
@@ -46,9 +46,9 @@ Residual limitations: internal API version drift; arbitrary third-party getters/
 ## Targeted regression checklist
 
 1. Build + Reload once, no warnings, HJSON unchanged, run static checker.
-2. Standard numeric endpoints and non-divisible range fixture (0..104 step10), precise input 104, slider right end, plus at 100; normal speed/opacity/Bank Buttons unchanged. Non-finite active float fixture: step refused, direct finite value repairs if native accepts.
+2. Standard numeric endpoints and non-divisible range fixture (0..104 step10), precise input 104, slider right end, plus at 100; normal speed/opacity/[Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) unchanged. Non-finite active float fixture: step refused, direct finite value repairs if native accepts.
 3. Normal slider and physical release outside, UI scale, alt-tab and host preview cancellation; no extra server request when another UI consumes mouse input.
-4. Input focus transfer, other text owner, Enter/Esc and Better Chat; normal chat after close, unload/reload; missing draw anchor/failed initialization fixture if available.
+4. Input focus transfer, other text owner, Enter/Esc and [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); normal chat after close, unload/reload; missing draw anchor/failed initialization fixture if available.
 5. Inherited ReloadRequired/JsonIgnore/custom UI fixtures; normal config discovery and favorites remain unchanged.
 6. Host accepted/rejected requests, ordinary guest hidden, timeout guard, client controls independent; no extra packets from Live Mod Config.
 7. Search, icons, long string, favorite toggle and layout persistence, repeated open/close and large mod pack logs.

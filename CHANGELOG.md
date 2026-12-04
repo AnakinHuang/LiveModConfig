@@ -2,7 +2,7 @@
 
 ## 2.0.1 - Series Integration
 
-- Add a versioned optional scalar editor compatibility API; remove the Movement Speed Limiter-specific whitelist.
+- Add a versioned optional scalar editor compatibility API; remove the [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)-specific whitelist.
 - Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
 - Correct decimal step arithmetic, including exact zero, slider refresh and ordinary float representation, without restricting other mods to a fixed precision.
 - Add confirmed restore defaults for the selected configuration's eligible scalar fields using native defaults and a single native save/approval request. Preserve unsupported lists; hide the button in Favorites.
@@ -10,7 +10,7 @@
 
 ### 中文更新日志
 
-- 新增版本化可选标量控件兼容协议，移除 Movement Speed Limiter 专属白名单。
+- 新增版本化可选标量控件兼容协议，移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属白名单。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
 - 修复十进制步进、精确零值、滑块刷新及浮点数显示，不限制其他模组的数值精度。
 - 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值及一次原生保存或授权请求，保留不支持的列表；收藏页隐藏恢复按钮。
@@ -19,17 +19,17 @@
 ## 1.1.0 - Scalar Editor Compatibility API (Unpublished Development)
 
 - Add a versioned optional Mod.Call registration protocol for compatible scalar editors, scoped to the owning loaded mod, exact editor type and exact supported value type.
-- Remove the hard-coded Movement Speed Limiter exception. Unregistered custom UI is excluded by default. Existing supported types, permissions, metadata validation and native saving remain unchanged.
-- Coordinate with Movement Speed Limiter v2.0.0; older releases without registration do not expose their custom slider in safe mode. No hard dependency.
+- Remove the hard-coded [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) exception. Unregistered custom UI is excluded by default. Existing supported types, permissions, metadata validation and native saving remain unchanged.
+- Coordinate with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v2.0.0; older releases without registration do not expose their custom slider in safe mode. No hard dependency.
 - Correct float step arithmetic for exact zero and ordinary decimal values; use canonical float metadata, decimal grid snapping and native range validation.
 - Add a default-on Safe filter toggle in the overlay, available only to single-player users and hosts. Off allows eligible unregistered custom scalar editors; guests always use safe mode and native permissions remain unchanged.
-- Maintainer accepted 27/27 combined MSL/LMC regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
+- Maintainer accepted 27/27 combined [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/LMC regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
 
 ### 中文更新日志
 
 - 增加版本化的可选 Mod.Call 标量控件兼容协议，以所属模组、精确控件类型及值类型为注册范围。
-- 移除 Movement Speed Limiter 专属硬编码例外；未注册的自定义控件默认被过滤，原有权限、元数据校验及保存机制保持不变。
-- 与 Movement Speed Limiter v2.0.0 协同升级；未注册的旧版自定义控件在安全模式下不再显示。无硬依赖。
+- 移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属硬编码例外；未注册的自定义控件默认被过滤，原有权限、元数据校验及保存机制保持不变。
+- 与 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v2.0.0 协同升级；未注册的旧版自定义控件在安全模式下不再显示。无硬依赖。
 - 修复浮点步进导致的零值残差及普通十进制值显示异常，保留原生范围校验。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改；关闭后按标量类型和元数据识别，访客始终开启，原生权限不变。
 - 维护者已通过 27/27 联合回归及 19/19 安全过滤验收；后续恢复默认值功能在 v2.0.1 整合阶段独立通过验收。
@@ -172,13 +172,13 @@
 
 - Use absolute sliders only when a declared range contains at most 10,000 increments; wider ranges use direct numeric input and the original step buttons, with a localized hint and actual limits in the tooltip. No arbitrary change to the author's declared range.
 - Replace the font-dependent resize arrow with a bounded pixel-art grip, hover feedback, and locked-state tooltip.
-- Maintainer reported 23/24 v0.3.2 checks passed, including Better Chat; wide-range sliders remained problematic. Bank Buttons declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
+- Maintainer reported 23/24 v0.3.2 checks passed, including [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); wide-range sliders remained problematic. [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
 
 ### 中文更新日志
 
 - 仅在声明范围内不超过 10,000 个步进时显示绝对滑块；更宽范围使用数值输入和原有加减按钮，显示双语提示及真实范围/步进，不擅自修改作者声明的范围。
 - 右下角改为有界像素缩放手柄，支持悬停高亮及锁定提示。
-- v0.3.2 作者验收 23/24（含 Better Chat），剩余超宽范围滑块问题；Bank Buttons 两个位置配置声明 0..int.MaxValue，步进 10。v0.3.3 待实测。
+- v0.3.2 作者验收 23/24（含 [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696)），剩余超宽范围滑块问题；[Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) 两个位置配置声明 0..int.MaxValue，步进 10。v0.3.3 待实测。
 
 ## 0.3.2 - Input Ownership & Gesture Follow-up
 

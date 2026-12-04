@@ -8,7 +8,7 @@ Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d, maint
 
 ## Brand assets
 
-- Blue / gold pixel-art style, consistent with Movement Speed Limiter (teal) and Projectile & Effect Opacity Controller (red).
+- Blue / gold pixel-art style, consistent with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) (teal) and [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) (red).
 - `icon.png`: 80×80 PNG; `icon_small.png`: 30×30 PNG, legible symbol without small lettering; `icon_workshop.png`: 512×512 PNG.
 - Use original artwork; inspect actual images at all three dimensions. Do not add broken README images before assets exist.
 - Capture real screenshots using [capture checklist](screenshots/README.md).

@@ -84,8 +84,8 @@ Eligible settings use the native save API. Client/single-player sliders apply pe
 
 All three mods work independently. / 三个模组均可独立运行。
 
-Thanks to the tModLoader community, Quick Mod Config and Quality of Terraria for inspiration.
-感谢 tModLoader 社区、Quick Mod Config 与 Quality of Terraria 带来的启发。
+Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url] for inspiration.
+感谢 tModLoader 社区、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url] 与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url] 带来的启发。
 
 [b]Made for players who want to fine-tune Terraria without interrupting the game.[/b]
 [b]献给每一位希望不中断游戏、自由调整泰拉瑞亚体验的玩家。[/b]

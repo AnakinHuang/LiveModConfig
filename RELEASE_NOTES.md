@@ -6,7 +6,7 @@
 
 ## What's new
 
-- Add a versioned optional scalar editor compatibility API; remove the Movement Speed Limiter-specific whitelist.
+- Add a versioned optional scalar editor compatibility API; remove the [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)-specific whitelist.
 - Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
 - Correct decimal step arithmetic, including exact zero, slider refresh and ordinary float representation, without restricting other mods to a fixed precision.
 - Add confirmed restore defaults for the selected configuration's eligible scalar fields using native defaults and a single native save/approval request. Preserve unsupported lists; hide the button in Favorites.
@@ -14,7 +14,7 @@
 
 ## 中文更新日志
 
-- 新增版本化可选标量控件兼容协议，移除 Movement Speed Limiter 专属白名单。
+- 新增版本化可选标量控件兼容协议，移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属白名单。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
 - 修复十进制步进、精确零值、滑块刷新及浮点数显示，不限制其他模组的数值精度。
 - 新增当前配置标量设置的二次确认恢复默认值功能，使用原生默认值及一次原生保存或授权请求，保留不支持的列表；收藏页隐藏恢复按钮。
@@ -22,9 +22,9 @@
 
 ## Compatibility / 兼容性
 
-Client-only; other players and servers do not need LMC. Target mods retain their own requirements. Native authorization is authoritative. Safe filter off may bypass custom UI semantics, not native permission or reload checks. Older MSL v1.x custom UI is excluded in safe mode; the v2 series registers its editor. Reset restores eligible scalar defaults only and third-party callbacks may have side effects. Universal compatibility and zero overhead are not claimed.
+Client-only; other players and servers do not need LMC. Target mods retain their own requirements. Native authorization is authoritative. Safe filter off may bypass custom UI semantics, not native permission or reload checks. Older [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v1.x custom UI is excluded in safe mode; the v2 series registers its editor. Reset restores eligible scalar defaults only and third-party callbacks may have side effects. Universal compatibility and zero overhead are not claimed.
 
-纯客户端，其他玩家及服务器无需安装 LMC，目标模组的安装要求不变。最终授权遵循原生机制。关闭安全过滤可能绕过自定义界面逻辑，但不绕过权限或重载检查。旧版 MSL v1.x 自定义控件在安全模式下被过滤，v2 系列通过协议注册。恢复仅涉及符合条件的标量默认值，第三方回调仍可能产生副作用。不保证兼容所有模组或零性能开销。
+纯客户端，其他玩家及服务器无需安装 LMC，目标模组的安装要求不变。最终授权遵循原生机制。关闭安全过滤可能绕过自定义界面逻辑，但不绕过权限或重载检查。旧版 [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v1.x 自定义控件在安全模式下被过滤，v2 系列通过协议注册。恢复仅涉及符合条件的标量默认值，第三方回调仍可能产生副作用。不保证兼容所有模组或零性能开销。
 
 [Technical review / 技术审查](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/review-v2.0.1.md) · [Scalar editor API / 开发者协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/scalar-editor-api.md)
 
@@ -38,4 +38,4 @@ Client-only; other players and servers do not need LMC. Target mods retain their
 
 [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/CHANGELOG.md) · [MIT License / 开源协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/LICENSE)
 
-Thanks to the tModLoader community, Quick Mod Config and Quality of Terraria for inspiration. / 感谢 tModLoader 社区、Quick Mod Config 与 Quality of Terraria 带来的启发。
+Thanks to the tModLoader community, [Quick Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375) and [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634) for inspiration. / 感谢 tModLoader 社区、[Quick Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375) 与 [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634) 带来的启发。

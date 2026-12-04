@@ -39,9 +39,9 @@ Baseline: e67491c166d5cc475204416e10beacbb2ff7450a (v0.4.1, all 31 acceptance ch
 
 1. Clean Build + Reload; check localization diff after the first build; verify English/Chinese keys, no second build due to unnecessary quotes.
 2. Normal singleplayer and Host & Play/guest discovery; same mod grouped, reload/hidden/init-only excluded, bad member metadata isolated (use a test fixture if available).
-3. Movement Speed Limiter, Projectile & Effect Opacity and Bank Buttons numeric limits and steps; normal releases save final values, alt-tab during a drag retains last accepted value only; host preview canceled on loss of focus.
+3. [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), [Projectile & Effect Opacity](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) and [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) numeric limits and steps; normal releases save final values, alt-tab during a drag retains last accepted value only; host preview canceled on loss of focus.
 4. Native config persistence, server accepted/rejected requests, guest restriction, timeout guard; no extra protocol.
-5. Numeric/hex/string input, current values, unchanged Enter, Escape, Better Chat, other text ownership, world unload/reload. No stuck input.
+5. Numeric/hex/string input, current values, unchanged Enter, Escape, [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696), other text ownership, world unload/reload. No stuck input.
 6. Search, favorite add/remove, icon fallback, long strings, resizing, opacity and stored layout; no visible regressions.
 7. Stress test with existing large mod pack: open/close repeatedly, search quickly, switch configs, edit sliders and check logs. Record actual FPS/frame time if available, no unsupported benchmark claim.
 8. Before v1.0: final public README, Workshop description, series artwork, release notes, license/build exclusions, clean tag and packaged .tmod; verify workshop install and client-only behavior.

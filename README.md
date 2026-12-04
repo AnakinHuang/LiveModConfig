@@ -111,7 +111,7 @@ The editor discovers active registered configs and submits validated populated c
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-The maintainer accepted the 27/27 joint MSL/LMC regression, 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. PEOC's 33/33 acceptance and MSL's final 27/27 acceptance also covered LMC integration. See [technical review](docs/review-v2.0.1.md). Independent third-party API stress tests, final package inspection and visual review remain separate. No measured profiling is claimed.
+The maintainer accepted the 27/27 joint [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/LMC regression, 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered LMC integration. See [technical review](docs/review-v2.0.1.md). The maintainer subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. The three-mod joint regression remains separate. No measured profiling is claimed.
 
 ## 📦 Installation
 
@@ -153,7 +153,7 @@ The maintainer accepted the 27/27 joint MSL/LMC regression, 19/19 Safe filter ch
 
 需要重载、只读、未知自定义控件（默认）、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。单人及房主可在左侧栏关闭默认开启的「安全过滤」，按字段类型及元数据识别未注册的自定义标量配置；可能绕过其特殊编辑逻辑，但不绕过重载、范围及原生联机授权。普通联机玩家强制开启安全过滤。本地偏好不影响其他客户端。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-维护者已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；PEOC 33/33 与 MSL 最终 27/27 验收也覆盖了 LMC 联动。最终发行包与视觉验收仍需独立完成，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
+维护者已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；[PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 与 [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 最终 27/27 验收也覆盖了 LMC 联动。随后维护者通过最终发行验收 35/35 及按钮居中验收 10/10，包含发行包及视觉核对；三模组联合回归仍需完成，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 
 ## Changelog / 更新日志
 
@@ -163,8 +163,8 @@ v2.0.1 整合已验收的标量兼容协议、数值精度修复、安全过滤�
 
 ## Anakin's QoL Collection / 同系列模组
 
-- Movement Speed Limiter - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- Projectile & Effect Opacity Controller - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
 
