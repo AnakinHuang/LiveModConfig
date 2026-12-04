@@ -110,15 +110,11 @@ internal static class ConfigFilter
                 return false;
         }
 
-        // Do not substitute arbitrary custom UI semantics. Allow only the known
-        // scalar movement-speed field as a deliberately narrow integration case.
-        bool customUI = Attribute.IsDefined(member, typeof(CustomModConfigItemAttribute), true) ||
-                        type.IsDefined(typeof(CustomModConfigItemAttribute), true);
-        bool knownSpeed = config.Mod.Name == "MovementSpeedLimiter" &&
-                          (config.GetType().Name == "MovementSpeedClientConfig" ||
-                           config.GetType().Name == "MovementSpeedServerConfig") &&
-                          member.Name == "SpeedAdjustment" && type == typeof(float);
-        if (customUI && !knownSpeed)
+        // tML resolves a member-level editor before a value-type editor.
+        // Opt-in is by exact editor, owning mod and value type, never by name.
+        var customUI = member.GetCustomAttribute<CustomModConfigItemAttribute>(true) ??
+                       type.GetCustomAttribute<CustomModConfigItemAttribute>(true);
+        if (customUI != null && !ScalarEditorRegistry.IsRegistered(config.Mod, customUI.Type, type))
             return false;
 
         if (type != typeof(bool) && !type.IsEnum && type != typeof(int) &&

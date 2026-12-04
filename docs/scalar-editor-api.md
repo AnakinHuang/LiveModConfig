@@ -1,0 +1,18 @@
+# Scalar editor compatibility API v1
+
+Optional developer interoperability for Live Mod Config v1.1.0. No references, weak references or dependency required. Call once from a ModSystem.PostSetupContent, after all mods have loaded:
+
+```csharp
+if (ModLoader.TryGetMod("LiveModConfig", out Mod liveConfig) &&
+    liveConfig.Call("GetScalarEditorApiVersion") is int version && version == 1)
+{
+    bool registered = liveConfig.Call("RegisterScalarEditor", Mod,
+        typeof(MyScalarEditor), typeof(float)) is true;
+}
+```
+
+`GetScalarEditorApiVersion` returns integer 1. `RegisterScalarEditor` returns bool (true includes duplicate registrations). Unknown commands or wrong argument shapes return null. The exact editor must be a concrete ConfigElement subclass from the supplied loaded mod's Code assembly. The exact value type must be bool, int, float, double, string, Color, or a non-flags enum. Register separately for each value type. Registrations are in-memory for this mod load and cleared on unload. Make registrations during PostSetupContent, not during rendering or gameplay. Close/reopen the overlay if necessary to rebuild discovery.
+
+Opt in only if all members in your mod using that editor and value type are safely editable as independent scalar values, with validation and side effects in the config/OnChanged/native approval rather than editor-only code. Live Mod Config does not construct or run the custom editor. It resolves member attribute before type attribute, matches exact owner/editor/value, and uses its own existing controls and native SaveChanges. Registration does not bypass explicit numeric ranges, supported type checks, reload predicates, read-only/JsonIgnore, host/guest restrictions or target mod server approval. It is a compatibility declaration, not authentication or proof of safety; in-process mods are trusted code.
+
+Unregistered custom editors remain hidden. Legacy Movement Speed Limiter v1.x has no registration and is no longer special-cased; use its native settings or upgrade to v2.0.0 together with Live Mod Config v1.1.0. No change to its native config behavior.

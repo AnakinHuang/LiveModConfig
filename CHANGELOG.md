@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 — Scalar Editor Compatibility API (Development)
+
+- Add a versioned optional Mod.Call registration protocol for compatible scalar editors, scoped to the owning loaded mod, exact editor type and exact supported value type.
+- Remove the hard-coded Movement Speed Limiter exception. Unregistered custom UI is still excluded. Existing supported types, permissions, metadata validation and native saving remain unchanged.
+- Coordinate with Movement Speed Limiter v2.0.0; older releases without registration will not expose their custom slider in v1.1.0. No hard dependency.
+- Local compilation and integration validation pending.
+
+### 中文
+
+- 增加版本化的可选 Mod.Call 标量控件兼容协议，以所属模组、精确控件类型及值类型为注册范围。
+- 移除 Movement Speed Limiter 专属硬编码例外；未注册的自定义控件仍被过滤，原有权限、元数据校验及保存机制保持不变。
+- 与 Movement Speed Limiter v2.0.0 协同升级；未注册的旧版自定义控件不再显示。无硬依赖。
+- 本地构建及联合验收待完成。
+
 ## 1.0.0 — Initial Stable Release
 
 - Initial stable version of Live Mod Config, promoted from the v0.7.0 candidate accepted by the maintainer (19/19 final checks).
