@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.1 — Checkbox, Window Gesture & Escape Fix
+
+- Make checkbox an explicit click target; handle direct row clicks separately and avoid duplicate toggles.
+- Draw the check mark using bounded destination rectangles instead of rotating/scaling MagicPixel.
+- Poll physical left-button transitions for title-bar movement and grip resizing, without changing the normal slider/input path.
+- Handle Escape in PostUpdateInput: cancel a focused numeric draft first, otherwise close the overlay; suppress the inventory trigger for handled Escape.
+- Maintainer reported v0.3.0 compiled and opacity worked, but checkbox, dragging and Escape needed fixes. v0.3.1 runtime verification pending.
+
+### 中文
+
+- 复选框明确接收点击，整行点击与复选框点击分开，避免重复切换。
+- 使用固定矩形绘制像素勾号，避免 MagicPixel 旋转缩放造成异常。
+- 标题栏移动和右下角尺寸调整使用独立鼠标按住状态，不改变数值滑块及保存逻辑。
+- Esc 优先取消数值输入草稿，否则关闭窗口；处理期间屏蔽背包触发。
+- v0.3.0 作者反馈编译通过且透明度正常，复选框、拖动及 Esc 待修复；v0.3.1 待实测。
+
 ## 0.3.0 — Floating Window & Input
 
 - Drag the title bar, resize from the bottom-right, lock/unlock position and size, reset layout and change background opacity (20–100%, 5% steps).

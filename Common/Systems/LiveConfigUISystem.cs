@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+using Terraria.GameInput;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -13,6 +15,8 @@ internal sealed class LiveConfigUISystem : ModSystem
 {
     private UserInterface ui;
     private GameTime lastUpdate = new GameTime();
+    private bool escapeWasDown;
+    private bool consumeEscape;
 
     public override void Load()
     {
@@ -52,6 +56,28 @@ internal sealed class LiveConfigUISystem : ModSystem
     {
         Close();
         ui = null;
+    }
+
+    public override void PostUpdateInput()
+    {
+        // Called immediately after PlayerInput.UpdateInput. Consume only
+        // Escape handled by our open overlay, not unrelated keyboard keys.
+        bool down = Main.hasFocus && Keyboard.GetState().IsKeyDown(Keys.Escape);
+        if (!down)
+            consumeEscape = false;
+        if (down && !escapeWasDown && ui?.CurrentState is LiveConfigUIState state &&
+            !Main.gameMenu && !Main.drawingPlayerChat && !Main.editSign &&
+            !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen)
+        {
+            consumeEscape = true;
+            state.HandleEscape();
+        }
+        escapeWasDown = down;
+        if (consumeEscape)
+        {
+            PlayerInput.Triggers.Current.Inventory = false;
+            PlayerInput.Triggers.JustPressed.Inventory = false;
+        }
     }
 
     public override void UpdateUI(GameTime gameTime)

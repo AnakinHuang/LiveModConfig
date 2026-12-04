@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameContent;
@@ -27,6 +28,9 @@ internal sealed class LiveConfigUIState : UIState
     private readonly WindowLayout layout;
     private UIText opacityLabel;
     private UITextPanel<string> lockButton;
+    private UITextPanel<string> heading;
+    private UITextPanel<string> grip;
+    private bool mouseWasDown;
     private int gesture; // 0 idle, 1 move, 2 resize
     private Vector2 gestureMouse;
     private Rectangle gestureBounds;
@@ -35,6 +39,18 @@ internal sealed class LiveConfigUIState : UIState
     private float lastTitleWidth = -1;
     internal NumericInput FocusedInput { get; private set; }
     internal void FocusInput(NumericInput input) => FocusedInput = input;
+
+    internal void HandleEscape()
+    {
+        if (FocusedInput != null)
+        {
+            FocusInput(null);
+            Main.inputTextEscape = false;
+            Main.clrInput();
+        }
+        else
+            close();
+    }
     internal float BackgroundOpacity => layout.Opacity / 100f;
     internal void Persist()
     {
@@ -88,12 +104,10 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
 
         // Only the title bar starts a move. Close and toolbar controls are separate.
-        var heading = new UITextPanel<string>(L("Title"), 1f);
+        heading = new UITextPanel<string>(L("Title"), 1f);
         heading.SetPadding(3);
         heading.Width.Set(-42, 1);
         heading.Height.Set(30, 0);
-        heading.OnLeftMouseDown += (evt, _) => StartGesture(1, evt.MousePosition);
-        heading.OnLeftMouseUp += (_, _) => EndGesture();
         panel.Append(heading);
 
         var dismiss = new UITextPanel<string>("×", 1f);
@@ -125,15 +139,14 @@ internal sealed class LiveConfigUIState : UIState
             layout.Save(owner);
         });
         UpdateToolbar();
+        mouseWasDown = Mouse.GetState().LeftButton == ButtonState.Pressed;
 
-        var grip = new UITextPanel<string>("↘", 0.85f);
+        grip = new UITextPanel<string>("↘", 0.85f);
         grip.SetPadding(0);
         grip.Width.Set(24, 0);
         grip.Height.Set(23, 0);
         grip.HAlign = 1f;
         grip.VAlign = 1f;
-        grip.OnLeftMouseDown += (evt, _) => StartGesture(2, evt.MousePosition);
-        grip.OnLeftMouseUp += (_, _) => EndGesture();
 
         var list = AddList(0, 74, 186, -106, 0);
         entries = AddList(210, 106, -230, -138, 1);
@@ -319,15 +332,29 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
         if (FocusedInput != null && PlayerInput.ScrollWheelDeltaForUI != 0)
             FocusInput(null);
+
+        // Use the physical mouse button for this overlay-only gesture.
+        // Main.mouseLeft may be consumed by vanilla/another UI after input polling.
+        bool down = Main.hasFocus && Mouse.GetState().LeftButton == ButtonState.Pressed;
+        Vector2 mouse = Main.MouseScreen;
+        if (down && !mouseWasDown && gesture == 0 && !layout.Locked)
+        {
+            if (grip.ContainsPoint(mouse))
+                StartGesture(2, mouse);
+            else if (heading.ContainsPoint(mouse))
+                StartGesture(1, mouse);
+        }
+
         if (gesture != 0)
         {
             Main.LocalPlayer.mouseInterface = true;
             PlayerInput.LockVanillaMouseScroll("LiveModConfig/Window");
             if (Main.hasFocus)
-                UpdateGesture(Main.MouseScreen);
-            if (!Main.mouseLeft || !Main.hasFocus)
+                UpdateGesture(mouse);
+            if (!down)
                 EndGesture();
         }
+        mouseWasDown = down;
 
         if (panel != null && panel.ContainsPoint(Main.MouseScreen))
         {

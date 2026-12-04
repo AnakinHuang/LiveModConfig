@@ -45,3 +45,10 @@ v0.2.1 passed all 19 checks according to the maintainer. Repeat core discovery, 
 - Confirm no change to config discovery, save API, server rules or 200 ms throttle. No writes to layout on every drag frame; check client.log for warnings.
 
 Independent UI/font scaling remains deferred; resize adjusts layout dimensions, not Terraria's global UI scale. Search and favorites follow after UI regression tests.
+
+## v0.3.1 focused regression
+
+- Confirm checkbox unchecked/checked renders within its 22px bounds, one click on checkbox or row changes one value, tooltip and native config reflect it. Test multiple mods.
+- Test moving by title and resizing by grip, release outside, lock/unlock, reset and screen bounds. Test with Better Chat and other enabled UI mods.
+- Escape closes overlay when no number is focused; while editing, first Escape cancels only the draft, second Escape closes overlay. Check no accidental inventory toggle, and native Escape behavior returns after release/close.
+- Repeat remaining v0.3.0 checks, especially typed numeric entry and persistence. No changes to config validation/save/discovery/networking. Actual tModLoader compilation and runtime verification required.

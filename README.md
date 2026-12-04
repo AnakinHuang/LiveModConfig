@@ -6,9 +6,9 @@
 
 A standalone client-side utility for tModLoader 1.4.4, part of Anakin's QoL Collection. MIT; no additional mod dependencies.
 
-## Development v0.3.0 — Floating Window & Input
+## Development v0.3.1 — Checkbox, Window Gesture & Escape Fix
 
-Enter a world and press F8 (rebindable in Controls). Choose a registered configuration on the left. Use compact checkboxes, enum cycling, or bounded numeric sliders and step buttons on the right. Click the numeric value to enter a replacement; Enter applies, Esc or an outside click cancels. Changes are applied via the official configuration save API. Press F8 or the close button to dismiss the window.
+Enter a world and press F8 (rebindable in Controls). Choose a registered configuration on the left. Use compact checkboxes, enum cycling, or bounded numeric sliders and step buttons on the right. Click the numeric value to enter a replacement; Enter applies, Esc or an outside click cancels. Changes are applied via the official configuration save API. Press F8, Escape or the close button to dismiss the window. Escape cancels an active numeric draft first.
 
 Only eligible configurations are shown. The discovery registry is accessed via one isolated reflection lookup. ReloadRequired, custom NeedsReload overrides, JSON-ignored/read-only members, complex types and unknown custom UI are omitted; the known Movement Speed Limiter scalar fields are an exception. Numeric members must declare a valid finite Range; flags enums are omitted. Server configurations are available in singleplayer only. No new networking protocol. No per-frame registry scan.
 
@@ -16,17 +16,17 @@ Slider writes are throttled during dragging (200 ms) and the final changed value
 
 The native label/tooltip resolver is used through an isolated adapter, including enum labels and formatting arguments when available; localization keys and raw member names are fallback. Configurations are sorted by mod internal name (A–Z), client scope before server scope, then config name. Drag the title bar or resize using the bottom-right grip; use the toolbar to change background opacity (20–100%), lock/unlock move/resize, or reset the layout. The layout and last config are stored locally in `<tModLoader SavePath>/LiveModConfig/layout.json`. Missing selections fall back to the first eligible config. Text and control contrast are retained; independent font/UI scaling, search, favorites and complex controls are planned.
 
-v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintainer checks, with localization and ordering feedback. v0.2.1 passed all 19 maintainer regression checks. v0.3.0 is pending compilation and runtime testing.
+v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintainer checks, with localization and ordering feedback. v0.2.1 passed all 19 maintainer regression checks. v0.3.0 received feedback on checkbox rendering/clicking, dragging and Escape; v0.3.1 addresses these issues and awaits regression testing.
 
 ## 中文说明
 
 **你的设置，由你掌控。**
 
-进入世界后按 F8 打开非暂停式浮动配置窗口（可在按键设置修改绑定）。左侧选择配置，右侧使用复选框、枚举切换、滑块或加减按钮。点击数值可直接输入，回车应用，Esc 或点击外部取消。通过官方 SaveChanges 保存，拖动时约每 200ms 限频提交，松开提交最终值。按 F8 或关闭按钮退出。
+进入世界后按 F8 打开非暂停式浮动配置窗口（可在按键设置修改绑定）。左侧选择配置，右侧使用复选框、枚举切换、滑块或加减按钮。点击数值可直接输入，回车应用，Esc 或点击外部取消。通过官方 SaveChanges 保存，拖动时约每 200ms 限频提交，松开提交最终值。按 F8、Esc 或关闭按钮退出；Esc 优先取消当前数值输入。
 
 只显示已加载且有符合条件设置的模组。过滤需重载、只读、隐藏、复杂类型及不明自定义控件；现有移动速度限制器的数值字段例外。无有效范围的数值与 Flags 枚举暂不显示。联机仅可编辑客户端配置，不修改服务端权限或添加同步协议。第三方模组是否真正即时应用仍取决于其实现。
 
-优先使用原生配置名称、枚举翻译及 Tooltip 解析，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后。标题栏拖动、右下角调整尺寸、背景不透明度、锁定及重置布局，自动记忆窗口及上次配置。独立字体/UI 缩放、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 作者验收 26/27，v0.2.1 全部 19 项验收通过，v0.3.0 待编译及实测。
+优先使用原生配置名称、枚举翻译及 Tooltip 解析，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后。标题栏拖动、右下角调整尺寸、背景不透明度、锁定及重置布局，自动记忆窗口及上次配置。独立字体/UI 缩放、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 作者验收 26/27，v0.2.1 全部 19 项验收通过，v0.3.0 作者反馈复选框、拖动及 Esc 问题；v0.3.1 修复后待实测。
 
 ## Build / 编译
 

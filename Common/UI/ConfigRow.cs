@@ -84,13 +84,14 @@ internal sealed class ConfigRow : UIPanel
             checkbox.Height.Set(22, 0);
             checkbox.HAlign = 1f;
             checkbox.VAlign = 0.5f;
-            checkbox.IgnoresMouseInteraction = true;
+            checkbox.OnLeftClick += (_, _) => ToggleBoolean();
             Append(checkbox);
-            // One handler for the whole row (including the checkbox).
-            OnLeftClick += (_, _) =>
+            // The checkbox click bubbles to the row. Only handle direct row
+            // clicks here, so a single click never toggles twice.
+            OnLeftClick += (evt, _) =>
             {
-                if (!Main.drawingPlayerChat && !PlayerInput.WritingText)
-                    Cycle();
+                if (evt.Target == this)
+                    ToggleBoolean();
             };
         }
         else
@@ -128,6 +129,14 @@ internal sealed class ConfigRow : UIPanel
         if (!failed)
             Apply(numeric.Normalize(Convert.ToDouble(current, CultureInfo.InvariantCulture)
                 + direction * numeric.Step, entry.ValueType));
+    }
+
+    private void ToggleBoolean()
+    {
+        if (Main.drawingPlayerChat || Main.editSign || Main.editChest)
+            return;
+        state.FocusInput(null);
+        Cycle();
     }
 
     private void Cycle()
@@ -252,18 +261,13 @@ internal sealed class ConfigRow : UIPanel
             spriteBatch.Draw(pixel, inner, active ? new Color(38, 93, 70) : new Color(17, 25, 39));
             if (!active)
                 return;
-            Vector2 a = new(r.X + 5, r.Y + 11);
-            Vector2 b = new(r.X + 9, r.Y + 15);
-            Vector2 c = new(r.X + 17, r.Y + 6);
-            Line(a, b);
-            Line(b, c);
-
-            void Line(Vector2 from, Vector2 to)
-            {
-                Vector2 delta = to - from;
-                spriteBatch.Draw(pixel, from, null, Color.White, (float)Math.Atan2(delta.Y, delta.X),
-                    new Vector2(0, 0.5f), new Vector2(delta.Length(), 2.5f), SpriteEffects.None, 0f);
-            }
+            // Draw a bounded pixel-art check with destination rectangles.
+            // MagicPixel is not necessarily a 1x1 texture; avoid scaling
+            // its native dimensions as if it were a single pixel.
+            for (int i = 0; i < 5; i++)
+                spriteBatch.Draw(pixel, new Rectangle(r.X + 4 + i, r.Y + 9 + i, 3, 3), Color.White);
+            for (int i = 0; i < 9; i++)
+                spriteBatch.Draw(pixel, new Rectangle(r.X + 8 + i, r.Y + 13 - i, 3, 3), Color.White);
         }
     }
 
