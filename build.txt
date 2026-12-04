@@ -1,6 +1,6 @@
 displayName = Live Mod Config
 author = Yuesong Huang
-version = 0.3.4
+version = 0.4.0
 homepage = https://github.com/AnakinHuang/LiveModConfig
 side = Client
 buildIgnore = .git/*, .idea/*, .vs/*, bin/*, obj/*, *.csproj, *.md, Properties/*, .gitignore, docs/*, .vscode/*, *.user, *.suo, *.tmod

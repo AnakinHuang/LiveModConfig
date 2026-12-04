@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LiveModConfig.Common.Editing;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
@@ -24,6 +25,13 @@ internal sealed class LiveConfigUIState : UIState
     private readonly Func<Vector2> mousePosition;
     private UIPanel panel;
     private UIList entries;
+    private UIList modList;
+    private IReadOnlyList<ConfigDescriptor> ordered;
+    private readonly Dictionary<ConfigEntry, string> searchIndex = new();
+    private ConfigDescriptor selected;
+    private string query = "";
+    private bool refreshNeeded;
+    private UITextPanel<string> favoritePage;
     private UIText title;
     private UIText status;
     private readonly WindowLayout layout;
@@ -167,13 +175,32 @@ internal sealed class LiveConfigUIState : UIState
         grip.OnLeftMouseDown += (evt, _) => StartGesture(2, evt.MousePosition);
         grip.OnLeftMouseUp += (evt, _) => FinishGesture(evt.MousePosition);
 
-        var list = AddList(0, 74, 186, -106, 0);
-        entries = AddList(210, 106, -230, -138, 1);
+        var search = new NumericInput(this, () => string.IsNullOrEmpty(query) ? L("SearchPlaceholder") : query,
+            null, SetStatus, textSubmit: _ => true, initialDraft: () => query,
+            changed: SetQuery, hintKey: "SearchHint", maxLength: 120);
+        search.HAlign = 0;
+        search.Left.Set(0, 0);
+        search.Top.Set(69, 0);
+        search.Width.Set(-38, 1);
+        search.Height.Set(26, 0);
+        panel.Append(search);
+
+        var clear = new UITextPanel<string>("×", 0.85f);
+        clear.SetPadding(2);
+        clear.HAlign = 1;
+        clear.Top.Set(69, 0);
+        clear.Width.Set(32, 0);
+        clear.Height.Set(26, 0);
+        clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };
+        panel.Append(clear);
+
+        modList = AddList(0, 104, 186, -136, 0);
+        entries = AddList(210, 136, -230, -168, 1);
         panel.Append(grip);
 
         title = new UIText(L("ChooseConfig"), 0.8f);
         title.Left.Set(210, 0);
-        title.Top.Set(76, 0);
+        title.Top.Set(106, 0);
         panel.Append(title);
 
         status = new UIText(L("Ready"), 0.75f);
@@ -183,7 +210,7 @@ internal sealed class LiveConfigUIState : UIState
 
         // Stable ordering independent of translation/culture: mod internal name
         // A–Z, then client before server, then config internal name.
-        var ordered = configs.OrderBy(c => c.Config.Mod.Name, StringComparer.OrdinalIgnoreCase)
+        ordered = configs.OrderBy(c => c.Config.Mod.Name, StringComparer.OrdinalIgnoreCase)
             .ThenBy(c => c.Config.Mod.Name, StringComparer.Ordinal)
             .ThenBy(c => c.Config.Mode == ConfigScope.ClientSide ? 0 : 1)
             .ThenBy(c => c.Config.Name, StringComparer.OrdinalIgnoreCase)
@@ -191,12 +218,25 @@ internal sealed class LiveConfigUIState : UIState
             .ToList();
 
         foreach (ConfigDescriptor descriptor in ordered)
-            list.Add(new ConfigButton(descriptor, () => Select(descriptor)));
+        {
+            foreach (ConfigEntry entry in descriptor.Entries)
+            {
+                string prefix = descriptor.Config.Mod.Name + " " + descriptor.Config.Mod.DisplayName + " " +
+                    descriptor.Config.Name + " " + descriptor.Config.DisplayName.Value + " " + entry.Member.Name;
+                try
+                {
+                    searchIndex[entry] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
+                        " " + ConfigLocalization.Text(descriptor.Config, entry.Member, true);
+                }
+                catch (Exception)
+                {
+                    searchIndex[entry] = prefix;
+                }
+            }
+        }
 
-        if (ordered.Count > 0)
-            Select(ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? ordered[0]);
-        else
-            SetStatus("Empty");
+        selected = ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? ordered.FirstOrDefault();
+        RebuildSearch();
     }
 
     private UIList AddList(float left, float top, float width, float height, float widthPercent)
@@ -219,25 +259,126 @@ internal sealed class LiveConfigUIState : UIState
         return list;
     }
 
-    private void Select(ConfigDescriptor descriptor)
+    private static string FavoriteKey(ModConfig config, ConfigEntry entry) =>
+        config.FullName + "/" + entry.Member.DeclaringType?.FullName + "/" + entry.Member.Name;
+
+    internal bool IsFavorite(ModConfig config, ConfigEntry entry) =>
+        layout.Favorites.Contains(FavoriteKey(config, entry));
+
+    internal void ToggleFavorite(ModConfig config, ConfigEntry entry)
     {
         FocusInput(null);
-        entries.Clear();
-        layout.SelectedConfig = descriptor.Config.FullName;
-        selectedTitle = descriptor.Config.Mod.DisplayName + " / " + descriptor.Config.DisplayName.Value;
-        title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.8f));
-        foreach (ConfigEntry entry in descriptor.Entries)
+        string key = FavoriteKey(config, entry);
+        if (!layout.Favorites.Remove(key))
+            layout.Favorites.Add(key);
+        layout.Save(owner);
+        if (layout.ShowFavorites)
+            refreshNeeded = true; // do not remove a row inside its mouse event
+    }
+
+    private void SetQuery(string value)
+    {
+        if (query == value)
+            return;
+        query = value;
+        refreshNeeded = true;
+    }
+
+    private bool Matches(ConfigEntry entry, string[] terms) =>
+        searchIndex.TryGetValue(entry, out string value) &&
+        terms.All(term => value.Contains(term, StringComparison.OrdinalIgnoreCase));
+
+    private string[] SearchTerms() => query.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+
+    private void RebuildSearch()
+    {
+        refreshNeeded = false;
+        string[] terms = SearchTerms();
+        var visible = ordered.Where(c => ConfigAccess.CanEdit(c.Config) &&
+            c.Entries.Any(entry => Matches(entry, terms))).ToList();
+
+        modList.Clear();
+        var buttons = new List<UIElement>();
+        favoritePage = new UITextPanel<string>(L("Favorites"), 0.82f);
+        favoritePage.Width.Set(0, 1);
+        favoritePage.Height.Set(34, 0);
+        favoritePage.SetPadding(3);
+        favoritePage.BackgroundColor = layout.ShowFavorites ? new Color(116, 89, 40) : new Color(48, 67, 103);
+        favoritePage.OnLeftClick += (_, _) =>
         {
-            try
+            FocusInput(null);
+            layout.ShowFavorites = true;
+            refreshNeeded = true;
+        };
+        buttons.Add(favoritePage);
+
+        if (!visible.Contains(selected))
+            selected = visible.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? visible.FirstOrDefault();
+
+        foreach (ConfigDescriptor descriptor in visible)
+            buttons.Add(new ConfigButton(descriptor, () =>
             {
-                entries.Add(new ConfigRow(this, owner, descriptor.Config, entry, SetStatus));
-            }
-            catch (Exception ex)
+                FocusInput(null);
+                layout.ShowFavorites = false;
+                selected = descriptor;
+                layout.SelectedConfig = descriptor.Config.FullName;
+                refreshNeeded = true;
+            }, () => !layout.ShowFavorites && selected == descriptor));
+
+        modList.AddRange(buttons);
+        modList.Goto(item => item == favoritePage || item is ConfigButton);
+        RebuildRows(terms);
+    }
+
+    private void RebuildRows(string[] terms)
+    {
+        entries.Clear();
+        var rows = new List<UIElement>();
+        selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
+            L("ChooseConfig") : selected.Config.Mod.DisplayName + " / " + selected.Config.DisplayName.Value;
+        title.SetText(Fit(selectedTitle, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.8f));
+
+        if (layout.ShowFavorites)
+        {
+            foreach (ConfigDescriptor descriptor in ordered)
             {
-                owner.Logger.Warn($"Live Mod Config skipped UI row {descriptor.Config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
+                if (!ConfigAccess.CanEdit(descriptor.Config))
+                    continue;
+                var group = descriptor.Entries.Where(entry => IsFavorite(descriptor.Config, entry) && Matches(entry, terms)).ToList();
+                if (group.Count == 0)
+                    continue;
+                var header = new UIText(Fit(descriptor.Config.Mod.DisplayName + " / " +
+                    descriptor.Config.DisplayName.Value, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
+                header.Height.Set(23, 0);
+                header.Width.Set(0, 1);
+                rows.Add(header);
+                foreach (ConfigEntry entry in group)
+                    AddRow(rows, descriptor, entry);
             }
         }
-        SetStatus("Ready");
+        else if (selected != null && ConfigAccess.CanEdit(selected.Config))
+        {
+            foreach (ConfigEntry entry in selected.Entries)
+                if (Matches(entry, terms))
+                    AddRow(rows, selected, entry);
+        }
+
+        entries.AddRange(rows);
+        if (rows.Count > 0)
+            entries.Goto(_ => true);
+        SetStatus(rows.Count == 0 ? (layout.ShowFavorites ? "NoFavorites" : "NoMatches") : "Ready");
+    }
+
+    private void AddRow(List<UIElement> rows, ConfigDescriptor descriptor, ConfigEntry entry)
+    {
+        try
+        {
+            rows.Add(new ConfigRow(this, owner, descriptor.Config, entry, SetStatus));
+        }
+        catch (Exception ex)
+        {
+            owner.Logger.Warn($"Live Mod Config skipped UI row {descriptor.Config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
+        }
     }
 
     private void SetStatus(string key)
@@ -358,6 +499,8 @@ internal sealed class LiveConfigUIState : UIState
     public override void Update(GameTime gameTime)
     {
         ApplyLayout();
+        if (refreshNeeded)
+            RebuildSearch();
         if (FocusedInput != null && PlayerInput.ScrollWheelDeltaForUI != 0)
             FocusInput(null);
 
@@ -404,23 +547,26 @@ internal sealed class LiveConfigUIState : UIState
     private sealed class ConfigButton : UITextPanel<string>
     {
         private readonly string fullCaption;
+        private readonly Func<bool> selected;
 
-        internal ConfigButton(ConfigDescriptor descriptor, Action selected)
+        internal ConfigButton(ConfigDescriptor descriptor, Action choose, Func<bool> selected)
             : base(Fit(descriptor.Config.Mod.DisplayName, 174, 0.67f) + "\n" +
                    Fit(L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
                        + " · " + descriptor.Config.DisplayName.Value, 174, 0.67f), 0.67f)
         {
+            this.selected = selected;
             fullCaption = descriptor.Config.Mod.DisplayName + "\n" +
                 L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
                 + " · " + descriptor.Config.DisplayName.Value;
             Width.Set(0, 1);
             Height.Set(50, 0);
             SetPadding(3);
-            OnLeftClick += (_, _) => selected();
+            OnLeftClick += (_, _) => choose();
         }
 
         protected override void DrawSelf(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch)
         {
+            BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);
             base.DrawSelf(spriteBatch);
             if (IsMouseHovering)
                 UICommon.TooltipMouseText(fullCaption);

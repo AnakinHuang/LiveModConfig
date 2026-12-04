@@ -1,0 +1,40 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using Microsoft.Xna.Framework;
+using Terraria.ModLoader.Config;
+using LiveModConfig.Common.Discovery;
+
+namespace LiveModConfig.Common.Editing;
+
+internal static class AdditionalValueTypes
+{
+    internal static string[] Options(ConfigEntry entry) =>
+        entry.Member.GetCustomAttribute<OptionStringsAttribute>(true)?.OptionLabels?
+            .Where(s => s != null).Distinct(StringComparer.Ordinal).ToArray() ?? Array.Empty<string>();
+
+    internal static bool NoAlpha(ConfigEntry entry) =>
+        entry.Member.IsDefined(typeof(ColorNoAlphaAttribute), true);
+
+    internal static string FormatColor(Color color, bool noAlpha) =>
+        noAlpha ? $"#{color.R:X2}{color.G:X2}{color.B:X2}" :
+            $"#{color.R:X2}{color.G:X2}{color.B:X2}{color.A:X2}";
+
+    internal static bool TryParseColor(string text, Color current, bool noAlpha, out Color result)
+    {
+        result = current;
+        string hex = text.Trim();
+        if (hex.StartsWith("#"))
+            hex = hex.Substring(1);
+        if (hex.Length != 6 && (noAlpha || hex.Length != 8))
+            return false;
+        if (!uint.TryParse(hex, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out uint bits))
+            return false;
+        if (hex.Length == 6)
+            result = new Color((byte)(bits >> 16), (byte)(bits >> 8), (byte)bits, current.A);
+        else
+            result = new Color((byte)(bits >> 24), (byte)(bits >> 16), (byte)(bits >> 8), (byte)bits);
+        return true;
+    }
+}

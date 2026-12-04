@@ -3,6 +3,8 @@ using System.Globalization;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
+using Microsoft.Xna.Framework;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -121,6 +123,15 @@ internal static class ConfigEditor
                     current.ValueType);
             else if (current.ValueType == typeof(bool) && proposed is bool)
                 value = proposed;
+            else if (current.ValueType == typeof(string) && proposed is string option &&
+                AdditionalValueTypes.Options(current).Contains(option, StringComparer.Ordinal))
+                value = option;
+            else if (current.ValueType == typeof(Color) && proposed is Color color)
+            {
+                if (AdditionalValueTypes.NoAlpha(current) && Read(config, current) is Color existing)
+                    color.A = existing.A;
+                value = color;
+            }
             else if (current.ValueType.IsEnum && proposed != null &&
                 proposed.GetType() == current.ValueType && Enum.IsDefined(current.ValueType, proposed))
                 value = proposed;

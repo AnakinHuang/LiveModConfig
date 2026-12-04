@@ -1,0 +1,42 @@
+using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria.GameContent;
+using Terraria.ModLoader.UI;
+using Terraria.UI;
+
+namespace LiveModConfig.Common.UI;
+
+// Separate hit target; a favorite action must never toggle the config itself.
+internal sealed class FavoriteMark : UIElement
+{
+    private readonly Func<bool> selected;
+    private static readonly string[] Pixels =
+    {
+        "000010000", "000111000", "000111000", "111111111",
+        "011111110", "001111100", "001111100", "011000110", "010000010"
+    };
+
+    internal FavoriteMark(Func<bool> selected, Action toggle)
+    {
+        this.selected = selected;
+        Width.Set(22, 0);
+        Height.Set(22, 0);
+        OnLeftClick += (_, _) => toggle();
+    }
+
+    protected override void DrawSelf(SpriteBatch spriteBatch)
+    {
+        Rectangle r = GetDimensions().ToRectangle();
+        var pixel = TextureAssets.MagicPixel.Value;
+        bool active = selected();
+        Color color = active ? new Color(255, 210, 91) :
+            IsMouseHovering ? new Color(225, 228, 239) : new Color(113, 132, 163);
+        for (int y = 0; y < Pixels.Length; y++)
+            for (int x = 0; x < Pixels[y].Length; x++)
+                if (Pixels[y][x] == '1')
+                    spriteBatch.Draw(pixel, new Rectangle(r.X + 2 + x * 2, r.Y + 2 + y * 2, 2, 2), color);
+        if (IsMouseHovering)
+            UICommon.TooltipMouseText(LiveConfigUIState.L(active ? "Unfavorite" : "Favorite"));
+    }
+}

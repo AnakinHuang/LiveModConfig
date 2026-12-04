@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Newtonsoft.Json;
 using Terraria;
 using Terraria.ModLoader;
@@ -16,6 +17,8 @@ internal sealed class WindowLayout
     public int Opacity = 85;
     public bool Locked;
     public string SelectedConfig = "";
+    public bool ShowFavorites;
+    public HashSet<string> Favorites = new(StringComparer.Ordinal);
 
     private static string PathName => Path.Combine(Main.SavePath, "LiveModConfig", "layout.json");
 
@@ -34,6 +37,7 @@ internal sealed class WindowLayout
                     result.Y = float.IsFinite(result.Y) ? Math.Clamp(result.Y, -1, 10000) : -1;
                     result.Opacity = Math.Clamp(result.Opacity, 20, 100);
                     result.SelectedConfig ??= "";
+                    result.Favorites = new HashSet<string>(result.Favorites ?? new HashSet<string>(), StringComparer.Ordinal);
                     return result;
                 }
             }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Newtonsoft.Json;
+using Microsoft.Xna.Framework;
 using LiveModConfig.Common.Editing;
 using Terraria;
 using Terraria.ID;
@@ -111,13 +112,20 @@ internal static class ConfigFilter
             return false;
 
         if (type != typeof(bool) && !type.IsEnum && type != typeof(int) &&
-            type != typeof(float) && type != typeof(double))
+            type != typeof(float) && type != typeof(double) &&
+            type != typeof(Color) && type != typeof(string))
             return false;
 
         if (type.IsEnum && type.IsDefined(typeof(FlagsAttribute), false))
             return false;
 
         var candidate = new ConfigEntry(member, type);
+        // Preserve explicit string choices; do not invent arbitrary text input.
+        if (type == typeof(string) && AdditionalValueTypes.Options(candidate).Length == 0)
+            return false;
+        // Hue-only and other HSL-specific editors have different semantics.
+        if (type == typeof(Color) && member.IsDefined(typeof(ColorHSLSliderAttribute), true))
+            return false;
         if (type == typeof(int) || type == typeof(float) || type == typeof(double))
         {
             if (!NumericSpec.TryCreate(candidate, out _))

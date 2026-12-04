@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -28,6 +29,9 @@ internal sealed class ConfigRow : UIPanel
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
     private readonly bool useSlider;
+    private readonly bool isColor;
+    private readonly string[] options;
+    private readonly bool noAlpha;
     private UIText precisionHint;
     private NumericInput numericInput;
     private UIText nameLabel;
@@ -47,6 +51,9 @@ internal sealed class ConfigRow : UIPanel
         tooltip = ConfigLocalization.Text(config, entry.Member, true);
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
+        isColor = entry.ValueType == typeof(Color);
+        noAlpha = isColor && AdditionalValueTypes.NoAlpha(entry);
+        options = entry.ValueType == typeof(string) ? AdditionalValueTypes.Options(entry) : Array.Empty<string>();
         // A finite declared range is not necessarily practical for an absolute
         // slider. Never replace the author's validation limits with guessed ones.
         useSlider = isNumeric && (numeric.Max - numeric.Min) / numeric.Step <= 10000d;
@@ -58,7 +65,13 @@ internal sealed class ConfigRow : UIPanel
 
         nameLabel = new UIText(label, 0.78f);
         nameLabel.IgnoresMouseInteraction = true;
+        nameLabel.Left.Set(26, 0);
         Append(nameLabel);
+        var favorite = new FavoriteMark(() => state.IsFavorite(config, entry),
+            () => state.ToggleFavorite(config, entry));
+        if (entry.ValueType == typeof(bool))
+            favorite.VAlign = 0.5f;
+        Append(favorite);
 
         if (isNumeric)
         {
@@ -113,6 +126,21 @@ internal sealed class ConfigRow : UIPanel
                     ToggleBoolean();
             };
         }
+        else if (isColor)
+        {
+            numericInput = new NumericInput(state, () => failed ? "—" : Format(current),
+                null, status, textSubmit: SubmitColor, hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
+            numericInput.Top.Set(25, 0);
+            numericInput.Width.Set(-38, 1);
+            numericInput.Height.Set(26, 0);
+            Append(numericInput);
+            var swatch = new ColorSwatch(() => current is Color c ? c : Color.Transparent);
+            swatch.Top.Set(25, 0);
+            swatch.Width.Set(28, 0);
+            swatch.Height.Set(26, 0);
+            swatch.IgnoresMouseInteraction = true;
+            Append(swatch);
+        }
         else
         {
             choiceButton = AddButton(Format(current), 0, Cycle);
@@ -131,6 +159,17 @@ internal sealed class ConfigRow : UIPanel
         button.OnLeftClick += (_, _) => click();
         Append(button);
         return button;
+    }
+
+    private bool SubmitColor(string text)
+    {
+        if (failed || current is not Color color ||
+            !AdditionalValueTypes.TryParseColor(text, color, noAlpha, out Color result))
+        {
+            status("InvalidColor");
+            return false;
+        }
+        return Apply(result);
     }
 
     private bool SubmitNumber(double value)
@@ -164,6 +203,11 @@ internal sealed class ConfigRow : UIPanel
             return;
         if (entry.ValueType == typeof(bool))
             Apply(!(bool)current);
+        else if (options.Length > 0)
+        {
+            int i = Array.IndexOf(options, current as string);
+            Apply(options[(i + 1) % options.Length]);
+        }
         else if (entry.ValueType.IsEnum)
         {
             Array values = Enum.GetValues(entry.ValueType);
@@ -175,6 +219,7 @@ internal sealed class ConfigRow : UIPanel
     }
 
     private string Format(object value) =>
+        value is Color color ? AdditionalValueTypes.FormatColor(color, noAlpha) :
         value is bool boolean ? LiveConfigUIState.L(boolean ? "On" : "Off") :
         value is float single ? single.ToString("G", CultureInfo.InvariantCulture) :
         value is double number ? number.ToString("G", CultureInfo.InvariantCulture) :
@@ -228,13 +273,15 @@ internal sealed class ConfigRow : UIPanel
             numericInput.Width.Set(valueWidth, 0);
             numericInput.Recalculate();
             precisionHint?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("PreciseMode"), Math.Max(0, width - 84), 0.72f));
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 10), 0.78f));
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 36), 0.78f));
         }
         else if (entry.ValueType == typeof(bool))
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 30), 0.78f));
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 56), 0.78f));
+        else if (isColor)
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
         else
         {
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width), 0.78f));
+            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
             choiceButton.SetText(LiveConfigUIState.Fit(value, Math.Max(0, width - 10), 0.8f));
         }
     }
@@ -252,7 +299,7 @@ internal sealed class ConfigRow : UIPanel
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && state.FocusedInput == null)
         {
-            string text = label + ": " + Format(current);
+            string text = config.Mod.DisplayName + " / " + config.DisplayName.Value + "\n" + label + ": " + Format(current);
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
             if (ConfigAccess.IsRemoteServerConfig(config))
@@ -269,6 +316,29 @@ internal sealed class ConfigRow : UIPanel
                     text += "\n" + enumTooltip;
             }
             UICommon.TooltipMouseText(text);
+        }
+    }
+
+    private sealed class ColorSwatch : UIElement
+    {
+        private readonly Func<Color> read;
+        internal ColorSwatch(Func<Color> read) => this.read = read;
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            Rectangle r = GetDimensions().ToRectangle();
+            var pixel = TextureAssets.MagicPixel.Value;
+            spriteBatch.Draw(pixel, r, Color.White);
+            for (int y = 1; y < r.Height - 1; y += 5)
+                for (int x = 1; x < r.Width - 1; x += 5)
+                    spriteBatch.Draw(pixel, new Rectangle(r.X + x, r.Y + y,
+                        Math.Min(5, r.Width - 1 - x), Math.Min(5, r.Height - 1 - y)),
+                        ((x - 1) / 5 + (y - 1) / 5) % 2 == 0 ? Color.White : Color.Gray);
+            Color c = read();
+            Rectangle inner = r;
+            inner.Inflate(-1, -1);
+            if (inner.Width > 0 && inner.Height > 0)
+                spriteBatch.Draw(pixel, inner, new Color(c.R, c.G, c.B) * (c.A / 255f));
         }
     }
 

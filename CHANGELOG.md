@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0 — Search, Favorites & Additional Values
+
+- Search eligible configuration names, member labels, internal names and localized tooltips; case-insensitive, whitespace-separated terms. Filter the left list and selected configuration rows live. Search uses the existing native input ownership path.
+- Per-setting pixel star and cross-mod Favorites page; store stable member identifiers and last page in the existing local layout file. Missing/ineligible favorites are not displayed and can reappear when available.
+- Support explicit OptionStrings choices and plain Color values using hex RGB/RGBA input and swatch. Respect ColorNoAlpha; omit HSL-specific color controls and arbitrary strings. Existing save validation and server authorization are reused.
+- Batch list rebuilding with cached search metadata; rebuild only on query/page/favorite changes, not every frame.
+- v0.3.4 passed all 22 maintainer checks; v0.4.0 compile and runtime verification pending.
+
+### 中文
+
+- 实时搜索符合条件的模组、配置、成员内部名称、本地化标签和提示；支持多词匹配及大小写不敏感。
+- 每项设置独立星标，跨模组收藏页，沿用布局文件存储稳定成员标识及上次页面；不可用收藏隐藏，恢复可用时重新显示。
+- 支持明确 OptionStrings 字符串选项及普通 Color 十六进制 RGB/RGBA 输入和色块预览；遵守 ColorNoAlpha，暂不支持 HSL 特殊控件及任意字符串。
+- 缓存搜索文本，批量更新列表，不逐帧重建；复用原生输入焦点、保存验证及服务端授权。
+- v0.3.4 作者验收 22/22，v0.3.x 完成；v0.4.0 待编译及实测。
+
 ## 0.3.4 — Centered Defaults & Host Config Access
 
 - Center initial/reset layout while retaining saved custom positions.

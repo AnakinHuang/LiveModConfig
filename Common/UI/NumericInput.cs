@@ -19,6 +19,11 @@ internal sealed class NumericInput : UIPanel
     private readonly Func<double, bool> submit;
     private readonly Action<string> status;
     private readonly UIText text;
+    private readonly Func<string, bool> textSubmit;
+    private readonly Func<string> initialDraft;
+    private readonly Action<string> changed;
+    private readonly string hintKey;
+    private readonly int maxLength;
     private string draft = "";
     private string displayed = "";
     private float displayedWidth = -1;
@@ -26,12 +31,19 @@ internal sealed class NumericInput : UIPanel
     internal bool Focused => state.FocusedInput == this;
 
     internal NumericInput(LiveConfigUIState state, Func<string> read,
-        Func<double, bool> submit, Action<string> status)
+        Func<double, bool> submit, Action<string> status,
+        Func<string, bool> textSubmit = null, Func<string> initialDraft = null,
+        Action<string> changed = null, string hintKey = "NumericHint", int maxLength = 48)
     {
         this.state = state;
         this.read = read;
         this.submit = submit;
         this.status = status;
+        this.textSubmit = textSubmit;
+        this.initialDraft = initialDraft;
+        this.changed = changed;
+        this.hintKey = hintKey;
+        this.maxLength = maxLength;
         SetPadding(2);
         Width.Set(104, 0);
         Height.Set(22, 0);
@@ -55,7 +67,7 @@ internal sealed class NumericInput : UIPanel
             {
                 state.FocusInput(this);
                 // Start empty so users can type a replacement immediately.
-                draft = "";
+                draft = initialDraft?.Invoke() ?? "";
                 Main.clrInput();
                 Main.inputTextEnter = false;
                 Main.inputTextEscape = false;
@@ -121,8 +133,11 @@ internal sealed class NumericInput : UIPanel
         }
         ClaimInput();
         string next = Main.GetInputText(draft);
-        if (next.Length <= 48)
+        if (next.Length <= maxLength && next != draft)
+        {
             draft = next;
+            changed?.Invoke(draft);
+        }
 
         if (Main.inputTextEscape)
         {
@@ -133,6 +148,13 @@ internal sealed class NumericInput : UIPanel
         {
             Main.inputTextEnter = false;
             Main.chatRelease = false;
+            if (textSubmit != null)
+            {
+                if (textSubmit(draft))
+                    Cancel();
+                RefreshDisplay();
+                return;
+            }
             bool parsed = double.TryParse(draft, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ||
                 double.TryParse(draft, NumberStyles.Float, CultureInfo.CurrentCulture, out value);
             if (parsed && double.IsFinite(value) && submit(value))
@@ -152,6 +174,6 @@ internal sealed class NumericInput : UIPanel
         }
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && !Focused)
-            UICommon.TooltipMouseText(LiveConfigUIState.L("NumericHint"));
+            UICommon.TooltipMouseText(LiveConfigUIState.L(hintKey));
     }
 }
