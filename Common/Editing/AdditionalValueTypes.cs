@@ -10,9 +10,12 @@ namespace LiveModConfig.Common.Editing;
 
 internal static class AdditionalValueTypes
 {
-    internal static string[] Options(ConfigEntry entry) =>
-        entry.Member.GetCustomAttribute<OptionStringsAttribute>(true)?.OptionLabels?
-            .Where(s => s != null).Distinct(StringComparer.Ordinal).ToArray() ?? Array.Empty<string>();
+    internal static string[] Options(ConfigEntry entry)
+    {
+        string[] values = entry.Member.GetCustomAttribute<OptionStringsAttribute>(true)?.OptionLabels;
+        return values == null ? Array.Empty<string>() :
+            values.Where(s => s != null).Distinct(StringComparer.Ordinal).ToArray();
+    }
 
     internal static bool NoAlpha(ConfigEntry entry) =>
         entry.Member.IsDefined(typeof(ColorNoAlphaAttribute), true);

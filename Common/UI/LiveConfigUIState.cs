@@ -27,10 +27,11 @@ internal sealed class LiveConfigUIState : UIState
     private UIList entries;
     private UIList modList;
     private IReadOnlyList<ConfigDescriptor> ordered;
-    private readonly Dictionary<ConfigEntry, string> searchIndex = new();
+    private readonly Dictionary<(ModConfig Config, ConfigEntry Entry), string> searchIndex = new();
     private ConfigDescriptor selected;
     private string query = "";
     private bool refreshNeeded;
+    private bool rowsRefreshNeeded;
     private UITextPanel<string> favoritePage;
     private UIText title;
     private UIText status;
@@ -225,12 +226,12 @@ internal sealed class LiveConfigUIState : UIState
                     descriptor.Config.Name + " " + descriptor.Config.DisplayName.Value + " " + entry.Member.Name;
                 try
                 {
-                    searchIndex[entry] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
+                    searchIndex[(descriptor.Config, entry)] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
                         " " + ConfigLocalization.Text(descriptor.Config, entry.Member, true);
                 }
                 catch (Exception)
                 {
-                    searchIndex[entry] = prefix;
+                    searchIndex[(descriptor.Config, entry)] = prefix;
                 }
             }
         }
@@ -273,7 +274,7 @@ internal sealed class LiveConfigUIState : UIState
             layout.Favorites.Add(key);
         layout.Save(owner);
         if (layout.ShowFavorites)
-            refreshNeeded = true; // do not remove a row inside its mouse event
+            rowsRefreshNeeded = true; // do not remove a row inside its mouse event
     }
 
     private void SetQuery(string value)
@@ -281,11 +282,13 @@ internal sealed class LiveConfigUIState : UIState
         if (query == value)
             return;
         query = value;
+        if (string.IsNullOrWhiteSpace(query))
+            selected = ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? selected;
         refreshNeeded = true;
     }
 
-    private bool Matches(ConfigEntry entry, string[] terms) =>
-        searchIndex.TryGetValue(entry, out string value) &&
+    private bool Matches(ModConfig config, ConfigEntry entry, string[] terms) =>
+        searchIndex.TryGetValue((config, entry), out string value) &&
         terms.All(term => value.Contains(term, StringComparison.OrdinalIgnoreCase));
 
     private string[] SearchTerms() => query.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
@@ -293,9 +296,10 @@ internal sealed class LiveConfigUIState : UIState
     private void RebuildSearch()
     {
         refreshNeeded = false;
+        rowsRefreshNeeded = false;
         string[] terms = SearchTerms();
         var visible = ordered.Where(c => ConfigAccess.CanEdit(c.Config) &&
-            c.Entries.Any(entry => Matches(entry, terms))).ToList();
+            c.Entries.Any(entry => Matches(c.Config, entry, terms))).ToList();
 
         modList.Clear();
         var buttons = new List<UIElement>();
@@ -308,7 +312,8 @@ internal sealed class LiveConfigUIState : UIState
         {
             FocusInput(null);
             layout.ShowFavorites = true;
-            refreshNeeded = true;
+            UpdateFavoritesButton();
+            rowsRefreshNeeded = true;
         };
         buttons.Add(favoritePage);
 
@@ -322,16 +327,24 @@ internal sealed class LiveConfigUIState : UIState
                 layout.ShowFavorites = false;
                 selected = descriptor;
                 layout.SelectedConfig = descriptor.Config.FullName;
-                refreshNeeded = true;
+                UpdateFavoritesButton();
+                rowsRefreshNeeded = true;
             }, () => !layout.ShowFavorites && selected == descriptor));
 
         modList.AddRange(buttons);
-        modList.Goto(item => item == favoritePage || item is ConfigButton);
+        if (!layout.ShowFavorites && selected != null)
+            modList.Goto(item => item is ConfigButton button && button.Descriptor == selected);
+        else
+            modList.Goto(item => item == favoritePage);
         RebuildRows(terms);
     }
 
+    private void UpdateFavoritesButton() => favoritePage.BackgroundColor = layout.ShowFavorites ?
+        new Color(116, 89, 40) : new Color(48, 67, 103);
+
     private void RebuildRows(string[] terms)
     {
+        rowsRefreshNeeded = false;
         entries.Clear();
         var rows = new List<UIElement>();
         selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
@@ -344,7 +357,7 @@ internal sealed class LiveConfigUIState : UIState
             {
                 if (!ConfigAccess.CanEdit(descriptor.Config))
                     continue;
-                var group = descriptor.Entries.Where(entry => IsFavorite(descriptor.Config, entry) && Matches(entry, terms)).ToList();
+                var group = descriptor.Entries.Where(entry => IsFavorite(descriptor.Config, entry) && Matches(descriptor.Config, entry, terms)).ToList();
                 if (group.Count == 0)
                     continue;
                 var header = new UIText(Fit(descriptor.Config.Mod.DisplayName + " / " +
@@ -359,7 +372,7 @@ internal sealed class LiveConfigUIState : UIState
         else if (selected != null && ConfigAccess.CanEdit(selected.Config))
         {
             foreach (ConfigEntry entry in selected.Entries)
-                if (Matches(entry, terms))
+                if (Matches(selected.Config, entry, terms))
                     AddRow(rows, selected, entry);
         }
 
@@ -501,6 +514,8 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
         if (refreshNeeded)
             RebuildSearch();
+        else if (rowsRefreshNeeded)
+            RebuildRows(SearchTerms());
         if (FocusedInput != null && PlayerInput.ScrollWheelDeltaForUI != 0)
             FocusInput(null);
 
@@ -548,6 +563,7 @@ internal sealed class LiveConfigUIState : UIState
     {
         private readonly string fullCaption;
         private readonly Func<bool> selected;
+        internal ConfigDescriptor Descriptor { get; }
 
         internal ConfigButton(ConfigDescriptor descriptor, Action choose, Func<bool> selected)
             : base(Fit(descriptor.Config.Mod.DisplayName, 174, 0.67f) + "\n" +
@@ -555,6 +571,7 @@ internal sealed class LiveConfigUIState : UIState
                        + " · " + descriptor.Config.DisplayName.Value, 174, 0.67f), 0.67f)
         {
             this.selected = selected;
+            Descriptor = descriptor;
             fullCaption = descriptor.Config.Mod.DisplayName + "\n" +
                 L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
                 + " · " + descriptor.Config.DisplayName.Value;
