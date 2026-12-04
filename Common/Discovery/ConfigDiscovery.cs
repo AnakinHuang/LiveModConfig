@@ -92,10 +92,7 @@ internal static class ConfigFilter
         entry = null;
         if (member.DeclaringType == typeof(ModConfig) ||
             member.IsDefined(typeof(JsonIgnoreAttribute), true) ||
-            member.IsDefined(typeof(ReloadRequiredAttribute), true) ||
-            member.IsDefined(typeof(HideInGameAttribute), true) ||
-            (Main.netMode == NetmodeID.MultiplayerClient &&
-             member.IsDefined(typeof(HideForClientAttribute), true)))
+            member.IsDefined(typeof(ReloadRequiredAttribute), true))
             return false;
 
         Type type;

@@ -7,7 +7,7 @@ Baseline: e67491c166d5cc475204416e10beacbb2ff7450a (v0.4.1, all 31 acceptance ch
 | Area | Finding | Decision |
 | --- | --- | --- |
 | Discovery | A thrown attribute/metadata accessor skipped all sibling entries in the same config. | Catch exceptions per member, log type and member, retain other eligible entries. |
-| Filtering | HideInGame/HideForClient were not explicitly honored; public init-only properties were writable by reflection. | Conservatively exclude those members (HideForClient in multiplayer), both discovery and save-time filter. Keep existing JSON-ignore, custom UI and reload rules. |
+| Filtering | Public init-only properties were writable by reflection. The proposed HideInGame/HideForClient attributes are commented-out ideas in 1.4.4, not available API types. | Exclude init-only properties both during discovery and before saving. Keep existing JSON-ignore, custom UI and reload rules; no references to unimplemented attributes. |
 | Editor | Pending dictionary relied on potential overridden config equality; timeout read could fail before expiration check. | Reference identity, timeout first; check editability in exception boundary. |
 | Input | Another UI could claim text between update and draw. Enter was consumed before rechecking ownership. | Verify owner before consuming Enter or claiming in DrawSelf, cancel our own focus only. |
 | Slider | Focus loss could submit a stale mouse position, including a host's uncommitted preview. | Cancel pending drag on loss of focus/text interaction; retain values already saved. Bound thumb on very narrow widths. |

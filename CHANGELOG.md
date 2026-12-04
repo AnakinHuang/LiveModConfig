@@ -2,7 +2,7 @@
 
 ## 0.5.0 — Stability & Compatibility Review
 
-- Isolate malformed member metadata, conservatively respect HideInGame/HideForClient and exclude init-only properties.
+- Isolate malformed member metadata, exclude init-only properties, and retain the existing reload/hidden-member filters.
 - Protect native text ownership when another UI takes focus; cancel unsubmitted slider previews on focus loss, and bound the slider thumb at narrow sizes.
 - Use binary prefix fitting for long text, stable config-name search keys, and reference identity for pending server requests. Check request expiry before reading a third-party getter.
 - Normalize the four recently quoted HJSON values to the existing unquoted, tab-indented tModLoader format; document the localization workflow.
@@ -10,7 +10,7 @@
 
 ### 中文
 
-- 单成员元数据异常隔离；保守遵守 HideInGame、联机 HideForClient，排除 init-only 属性。
+- 单成员元数据异常隔离；排除 init-only 属性，保留现有重载及隐藏成员筛选。
 - 保护文字输入焦点；失焦取消未提交滑块预览，限制狭窄滑块的手柄绘制范围。
 - 长文本二分截断，搜索使用稳定配置名称，服务端待处理请求使用引用身份；先检查请求超时再读取配置。
 - 四条新增 HJSON 文本恢复现有无引号、Tab 缩进格式，并记录本地化维护规范。
