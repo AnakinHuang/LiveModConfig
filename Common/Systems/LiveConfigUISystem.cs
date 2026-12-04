@@ -17,6 +17,8 @@ internal sealed class LiveConfigUISystem : ModSystem
     private GameTime lastUpdate = new GameTime();
     private bool escapeWasDown;
     private bool consumeEscape;
+    private bool enterWasDown;
+    private bool consumeEnter;
 
     public override void Load()
     {
@@ -40,7 +42,7 @@ internal sealed class LiveConfigUISystem : ModSystem
             return;
         }
 
-        ui.SetState(new LiveConfigUIState(Mod, configs, Close));
+        ui.SetState(new LiveConfigUIState(Mod, configs, Close, () => ui.MousePosition));
     }
 
     private void Close()
@@ -55,6 +57,7 @@ internal sealed class LiveConfigUISystem : ModSystem
     public override void Unload()
     {
         Close();
+        consumeEnter = consumeEscape = false;
         ui = null;
     }
 
@@ -62,12 +65,37 @@ internal sealed class LiveConfigUISystem : ModSystem
     {
         // Called immediately after PlayerInput.UpdateInput. Consume only
         // Escape handled by our open overlay, not unrelated keyboard keys.
-        bool down = Main.hasFocus && Keyboard.GetState().IsKeyDown(Keys.Escape);
+        KeyboardState keys = Keyboard.GetState();
+        bool down = Main.hasFocus && keys.IsKeyDown(Keys.Escape);
+        bool enterDown = Main.hasFocus && keys.IsKeyDown(Keys.Enter);
+        bool enterPressed = enterDown && !enterWasDown;
+        enterWasDown = enterDown;
+        if (!enterDown)
+            consumeEnter = false;
+
+        // Claim only our focused editor. Preserve another mod's text owner.
+        if (ui?.CurrentState is LiveConfigUIState editor &&
+            editor.FocusedInput is NumericInput input)
+        {
+            if (enterDown)
+                consumeEnter = true;
+            if (!down)
+                input.ProcessInput(enterPressed);
+        }
+        if (consumeEnter)
+        {
+            // Also suppress chat for the remainder of the physical Enter hold
+            // after a successful commit released the input focus.
+            Main.chatRelease = false;
+            Main.inputTextEnter = false;
+        }
         if (!down)
             consumeEscape = false;
         if (down && !escapeWasDown && ui?.CurrentState is LiveConfigUIState state &&
             !Main.gameMenu && !Main.drawingPlayerChat && !Main.editSign &&
-            !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen)
+            !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen &&
+            (Main.CurrentInputTextTakerOverride == null ||
+             ReferenceEquals(Main.CurrentInputTextTakerOverride, state.FocusedInput)))
         {
             consumeEscape = true;
             state.HandleEscape();

@@ -84,11 +84,11 @@ internal sealed class ConfigRow : UIPanel
             checkbox.Height.Set(22, 0);
             checkbox.HAlign = 1f;
             checkbox.VAlign = 0.5f;
-            checkbox.OnLeftClick += (_, _) => ToggleBoolean();
+            checkbox.IgnoresMouseInteraction = true;
             Append(checkbox);
-            // The checkbox click bubbles to the row. Only handle direct row
-            // clicks here, so a single click never toggles twice.
-            OnLeftClick += (evt, _) =>
+            // Like a native toggle, handle one mouse-down on the row.
+            // Decorative children do not participate in hit testing.
+            OnLeftMouseDown += (evt, _) =>
             {
                 if (evt.Target == this)
                     ToggleBoolean();

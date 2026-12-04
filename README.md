@@ -6,7 +6,7 @@
 
 A standalone client-side utility for tModLoader 1.4.4, part of Anakin's QoL Collection. MIT; no additional mod dependencies.
 
-## Development v0.3.1 — Checkbox, Window Gesture & Escape Fix
+## Development v0.3.2 — Input Ownership & Gesture Follow-up
 
 Enter a world and press F8 (rebindable in Controls). Choose a registered configuration on the left. Use compact checkboxes, enum cycling, or bounded numeric sliders and step buttons on the right. Click the numeric value to enter a replacement; Enter applies, Esc or an outside click cancels. Changes are applied via the official configuration save API. Press F8, Escape or the close button to dismiss the window. Escape cancels an active numeric draft first.
 
@@ -16,7 +16,7 @@ Slider writes are throttled during dragging (200 ms) and the final changed value
 
 The native label/tooltip resolver is used through an isolated adapter, including enum labels and formatting arguments when available; localization keys and raw member names are fallback. Configurations are sorted by mod internal name (A–Z), client scope before server scope, then config name. Drag the title bar or resize using the bottom-right grip; use the toolbar to change background opacity (20–100%), lock/unlock move/resize, or reset the layout. The layout and last config are stored locally in `<tModLoader SavePath>/LiveModConfig/layout.json`. Missing selections fall back to the first eligible config. Text and control contrast are retained; independent font/UI scaling, search, favorites and complex controls are planned.
 
-v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintainer checks, with localization and ordering feedback. v0.2.1 passed all 19 maintainer regression checks. v0.3.0 received feedback on checkbox rendering/clicking, dragging and Escape; v0.3.1 addresses these issues and awaits regression testing.
+v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintainer checks, with localization and ordering feedback. v0.2.1 passed all 19 maintainer regression checks. v0.3.0 received feedback on checkbox rendering/clicking, dragging and Escape; v0.3.2 addresses these issues and awaits regression testing.
 
 ## 中文说明
 
@@ -26,7 +26,7 @@ v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintain
 
 只显示已加载且有符合条件设置的模组。过滤需重载、只读、隐藏、复杂类型及不明自定义控件；现有移动速度限制器的数值字段例外。无有效范围的数值与 Flags 枚举暂不显示。联机仅可编辑客户端配置，不修改服务端权限或添加同步协议。第三方模组是否真正即时应用仍取决于其实现。
 
-优先使用原生配置名称、枚举翻译及 Tooltip 解析，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后。标题栏拖动、右下角调整尺寸、背景不透明度、锁定及重置布局，自动记忆窗口及上次配置。独立字体/UI 缩放、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 作者验收 26/27，v0.2.1 全部 19 项验收通过，v0.3.0 作者反馈复选框、拖动及 Esc 问题；v0.3.1 修复后待实测。
+优先使用原生配置名称、枚举翻译及 Tooltip 解析，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后。标题栏拖动、右下角调整尺寸、背景不透明度、锁定及重置布局，自动记忆窗口及上次配置。独立字体/UI 缩放、搜索、收藏及复杂配置为后续功能。v0.1.0 已通过全部十项验收，v0.2.0 作者验收 26/27，v0.2.1 全部 19 项验收通过，v0.3.0 作者反馈复选框、拖动及 Esc 问题；v0.3.2 修复后待实测。
 
 ## Build / 编译
 
@@ -39,3 +39,9 @@ Place the project in `Documents/My Games/Terraria/tModLoader/ModSources/LiveModC
 - [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) — conceptual inspiration; no source copied.
 
 MIT — see [LICENSE](LICENSE).
+
+### Input compatibility / 输入兼容性
+
+v0.3.2 follows native UI event and text ownership patterns also used by [Quality of Terraria](https://github.com/487666123/ImproveGame/tree/1.4.4/UIFramework/SUIElements). It uses independently written controls, no additional mod dependency. Better Chat and other input mods require runtime regression testing. Numeric input claims only its own text focus; raw keyboard readers in other mods are not guaranteed to respect it.
+
+数值输入参考 Quality of Terraria 的原生输入焦点设计，独立实现，无新增依赖。Better Chat 等输入模组仍需实测；无法保证直接读取物理键盘状态的第三方技能全部被屏蔽。

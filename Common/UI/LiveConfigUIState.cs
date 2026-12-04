@@ -21,6 +21,7 @@ internal sealed class LiveConfigUIState : UIState
     private readonly Mod owner;
     private readonly IReadOnlyList<ConfigDescriptor> configs;
     private readonly Action close;
+    private readonly Func<Vector2> mousePosition;
     private UIPanel panel;
     private UIList entries;
     private UIText title;
@@ -38,7 +39,21 @@ internal sealed class LiveConfigUIState : UIState
     private string statusKey = "Ready";
     private float lastTitleWidth = -1;
     internal NumericInput FocusedInput { get; private set; }
-    internal void FocusInput(NumericInput input) => FocusedInput = input;
+    internal void FocusInput(NumericInput input)
+    {
+        if (ReferenceEquals(FocusedInput, input))
+            return;
+        if (FocusedInput != null &&
+            ReferenceEquals(Main.CurrentInputTextTakerOverride, FocusedInput))
+            Main.CurrentInputTextTakerOverride = null;
+        FocusedInput = input;
+        if (input != null)
+        {
+            Main.CurrentInputTextTakerOverride = input;
+            PlayerInput.WritingText = true;
+            Main.chatRelease = false;
+        }
+    }
 
     internal void HandleEscape()
     {
@@ -59,11 +74,12 @@ internal sealed class LiveConfigUIState : UIState
         layout.Save(owner);
     }
 
-    internal LiveConfigUIState(Mod owner, IReadOnlyList<ConfigDescriptor> configs, Action close)
+    internal LiveConfigUIState(Mod owner, IReadOnlyList<ConfigDescriptor> configs, Action close, Func<Vector2> mousePosition)
     {
         this.owner = owner;
         this.configs = configs;
         this.close = close;
+        this.mousePosition = mousePosition;
         layout = WindowLayout.Load(owner);
     }
 
@@ -108,6 +124,8 @@ internal sealed class LiveConfigUIState : UIState
         heading.SetPadding(3);
         heading.Width.Set(-42, 1);
         heading.Height.Set(30, 0);
+        heading.OnLeftMouseDown += (evt, _) => StartGesture(1, evt.MousePosition);
+        heading.OnLeftMouseUp += (evt, _) => FinishGesture(evt.MousePosition);
         panel.Append(heading);
 
         var dismiss = new UITextPanel<string>("×", 1f);
@@ -147,6 +165,8 @@ internal sealed class LiveConfigUIState : UIState
         grip.Height.Set(23, 0);
         grip.HAlign = 1f;
         grip.VAlign = 1f;
+        grip.OnLeftMouseDown += (evt, _) => StartGesture(2, evt.MousePosition);
+        grip.OnLeftMouseUp += (evt, _) => FinishGesture(evt.MousePosition);
 
         var list = AddList(0, 74, 186, -106, 0);
         entries = AddList(210, 106, -230, -138, 1);
@@ -285,7 +305,7 @@ internal sealed class LiveConfigUIState : UIState
 
     private void StartGesture(int kind, Vector2 mouse)
     {
-        if (layout.Locked || !Main.hasFocus)
+        if (gesture != 0 || layout.Locked || !Main.hasFocus)
             return;
         FocusInput(null);
         gesture = kind;
@@ -315,6 +335,15 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
     }
 
+    private void FinishGesture(Vector2 mouse)
+    {
+        if (gesture == 0)
+            return;
+        if (Main.hasFocus)
+            UpdateGesture(mouse);
+        EndGesture();
+    }
+
     private void EndGesture()
     {
         if (gesture == 0)
@@ -336,7 +365,7 @@ internal sealed class LiveConfigUIState : UIState
         // Use the physical mouse button for this overlay-only gesture.
         // Main.mouseLeft may be consumed by vanilla/another UI after input polling.
         bool down = Main.hasFocus && Mouse.GetState().LeftButton == ButtonState.Pressed;
-        Vector2 mouse = Main.MouseScreen;
+        Vector2 mouse = mousePosition();
         if (down && !mouseWasDown && gesture == 0 && !layout.Locked)
         {
             if (grip.ContainsPoint(mouse))
@@ -356,7 +385,7 @@ internal sealed class LiveConfigUIState : UIState
         }
         mouseWasDown = down;
 
-        if (panel != null && panel.ContainsPoint(Main.MouseScreen))
+        if (panel != null && panel.ContainsPoint(mouse))
         {
             Main.LocalPlayer.mouseInterface = true;
             PlayerInput.LockVanillaMouseScroll("LiveModConfig");

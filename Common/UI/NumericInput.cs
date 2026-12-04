@@ -48,7 +48,8 @@ internal sealed class NumericInput : UIPanel
         OnLeftClick += (_, _) =>
         {
             if (Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-                Main.CurrentInputTextTakerOverride != null)
+                (Main.CurrentInputTextTakerOverride != null &&
+                 !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
                 return;
             if (!Focused)
             {
@@ -73,11 +74,12 @@ internal sealed class NumericInput : UIPanel
         if (Focused)
         {
             if (!Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-                Main.CurrentInputTextTakerOverride != null ||
+                (Main.CurrentInputTextTakerOverride != null &&
+                 !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)) ||
                 (Main.mouseLeft && !ContainsPoint(Main.MouseScreen)))
                 Cancel();
             else
-                PlayerInput.WritingText = true;
+                ClaimInput();
         }
 
         BorderColor = Focused ? new Color(226, 192, 110) : new Color(89, 115, 151);
@@ -96,34 +98,57 @@ internal sealed class NumericInput : UIPanel
         text.SetText(LiveConfigUIState.Fit(value, Math.Max(0, width - 2), 0.76f));
     }
 
+    private void ClaimInput()
+    {
+        PlayerInput.WritingText = true;
+        Main.CurrentInputTextTakerOverride = this;
+        // Vanilla's Enter-to-chat path checks chatRelease, not WritingText.
+        Main.chatRelease = false;
+    }
+
+    // Read once during the input phase, never during drawing. Keep Enter
+    // and Escape handling independent from the overlay's rendering rate.
+    internal void ProcessInput(bool enterPressed)
+    {
+        if (!Focused)
+            return;
+        if (!Main.hasFocus || Main.editSign || Main.editChest || Main.drawingPlayerChat ||
+            (Main.CurrentInputTextTakerOverride != null &&
+             !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+        {
+            Cancel();
+            return;
+        }
+        ClaimInput();
+        string next = Main.GetInputText(draft);
+        if (next.Length <= 48)
+            draft = next;
+
+        if (Main.inputTextEscape)
+        {
+            Main.inputTextEscape = false;
+            Cancel();
+        }
+        else if (Main.inputTextEnter || enterPressed)
+        {
+            Main.inputTextEnter = false;
+            Main.chatRelease = false;
+            bool parsed = double.TryParse(draft, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ||
+                double.TryParse(draft, NumberStyles.Float, CultureInfo.CurrentCulture, out value);
+            if (parsed && double.IsFinite(value) && submit(value))
+                Cancel();
+            else if (!parsed || !double.IsFinite(value))
+                status("InvalidNumber");
+        }
+        RefreshDisplay();
+    }
+
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         if (Focused)
         {
-            PlayerInput.WritingText = true;
+            ClaimInput();
             Main.instance.HandleIME();
-            string next = Main.GetInputText(draft);
-            if (next.Length <= 48)
-                draft = next;
-
-            if (Main.inputTextEscape)
-            {
-                Main.inputTextEscape = false;
-                Cancel();
-            }
-            else if (Main.inputTextEnter)
-            {
-                Main.inputTextEnter = false;
-                Main.chatRelease = false;
-                // Accept invariant or current-culture decimal notation, no thousands.
-                bool parsed = double.TryParse(draft, NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ||
-                    double.TryParse(draft, NumberStyles.Float, CultureInfo.CurrentCulture, out value);
-                if (parsed && double.IsFinite(value) && submit(value))
-                    Cancel();
-                else if (!parsed || !double.IsFinite(value))
-                    status("InvalidNumber");
-            }
-            RefreshDisplay();
         }
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && !Focused)

@@ -52,3 +52,7 @@ Independent UI/font scaling remains deferred; resize adjusts layout dimensions, 
 - Test moving by title and resizing by grip, release outside, lock/unlock, reset and screen bounds. Test with Better Chat and other enabled UI mods.
 - Escape closes overlay when no number is focused; while editing, first Escape cancels only the draft, second Escape closes overlay. Check no accidental inventory toggle, and native Escape behavior returns after release/close.
 - Repeat remaining v0.3.0 checks, especially typed numeric entry and persistence. No changes to config validation/save/discovery/networking. Actual tModLoader compilation and runtime verification required.
+
+## v0.3.2 targeted regression
+
+The reported v0.3.0 screenshot showed oversized check strokes; 0.3.1 already switched to bounded rectangles. Verify current head, not the older build. Test toggles by clicking both text and square; check exactly one change per press. Drag title and resize grip at different UI scales, including release outside. Test Enter while typing (including held Enter), Esc cancel then Esc close, focus transfer, and regular chat after close, both with and without Better Chat. Verify sliders, enums, opacity and server restrictions remain intact. No new dependency; references: ImproveGame OptionToggle, SUIPanel and SUIEditableText, and tModLoader ExampleDraggableUIPanel. Compilation/runtime pending.

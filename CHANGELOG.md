@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.2 — Input Ownership & Gesture Follow-up
+
+- Retain bounded checkbox rendering from 0.3.1; toggle once on direct row mouse-down, with decorative children excluded from hit testing.
+- Use native title/grip mouse-down/up events plus physical-button fallback, with UserInterface mouse coordinates.
+- Claim and release the native CurrentInputTextTakerOverride only for our numeric field; process text in PostUpdateInput rather than DrawSelf. Suppress Enter-to-chat while typing and until the committing Enter is released.
+- Preserve Escape cancellation/close behavior, respecting another mod's active text owner.
+- Preserve config save, validation, discovery and network restrictions. Runtime verification pending.
+
+### 中文
+
+- 保留 0.3.1 有界勾号绘制，复选框改为整行单次鼠标按下触发，装饰元素不参与点击。
+- 标题栏及尺寸手柄使用原生按下/松开事件与物理按键回退，统一使用 UI 鼠标坐标。
+- 数值框声明并释放原生输入焦点，在输入阶段读取文本而非绘制阶段，提交 Enter 按住期间不打开聊天框。
+- 保留 Esc 优先取消编辑、其次关闭窗口的行为，不抢占其他模组的文字输入焦点。
+- 保留配置保存、验证、发现及联机限制；待编译及运行测试。
+
 ## 0.3.1 — Checkbox, Window Gesture & Escape Fix
 
 - Make checkbox an explicit click target; handle direct row clicks separately and avoid duplicate toggles.
