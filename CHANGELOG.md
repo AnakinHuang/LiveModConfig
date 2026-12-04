@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.0 — Release Candidate
+
+- Prepare public bilingual README, in-game and Workshop descriptions, release notes, screenshot capture and packaging checklist.
+- Preserve the accepted v0.5.1 C# and localization files. No new dependencies or configuration types.
+- Add release resource checks; final artwork, screenshots, local package verification and publication remain pending.
+- v0.5.1 passed all 32 maintainer checks.
+
+### 中文
+
+- 完善双语正式 README、游戏内及创意工坊描述、发布说明、截图及打包检查清单。
+- 冻结已验收的 v0.5.1 源码及本地化，无新增配置类型或依赖。
+- 增加发布资源检查，正式图标、实机截图、候选包验证及发布仍待完成。
+- v0.5.1 作者验收 32/32。
+
+
 ## 0.5.1 — Release Readiness Review
 
 - Preserve both declared numeric endpoints even for non-divisible increments; reject invalid save proposals and non-finite step-button inputs.
@@ -7,7 +22,7 @@
 - Use UI pointer coordinates and physical mouse release during slider drags and text focus hit testing. Do not save when another text owner or vanilla chat owns input.
 - Cache row favorite keys and avoid redundant numeric field layout recalculation. Use reference identity for selected descriptors.
 - Review native config clone/save, host authorization and full-snapshot limitations. Align build exclusions with gitignore; preserve both canonical HJSON files byte-for-byte.
-- v0.5.0 passed all 36 maintainer checks; v0.5.1 source review complete, build and targeted regression pending.
+- v0.5.0 passed all 36 maintainer checks; v0.5.1 passed all 32 maintainer checks.
 
 ### 中文
 
@@ -16,7 +31,7 @@
 - 滑块和输入框统一 UI 坐标及物理鼠标状态；其他文字焦点或原版聊天占用时不修改配置。
 - 缓存行收藏标识，减少重复布局计算，配置选择使用引用身份。
 - 核对原生克隆、保存、房主权限及完整快照限制；补齐构建排除项，两份 HJSON 原样保留。
-- v0.5.0 作者验收 36/36；v0.5.1 源码审查完成，待编译及专项回归。
+- v0.5.0 作者验收 36/36；v0.5.1 作者验收 32/32。
 
 
 ## 0.5.0 — Stability & Compatibility Review

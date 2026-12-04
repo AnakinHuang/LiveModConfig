@@ -4,6 +4,8 @@ Not a tML build, HJSON parser, package inspector, or runtime test.
 """
 from pathlib import Path
 import re
+import sys
+import struct
 
 root = Path(__file__).resolve().parents[1]
 def read(path):
@@ -53,4 +55,22 @@ for p in root.rglob("*.cs"):
     if any(part in {"bin", "obj", ".git"} for part in p.relative_to(root).parts):
         continue
     require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8"), re.M), "no merge markers: " + str(p.relative_to(root)))
-print("Static checks passed; compile and runtime gates remain separate.")
+for path in ("description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/release-v0.6.0.md"):
+    require((root / path).is_file() and bool(read(path).strip()), "release resource " + path)
+require("description_workshop.txt" in build["buildIgnore"].split(", "), "Workshop draft excluded from package")
+for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
+    path = root / name
+    if not path.exists() and "--final" not in sys.argv:
+        print("PENDING: " + name)
+        continue
+    require(path.is_file(), "icon exists: " + name)
+    data = path.read_bytes()
+    require(len(data) >= 33 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR", "PNG header: " + name)
+    require(struct.unpack(">II", data[16:24]) == (size, size), "icon dimensions: " + name)
+for name in ("editor-en.png", "editor-zh.png", "favorites.png", "search.png"):
+    rel = "docs/screenshots/" + name
+    if "--final" in sys.argv:
+        require((root / rel).is_file() and rel in read("README.md"), "screenshot and README reference: " + name)
+    elif not (root / rel).is_file():
+        print("PENDING: " + rel)
+print("Static checks passed; compile, image review and runtime gates remain separate.")

@@ -1,3 +1,11 @@
-Live Mod Config — a standalone, non-pausing in-game editor for eligible mod configurations. Default hotkey: ` / ~ (rebindable). Search, cross-mod favorites, mod icons, draggable/resizable window, opacity and remembered layout. Checkboxes, numeric controls, enums, strings and hex colors. Host & Play server settings subject to server approval.
+Live Mod Config
+Your settings. Your control.
+Fine-tune without interruption.
 
-模组实时配置器——独立非暂停式游戏内配置工具。默认快捷键 ` / ~（可修改），支持搜索、跨模组收藏、模组图标、窗口拖动/尺寸/不透明度及布局记忆，支持复选框、数值、枚举、字符串及十六进制颜色。房主可请求调整服务端配置。
+A lightweight, standalone, non-pausing mod configuration editor for tModLoader 1.4.4. Press the grave/tilde key (rebindable) in a world. Search eligible settings, favorite individual options across mods, and adjust them in a movable, resizable window. Client-only, no additional mod dependencies. Host & Play server settings use native server approval.
+
+模组实时配置器
+你的设置，由你掌控。
+不中断游戏，自由微调。
+
+进入世界后按反引号 / 波浪号键（可改键），实时搜索、收藏并调整符合条件的模组设置。支持窗口拖动、缩放及背景不透明度。纯客户端，无额外前置依赖。房主可通过原生机制请求修改服务端配置。

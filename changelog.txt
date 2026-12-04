@@ -1,0 +1,13 @@
+v0.6.0 — Release Candidate
+
+- Prepared bilingual public documentation and Workshop description.
+- Added release notes, screenshot capture and packaging checklist.
+- Preserved the accepted v0.5.1 configuration, UI and multiplayer source and localization.
+- Final artwork, real screenshots, package verification and publication remain pending.
+
+v0.6.0 — 发布候选版本
+
+- 完善双语正式文档及创意工坊描述。
+- 新增发布说明、截图及打包检查清单。
+- 原样保留已验收的 v0.5.1 核心源码及本地化。
+- 正式图标、实机截图、发行包验证及发布仍待完成。

@@ -84,3 +84,7 @@ v0.4.1 passed all 31 maintainer checks. See review-v0.5.0.md for targeted and re
 ## v0.5.1 release-readiness gate
 
 Maintainer confirmed all 36 v0.5.0 checks, including canonical HJSON first-build behavior. Review [release-readiness-v0.5.1.md](release-readiness-v0.5.1.md). No new features, dependencies, or HJSON keys. Pull, build once, verify git status and run targeted regression before moving to artwork and release packaging. Use `python docs/check-release.py` for the static repository checks; it does not compile C# or inspect the .tmod.
+
+## v0.6.0 release candidate
+
+Maintainer reported v0.5.1 passed all 32 final checks. Freeze C# and canonical HJSON. See [RC gate](release-v0.6.0.md). Public docs and metadata are prepared; actual artwork, screenshots and build/distribution verification are separate gates. No Steam publication or Git tag performed.

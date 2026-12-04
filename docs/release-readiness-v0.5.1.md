@@ -55,3 +55,7 @@ Residual limitations: internal API version drift; arbitrary third-party getters/
 ## Review verdict
 
 Source-level candidate ready for local v0.5.1 validation. Public release is conditional on the remaining regression, artwork, package and distribution gates. No claim of security certification, measured performance or complete third-party compatibility.
+
+## Maintainer acceptance
+
+All 32 final v0.5.1 checks subsequently passed according to the maintainer. The source freeze is established for v0.6.0; see [RC gate](release-v0.6.0.md) for remaining release resources and actual package validation.

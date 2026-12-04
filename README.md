@@ -1,59 +1,152 @@
+<div align="center">
+
 # Live Mod Config
 
 **Your settings. Your control.**
 
 *Fine-tune without interruption.*
 
-A standalone client-side utility for tModLoader 1.4.4, part of Anakin's QoL Collection. MIT; no additional mod dependencies.
+![Version](https://img.shields.io/badge/version-0.6.0%20RC-2563eb)
+![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Development v0.5.1 — Release Readiness Review
+[English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
 
-Enter a world and press the grave/tilde (`OemTilde`) key (rebindable in Controls). Choose a registered configuration on the left. Use compact checkboxes, enum cycling, or bounded numeric sliders and step buttons on the right. Click an editable value to edit its current text; Enter applies, Esc or an outside click cancels. Changes are applied via the official configuration save API. Press the configured hotkey, Escape or the close button to dismiss the window. Escape releases an active input first. Search filters eligible mod/config/member names and localized tooltips; clear with ×. Click a row's star to favorite it; the Favorites page groups settings across mods. Search is session-only; favorites and last page persist. The mod list displays loaded small icons or scaled standard icons when available. Favorite stars have a dark outline. Editable fields start with the full current value; unchanged drafts are not saved.
+Part of Anakin's QoL Collection.
 
-Only eligible configurations are shown. The discovery registry is accessed via one isolated reflection lookup. ReloadRequired, custom NeedsReload overrides, JSON-ignored/read-only/init-only members, complex types and unknown custom UI are omitted; the known Movement Speed Limiter scalar fields are an exception. Numeric members must declare a valid finite Range; ranges with more than 10,000 increments use direct input and step buttons instead of an absolute slider. Their declared limits remain unchanged. Flags enums are omitted. Explicit OptionStrings choices cycle through the declared options. Plain Color values use #RRGGBB or #RRGGBBAA input with a swatch; six digits preserve alpha, and ColorNoAlpha disallows editing alpha. Ordinary single-line strings are editable, with a 4096 UTF-16 code-unit limit on new values; whitespace and Unicode are preserved. HSL-specific colors and complex objects remain omitted. Server configurations are available in singleplayer and to the Host & Play host identified by the native host flag. Ordinary multiplayer clients remain hidden. Server requests use the native SaveChanges and AcceptClientChanges flow; the target mod and server retain authority. Remote sliders send on release only. Native chat reports acceptance or rejection. One outstanding request per config is guarded until the requested value is observed or five seconds elapse; this is a best-effort stale-snapshot guard, not a reply acknowledgement. No new networking protocol. No per-frame registry scan.
+</div>
 
-Slider writes are throttled during dragging (200 ms) and the final changed value is submitted on release. Closing the editor or losing focus during a drag retains already saved values; no unsaved preview is written. Invalid member metadata is isolated to the member. Each save uses a fresh populated clone, validates the value, and respects SaveChanges results. Third-party callbacks can still throw or defer their own behavior; universal live compatibility is not guaranteed. An exception after persistence does not guarantee rollback.
+> Release candidate v0.6.0. Core functionality was accepted by the maintainer in v0.5.1; final artwork, screenshots, package verification and publication are pending.
 
-The native label/tooltip resolver is used through an isolated adapter, including enum labels and formatting arguments when available; localization keys and raw member names are fallback. Configurations are sorted by mod internal name (A–Z), client scope before server scope, then config name. The initial and reset window position is centered; saved custom positions are preserved. Drag the title bar or resize using the bottom-right grip; use the toolbar to change background opacity (20–100%), lock/unlock move/resize, or reset the layout. The layout and last config are stored locally in `<tModLoader SavePath>/LiveModConfig/layout.json`. Missing selections fall back to the first eligible config. Text and control contrast are retained; independent font/UI scaling and complex controls are outside the initial release scope.
+## Why this mod?
 
-v0.1.0 passed all ten maintainer acceptance checks. v0.2.0 passed 26/27 maintainer checks, with localization and ordering feedback. v0.2.1 passed all 19 maintainer regression checks. v0.3.0 received feedback on checkbox rendering/clicking, dragging and Escape; v0.3.2 passed 23/24 maintainer checks, including Better Chat; v0.3.3 passed all 60 reported acceptance checks (45 general and 15 targeted). v0.3.4 passed all 22 maintainer checks. v0.4.0 passed all 44 maintainer checks. v0.4.1 passed all 31 maintainer checks. v0.5.0 passed all 36 maintainer checks. v0.5.1 final source review completed; local build and targeted regression pending. Existing F8 bindings are retained; reset this mod's binding or manually assign the new default.
+In heavily modded Terraria, finding a particular setting can mean opening several menus, scrolling through long configuration pages and returning to the game just to see the result. During a boss fight or while exploring with friends, that interruption makes fine-tuning more cumbersome than it needs to be.
 
-## 中文说明
+I wanted a small, standalone tool that lets me adjust eligible settings while the world keeps running, without replacing the native configuration system or requiring other mods to depend on it.
+
+That's why I created Live Mod Config.
+
+## ✨ Features
+
+- Non-pausing, in-game floating configuration editor.
+- Automatically discovers eligible settings from loaded mods; no per-mod integration required for ordinary supported controls.
+- Live search by mod, configuration, setting name or tooltip, with multiple keywords.
+- Per-setting favorites across mods, saved locally.
+- Compact checkboxes, bounded sliders, step buttons, precise numeric input, enum and explicit string choices, single-line text and RGB/RGBA hex colors.
+- Native mod icons, localized labels and tooltips when available.
+- Movable, resizable window, adjustable background opacity (20–100%), locking and reset; remembers layout and last page.
+- Client-only; Host & Play hosts may request eligible server settings using native server approval.
+- English and Simplified Chinese. No additional mod dependencies.
+
+## 🎮 Getting started
+
+1. Enable Live Mod Config and enter a world.
+2. Press the grave/tilde key (`OemTilde`, normally left of 1). Change it in Mod Controls if desired; existing custom bindings are retained.
+3. Select a configuration on the left or use the search box. Click a star to add an individual setting to Favorites.
+4. Drag a slider, use step buttons, or click a value to edit its current text. Enter applies; Esc or clicking outside cancels unsubmitted value drafts.
+5. Drag the title bar or bottom-right grip to move or resize. Adjust opacity or lock the window; Reset restores the centered default layout without deleting favorites.
+6. Press the bound hotkey, Esc (after releasing active text focus), or × to close.
+
+Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with ×. The last page, layout and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
+
+## 📸 Screenshots / 游戏截图
+
+Real v0.6 screenshots will be added before the stable release. See [capture checklist](docs/screenshots/README.md). No mockups are presented as game screenshots.
+
+## Supported settings
+
+| Type | Control |
+| --- | --- |
+| bool | Checkbox |
+| int / float / double with valid explicit Range | Slider and precise input; step buttons |
+| Wide ranges (over 10,000 increments) | Precise input and step buttons |
+| Ordinary enum / OptionStrings | Cycle declared choices |
+| Single-line string | Current-value text input, up to 4096 UTF-16 code units for new values |
+| Plain Color | RGB/RGBA hex input and swatch |
+
+Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls, flags enums, HSL-specific colors, complex collections and nested objects. The known Movement Speed Limiter scalar controls are narrowly supported. Numeric limits and increments follow declared metadata; no guessed range is introduced.
+
+## Multiplayer
+
+| Environment | Client settings | Server settings |
+| --- | --- | --- |
+| Single-player | Editable | Editable when eligible |
+| Host & Play host | Editable | Request native server approval |
+| Ordinary multiplayer client | Editable | Hidden by this editor |
+
+Live Mod Config itself does not need to be installed on a server or by other players. Target mods retain their own installation requirements. Remote dedicated-server admin authentication is outside scope. Host visibility is a local UI policy, not server authentication. Actual authorization is controlled by the target mod and tModLoader.
+
+## ⚡ How it works & compatibility
+
+The editor discovers active registered configs and submits validated populated clones through the official `ModConfig.SaveChanges()` API. Client/single-player slider writes are throttled to about 200 ms during dragging, with the final changed value submitted on release; remote server sliders preview locally and submit on release only. Native server replies report acceptance or rejection. A best-effort five-second guard limits stale same-config requests; full config snapshots and native packet-size/concurrency limitations still apply.
+
+No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
+
+The maintainer accepted v0.5.1 after single-player, Host & Play, guest, Better Chat, large mod pack and persistence regression tests. This RC freezes the tested C# and HJSON files. See the [release readiness review](docs/release-readiness-v0.5.1.md) and [RC checklist](docs/release-v0.6.0.md).
+
+## 📦 Installation
+
+- **From source:** Place the source folder named `LiveModConfig` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Open **Workshop → Develop Mods → Build + Reload**, then enable it.
+- **Compiled package:** Check [GitHub Releases](https://github.com/AnakinHuang/LiveModConfig/releases) once an actual release is published. The final Steam Workshop link will be added after publication.
+
+## 中文介绍
 
 **你的设置，由你掌控。**
 
-进入世界后按波浪号 / 反引号键（数字 1 左侧） 打开非暂停式浮动配置窗口（可在按键设置修改绑定）。左侧选择配置，右侧使用复选框、枚举切换、滑块或加减按钮。点击可输入值保留原值编辑，回车应用，Esc 或点击外部取消。通过官方 SaveChanges 保存，拖动时约每 200ms 限频提交，松开提交最终值。按已绑定快捷键、Esc 或关闭按钮退出；Esc 优先退出当前输入。顶部实时搜索匹配模组、配置、成员内部名称、本地化名称及提示，× 清空。点击设置旁星标收藏，收藏页按模组分组；收藏及上次页面持久化，搜索词不持久化。列表显示可用的模组小图标或缩小标准图标，收藏星标带深色描边。所有输入框保留完整原值，未改动确认不提交。
+*不中断游戏，自由微调。*
 
-只显示已加载且有符合条件设置的模组。过滤需重载、只读、init-only、隐藏、复杂类型及不明自定义控件；现有移动速度限制器的数值字段例外。无有效范围的数值与 Flags 枚举暂不显示；超过 10,000 个步进的数值使用精确输入及加减按钮，不改变原始范围。新增明确 OptionStrings 字符串选项及普通 Color 十六进制 RGB/RGBA 编辑，六位保留 Alpha，ColorNoAlpha 不允许改变 Alpha；普通单行字符串可编辑，新值最多 4096 个 UTF-16 代码单元，保留空格和 Unicode；HSL 特殊颜色及复杂对象仍暂不显示。单人及 Host & Play 房主可编辑服务端配置，普通联机玩家仍隐藏。联机服务端滑块仅松开后发送请求，沿用原生 SaveChanges / AcceptClientChanges；由服务器决定，聊天框显示回复。不修改服务端权限或添加同步协议。同一配置请求在目标值同步或 5 秒后才允许再次提交（尽力避免旧快照覆盖，不是精确回执）。第三方模组是否真正即时应用仍取决于其实现。
+在安装了大量模组的泰拉瑞亚中，想修改一个小设置，往往需要层层打开菜单、翻找配置，再回到游戏观察效果。尤其在战斗、探索或联机过程中，反复切换界面实在不够方便。
 
-优先使用原生配置名称、枚举翻译及 Tooltip 解析，按 Mod 内部名称 A–Z 排序，同 Mod 本地配置在前、服务端在后。首次打开及重置窗口默认居中，已保存的自定义位置保留。标题栏拖动、右下角调整尺寸、背景不透明度、锁定及重置布局，自动记忆窗口及上次配置。独立字体/UI 缩放及复杂配置不在首发范围。v0.1.0 已通过全部十项验收，v0.2.0 作者验收 26/27，v0.2.1 全部 19 项验收通过，v0.3.0 作者反馈复选框、拖动及 Esc 问题；v0.3.2 作者验收 23/24（含 Better Chat）；v0.3.3 作者验收 60/60（45 项综合、15 项专项）。v0.3.4 作者验收 22/22，v0.4.0 作者验收 44/44，v0.4.1 作者验收 31/31，v0.5.0 作者验收 36/36，v0.5.1 最终源码审查完成，待编译及专项回归。已有 F8 绑定不会被强制覆盖，可单独重置本模组绑定。
+我想要的只是一个轻量、独立、不暂停世界的配置工具，能够随时微调符合条件的设置，而不替代原生配置系统，也不要求其他模组依赖它。
 
-## Build / 编译
+于是，Live Mod Config 诞生了。
 
-Place the project in `Documents/My Games/Terraria/tModLoader/ModSources/LiveModConfig`. Use **Workshop → Develop Mods → Build + Reload** or Rider with the adjacent tModLoader.targets.
+### 主要功能
 
-## References / 技术参考
+- 自动发现已加载模组的可编辑配置，无额外前置依赖。
+- 游戏内实时搜索、跨模组独立收藏及模组图标。
+- 复选框、滑块、加减按钮、精确数值、枚举、限定选项、单行文本和 RGB/RGBA 颜色输入。
+- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20–100%，自动记忆布局及收藏。
+- 简体中文与英文；兼容性允许时使用原生名称及 Tooltip。
+- 纯客户端；Host & Play 房主通过原生机制请求修改服务端配置。
 
-- [tModLoader 1.4.4 ConfigManager](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/ConfigManager.cs)
-- [tModLoader 1.4.4 ModConfig](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/ModConfig.cs)
-- [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) — conceptual inspiration; no source copied.
+### 使用方式
 
-MIT — see [LICENSE](LICENSE).
+进入世界后按数字 1 左侧的反引号 / 波浪号键打开窗口（可在模组按键设置修改）。左侧选择配置，或通过顶部搜索筛选；点击星标收藏。点击数值或文本，在原值上编辑，回车应用，Esc 或点击外部取消未提交草稿。拖动标题栏移动窗口，右下角调整大小；重置窗口不会删除收藏。
 
-### Input compatibility / 输入兼容性
+客户端和单人配置滑块约每 200ms 限频保存，松开时提交最终值；联机服务端滑块仅松开后发送请求。普通联机玩家不显示服务端配置，最终授权仍取决于服务器和目标模组。其他玩家及服务器无需安装本工具，但目标模组本身的联机要求不变。
 
-v0.3.2 follows native UI event and text ownership patterns also used by [Quality of Terraria](https://github.com/487666123/ImproveGame/tree/1.4.4/UIFramework/SUIElements). It uses independently written controls, no additional mod dependency. Better Chat passed maintainer regression testing; other input mods still require individual validation. Numeric input claims only its own text focus; raw keyboard readers in other mods are not guaranteed to respect it.
+### 兼容性与限制
 
-数值输入参考 Quality of Terraria 的原生输入焦点设计，独立实现，无新增依赖。Better Chat 已通过作者回归测试；其他输入模组仍需单独验证。无法保证直接读取物理键盘状态的第三方技能全部被屏蔽。
+需要重载、只读、未知自定义控件、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-## Stability review / 稳定性审查
+v0.5.1 已由维护者通过单人、房主及访客联机、Better Chat、大型整合包等回归验收。v0.6.0 为候选版本，正式图标、截图、发行包验证及发布仍待完成。源码编译方法见上方 Installation。
 
-See [v0.5.0 review](docs/review-v0.5.0.md) for the static audit, decisions, known limitations and release gates. No new feature types or dependencies in this milestone.
+## Changelog / 更新日志
 
-本阶段不增加配置类型或依赖；静态审查、限制及发布门槛见上述文档。
+v0.6.0 is a release preparation milestone, not a new gameplay feature update. Core C# and localization are unchanged from the accepted v0.5.1. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [review](docs/release-readiness-v0.5.1.md).
 
-## Release readiness / 发布准备
+v0.6.0 主要完善发布资源与文档，冻结已验收的核心源码及本地化。
 
-See [v0.5.1 final review](docs/release-readiness-v0.5.1.md). Multiplayer visibility is a UI policy, not server authentication: a target mod may allow all clients via its native AcceptClientChanges implementation. The native packet carries a whole config and has a size limit; overlapping external edits and slow/rejected requests remain subject to the native protocol. No new network hooks are introduced. Final icons, Workshop description, release candidate build and public distribution verification remain v0.6+/v1.0 gates.
+## 💬 Feedback & credits / 反馈与致谢
 
-联机可见性是本工具的 UI 策略，不是服务器认证；最终由目标模组及原生协议决定。完整配置网络快照存在大小及并发限制。v0.6+ 仍需完成图标、创意工坊描述、候选版本构建和分发验证。
+Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/LiveModConfig/issues). Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) for conceptual inspiration, and [Quality of Terraria](https://github.com/487666123/ImproveGame) for native UI interaction patterns. Controls were independently implemented; no third-party source copied.
+
+Other mods in the series (optional, not dependencies):
+
+- [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+
+## License / 开源协议
+
+[MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+**Made for players who want to fine-tune Terraria without interrupting the game.**
+
+献给每一位希望不中断游戏、自由调整泰拉瑞亚体验的玩家。
+
+</div>
