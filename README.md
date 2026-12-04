@@ -14,13 +14,15 @@
 
 <img src="./icon_workshop.png" width="480" alt="Live Mod Config artwork">
 
-[Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [English](#why-this-mod) / [简体中文](#中文介绍) / [Releases](https://github.com/AnakinHuang/LiveModConfig/releases) / [Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
+[🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/LiveModConfig/releases) / [💬 Issues](https://github.com/AnakinHuang/LiveModConfig/issues)
 
 Part of Anakin's QoL Collection.
 
 </div>
 
-## Why this mod?
+<a name="why-this-mod"></a>
+
+## 💡 Why this mod?
 
 In heavily modded Terraria, finding a particular setting can mean opening several menus, scrolling through long configuration pages and returning to the game just to see the result. During a boss fight or while exploring with friends, that interruption makes fine-tuning more cumbersome than it needs to be.
 
@@ -56,20 +58,20 @@ Search updates while typing, matches the current language and internal names, an
 
 ## 📸 Screenshots / 游戏截图
 
-### In-game Demonstration / 实机演示
+### 🎮 In-game Demonstration / 实机演示
 
 <table>
 <tr><td><img src="docs/screenshots/demo_1.png" width="400" alt="In-game demonstration 1"></td><td><img src="docs/screenshots/demo_2.png" width="400" alt="In-game demonstration 2"></td></tr>
 </table>
 
-### Restore Defaults / 恢复默认值
+### 🔄 Restore Defaults / 恢复默认值
 
 <table>
 <tr><th>English</th><th>简体中文</th></tr>
 <tr><td><img src="docs/screenshots/demo_3_en.png" width="400" alt="English restore defaults demonstration"></td><td><img src="docs/screenshots/demo_3_zh.png" width="400" alt="中文恢复默认值演示"></td></tr>
 </table>
 
-### Configuration Interface / 配置界面
+### ⚙️ Configuration Interface / 配置界面
 
 <table>
 <tr><th colspan="2">English</th></tr>
@@ -82,7 +84,7 @@ All screenshots were captured in-game by us, including the new restore-defaults 
 
 以上为我们提供的实机截图，新增恢复默认值演示；部分截图可能展示此前的文字对齐方式或已保存的窗口偏好。
 
-## Supported settings
+## 🧩 Supported settings
 
 | Type | Control |
 | --- | --- |
@@ -95,7 +97,7 @@ All screenshots were captured in-game by us, including the new restore-defaults 
 
 Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls (by default), flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/scalar-editor-api.md); unregistered custom editors remain excluded by default. Single-player users and Host & Play hosts can turn off **Safe filter** in the overlay sidebar to discover eligible unregistered custom scalar fields by type and metadata. This may bypass editor-specific logic, not native saving or server permissions. Guests always use safe filtering, even with a saved off preference; the preference is local and does not affect other clients. Numeric limits require an explicit finite Range. Declared increments are used when present; otherwise the default step is 1 for int and 0.01 for float/double. No guessed range is introduced.
 
-## Multiplayer
+## 🌐 Multiplayer
 
 | Environment | Client settings | Server settings |
 | --- | --- | --- |
@@ -115,11 +117,13 @@ We passed the 27/27 joint regression with [Movement Speed Limiter](https://steam
 
 ## 📦 Installation
 
-- **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384), then enable the mod in tModLoader.
-- **Manual:** Download [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) from the [latest published release](https://github.com/AnakinHuang/LiveModConfig/releases/latest), place it in the tModLoader Mods directory and enable it.
-- **From source:** Place the source folder named `LiveModConfig` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Open **Workshop -> Develop Mods -> Build + Reload**, then enable it.
+- 🎮 **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384), then enable the mod in tModLoader.
+- 📦 **Manual:** Download [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) from the [latest published release](https://github.com/AnakinHuang/LiveModConfig/releases/latest), place it in the tModLoader Mods directory and enable it.
+- 🛠️ **From source:** Place the source folder named `LiveModConfig` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Open **Workshop -> Develop Mods -> Build + Reload**, then enable it.
 
-## 中文介绍
+<a name="中文介绍"></a>
+
+## 🇨🇳 中文介绍
 
 **你的设置，由你掌控。**
 
@@ -131,7 +135,7 @@ We passed the 27/27 joint regression with [Movement Speed Limiter](https://steam
 
 于是，Live Mod Config 诞生了。
 
-### 主要功能
+### ✨ 主要功能
 
 - 自动发现已加载模组的可编辑配置，无额外前置依赖。
 - 可选通用标量控件协议、默认开启的安全过滤，以及当前配置的二次确认恢复默认值功能。
@@ -141,13 +145,13 @@ We passed the 27/27 joint regression with [Movement Speed Limiter](https://steam
 - 简体中文与英文；兼容性允许时使用原生名称及提示，长提示自动换行。
 - 纯客户端；Host & Play 房主通过原生机制请求修改服务端配置。
 
-### 使用方式
+### 🎮 使用方式
 
 进入世界后按数字 1 左侧的反引号 / 波浪号键打开窗口（可在模组按键设置修改）。左侧选择配置，或通过顶部搜索筛选；点击星标收藏。点击数值或文本，在原值上编辑，回车应用，Esc 或点击外部取消未提交草稿。拖动标题栏移动窗口，右下角调整大小；重置窗口不会删除收藏。
 
 客户端和单人配置滑块约每 200ms 限频保存，松开时提交最终值；联机服务端滑块仅松开后发送请求。普通联机玩家不显示服务端配置，最终授权仍取决于服务器和目标模组。其他玩家及服务器无需安装本工具，但目标模组本身的联机要求不变。
 
-### 兼容性与限制
+### 🛠️ 兼容性与限制
 
 选择配置页后，可点击「恢复默认值」并在五秒内再次确认，一次恢复该配置中符合条件的标量设置（包括搜索隐藏项）。不重置其他配置、不支持的列表或需重载字段；收藏页隐藏恢复按钮，不支持跨模组批量恢复。
 
@@ -155,16 +159,18 @@ We passed the 27/27 joint regression with [Movement Speed Limiter](https://steam
 
 我们已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；[Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 与 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 最终 27/27 验收也覆盖了 Live Mod Config 联动。随后我们通过最终发行验收 35/35 及按钮居中验收 10/10，包含发行包及视觉核对；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 
-## Changelog / 更新日志
+## 📋 Changelog / 更新日志
 
 v2.0.1 consolidates the accepted scalar compatibility API, numeric precision, Safe filter, restore-defaults workflow and series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [historical release notes](docs/releases/README.md).
 
 v2.0.1 整合已验收的标量兼容协议、数值精度修复、安全过滤、恢复默认值及系列发行资源。
 
-## Anakin's QoL Collection / 同系列模组
+## 🧩 Anakin's QoL Collection / 同系列模组
 
-- [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+[🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+- 🧩 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- 🧩 [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 All three mods work independently; integration is optional. / 三个模组均可独立运行，联动为可选功能。
 
@@ -174,7 +180,7 @@ Feedback and contributions are welcome through [GitHub Issues](https://github.co
 
 Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) for conceptual inspiration, and [Quality of Terraria](https://github.com/487666123/ImproveGame) for native UI interaction patterns. Controls were independently implemented; no third-party source copied.
 
-## License / 开源协议
+## 📜 License / 开源协议
 
 [MIT License](LICENSE).
 

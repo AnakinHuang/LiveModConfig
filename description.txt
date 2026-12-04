@@ -9,3 +9,6 @@ A standalone, non-pausing configuration editor for tModLoader 1.4.4. Press the g
 不中断游戏，自由微调。
 
 进入世界后按反引号 / 波浪号键（可改键），实时搜索、收藏及精确调整符合条件的标量配置，支持安全过滤及二次确认恢复默认值。窗口可拖动、缩放，悬停提示自动换行。纯客户端，中英双语，无额外前置依赖；房主通过原生机制请求修改服务端配置。
+
+Anakin's QoL Collection / 同系列模组合集:
+https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

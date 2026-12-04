@@ -1,4 +1,4 @@
-# Changelog
+# 📋 Changelog
 
 ## 2.0.1 - Series Integration
 
@@ -9,7 +9,7 @@
 - Center button labels and automatically wrap long overlay tooltips according to screen size and UI scale.
 - Consolidate bilingual release resources, series links and static checks. Preserve standalone client-only operation, MIT licensing and no additional mod dependencies.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 新增版本化可选标量控件兼容协议，移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属白名单。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
@@ -27,7 +27,7 @@
 - Add a default-on Safe filter toggle in the overlay, available only to single-player users and hosts. Off allows eligible unregistered custom scalar editors; guests always use safe mode and native permissions remain unchanged.
 - We accepted 27/27 combined [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/Live Mod Config regression checks and 19/19 safety filter checks; the subsequent restore-defaults feature was accepted separately during v2.0.1 integration.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 增加版本化的可选 Mod.Call 标量控件兼容协议，以所属模组、精确控件类型及值类型为注册范围。
 - 移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属硬编码例外；未注册的自定义控件默认被过滤，原有权限、元数据校验及保存机制保持不变。
@@ -45,7 +45,7 @@
 - Client-only, native Host & Play approval for eligible server settings, English and Simplified Chinese, MIT, no additional mod dependencies.
 - No C# source, HJSON or artwork changes from v0.7.0.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - Live Mod Config 首个正式版本，基于我们最终验收 19/19 通过的 v0.7.0 晋升。
 - 非暂停式游戏内配置窗口，支持实时搜索、跨模组收藏、原生模组图标及本地化控件。
@@ -62,7 +62,7 @@
 - Preserve all other accepted v0.5.1 C# source and both HJSON files; no new dependencies, configuration types or networking changes.
 - Final local build, targeted regression and package validation remain required before v1.0.0.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 整合三个正式蓝金系列图标及六张实机截图，完善双语 README 与发布资源检查。
 - 窗口默认及重置背景不透明度由 85% 调整为 75%，保留已有布局偏好，恢复搜索清除按钮原有文字缩放。
@@ -77,7 +77,7 @@
 - Add release resource checks; final artwork, screenshots, local package verification and publication remain pending.
 - v0.5.1 passed all 32 checks.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 完善双语正式 README、游戏内及创意工坊描述、发布说明、截图及打包检查清单。
 - 冻结已验收的 v0.5.1 源码及本地化，无新增配置类型或依赖。
@@ -94,7 +94,7 @@
 - Review native config clone/save, host authorization and full-snapshot limitations. Align build exclusions with gitignore; preserve both canonical HJSON files byte-for-byte.
 - v0.5.0 passed all 36 checks; v0.5.1 passed all 32 checks.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 非整步范围仍能到达声明的两个端点；拒绝无效保存请求及非有限数值的加减操作。
 - 一致处理继承成员元数据；加固窗口打开关闭异常、绘制层缺失和世界退出清理。
@@ -112,7 +112,7 @@
 - Normalize the four recently quoted HJSON values to the existing unquoted, tab-indented tModLoader format; document the localization workflow.
 - No new dependencies or configuration types. v0.4.1 passed 31/31 checks; v0.5.0 passed all 36 checks.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 单成员元数据异常隔离；排除 init-only 属性，保留现有重载及隐藏成员筛选。
 - 保护文字输入焦点；失焦取消未提交滑块预览，限制狭窄滑块的手柄绘制范围。
@@ -129,7 +129,7 @@
 - Support ordinary single-line strings (up to 4096 UTF-16 code units for new values), preserving whitespace and Unicode. Retain declared OptionStrings choices; reject malformed option metadata rather than falling back to free text. Existing reload/custom UI/authority filters remain.
 - v0.4.0 passed all 44 checks. v0.4.1 passed all 31 checks.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 模组列表优先显示 30X30 小图标，缺失时缩小 80X80 图标；无有效图标时省略。
 - 收藏星标增加一像素深色描边，保持点击区域不变。
@@ -146,7 +146,7 @@
 - Batch list rebuilding with cached search metadata; rebuild only on query/page/favorite changes, not every frame.
 - v0.3.4 passed all 22 checks; v0.4.0 compile and runtime verification pending.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 实时搜索符合条件的模组、配置、成员内部名称、本地化标签和提示；支持多词匹配及大小写不敏感。
 - 每项设置独立星标，跨模组收藏页，沿用布局文件存储稳定成员标识及上次页面；不可用收藏隐藏，恢复可用时重新显示。
@@ -162,7 +162,7 @@
 - Submit remote server sliders on release; retain native response messages in chat. Guard against repeated stale full-config requests for the same config until the requested value arrives or five seconds pass. No optimistic server config writes, no new networking protocol.
 - v0.3.3 passed all 60 reported checks (45 general, 15 targeted). v0.3.4 pending compilation and host/guest runtime verification.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 首次打开及重置默认居中，保留已保存的位置。
 - 默认快捷键改为 ` / ~，保留原绑定标识及玩家已保存的绑定。
@@ -176,7 +176,7 @@
 - Replace the font-dependent resize arrow with a bounded pixel-art grip, hover feedback, and locked-state tooltip.
 - We reported 23/24 v0.3.2 checks passed, including [Better Chat](https://steamcommunity.com/sharedfiles/filedetails/?id=2818520696); wide-range sliders remained problematic. [Bank Buttons](https://steamcommunity.com/sharedfiles/filedetails/?id=3010989007) declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 仅在声明范围内不超过 10,000 个步进时显示绝对滑块；更宽范围使用数值输入和原有加减按钮，显示双语提示及真实范围/步进，不擅自修改作者声明的范围。
 - 右下角改为有界像素缩放手柄，支持悬停高亮及锁定提示。
@@ -190,7 +190,7 @@
 - Preserve Escape cancellation/close behavior, respecting another mod's active text owner.
 - Preserve config save, validation, discovery and network restrictions. Runtime verification pending.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 保留 0.3.1 有界勾号绘制，复选框改为整行单次鼠标按下触发，装饰元素不参与点击。
 - 标题栏及尺寸手柄使用原生按下/松开事件与物理按键回退，统一使用 UI 鼠标坐标。
@@ -206,7 +206,7 @@
 - Handle Escape in PostUpdateInput: cancel a focused numeric draft first, otherwise close the overlay; suppress the inventory trigger for handled Escape.
 - Our reported v0.3.0 compiled and opacity worked, but checkbox, dragging and Escape needed fixes. v0.3.1 runtime verification pending.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 复选框明确接收点击，整行点击与复选框点击分开，避免重复切换。
 - 使用固定矩形绘制像素勾号，避免 MagicPixel 旋转缩放造成异常。
@@ -222,7 +222,7 @@
 - Click the numeric value to type a replacement, Enter to submit; Esc or outside click cancels. Validate range/finite value and retain existing step normalization and official save.
 - v0.2.1 passed all 19 checks. v0.3.0 compilation and runtime tests pending.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 标题栏拖动、右下角调整大小、锁定/解锁位置及尺寸、重置布局，背景不透明度 20-100%（步进 5%）。
 - 窗口限制在当前 UI 可见范围，独立客户端文件记忆布局及上次配置。
@@ -238,7 +238,7 @@
 - Display the current localized boolean/enum value directly on the toggle/cycle button.
 - Preserve tested config discovery, saving, input isolation and multiplayer behavior. v0.2.0 passed 26/27 checks (our report); localization remained open.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 通过独立适配器使用原生配置文本解析，支持枚举名称及提示本地化，并保留回退。
 - 保留列表插入顺序，按 Mod 内部名称 A-Z 排序，同 Mod 本地配置在前、服务端在后，再按配置内部名称排序。
@@ -254,7 +254,7 @@
 - Respect the existing reload/custom UI filters; exclude multiplayer server configs and unsupported numeric metadata.
 - Add bilingual interface and root Git ignore rules. v0.1.0 acceptance passed; v0.2.0 compiled and passed 26/27 our acceptance checks; localization/order fixes follow.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - F8 呼出非暂停式浮动设置窗口，支持滚动配置列表和设置列表。
 - 支持开关、普通枚举和显式范围数值；通过官方克隆与保存接口修改。
@@ -269,7 +269,7 @@
 - Rebindable F8 diagnostic scan; no configuration writes or editing UI.
 - Compilation and all ten discovery acceptance checks passed (our report).
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 初始化客户端项目结构及双语资源。
 - 实现只读配置发现及保守候选筛选。

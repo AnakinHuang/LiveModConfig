@@ -30,3 +30,7 @@ We reported 27/31 joint checks passed before this tooltip and typography refinem
 ## Final runtime and tooltip acceptance
 
 We completed all 31/31 joint release checks and 14/14 tooltip/publication checks (the latter includes the four remaining joint checks). Tested source: `637cf75ec1255859278985dd340dd7b5e3983d75`. This subsequent document-only pass restores decorative Emoji, uses full public mod names, and aligns release text. All accepted runtime and localization files remain frozen. Rebuild and verify the latest text resources, record the package hashes, and publish only after final document/package confirmation. Merge, tag and publication remain pending.
+
+## Final documentation acceptance
+
+We passed 8/8 final documentation and package checks at `f430af5bf6837d98dc20ce11a076ac2250ba4c48`, including both Python checks, clean Build + Reload, and saved packages. The subsequent decorative Emoji and collection-link pass leaves gameplay, UI code, localization, licensing and all PNG assets unchanged. Rebuild once for the updated packaged description; confirm the final package identity before publication. The official series collection is [Anakin's QoL Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975).

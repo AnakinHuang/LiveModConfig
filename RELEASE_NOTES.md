@@ -4,7 +4,7 @@
 
 *Fine-tune without interruption.*
 
-## What's new
+## ✨ What's new
 
 - Add a versioned optional scalar editor compatibility API; remove the [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)-specific whitelist.
 - Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
@@ -13,7 +13,7 @@
 - Center button labels and automatically wrap long overlay tooltips according to screen size and UI scale.
 - Consolidate bilingual release resources, series links and static checks. Preserve standalone client-only operation, MIT licensing and no additional mod dependencies.
 
-## 中文更新日志
+## 🇨🇳 中文更新日志
 
 - 新增版本化可选标量控件兼容协议，移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属白名单。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。
@@ -22,7 +22,7 @@
 - 统一按钮文字居中，并根据屏幕尺寸及 UI 缩放自动换行悬停提示。
 - 统一双语发行资源、系列交叉链接及静态检查，保留独立纯客户端架构、MIT 许可及无额外前置依赖。
 
-## Compatibility / 兼容性
+## 🛠️ Compatibility / 兼容性
 
 Client-only; other players and servers do not need Live Mod Config. Target mods retain their own requirements. Native authorization is authoritative. Safe filter off may bypass custom UI semantics, not native permission or reload checks. Older [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) v1.x custom UI is excluded in safe mode; the v2 series registers its editor. Reset restores eligible scalar defaults only and third-party callbacks may have side effects. Universal compatibility and zero overhead are not claimed.
 
@@ -30,14 +30,16 @@ Client-only; other players and servers do not need Live Mod Config. Target mods 
 
 [Technical review / 技术审查](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/review-v2.0.1.md) / [Scalar editor API / 开发者协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/docs/scalar-editor-api.md)
 
-## Installation / 安装
+## 📦 Installation / 安装
 
-- [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - subscribe and enable the mod / 订阅后启用模组。
-- [LiveModConfig.tmod / 编译包](https://github.com/AnakinHuang/LiveModConfig/releases/download/v2.0.1/LiveModConfig.tmod) - install the matching version manually / 手动安装对应版本。
-- [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/LiveModConfig/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - subscribe and enable the mod / 订阅后启用模组。
+- 📦 [LiveModConfig.tmod / 编译包](https://github.com/AnakinHuang/LiveModConfig/releases/download/v2.0.1/LiveModConfig.tmod) - install the matching version manually / 手动安装对应版本。
+- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/LiveModConfig/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
 
-## Project links / 项目链接
+## 🔗 Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) / [Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/CHANGELOG.md) / [MIT License / 开源协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/LICENSE)
+[💻 GitHub](https://github.com/AnakinHuang/LiveModConfig) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/LICENSE)
+
+[🧩 Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 Thanks to the tModLoader community, [Quick Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375) and [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634) for inspiration. / 感谢 tModLoader 社区、[Quick Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375) 与 [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634) 带来的启发。
