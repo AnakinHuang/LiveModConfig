@@ -1,12 +1,31 @@
 # Changelog
 
+## 0.5.1 — Release Readiness Review
+
+- Preserve both declared numeric endpoints even for non-divisible increments; reject invalid save proposals and non-finite step-button inputs.
+- Use inherited member metadata consistently. Guard overlay open/close failures and close if the draw anchor disappears; clear input consumption on world unload.
+- Use UI pointer coordinates and physical mouse release during slider drags and text focus hit testing. Do not save when another text owner or vanilla chat owns input.
+- Cache row favorite keys and avoid redundant numeric field layout recalculation. Use reference identity for selected descriptors.
+- Review native config clone/save, host authorization and full-snapshot limitations. Align build exclusions with gitignore; preserve both canonical HJSON files byte-for-byte.
+- v0.5.0 passed all 36 maintainer checks; v0.5.1 source review complete, build and targeted regression pending.
+
+### 中文
+
+- 非整步范围仍能到达声明的两个端点；拒绝无效保存请求及非有限数值的加减操作。
+- 一致处理继承成员元数据；加固窗口打开关闭异常、绘制层缺失和世界退出清理。
+- 滑块和输入框统一 UI 坐标及物理鼠标状态；其他文字焦点或原版聊天占用时不修改配置。
+- 缓存行收藏标识，减少重复布局计算，配置选择使用引用身份。
+- 核对原生克隆、保存、房主权限及完整快照限制；补齐构建排除项，两份 HJSON 原样保留。
+- v0.5.0 作者验收 36/36；v0.5.1 源码审查完成，待编译及专项回归。
+
+
 ## 0.5.0 — Stability & Compatibility Review
 
 - Isolate malformed member metadata, exclude init-only properties, and retain the existing reload/hidden-member filters.
 - Protect native text ownership when another UI takes focus; cancel unsubmitted slider previews on focus loss, and bound the slider thumb at narrow sizes.
 - Use binary prefix fitting for long text, stable config-name search keys, and reference identity for pending server requests. Check request expiry before reading a third-party getter.
 - Normalize the four recently quoted HJSON values to the existing unquoted, tab-indented tModLoader format; document the localization workflow.
-- No new dependencies or configuration types. v0.4.1 passed 31/31 maintainer checks; v0.5.0 static review complete, local build/runtime regression pending.
+- No new dependencies or configuration types. v0.4.1 passed 31/31 maintainer checks; v0.5.0 passed all 36 maintainer checks.
 
 ### 中文
 
@@ -14,7 +33,7 @@
 - 保护文字输入焦点；失焦取消未提交滑块预览，限制狭窄滑块的手柄绘制范围。
 - 长文本二分截断，搜索使用稳定配置名称，服务端待处理请求使用引用身份；先检查请求超时再读取配置。
 - 四条新增 HJSON 文本恢复现有无引号、Tab 缩进格式，并记录本地化维护规范。
-- 不增加依赖或配置类型；v0.4.1 作者验收 31/31，v0.5.0 静态审查完成，待本地编译及回归。
+- 不增加依赖或配置类型；v0.4.1 作者验收 31/31，v0.5.0 作者验收 36/36。
 
 
 ## 0.4.1 — Mod Icons & Text Editing

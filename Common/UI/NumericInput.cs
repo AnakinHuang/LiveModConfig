@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
@@ -90,7 +91,7 @@ internal sealed class NumericInput : UIPanel
             if (!Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
                 (Main.CurrentInputTextTakerOverride != null &&
                  !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)) ||
-                (Main.mouseLeft && !ContainsPoint(Main.MouseScreen)))
+                (Mouse.GetState().LeftButton == ButtonState.Pressed && !ContainsPoint(state.PointerPosition)))
                 Cancel();
             else
                 ClaimInput();

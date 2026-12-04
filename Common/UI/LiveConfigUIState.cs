@@ -47,6 +47,7 @@ internal sealed class LiveConfigUIState : UIState
     private string selectedTitle = "";
     private string statusKey = "Ready";
     private float lastTitleWidth = -1;
+    internal Vector2 PointerPosition => mousePosition();
     internal NumericInput FocusedInput { get; private set; }
     internal void FocusInput(NumericInput input)
     {
@@ -262,16 +263,17 @@ internal sealed class LiveConfigUIState : UIState
         return list;
     }
 
-    private static string FavoriteKey(ModConfig config, ConfigEntry entry) =>
+    internal static string FavoriteKey(ModConfig config, ConfigEntry entry) =>
         config.FullName + "/" + entry.Member.DeclaringType?.FullName + "/" + entry.Member.Name;
 
-    internal bool IsFavorite(ModConfig config, ConfigEntry entry) =>
-        layout.Favorites.Contains(FavoriteKey(config, entry));
+    internal bool IsFavorite(string key) => layout.Favorites.Contains(key);
 
-    internal void ToggleFavorite(ModConfig config, ConfigEntry entry)
+    private bool IsFavorite(ModConfig config, ConfigEntry entry) =>
+        IsFavorite(FavoriteKey(config, entry));
+
+    internal void ToggleFavorite(string key)
     {
         FocusInput(null);
-        string key = FavoriteKey(config, entry);
         if (!layout.Favorites.Remove(key))
             layout.Favorites.Add(key);
         layout.Save(owner);
@@ -319,7 +321,7 @@ internal sealed class LiveConfigUIState : UIState
         };
         buttons.Add(favoritePage);
 
-        if (!visible.Contains(selected))
+        if (!visible.Any(c => ReferenceEquals(c, selected)))
             selected = visible.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? visible.FirstOrDefault();
 
         foreach (ConfigDescriptor descriptor in visible)
@@ -331,11 +333,11 @@ internal sealed class LiveConfigUIState : UIState
                 layout.SelectedConfig = descriptor.Config.FullName;
                 UpdateFavoritesButton();
                 rowsRefreshNeeded = true;
-            }, () => !layout.ShowFavorites && selected == descriptor));
+            }, () => !layout.ShowFavorites && ReferenceEquals(selected, descriptor)));
 
         modList.AddRange(buttons);
         if (!layout.ShowFavorites && selected != null)
-            modList.Goto(item => item is ConfigButton button && button.Descriptor == selected);
+            modList.Goto(item => item is ConfigButton button && ReferenceEquals(button.Descriptor, selected));
         else
             modList.Goto(item => item == favoritePage);
         RebuildRows(terms);

@@ -6,7 +6,6 @@ using System.Reflection;
 using Microsoft.Xna.Framework;
 using System.Linq;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using LiveModConfig.Common.Discovery;
@@ -53,10 +52,19 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
     {
         if (!double.IsFinite(value))
             throw new ArgumentOutOfRangeException(nameof(value));
-        value = Math.Clamp(value, Min, Max);
-        double snapped = Min + Math.Round((value - Min) / Step,
-            MidpointRounding.AwayFromZero) * Step;
-        value = Math.Clamp(snapped, Min, Max);
+        // Both declared endpoints are legal, even if the interval is not
+        // divisible by Step (e.g. 0..104, step 10). Keep normalization
+        // idempotent at these endpoints when the editor validates again.
+        if (value <= Min)
+            value = Min;
+        else if (value >= Max)
+            value = Max;
+        else
+        {
+            double snapped = Min + Math.Round((value - Min) / Step,
+                MidpointRounding.AwayFromZero) * Step;
+            value = Math.Clamp(snapped, Min, Max);
+        }
         if (type == typeof(int))
             return checked((int)Math.Round(value));
         if (type == typeof(float))
@@ -119,8 +127,17 @@ internal static class ConfigEditor
 
             object value;
             if (NumericSpec.TryCreate(current, out NumericSpec numeric))
-                value = numeric.Normalize(Convert.ToDouble(proposed, CultureInfo.InvariantCulture),
-                    current.ValueType);
+            {
+                if (proposed is not int && proposed is not float && proposed is not double)
+                    return false;
+                double number = Convert.ToDouble(proposed, CultureInfo.InvariantCulture);
+                if (!double.IsFinite(number) || number < numeric.Min || number > numeric.Max)
+                {
+                    status = "InvalidNumber";
+                    return false;
+                }
+                value = numeric.Normalize(number, current.ValueType);
+            }
             else if (current.ValueType == typeof(bool) && proposed is bool)
                 value = proposed;
             else if (current.ValueType == typeof(string) && proposed is string text)
@@ -158,7 +175,7 @@ internal static class ConfigEditor
             // Never modify the active instance directly. SaveChanges checks the
             // load-time snapshot, persists accepted values and calls OnChanged.
             ModConfig pending = ConfigManager.GeneratePopulatedClone(config);
-            if (ReferenceEquals(pending, config))
+            if (pending == null || ReferenceEquals(pending, config))
                 return false;
 
             switch (current.Member)

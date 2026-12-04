@@ -1,9 +1,9 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -69,8 +69,9 @@ internal sealed class ConfigRow : UIPanel
         nameLabel.IgnoresMouseInteraction = true;
         nameLabel.Left.Set(26, 0);
         Append(nameLabel);
-        var favorite = new FavoriteMark(() => state.IsFavorite(config, entry),
-            () => state.ToggleFavorite(config, entry));
+        string favoriteKey = LiveConfigUIState.FavoriteKey(config, entry);
+        var favorite = new FavoriteMark(() => state.IsFavorite(favoriteKey),
+            () => state.ToggleFavorite(favoriteKey));
         if (entry.ValueType == typeof(bool))
             favorite.VAlign = 0.5f;
         Append(favorite);
@@ -89,7 +90,7 @@ internal sealed class ConfigRow : UIPanel
             {
                 var slider = new LiveSlider(numeric, entry.ValueType,
                     () => Convert.ToDouble(current, CultureInfo.InvariantCulture),
-                    Apply, ConfigAccess.IsRemoteServerConfig(config));
+                    Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition);
                 slider.Left.Set(38, 0);
                 slider.Top.Set(25, 0);
                 slider.Width.Set(-76, 1);
@@ -209,9 +210,17 @@ internal sealed class ConfigRow : UIPanel
 
     private void Step(int direction)
     {
-        if (!failed)
-            Apply(numeric.Normalize(Convert.ToDouble(current, CultureInfo.InvariantCulture)
-                + direction * numeric.Step, entry.ValueType));
+        if (failed)
+            return;
+        double value = Convert.ToDouble(current, CultureInfo.InvariantCulture);
+        if (!double.IsFinite(value))
+        {
+            // A broken third-party value can still be repaired through direct input.
+            status("InvalidNumber");
+            return;
+        }
+        double next = Math.Clamp(value + direction * numeric.Step, numeric.Min, numeric.Max);
+        Apply(numeric.Normalize(next, entry.ValueType));
     }
 
     private void ToggleBoolean()
@@ -253,7 +262,9 @@ internal sealed class ConfigRow : UIPanel
 
     private bool Apply(object value)
     {
-        if (failed)
+        if (failed || !Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
+            (Main.CurrentInputTextTakerOverride != null &&
+             !ReferenceEquals(Main.CurrentInputTextTakerOverride, state.FocusedInput)))
             return false;
         bool success = ConfigEditor.TrySave(owner, config, entry, value, out string result);
         status(result);
@@ -291,12 +302,14 @@ internal sealed class ConfigRow : UIPanel
             return;
         lastWidth = width;
 
-        string value = failed ? "—" : Format(current);
         if (isNumeric)
         {
             float valueWidth = Math.Max(48, Math.Min(112, width * 0.38f));
-            numericInput.Width.Set(valueWidth, 0);
-            numericInput.Recalculate();
+            if (numericInput.Width.Pixels != valueWidth)
+            {
+                numericInput.Width.Set(valueWidth, 0);
+                numericInput.Recalculate();
+            }
             precisionHint?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("PreciseMode"), Math.Max(0, width - 84), 0.72f));
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 36), 0.78f));
         }
@@ -307,7 +320,7 @@ internal sealed class ConfigRow : UIPanel
         else
         {
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
-            choiceButton.SetText(LiveConfigUIState.Fit(value, Math.Max(0, width - 10), 0.8f));
+            choiceButton.SetText(LiveConfigUIState.Fit(failed ? "—" : Format(current), Math.Max(0, width - 10), 0.8f));
         }
     }
 
@@ -402,18 +415,20 @@ internal sealed class ConfigRow : UIPanel
         private readonly Func<object, bool> apply;
         private readonly Stopwatch timer = Stopwatch.StartNew();
         private readonly bool releaseOnly;
+        private readonly Func<Vector2> pointer;
         private float previewFraction;
         private bool dragging;
         private bool rejected;
         private object lastSubmitted;
 
-        internal LiveSlider(NumericSpec spec, Type type, Func<double> read, Func<object, bool> apply, bool releaseOnly)
+        internal LiveSlider(NumericSpec spec, Type type, Func<double> read, Func<object, bool> apply, bool releaseOnly, Func<Vector2> pointer)
         {
             this.spec = spec;
             this.type = type;
             this.read = read;
             this.apply = apply;
             this.releaseOnly = releaseOnly;
+            this.pointer = pointer;
         }
 
         public override void LeftMouseDown(UIMouseEvent evt)
@@ -432,7 +447,10 @@ internal sealed class ConfigRow : UIPanel
 
         public override void LeftMouseUp(UIMouseEvent evt)
         {
-            Finish(evt.MousePosition.X);
+            // Vanilla may report a release after another UI consumes mouseLeft.
+            // Physical release (or focus loss) determines the end of our drag.
+            if (!Main.hasFocus || Mouse.GetState().LeftButton != ButtonState.Pressed)
+                Finish(evt.MousePosition.X);
             base.LeftMouseUp(evt);
         }
 
@@ -451,12 +469,13 @@ internal sealed class ConfigRow : UIPanel
 
             Main.LocalPlayer.mouseInterface = true;
             PlayerInput.LockVanillaMouseScroll("LiveModConfig/Slider");
-            if (!Main.mouseLeft)
-                Finish(Main.MouseScreen.X);
+            float x = pointer().X;
+            if (Mouse.GetState().LeftButton != ButtonState.Pressed)
+                Finish(x);
             else if (releaseOnly)
-                Preview(Main.MouseScreen.X);
+                Preview(x);
             else
-                Submit(Main.MouseScreen.X, false);
+                Submit(x, false);
         }
 
         private void Finish(float x)

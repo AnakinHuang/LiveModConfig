@@ -80,3 +80,7 @@ Match the tModLoader-generated HJSON: tab indentation, unquoted ordinary single-
 ## v0.5.0 acceptance gate
 
 v0.4.1 passed all 31 maintainer checks. See review-v0.5.0.md for targeted and release regression checks. No new configuration types, networking protocol or dependencies.
+
+## v0.5.1 release-readiness gate
+
+Maintainer confirmed all 36 v0.5.0 checks, including canonical HJSON first-build behavior. Review [release-readiness-v0.5.1.md](release-readiness-v0.5.1.md). No new features, dependencies, or HJSON keys. Pull, build once, verify git status and run targeted regression before moving to artwork and release packaging. Use `python docs/check-release.py` for the static repository checks; it does not compile C# or inspect the .tmod.

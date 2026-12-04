@@ -13,7 +13,7 @@ internal static class AdditionalValueTypes
     internal const int MaxTextLength = 4096;
 
     internal static bool HasStringOptions(ConfigEntry entry) =>
-        entry.Member.IsDefined(typeof(OptionStringsAttribute), true);
+        Attribute.IsDefined(entry.Member, typeof(OptionStringsAttribute), true);
 
     internal static bool IsFreeText(ConfigEntry entry) =>
         entry.ValueType == typeof(string) && !HasStringOptions(entry);
@@ -31,7 +31,7 @@ internal static class AdditionalValueTypes
     }
 
     internal static bool NoAlpha(ConfigEntry entry) =>
-        entry.Member.IsDefined(typeof(ColorNoAlphaAttribute), true);
+        Attribute.IsDefined(entry.Member, typeof(ColorNoAlphaAttribute), true);
 
     internal static string FormatColor(Color color, bool noAlpha) =>
         noAlpha ? $"#{color.R:X2}{color.G:X2}{color.B:X2}" :

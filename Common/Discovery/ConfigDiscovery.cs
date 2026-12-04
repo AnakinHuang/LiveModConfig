@@ -6,8 +6,6 @@ using System.Linq;
 using Newtonsoft.Json;
 using Microsoft.Xna.Framework;
 using LiveModConfig.Common.Editing;
-using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
@@ -70,7 +68,7 @@ internal static class ConfigDiscovery
                     }
                     catch (Exception ex)
                     {
-                        owner.Logger.Warn($"Skipping config {mod.Name}/{config.Name}: {ex.Message}");
+                        owner.Logger.Warn($"Skipping config {mod.Name}/{config.Name}: {ex.GetType().Name}");
                     }
                 }
             }
@@ -79,7 +77,7 @@ internal static class ConfigDiscovery
         catch (Exception ex)
         {
             result.Clear();
-            owner.Logger.Warn($"Live Mod Config discovery failed: {ex.Message}");
+            owner.Logger.Warn($"Live Mod Config discovery failed: {ex.GetType().Name}");
             return false;
         }
     }
@@ -91,8 +89,8 @@ internal static class ConfigFilter
     {
         entry = null;
         if (member.DeclaringType == typeof(ModConfig) ||
-            member.IsDefined(typeof(JsonIgnoreAttribute), true) ||
-            member.IsDefined(typeof(ReloadRequiredAttribute), true))
+            Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true) ||
+            Attribute.IsDefined(member, typeof(ReloadRequiredAttribute), true))
             return false;
 
         Type type;
@@ -114,7 +112,7 @@ internal static class ConfigFilter
 
         // Do not substitute arbitrary custom UI semantics. Allow only the known
         // scalar movement-speed field as a deliberately narrow integration case.
-        bool customUI = member.IsDefined(typeof(CustomModConfigItemAttribute), true) ||
+        bool customUI = Attribute.IsDefined(member, typeof(CustomModConfigItemAttribute), true) ||
                         type.IsDefined(typeof(CustomModConfigItemAttribute), true);
         bool knownSpeed = config.Mod.Name == "MovementSpeedLimiter" &&
                           (config.GetType().Name == "MovementSpeedClientConfig" ||
@@ -138,7 +136,7 @@ internal static class ConfigFilter
             AdditionalValueTypes.Options(candidate).Length == 0)
             return false;
         // Hue-only and other HSL-specific editors have different semantics.
-        if (type == typeof(Color) && member.IsDefined(typeof(ColorHSLSliderAttribute), true))
+        if (type == typeof(Color) && Attribute.IsDefined(member, typeof(ColorHSLSliderAttribute), true))
             return false;
         if (type == typeof(int) || type == typeof(float) || type == typeof(double))
         {

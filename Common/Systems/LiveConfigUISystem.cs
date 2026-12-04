@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -43,20 +44,42 @@ internal sealed class LiveConfigUISystem : ModSystem
             return;
         }
 
-        ui.SetState(new LiveConfigUIState(Mod, configs, Close, () => ui.MousePosition));
+        try
+        {
+            ui.SetState(new LiveConfigUIState(Mod, configs, Close, () => ui.MousePosition));
+        }
+        catch (Exception ex)
+        {
+            // Malformed third-party UI metadata must not leave a partial overlay
+            // or a text focus owner behind. Fail closed, log once per attempt.
+            Mod.Logger.Warn($"Live Mod Config could not open: {ex.GetType().Name}");
+            Close();
+            Main.NewText(Language.GetTextValue("Mods.LiveModConfig.UI.SaveFailed"));
+        }
     }
 
     private void Close()
     {
-        if (ui?.CurrentState is LiveConfigUIState state)
-            state.Persist();
-        ui?.SetState(null);
+        try
+        {
+            if (ui?.CurrentState is LiveConfigUIState state)
+                state.Persist();
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn($"Live Mod Config could not persist overlay: {ex.GetType().Name}");
+        }
+        finally
+        {
+            ui?.SetState(null);
+        }
     }
 
     public override void OnWorldUnload()
     {
         Close();
         ConfigEditor.ClearPending();
+        consumeEnter = consumeEscape = false;
     }
 
     public override void Unload()
@@ -148,7 +171,12 @@ internal sealed class LiveConfigUISystem : ModSystem
             return;
         int index = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
         if (index < 0)
+        {
+            // Do not leave an invisible interactive overlay if a UI mod
+            // removes the vanilla layer used as our draw anchor.
+            Close();
             return;
+        }
 
         layers.Insert(index, new LegacyGameInterfaceLayer("LiveModConfig: Floating editor",
             () =>
