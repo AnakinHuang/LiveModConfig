@@ -27,4 +27,9 @@ UI: {
     ResetLayout: "重置窗口"
     NumericHint: "点击输入数值，回车应用；Esc 或点击外部取消。"
     InvalidNumber: "数值无效或超出允许范围"
+    PreciseMode: "精确输入"
+    WideRangeHint: "数值范围过大：点击数值输入，或使用加减按钮。"
+    Step: "步进"
+    ResizeHint: "拖动调整窗口大小"
+    ResizeLocked: "窗口已锁定"
 }

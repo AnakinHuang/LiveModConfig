@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.3 — Wide-range Numeric Controls & Resize Grip
+
+- Use absolute sliders only when a declared range contains at most 10,000 increments; wider ranges use direct numeric input and the original step buttons, with a localized hint and actual limits in the tooltip. No arbitrary change to the author's declared range.
+- Replace the font-dependent resize arrow with a bounded pixel-art grip, hover feedback, and locked-state tooltip.
+- Maintainer reported 23/24 v0.3.2 checks passed, including Better Chat; wide-range sliders remained problematic. Bank Buttons declares 0..int.MaxValue with a step of 10 for both positions. v0.3.3 runtime testing pending.
+
+### 中文
+
+- 仅在声明范围内不超过 10,000 个步进时显示绝对滑块；更宽范围使用数值输入和原有加减按钮，显示双语提示及真实范围/步进，不擅自修改作者声明的范围。
+- 右下角改为有界像素缩放手柄，支持悬停高亮及锁定提示。
+- v0.3.2 作者验收 23/24（含 Better Chat），剩余超宽范围滑块问题；Bank Buttons 两个位置配置声明 0..int.MaxValue，步进 10。v0.3.3 待实测。
+
 ## 0.3.2 — Input Ownership & Gesture Follow-up
 
 - Retain bounded checkbox rendering from 0.3.1; toggle once on direct row mouse-down, with decorative children excluded from hit testing.

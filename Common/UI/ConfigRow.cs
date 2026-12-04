@@ -27,6 +27,8 @@ internal sealed class ConfigRow : UIPanel
     private readonly string tooltip;
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
+    private readonly bool useSlider;
+    private UIText precisionHint;
     private NumericInput numericInput;
     private UIText nameLabel;
     private UITextPanel<string> choiceButton;
@@ -45,6 +47,9 @@ internal sealed class ConfigRow : UIPanel
         tooltip = ConfigLocalization.Text(config, entry.Member, true);
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
+        // A finite declared range is not necessarily practical for an absolute
+        // slider. Never replace the author's validation limits with guessed ones.
+        useSlider = isNumeric && (numeric.Max - numeric.Min) / numeric.Step <= 10000d;
 
         Width.Set(0, 1);
         Height.Set(entry.ValueType == typeof(bool) ? 36 : 66, 0);
@@ -65,14 +70,28 @@ internal sealed class ConfigRow : UIPanel
         if (isNumeric)
         {
             AddButton("−", 0, () => Step(-1));
-            var slider = new LiveSlider(numeric, entry.ValueType,
-                () => Convert.ToDouble(current, CultureInfo.InvariantCulture),
-                Apply);
-            slider.Left.Set(38, 0);
-            slider.Top.Set(25, 0);
-            slider.Width.Set(-76, 1);
-            slider.Height.Set(24, 0);
-            Append(slider);
+            if (useSlider)
+            {
+                var slider = new LiveSlider(numeric, entry.ValueType,
+                    () => Convert.ToDouble(current, CultureInfo.InvariantCulture),
+                    Apply);
+                slider.Left.Set(38, 0);
+                slider.Top.Set(25, 0);
+                slider.Width.Set(-76, 1);
+                slider.Height.Set(24, 0);
+                Append(slider);
+            }
+            else
+            {
+                precisionHint = new UIText("", 0.72f)
+                {
+                    HAlign = 0.5f,
+                    IgnoresMouseInteraction = true,
+                    TextColor = new Color(174, 194, 220)
+                };
+                precisionHint.Top.Set(29, 0);
+                Append(precisionHint);
+            }
             var plus = AddButton("+", 0, () => Step(1));
             plus.HAlign = 1;
         }
@@ -208,6 +227,7 @@ internal sealed class ConfigRow : UIPanel
             float valueWidth = Math.Max(48, Math.Min(112, width * 0.38f));
             numericInput.Width.Set(valueWidth, 0);
             numericInput.Recalculate();
+            precisionHint?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("PreciseMode"), Math.Max(0, width - 84), 0.72f));
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 10), 0.78f));
         }
         else if (entry.ValueType == typeof(bool))
@@ -235,6 +255,11 @@ internal sealed class ConfigRow : UIPanel
             string text = label + ": " + Format(current);
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
+            if (isNumeric && !useSlider)
+                text += "\n" + LiveConfigUIState.L("WideRangeHint") + "\n" +
+                    numeric.Min.ToString("G", CultureInfo.InvariantCulture) + " – " +
+                    numeric.Max.ToString("G", CultureInfo.InvariantCulture) + "  |  " +
+                    LiveConfigUIState.L("Step") + ": " + numeric.Step.ToString("G", CultureInfo.InvariantCulture);
             if (entry.ValueType.IsEnum)
             {
                 string enumTooltip = ConfigLocalization.EnumText(config, entry.ValueType, current, true);

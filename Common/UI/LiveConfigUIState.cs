@@ -30,7 +30,7 @@ internal sealed class LiveConfigUIState : UIState
     private UIText opacityLabel;
     private UITextPanel<string> lockButton;
     private UITextPanel<string> heading;
-    private UITextPanel<string> grip;
+    private ResizeGrip grip;
     private bool mouseWasDown;
     private int gesture; // 0 idle, 1 move, 2 resize
     private Vector2 gestureMouse;
@@ -159,10 +159,9 @@ internal sealed class LiveConfigUIState : UIState
         UpdateToolbar();
         mouseWasDown = Mouse.GetState().LeftButton == ButtonState.Pressed;
 
-        grip = new UITextPanel<string>("↘", 0.85f);
-        grip.SetPadding(0);
-        grip.Width.Set(24, 0);
-        grip.Height.Set(23, 0);
+        grip = new ResizeGrip(() => layout.Locked, () => gesture == 2);
+        grip.Width.Set(26, 0);
+        grip.Height.Set(24, 0);
         grip.HAlign = 1f;
         grip.VAlign = 1f;
         grip.OnLeftMouseDown += (evt, _) => StartGesture(2, evt.MousePosition);

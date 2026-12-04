@@ -27,4 +27,9 @@ UI: {
     ResetLayout: "Reset layout"
     NumericHint: "Click to enter a number. Enter: apply; Esc or click outside: cancel."
     InvalidNumber: "Invalid number or outside allowed range"
+    PreciseMode: "Direct input"
+    WideRangeHint: "Wide range: click the value to type, or use + / −."
+    Step: "Step"
+    ResizeHint: "Drag to resize window"
+    ResizeLocked: "Window is locked"
 }
