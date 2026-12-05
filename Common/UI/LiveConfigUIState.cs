@@ -26,6 +26,8 @@ internal sealed class LiveConfigUIState : UIState
     private readonly Func<Vector2> mousePosition;
     private UIPanel panel;
     private UIList entries;
+    private UIPanel configBackdrop;
+    private Color pageColor = Color.Transparent;
     private UIList modList;
     private IReadOnlyList<ConfigDescriptor> ordered;
     private readonly Dictionary<(string ConfigName, ConfigEntry Entry), string> searchIndex = new();
@@ -255,6 +257,18 @@ internal sealed class LiveConfigUIState : UIState
         UpdateSafetyButton();
 
         modList = AddList(0, 144, 186, -176, 0);
+        configBackdrop = new UIPanel
+        {
+            IgnoresMouseInteraction = true,
+            BackgroundColor = Color.Transparent,
+            BorderColor = Color.Transparent
+        };
+        configBackdrop.SetPadding(0);
+        configBackdrop.Left.Set(206, 0);
+        configBackdrop.Top.Set(132, 0);
+        configBackdrop.Width.Set(-222, 1);
+        configBackdrop.Height.Set(-160, 1);
+        panel.Append(configBackdrop);
         entries = AddList(210, 136, -230, -168, 1);
         panel.Append(grip);
 
@@ -303,7 +317,7 @@ internal sealed class LiveConfigUIState : UIState
                 try
                 {
                     searchIndex[(descriptor.Config.FullName, entry)] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
-                        " " + ConfigLocalization.Text(descriptor.Config, entry.Member, true);
+                        " " + ConfigLocalization.Text(descriptor.Config, entry.Member, true) + " " + ConfigLocalization.PlainDisplay(entry.Section);
                 }
                 catch (Exception)
                 {
@@ -471,6 +485,9 @@ internal sealed class LiveConfigUIState : UIState
     {
         resetTarget = null;
         rowsRefreshNeeded = false;
+        pageColor = !layout.ShowFavorites && selected != null && selectedPanel == null
+            ? ConfigPresentation.PageColor(selected.Config) ?? Color.Transparent : Color.Transparent;
+        configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;
         if (!layout.ShowFavorites && selected != null && selectedPanel != null &&
             ConfigAccess.CanEdit(selected.Config) && ReadOnlyPanelRegistry.ForConfig(selected.Config).Contains(selectedPanel))
         {
@@ -504,8 +521,7 @@ internal sealed class LiveConfigUIState : UIState
                 header.Height.Set(23, 0);
                 header.Width.Set(0, 1);
                 rows.Add(header);
-                foreach (ConfigEntry entry in group)
-                    AddRow(rows, descriptor, entry);
+                AddGroupedRows(rows, descriptor, group);
             }
         }
         else if (selected != null && ConfigAccess.CanEdit(selected.Config))
@@ -518,9 +534,7 @@ internal sealed class LiveConfigUIState : UIState
                         selectedPanel = extension;
                         rowsRefreshNeeded = true;
                     }));
-            foreach (ConfigEntry entry in selected.Entries)
-                if (Matches(selected.Config, entry, terms))
-                    AddRow(rows, selected, entry);
+            AddGroupedRows(rows, selected, selected.Entries.Where(entry => Matches(selected.Config, entry, terms)));
         }
 
         entries.AddRange(rows);
@@ -608,6 +622,21 @@ internal sealed class LiveConfigUIState : UIState
         lastPanelRows = rows;
         if (statusKey != "PanelReadOnly")
             SetStatus("PanelReadOnly");
+    }
+
+    private void AddGroupedRows(List<UIElement> rows, ConfigDescriptor descriptor, IEnumerable<ConfigEntry> visible)
+    {
+        string previous = null;
+        foreach (ConfigEntry entry in visible)
+        {
+            int before = rows.Count;
+            AddRow(rows, descriptor, entry);
+            if (rows.Count == before)
+                continue;
+            if (!string.IsNullOrWhiteSpace(entry.Section) && entry.Section != previous)
+                rows.Insert(before, new ConfigSectionHeader(entry.Section));
+            previous = entry.Section;
+        }
     }
 
     private void AddRow(List<UIElement> rows, ConfigDescriptor descriptor, ConfigEntry entry)
@@ -741,6 +770,8 @@ internal sealed class LiveConfigUIState : UIState
         float x = Math.Clamp(layout.X < 0 ? (view.X - width) / 2 : layout.X, 0, Math.Max(0, view.X - width));
         float y = Math.Clamp(layout.Y < 0 ? (view.Y - height) / 2 : layout.Y, 0, Math.Max(0, view.Y - height));
         panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;
+        if (configBackdrop != null)
+            configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;
         if (panel.Left.Pixels == x && panel.Top.Pixels == y &&
             panel.Width.Pixels == width && panel.Height.Pixels == height)
             return;

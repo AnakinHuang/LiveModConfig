@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Microsoft.Xna.Framework;
 using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.Systems;
+using LiveModConfig.Common.UI;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
@@ -60,16 +61,23 @@ internal static class ConfigDiscovery
                         }
 
                         var entries = new List<ConfigEntry>();
-                        foreach (MemberInfo member in config.GetType().GetMembers(BindingFlags.Public | BindingFlags.Instance))
+                        string section = null;
+                        foreach (var wrapper in ConfigManager.GetFieldsAndProperties(config))
                         {
+                            MemberInfo member = wrapper.MemberInfo;
                             try
                             {
                                 if (member is not FieldInfo && member is not PropertyInfo)
                                     continue;
                                 if (member.DeclaringType == typeof(ModConfig))
                                     continue;
+                                // Carry native headers across filtered members, without
+                                // exposing those members or their editors.
+                                if (!Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true) ||
+                                    Attribute.IsDefined(member, typeof(ShowDespiteJsonIgnoreAttribute), true))
+                                    section = ConfigPresentation.Header(config, member) ?? section;
                                 if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry, out string reason, allowUnverifiedCustomEditors))
-                                    entries.Add(entry);
+                                    entries.Add(entry with { Section = section });
                                 else
                                     scan?.Skip(config.FullName + "/" + member.Name, reason);
                             }

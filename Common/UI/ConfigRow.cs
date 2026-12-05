@@ -28,6 +28,7 @@ internal sealed class ConfigRow : UIPanel
     private readonly string label;
     private readonly string tooltip;
     private readonly string declaredWarning;
+    private readonly Color nativeRowColor;
     private bool HasRiskWarning => entry.UnverifiedCustomEditor || declaredWarning != null;
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
@@ -50,6 +51,7 @@ internal sealed class ConfigRow : UIPanel
         this.owner = owner;
         this.config = config;
         this.entry = entry;
+        nativeRowColor = ConfigPresentation.RowColor(entry) ?? new Color(38, 53, 81);
         this.status = status;
         label = ConfigLocalization.Text(config, entry.Member, rich: true);
         string nativeTooltip = ConfigLocalization.Text(config, entry.Member, true);
@@ -103,7 +105,8 @@ internal sealed class ConfigRow : UIPanel
             {
                 var slider = new LiveSlider(numeric, entry.ValueType,
                     () => NumericSpec.ToNumber(current),
-                    Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition);
+                    Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition,
+                    ConfigPresentation.SliderColor(entry) ?? new Color(72, 149, 225));
                 slider.Left.Set(38, 0);
                 slider.Top.Set(25, 0);
                 slider.Width.Set(-76, 1);
@@ -199,7 +202,7 @@ internal sealed class ConfigRow : UIPanel
     }
 
     private Color RowColor() => (HasRiskWarning
-        ? new Color(75, 36, 48) : new Color(38, 53, 81)) * state.BackgroundOpacity;
+        ? new Color(75, 36, 48) : nativeRowColor) * state.BackgroundOpacity;
 
     private bool SubmitText(string text)
     {
@@ -493,19 +496,21 @@ internal sealed class ConfigRow : UIPanel
         private readonly Func<object, bool> apply;
         private readonly Stopwatch timer = Stopwatch.StartNew();
         private readonly bool releaseOnly;
+        private readonly Color fillColor;
         private readonly Func<Vector2> pointer;
         private float previewFraction;
         private bool dragging;
         private bool rejected;
         private object lastSubmitted;
 
-        internal LiveSlider(NumericSpec spec, Type type, Func<double> read, Func<object, bool> apply, bool releaseOnly, Func<Vector2> pointer)
+        internal LiveSlider(NumericSpec spec, Type type, Func<double> read, Func<object, bool> apply, bool releaseOnly, Func<Vector2> pointer, Color fillColor)
         {
             this.spec = spec;
             this.type = type;
             this.read = read;
             this.apply = apply;
             this.releaseOnly = releaseOnly;
+            this.fillColor = fillColor;
             this.pointer = pointer;
         }
 
@@ -607,7 +612,7 @@ internal sealed class ConfigRow : UIPanel
             int y = (int)(area.Y + area.Height / 2);
             var pixel = TextureAssets.MagicPixel.Value;
             spriteBatch.Draw(pixel, new Rectangle(x, y - 3, width, 6), new Color(12, 19, 32));
-            spriteBatch.Draw(pixel, new Rectangle(x, y - 3, (int)(width * proportion), 6), new Color(72, 149, 225));
+            spriteBatch.Draw(pixel, new Rectangle(x, y - 3, (int)(width * proportion), 6), fillColor);
             int thumbWidth = Math.Min(6, width);
             spriteBatch.Draw(pixel, new Rectangle(x + (int)((width - thumbWidth) * proportion), y - 9, thumbWidth, 18), Color.LightGoldenrodYellow);
         }
