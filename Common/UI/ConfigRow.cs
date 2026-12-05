@@ -165,14 +165,14 @@ internal sealed class ConfigRow : UIPanel
         }
         else
         {
-            choiceButton = AddButton(Format(current), 0, Cycle);
+            choiceButton = AddButton(ConfigLocalization.PlainDisplay(Format(current)), 0, Cycle);
             choiceButton.Width.Set(0, 1);
         }
     }
 
     private UIAutoScaleTextTextPanel<string> AddButton(string text, float left, Action click)
     {
-        UIAutoScaleTextTextPanel<string> button = text is "+" or "-" && isNumeric
+        UIAutoScaleTextTextPanel<string> button = isNumeric && (text is "+" or "-")
             ? new StepButton(text == "+")
             : new UIAutoScaleTextTextPanel<string>(text, 0.8f);
         button.Left.Set(left, 0);

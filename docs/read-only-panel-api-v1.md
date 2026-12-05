@@ -1,0 +1,22 @@
+# Read-only Panel API v1
+
+Optional extension for already loaded client mods, independent of the existing scalar API.
+
+During PostSetupContent:
+
+```csharp
+if (ModLoader.TryGetMod("LiveModConfig", out Mod lmc) &&
+    lmc.Call("GetReadOnlyPanelApiVersion") is int version && version == 1)
+{
+    lmc.Call("RegisterReadOnlyPanel", Mod, "ExamplePanel",
+        "Mods.ExampleMod.Panel.Title",
+        new[] { "ExampleClientConfig" },
+        "GetExampleRowsV1");
+}
+```
+
+The provider's Mod.Call receives only the data call name. Return string[][], exactly five fields per row: stable ID, localized group, localized label, formatted value, localized tooltip (or empty). Empty payload is unavailable. LMC owns all UI and polls only the selected visible panel at most once per 100 ms. Settings and panel pages are separate; no search/favorites/default reset edits act on panel data. Panels appear under eligible configuration pages; unauthorized server pages remain hidden.
+
+Registration validates loaded owner identity, exact supported API version, bounded identifiers and config names; duplicate identical registrations are idempotent. A maximum of 128 panels globally and 16 per owner, 128 rows per result. Each ID unique; per-field limits 128/128/256/256/1024 characters. Rows are copied; malformed responses or exceptions fail closed with an unavailable state and rate-limited logging. This is not a sandbox or proof of provider behavior. No mod-specific names or custom UI code are required by LMC.
+
+MSL v3.0.0 already registers MovementStatistics using this contract. No dependency or additional packets. Full cross-mod in-game tests remain required.

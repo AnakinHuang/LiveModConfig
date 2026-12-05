@@ -1,0 +1,26 @@
+# LMC v3.0.0 development review
+
+Baseline: v2.0.1 plus collection formatting commit 3ed3ca2. Target release: v3.0.0 Stable after validation. No local tML SDK/game build or runtime tests in the connector environment.
+
+## Design and audit
+
+- Discovery: retain active registry only, per-config/member exception isolation, no editor instantiation, supported scalar types and explicit numeric range validation. Report skipped members/configs with reasons when Debug Mode is enabled. A bounded chat summary and first 256 examples in client.log avoid large-modpack spam. No values logged.
+- Access: single-player/host policy remains; guests cannot relax effective Safe mode or edit server config. Rediscover on host-role or safe-mode change; always recheck at save. Native server authorization remains authoritative.
+- Safety: unregistered but otherwise eligible scalar editors appear in red when relaxed; warning explains generic editor bypasses custom UI logic. Complex objects/collections, unsupported metadata and reload requirements still excluded. No arbitrary third-party editor instantiation. Safety preference now lives in native client ModConfig; legacy layout preference is intentionally not migrated, so old installations start safe once.
+- Edit: keep clone, native SaveChanges, default restore and validation. Native server replies are authoritative; five-second guard is best-effort, not correlated acknowledgement. Poll pending requests at low frequency even when overlay is closed. Log request and observed/timeout, not false rejection. Native tML broadcasts accepted shared config changes as before; diagnostic chat is local only.
+- Input: preserve focused editor ownership, Enter/IME and physical mouse handling. Escape always cancels a focused draft; with EscapeClosesWindow disabled, otherwise passes through to native controls. Keep native keybind ID.
+- Launcher: native wrench asset, 36 UI pixels, relative 0..100 position, optional inventory-only display. Hidden while overlay is open, during text entry, map or fancy UI; no guarantee of global HUD collision-free placement. No extra texture allocation. Native layer loss disables interaction.
+- Display: centered pixel-drawn +/- symbols, plain-text conversion before shortening labels and choices, original tooltips remain. Unresolved labels fall back to humanized member names. Extreme viewport clipping remains possible.
+- Panels: versioned data-only registry, validated owner and bounded rows, visible-only poll at <=10 Hz, stable row widgets, isolated provider exceptions, no config changes, no reset/favorites for read-only rows. Existing scalar registry unchanged. No MSL-specific implementation in LMC.
+- Lifecycle: local layout and native config preferences separate, clear UI/pending/debug/registrations at correct lifetime boundaries. Dedicated server excluded by side = Client.
+- Performance: no new background threads, custom packets, per-frame global registry scans, or provider polling while closed. Debug disabled avoids discovery diagnostics allocations; existing row getter/format costs remain. No profiling claim.
+
+## References inspected
+
+- tModLoader 1.4.4: ModConfig.SaveChanges, ConfigManager native reply handling and localization, UIAutoScaleTextTextPanel, ExampleResourceBar.
+- CalamityModPublic 1.4.4 Systems/UIManagementSystem.cs: named vanilla layer anchors and interface scale.
+- Existing LMC ResizeGrip, NumericInput, ConfigAccess, ScalarEditorRegistry and MSL diagnostics/compatibility contract. No third-party runtime dependency.
+
+## Validation gates (NOT RUN)
+
+Build + Reload; both languages; debug off/on and ignored/rejected logs; native server rejection and pending timeout; launcher click, visibility, inventory-only, position and focus; Escape both modes with/without active input; safe preference sync and guest restriction; relaxed custom scalar warning and edit/reset; precise buttons, small window labels and rich tooltips; all existing controls/search/favorites/default restoration; native local/server authorization; MSL v3.0.0 panel data, live refresh, switch back, no MSL installed, unknown/malformed provider, unload/reload; PEOC/Calamity/DragonLens regression.

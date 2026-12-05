@@ -13,6 +13,8 @@ Uses native configuration discovery and saving instead of replacing tModLoader's
 [h2]✨ Features[/h2]
 [list]
 [*]Non-pausing floating editor; automatically discovers eligible loaded mod settings.
+[*]Configurable wrench HUD button, optional Escape close, local debug diagnostics, synchronized Safe mode and red risk warnings.
+[*]Generic live read-only extension panel API (MSL v3.0.0 supports Movement Statistics).
 [*]Live search by mod, setting or tooltip; cross-mod per-setting favorites.
 [*]Checkboxes, sliders, precise input, step buttons, enums, string choices, text and hex colors.
 [*]Versioned optional scalar editor API; default-on Safe filter, adjustable by single-player users or hosts.
@@ -79,3 +81,6 @@ Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/
 
 [b]Made for players who want to fine-tune Terraria without interrupting the game.[/b]
 [b]献给每一位希望不中断游戏、自由调整泰拉瑞亚体验的玩家。[/b]
+
+[h2]v3.0.0 实时扩展与诊断[/h2]
+支持本地调试模式、可配置扳手快捷按钮、Esc 关闭开关、同步安全模式与红色风险提示，以及通用实时只读面板（MSL v3.0.0 提供运动统计）。

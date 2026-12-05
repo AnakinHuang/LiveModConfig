@@ -21,6 +21,8 @@ Diagnostics: {
 	Observed: "已观测到请求值；不代表已关联确认。"
 	Unconfirmed: "5 秒内未确认；请查看聊天栏原生服务端回复。"
 	SafetyTitle: "安全模式"
+	PanelTitle: "只读扩展面板"
+	PanelFailed: "数据提供端不可用或返回无效数据。"
 }
 
 UI: {
@@ -75,6 +77,9 @@ UI: {
 	InvalidText: 文本无效：仅支持单行，最多 4096 字符
 	LauncherHint: "打开实时模组配置器"
 	UnsafeEditorHint: "未验证的自定义控件：风险自负（Take your own risk）。LMC 使用通用标量编辑器，可能绕过作者的自定义控件逻辑。"
+	BackToSettings: "返回设置"
+	PanelUnavailable: "当前数据不可用"
+	PanelReadOnly: "只读 · 实时更新"
 }
 
 Configs: {

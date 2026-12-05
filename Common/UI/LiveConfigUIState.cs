@@ -30,6 +30,11 @@ internal sealed class LiveConfigUIState : UIState
     private IReadOnlyList<ConfigDescriptor> ordered;
     private readonly Dictionary<(string ConfigName, ConfigEntry Entry), string> searchIndex = new();
     private ConfigDescriptor selected;
+    private ReadOnlyPanelRegistry.Panel selectedPanel;
+    private readonly List<ReadOnlyPanelRow> panelRows = new();
+    private string[][] lastPanelRows;
+    private long lastPanelPoll;
+    private bool panelRefreshNeeded;
     private string query = "";
     private bool refreshNeeded;
     private bool rowsRefreshNeeded;
@@ -329,6 +334,7 @@ internal sealed class LiveConfigUIState : UIState
         FocusInput(null);
         discoveredRelaxed = relaxed;
         discoveredHost = host;
+        selectedPanel = null;
         bool success = ConfigDiscovery.TryCollect(owner, out List<ConfigDescriptor> configs, relaxed);
         // If discovery fails, clear stale rows rather than retaining
         // unverified rows after a return to safe mode.
@@ -381,6 +387,7 @@ internal sealed class LiveConfigUIState : UIState
         if (query == value)
             return;
         query = value;
+        selectedPanel = null;
         if (string.IsNullOrWhiteSpace(query))
             selected = ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? selected;
         refreshNeeded = true;
@@ -392,13 +399,22 @@ internal sealed class LiveConfigUIState : UIState
 
     private string[] SearchTerms() => query.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
 
+    private static bool MatchesPanel(ModConfig config, ReadOnlyPanelRegistry.Panel panel, string[] terms)
+    {
+        if (terms.Length == 0)
+            return true;
+        string text = config.Mod.Name + " " + config.Mod.DisplayName + " " + config.Name + " " + panel.Id + " " + panel.Title;
+        return terms.All(term => text.Contains(term, StringComparison.OrdinalIgnoreCase));
+    }
+
     private void RebuildSearch()
     {
         refreshNeeded = false;
         rowsRefreshNeeded = false;
         string[] terms = SearchTerms();
         var visible = ordered.Where(c => ConfigAccess.CanEdit(c.Config) &&
-            c.Entries.Any(entry => Matches(c.Config, entry, terms))).ToList();
+            (c.Entries.Any(entry => Matches(c.Config, entry, terms)) ||
+             ReadOnlyPanelRegistry.ForConfig(c.Config).Any(p => MatchesPanel(c.Config, p, terms)))).ToList();
 
         modList.Clear();
         var buttons = new List<UIElement>();
@@ -411,13 +427,17 @@ internal sealed class LiveConfigUIState : UIState
         {
             FocusInput(null);
             layout.ShowFavorites = true;
+            selectedPanel = null;
             UpdateFavoritesButton();
             rowsRefreshNeeded = true;
         };
         buttons.Add(favoritePage);
 
         if (!visible.Any(c => ReferenceEquals(c, selected)))
+        {
+            selectedPanel = null;
             selected = visible.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? visible.FirstOrDefault();
+        }
 
         foreach (ConfigDescriptor descriptor in visible)
             buttons.Add(new ConfigButton(descriptor, () =>
@@ -425,6 +445,7 @@ internal sealed class LiveConfigUIState : UIState
                 FocusInput(null);
                 layout.ShowFavorites = false;
                 selected = descriptor;
+                selectedPanel = null;
                 layout.SelectedConfig = descriptor.Config.FullName;
                 UpdateFavoritesButton();
                 rowsRefreshNeeded = true;
@@ -445,6 +466,19 @@ internal sealed class LiveConfigUIState : UIState
     {
         resetTarget = null;
         rowsRefreshNeeded = false;
+        if (!layout.ShowFavorites && selected != null && selectedPanel != null &&
+            ConfigAccess.CanEdit(selected.Config) && ReadOnlyPanelRegistry.ForConfig(selected.Config).Contains(selectedPanel))
+        {
+            selectedTitle = ConfigLocalization.PlainDisplay(selectedPanel.Title);
+            title.SetText(Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
+            lastPanelRows = null;
+            panelRefreshNeeded = true;
+            PollPanel();
+            return;
+        }
+        selectedPanel = null;
+        panelRows.Clear();
+        lastPanelRows = null;
         entries.Clear();
         var rows = new List<UIElement>();
         selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
@@ -471,6 +505,14 @@ internal sealed class LiveConfigUIState : UIState
         }
         else if (selected != null && ConfigAccess.CanEdit(selected.Config))
         {
+            foreach (var extension in ReadOnlyPanelRegistry.ForConfig(selected.Config))
+                if (MatchesPanel(selected.Config, extension, terms))
+                    rows.Add(PanelButton(ConfigLocalization.PlainDisplay(extension.Title), () =>
+                    {
+                        FocusInput(null);
+                        selectedPanel = extension;
+                        rowsRefreshNeeded = true;
+                    }));
             foreach (ConfigEntry entry in selected.Entries)
                 if (Matches(selected.Config, entry, terms))
                     AddRow(rows, selected, entry);
@@ -480,6 +522,86 @@ internal sealed class LiveConfigUIState : UIState
         if (rows.Count > 0)
             entries.Goto(_ => true);
         SetStatus(rows.Count == 0 ? (layout.ShowFavorites ? "NoFavorites" : "NoMatches") : "Ready");
+    }
+
+    private UIAutoScaleTextTextPanel<string> PanelButton(string text, Action action)
+    {
+        var button = new UIAutoScaleTextTextPanel<string>(text, 0.85f)
+        {
+            BackgroundColor = new Color(65, 83, 108),
+            BorderColor = new Color(190, 155, 75)
+        };
+        button.SetPadding(3);
+        button.Width.Set(0, 1);
+        button.Height.Set(30, 0);
+        button.OnLeftClick += (_, _) => action();
+        return button;
+    }
+
+    private void PollPanel()
+    {
+        if (selectedPanel == null || selected == null || layout.ShowFavorites || !ConfigAccess.CanEdit(selected.Config))
+            return;
+        long now = Environment.TickCount64;
+        if (!panelRefreshNeeded && now - lastPanelPoll < 100)
+            return;
+        panelRefreshNeeded = false;
+        lastPanelPoll = now;
+        if (!ReadOnlyPanelRegistry.TryRead(owner, selectedPanel, out string[][] rows) || rows.Length == 0)
+            rows = new[] { new[] { "lmc.status", "", L("PanelUnavailable"), "", "" } };
+
+        bool rebuild = lastPanelRows == null || lastPanelRows.Length != rows.Length;
+        if (!rebuild)
+            for (int i = 0; i < rows.Length; i++)
+                if (rows[i][0] != lastPanelRows[i][0] || rows[i][1] != lastPanelRows[i][1])
+                {
+                    rebuild = true;
+                    break;
+                }
+
+        if (rebuild)
+        {
+            entries.Clear();
+            panelRows.Clear();
+            var elements = new List<UIElement>
+            {
+                PanelButton(L("BackToSettings"), () =>
+                {
+                    selectedPanel = null;
+                    rowsRefreshNeeded = true;
+                })
+            };
+            string group = null;
+            foreach (string[] row in rows)
+            {
+                if (row[1] != group)
+                {
+                    group = row[1];
+                    if (!string.IsNullOrEmpty(group))
+                    {
+                        var heading = new UIAutoScaleTextTextPanel<string>(ConfigLocalization.PlainDisplay(group), 0.82f)
+                        {
+                            DrawPanel = false,
+                            TextColor = new Color(227, 201, 137),
+                            IgnoresMouseInteraction = true,
+                            TextOriginX = 0
+                        };
+                        heading.Width.Set(0, 1);
+                        heading.Height.Set(23, 0);
+                        elements.Add(heading);
+                    }
+                }
+                var element = new ReadOnlyPanelRow(this);
+                panelRows.Add(element);
+                elements.Add(element);
+            }
+            entries.AddRange(elements);
+        }
+        for (int i = 0; i < rows.Length; i++)
+            panelRows[i].SetRow(rows[i]);
+        lastPanelRows = rows;
+        if (statusKey != "PanelReadOnly")
+            SetStatus("PanelReadOnly");
     }
 
     private void AddRow(List<UIElement> rows, ConfigDescriptor descriptor, ConfigEntry entry)
@@ -496,11 +618,11 @@ internal sealed class LiveConfigUIState : UIState
     }
 
     private float ConfigTitleWidth() =>
-        Math.Max(0, panel.GetInnerDimensions().Width - (layout.ShowFavorites ? 230 : 350));
+        Math.Max(0, panel.GetInnerDimensions().Width - (layout.ShowFavorites || selectedPanel != null ? 230 : 350));
 
     private bool CanRestoreDefaults() =>
-        !layout.ShowFavorites && selected != null && !refreshNeeded && !rowsRefreshNeeded &&
-        ConfigAccess.CanEdit(selected.Config);
+        !layout.ShowFavorites && selectedPanel == null && selected != null && selected.Entries.Count > 0 &&
+        !refreshNeeded && !rowsRefreshNeeded && ConfigAccess.CanEdit(selected.Config);
 
     private void UpdateRestoreDefaultsButton()
     {
@@ -516,7 +638,7 @@ internal sealed class LiveConfigUIState : UIState
 
         // Favorites can span multiple configs; do not show a reset action there.
         // Detaching also removes hit testing and tooltip drawing.
-        if (layout.ShowFavorites)
+        if (layout.ShowFavorites || selectedPanel != null)
         {
             if (resetDefaultsButton.Parent != null)
                 resetDefaultsButton.Remove();
@@ -688,6 +810,8 @@ internal sealed class LiveConfigUIState : UIState
         else if (rowsRefreshNeeded)
             RebuildRows(SearchTerms());
         UpdateRestoreDefaultsButton();
+        if (selectedPanel != null)
+            PollPanel();
         if (FocusedInput != null && PlayerInput.ScrollWheelDeltaForUI != 0)
             FocusInput(null);
 

@@ -1,10 +1,15 @@
-# Live Mod Config v2.0.1 - Series Integration
+# Live Mod Config v3.0.0 - Live Extensions & Diagnostics
 
 **Your settings. Your control.**
 
 *Fine-tune without interruption.*
 
 ## ✨ What's new
+
+- Native client preferences: local debug diagnostics, a configurable wrench HUD button, optional Escape-to-close, and synchronized Safe mode.
+- Red risk-marked generic scalar rows for eligible unverified custom editors when Safe mode is off. Native permissions, reload checks and unsupported-type exclusions remain.
+- Font-independent step symbols and safer localized text fitting for narrow windows.
+- Generic Read-only Panel API v1; live read-only pages for registered providers, including Movement Speed Limiter v3.0.0. No hard dependencies.
 
 - Add a versioned optional scalar editor compatibility API; remove the [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)-specific whitelist.
 - Add the default-on Safe filter toggle for single-player users and Host & Play hosts. Relaxed mode discovers eligible unregistered custom scalar controls; guests always use safe mode.
@@ -14,6 +19,11 @@
 - Consolidate bilingual release resources, series links and static checks. Preserve standalone client-only operation, MIT licensing and no additional mod dependencies.
 
 ## 🇨🇳 中文更新日志
+
+- 原生客户端设置：本地调试日志、可配置的扳手快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
+- 关闭安全模式后，符合条件的未验证自定义标量控件以红色风险行显示；保留原生权限、重载及不支持类型限制。
+- 加减符号采用独立像素绘制，优化窄窗口的本地化文本显示。
+- 通用只读面板 API v1：支持注册模组实时只读子页，包括 Movement Speed Limiter v3.0.0；无强制依赖。
 
 - 新增版本化可选标量控件兼容协议，移除 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 专属白名单。
 - 增加默认开启的安全过滤开关，仅单人及房主可修改。关闭后识别符合条件的未注册自定义标量控件，普通联机玩家始终开启。

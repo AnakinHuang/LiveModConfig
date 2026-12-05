@@ -21,6 +21,8 @@ Diagnostics: {
 	Observed: "Requested values observed; not a correlated acknowledgement."
 	Unconfirmed: "Not confirmed after 5 seconds; see the native server reply in chat."
 	SafetyTitle: "Safety mode"
+	PanelTitle: "Read-only extension panel"
+	PanelFailed: "Provider unavailable or returned invalid data."
 }
 
 UI: {
@@ -75,6 +77,9 @@ UI: {
 	InvalidText: Invalid text: single line, up to 4096 characters
 	LauncherHint: "Open Live Mod Config"
 	UnsafeEditorHint: "Unverified custom editor: Take your own risk. LMC uses a generic scalar editor and may bypass the author's custom UI logic."
+	BackToSettings: "Back to settings"
+	PanelUnavailable: "No current data available"
+	PanelReadOnly: "Read-only / Live updating"
 }
 
 Configs: {

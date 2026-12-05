@@ -178,8 +178,18 @@ internal sealed class LiveConfigUISystem : ModSystem
         if (ShowLauncher())
         {
             if (launcher.CurrentState == null)
-                launcher.SetState(new LauncherUIState(Toggle, () => launcher.MousePosition));
-            launcher.Update(gameTime);
+            {
+                try
+                {
+                    launcher.SetState(new LauncherUIState(Toggle, () => launcher.MousePosition));
+                }
+                catch (Exception ex)
+                {
+                    Mod.Logger.Warn($"Live Mod Config launcher unavailable: {ex.GetType().Name}");
+                    launcher = null; // Keep keyboard access; avoid retrying every frame.
+                }
+            }
+            launcher?.Update(gameTime);
         }
         else if (launcher?.CurrentState != null)
             launcher.SetState(null);

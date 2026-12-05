@@ -1,3 +1,17 @@
+v3.0.0 - Live Extensions & Diagnostics
+
+- Native client preferences: local debug diagnostics, a configurable wrench HUD button, optional Escape-to-close, and synchronized Safe mode.
+- Red risk-marked generic scalar rows for eligible unverified custom editors when Safe mode is off. Native permissions, reload checks and unsupported-type exclusions remain.
+- Font-independent step symbols and safer localized text fitting for narrow windows.
+- Generic Read-only Panel API v1; live read-only pages for registered providers, including Movement Speed Limiter v3.0.0. No hard dependencies.
+
+v3.0.0 - 实时扩展与诊断
+
+- 原生客户端设置：本地调试日志、可配置的扳手快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
+- 关闭安全模式后，符合条件的未验证自定义标量控件以红色风险行显示；保留原生权限、重载及不支持类型限制。
+- 加减符号采用独立像素绘制，优化窄窗口的本地化文本显示。
+- 通用只读面板 API v1：支持注册模组实时只读子页，包括 Movement Speed Limiter v3.0.0；无强制依赖。
+
 v2.0.1 - Series Integration
 
 - Add a versioned optional scalar editor compatibility API; remove the Movement Speed Limiter-specific whitelist.

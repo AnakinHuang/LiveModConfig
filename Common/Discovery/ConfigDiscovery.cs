@@ -54,6 +54,8 @@ internal static class ConfigDiscovery
                         if (reload?.DeclaringType != typeof(ModConfig))
                         {
                             scan?.Skip(config.FullName, "CustomReload");
+                            if (ReadOnlyPanelRegistry.HasPanel(config))
+                                result.Add(new ConfigDescriptor(config, Array.Empty<ConfigEntry>()));
                             continue;
                         }
 
@@ -79,7 +81,7 @@ internal static class ConfigDiscovery
                             }
                         }
 
-                        if (entries.Count != 0)
+                        if (entries.Count != 0 || ReadOnlyPanelRegistry.HasPanel(config))
                             result.Add(new ConfigDescriptor(config, entries));
                     }
                     catch (Exception ex)
