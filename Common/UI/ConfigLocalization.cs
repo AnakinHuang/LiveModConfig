@@ -56,7 +56,7 @@ internal static class ConfigLocalization
 
     // Plain labels remain the default for search, names and other non-rich
     // callers. Only row presentation opts into bounded color markup.
-    private static readonly Regex ColorTag = new(@"\[c(?:/[0-9a-fA-F]{6,8})?:([^\]\r\n]*)\]", RegexOptions.Compiled);
+    private static readonly Regex ColorTag = new(@"\[c(?:/[0-9a-fA-F]{6,8})?:([^\]\r\n]*)\]", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex OtherTag = new(@"\[[A-Za-z][A-Za-z0-9]*(?:/[^:\]\r\n]*)?:[^\]\r\n]*\]", RegexOptions.Compiled);
     private static readonly Regex WordBoundary = new(@"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", RegexOptions.Compiled);
 
@@ -81,7 +81,10 @@ internal static class ConfigLocalization
             label.StartsWith("Mods.", StringComparison.Ordinal) ||
             label.StartsWith("tModLoader.", StringComparison.Ordinal))
             return Humanize(fallback);
-        return rich ? RichConfigText.Normalize(value) : label;
+        if (!rich)
+            return label;
+        string formatted = RichConfigText.Normalize(value);
+        return string.IsNullOrWhiteSpace(formatted) ? label : formatted;
     }
 
     internal static string EnumText(ModConfig config, Type type, object value, bool tooltip = false, bool rich = false)

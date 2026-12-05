@@ -15,7 +15,7 @@ namespace LiveModConfig.Common.UI;
 internal static class RichConfigText
 {
     private static readonly Regex ColorTag = new(
-        @"\[c/(?<color>[0-9a-fA-F]{6}):(?<text>[^\[\]\r\n]+)\]", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        @"\[c/(?<color>[0-9a-fA-F]{8}|[0-9a-fA-F]{6}):(?<text>[^\[\]\r\n]+)\]", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     internal static string Normalize(string value)
     {
@@ -27,8 +27,12 @@ internal static class RichConfigText
         string normalized = ChatManager.Regexes.Format.Replace(value.Replace('\r', ' ').Replace('\n', ' '), match =>
         {
             Match color = ColorTag.Match(match.Value);
-            return color.Success && color.Index == 0 && color.Length == match.Length
-                ? color.Value : " ";
+            if (!color.Success || color.Index != 0 || color.Length != match.Length)
+                return " ";
+
+            // Native ColorTagHandler reads the low RGB bytes of a hex value.
+            string rgb = color.Groups["color"].Value;
+            return "[c/" + rgb[^6..] + ":" + color.Groups["text"].Value + "]";
         });
         return normalized.Trim();
     }
