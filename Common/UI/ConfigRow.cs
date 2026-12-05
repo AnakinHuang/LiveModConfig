@@ -20,6 +20,13 @@ namespace LiveModConfig.Common.UI;
 
 internal sealed class ConfigRow : UIPanel
 {
+    // One layout contract for all editable setting types, including favorites.
+    private const float RowHorizontalPadding = 5f;
+    private const float RowVerticalPadding = 8f;
+    private const float TopBandHeight = 22f;
+    private const float BandGap = 4f;
+    private const float LowerBandHeight = 26f;
+    private const float LowerBandTop = TopBandHeight + BandGap;
     private readonly LiveConfigUIState state;
     private readonly Mod owner;
     private readonly ModConfig config;
@@ -70,8 +77,10 @@ internal sealed class ConfigRow : UIPanel
         useSlider = isNumeric && (numeric.Max - numeric.Min) / numeric.Step <= 10000d;
 
         Width.Set(0, 1);
-        Height.Set(entry.ValueType == typeof(bool) ? 36 : 66, 0);
-        SetPadding(5);
+        bool singleBand = entry.ValueType == typeof(bool);
+        Height.Set(2 * RowVerticalPadding + (singleBand ? TopBandHeight : LowerBandTop + LowerBandHeight), 0);
+        SetPadding(RowHorizontalPadding);
+        PaddingTop = PaddingBottom = RowVerticalPadding;
         BackgroundColor = RowColor();
 
         // Fit after layout rather than assigning an unbounded native minimum width.
@@ -109,7 +118,7 @@ internal sealed class ConfigRow : UIPanel
                     HasRiskWarning ? new Color(255, 150, 150) :
                         ConfigPresentation.SliderColor(entry) ?? new Color(72, 149, 225));
                 slider.Left.Set(38, 0);
-                slider.Top.Set(25, 0);
+                slider.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0);
                 slider.Width.Set(-76, 1);
                 slider.Height.Set(24, 0);
                 Append(slider);
@@ -122,7 +131,7 @@ internal sealed class ConfigRow : UIPanel
                     IgnoresMouseInteraction = true,
                     TextColor = new Color(174, 194, 220)
                 };
-                precisionHint.Top.Set(29, 0);
+                precisionHint.Top.Set(LowerBandTop + 4f, 0);
                 Append(precisionHint);
             }
             var plus = AddButton("+", 0, () => Step(1));
@@ -151,14 +160,14 @@ internal sealed class ConfigRow : UIPanel
             numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
                 null, ReportInputStatus, textSubmit: SubmitColor, initialDraft: () => Format(current),
                 hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
-            numericInput.Top.Set(25, 0);
+            numericInput.Top.Set(LowerBandTop, 0);
             numericInput.Width.Set(-38, 1);
-            numericInput.Height.Set(26, 0);
+            numericInput.Height.Set(LowerBandHeight, 0);
             Append(numericInput);
             var swatch = new ColorSwatch(() => current is Color c ? c : Color.Transparent);
-            swatch.Top.Set(25, 0);
+            swatch.Top.Set(LowerBandTop, 0);
             swatch.Width.Set(28, 0);
-            swatch.Height.Set(26, 0);
+            swatch.Height.Set(LowerBandHeight, 0);
             swatch.IgnoresMouseInteraction = true;
             Append(swatch);
         }
@@ -169,9 +178,9 @@ internal sealed class ConfigRow : UIPanel
                 initialDraft: () => current as string ?? "", hintKey: "TextHint",
                 maxLength: AdditionalValueTypes.MaxTextLength);
             numericInput.HAlign = 0;
-            numericInput.Top.Set(25, 0);
+            numericInput.Top.Set(LowerBandTop, 0);
             numericInput.Width.Set(0, 1);
-            numericInput.Height.Set(26, 0);
+            numericInput.Height.Set(LowerBandHeight, 0);
             Append(numericInput);
         }
         else
@@ -187,9 +196,9 @@ internal sealed class ConfigRow : UIPanel
             ? new StepButton(text == "+")
             : new UIAutoScaleTextTextPanel<string>(text, 0.8f);
         button.Left.Set(left, 0);
-        button.Top.Set(25, 0);
+        button.Top.Set(LowerBandTop, 0);
         button.Width.Set(32, 0);
-        button.Height.Set(26, 0);
+        button.Height.Set(LowerBandHeight, 0);
         button.SetPadding(2);
         button.OnLeftClick += (_, _) => click();
         Append(button);

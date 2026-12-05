@@ -125,7 +125,10 @@ for path in root.rglob("*"):
         data = read(str(path.relative_to(root)))
         require(chr(0xFFFD) not in data and not any(ord(c) < 32 and c not in "\t\n\r" for c in data),
                 "Corrupt text/control character: " + str(path.relative_to(root)))
-require("RichConfigText.Fit" in read("Common/UI/ConfigRow.cs"), "Width-safe rich captions")
+row = read("Common/UI/ConfigRow.cs")
+require("RichConfigText.Fit" in row, "Width-safe rich captions")
+require(all(token in row for token in ("RowHorizontalPadding = 5f", "RowVerticalPadding = 8f", "TopBandHeight = 22f", "BandGap = 4f", "LowerBandHeight = 26f", "LowerBandTop = TopBandHeight + BandGap", "PaddingTop = PaddingBottom = RowVerticalPadding", "Height.Set(2 * RowVerticalPadding + (singleBand ? TopBandHeight : LowerBandTop + LowerBandHeight), 0)")), "Balanced editable row layout")
+require(row.count("numericInput.Top.Set(LowerBandTop, 0)") == 2 and row.count("numericInput.Height.Set(LowerBandHeight, 0)") == 2 and all(token in row for token in ("slider.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0)", "precisionHint.Top.Set(LowerBandTop + 4f, 0)", "swatch.Top.Set(LowerBandTop, 0)", "swatch.Height.Set(LowerBandHeight, 0)", "button.Top.Set(LowerBandTop, 0)", "button.Height.Set(LowerBandHeight, 0)")), "Common lower control band")
 require("ExtractDeclaredWarning" in read("Common/UI/ConfigRow.cs"), "Declared risk presentation")
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
@@ -181,7 +184,7 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "eb5fd25a391c899d8e96149e66a1f82eabf6aaa0", "Canonical four-mod standard blob")
+require(standard_hash == "35ea672d72929eb9f1d79a214a773f2088c5b03e", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
