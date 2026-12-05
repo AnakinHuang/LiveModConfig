@@ -23,6 +23,7 @@ internal sealed class ConfigRow : UIPanel
     // One layout contract for all editable setting types, including favorites.
     private const float RowHorizontalPadding = 5f;
     private const float RowVerticalPadding = 8f;
+    private const float TwoBandOpticalTopInset = 2f;
     private const float TopBandHeight = 22f;
     private const float BandGap = 4f;
     private const float LowerBandHeight = 26f;
@@ -78,9 +79,11 @@ internal sealed class ConfigRow : UIPanel
 
         Width.Set(0, 1);
         bool singleBand = entry.ValueType == typeof(bool);
-        Height.Set(2 * RowVerticalPadding + (singleBand ? TopBandHeight : LowerBandTop + LowerBandHeight), 0);
+        float topPadding = RowVerticalPadding + (singleBand ? 0f : TwoBandOpticalTopInset);
+        Height.Set(topPadding + RowVerticalPadding + (singleBand ? TopBandHeight : LowerBandTop + LowerBandHeight), 0);
         SetPadding(RowHorizontalPadding);
-        PaddingTop = PaddingBottom = RowVerticalPadding;
+        PaddingTop = topPadding;
+        PaddingBottom = RowVerticalPadding;
         BackgroundColor = RowColor();
 
         // Fit after layout rather than assigning an unbounded native minimum width.
