@@ -11,7 +11,7 @@ namespace LiveModConfig.Common.Systems;
 // Native tML still reports actual server acceptance/rejection in its own chat.
 internal static class DebugLog
 {
-    private static readonly Color Accent = new(217, 182, 107);
+    private static readonly Color Accent = new(131, 185, 245);
     private static readonly Dictionary<string, long> recent = new(StringComparer.Ordinal);
     internal static bool Enabled => !Main.dedServ && !Main.gameMenu &&
         LiveModConfigClientConfig.Settings.DebugMode;

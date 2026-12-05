@@ -44,7 +44,7 @@ User's localization-normalization commit `9699ef3` retained as the parent. tML n
 
 ## Final launcher visibility and collection localization standard
 
-Restore `LauncherInventoryOnly` as a native client boolean, default true. When false, the launcher may appear with the inventory closed, using the same anchor/custom-position calculation; retain existing focus, map, chat, overlay and ShowLauncher guards. User reports the chosen normal-inventory position is visually clear next to the buff bar in their modpack even outside the inventory. No claim of global collision avoidance. Prior saved explicit preferences are respected when present; no forced migration. This supersedes the inventory-only restriction in the preceding review. Adopt the tModLoader-generated HJSON formatting standard in the shared `.editorconfig` and `docs/development-standard.md`. User has deferred all final UI tests until these changes; no new build or runtime result is claimed.
+Restore `LauncherInventoryOnly` as a native client boolean, default true. When false, the launcher may appear with the inventory closed, using the same anchor/custom-position calculation; retain existing focus, map, chat, overlay and ShowLauncher guards. User reports the chosen normal-inventory position is visually clear next to the buff bar in their modpack even outside the inventory. No claim of global collision avoidance. Prior saved explicit preferences are respected when present; no forced migration. This supersedes the inventory-only restriction in the preceding review. Adopt the tModLoader-generated HJSON formatting standard in the shared `.editorconfig` and `docs/development_standard.md`. User has deferred all final UI tests until these changes; no new build or runtime result is claimed.
 
 ## Final tooltip polish
 
@@ -61,3 +61,7 @@ The 1.4.4 UIText and UITextPanel patches use ChatManager.GetStringSize for tag-a
 ## Final visual theme and native sections
 
 CalamityConfig.cs uses class/member BackgroundColor and SliderColor; tML UIModConfig and ConfigElement confirm the precedence. Quality of Terraria (ImproveGame) uses centered item tags in localized headers, with a separate custom handler; our own native headers use the standard item tag instead. LMC carries native headers across filtered members using ConfigManager.GetFieldsAndProperties, preserves safe discovery and config access, renders nonempty sections for normal/favorite views, and recognizes selected vanilla item metadata without invoking external custom handlers. Class color tints the content region, member/type color tints rows, slider color controls fill, and risk overrides stay dominant. Header caption fitting retains native color tags and hides icons in very narrow layouts. No extra runtime assets or new rendering hooks. User reported 60/60 prior baseline; new visual/runtime verification remains pending.
+
+## Final visual refinement (pending in-game acceptance)
+
+The v3.0.0 feature freeze remains unchanged. The shared palette, localized titles, LMC title rich-text/isolated shell behavior and documentation asset names follow the [development standard](development_standard.md). Original PNG blobs are preserved; final icon replacement and target-build visual validation remain separate. Static checks do not establish compilation or runtime acceptance.

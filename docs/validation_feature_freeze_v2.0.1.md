@@ -8,7 +8,7 @@ These are our reported results, not independent runtime/profiler tests. This int
 
 ## Final requested feature exception: restore defaults
 
-2026-12-04: [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) passed 33/33, including Live Mod Config integration (our report). We requested a final Live Mod Config reset action before comprehensive review. The v1.1.0 acceptance remains the baseline; the new batch reset and localized button require their own gate. [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) and [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) runtime code remain frozen. See [reset validation](restore-defaults-validation.md).
+2026-12-04: [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) passed 33/33, including Live Mod Config integration (our report). We requested a final Live Mod Config reset action before comprehensive review. The v1.1.0 acceptance remains the baseline; the new batch reset and localized button require their own gate. [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) and [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) runtime code remain frozen. See [reset validation](validation_restore_defaults.md).
 
 ## Final restore-defaults acceptance
 
@@ -16,7 +16,7 @@ We confirmed the restore-defaults feature (24/24) on 15e381d and requested that 
 
 ## Final feature freeze
 
-Our reported 4/4 final UI validation on `e68c9ca77de094da70182129080f3806a3070c03`: clean build, hide/reattach restore button on page switch, cancel confirmation. No further features. The preceding 24/24 reset acceptance, 19/19 filter acceptance and 27/27 joint regression are retained as historical evidence; [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) final 27/27 also include integration checks. Version promotion, text resource alignment and final package validation follow. See [final review](review-v2.0.1.md).
+Our reported 4/4 final UI validation on `e68c9ca77de094da70182129080f3806a3070c03`: clean build, hide/reattach restore button on page switch, cancel confirmation. No further features. The preceding 24/24 reset acceptance, 19/19 filter acceptance and 27/27 joint regression are retained as historical evidence; [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) final 27/27 also include integration checks. Version promotion, text resource alignment and final package validation follow. See [final review](review_v2.0.1.md).
 
 ## Final button alignment refinement
 
@@ -28,8 +28,8 @@ Final release validation 34/35 and centered-button validation 10/10 reported on 
 
 ## Final RC closure
 
-We confirmed the previously unchecked [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration item passed. Final release validation 35/35 and button alignment 10/10. All individual gates are accepted; joint regression remains pending. See [joint release validation](joint-release-validation.md).
+We confirmed the previously unchecked [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration item passed. Final release validation 35/35 and button alignment 10/10. All individual gates are accepted; joint regression remains pending. See [joint release validation](validation_joint_release.md).
 
 ## Final acceptance
 
-We passed the joint regression (31/31) and tooltip/publication checks (14/14). Final text-only polish follows; runtime and localization are frozen. Rebuild the final package before publication. See [joint release validation](joint-release-validation.md).
+We passed the joint regression (31/31) and tooltip/publication checks (14/14). Final text-only polish follows; runtime and localization are frozen. Rebuild the final package before publication. See [joint release validation](validation_joint_release.md).

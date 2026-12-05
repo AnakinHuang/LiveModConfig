@@ -1,6 +1,6 @@
 # v0.7.0 final release candidate gate
 
-> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
+> Historical development record. For current v2.0.1 status, see [final review](review_v2.0.1.md). Historical checklists describe their respective candidates.
 
 Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32 checks reported by us). v0.7.0 completes source-side release preparation. The only intended C# change from this baseline is WindowLayout.cs default/reset background opacity, 85 to 75; both HJSON files and all other C# files remain unchanged. Existing layout preferences are retained. No new features or dependencies.
 
@@ -10,7 +10,7 @@ Accepted baseline: v0.5.1 commit c0757dff83a8692ac62a6973faa12d0afed6b79d (32/32
 - [x] Restore original search clear button text scale; retain both 75% defaults.
 - [x] Integrate three official icons and six actual screenshots; update README and screenshot index.
 - [x] Synchronize bilingual release notes, changelog and static resource checker.
-- [x] Run `python docs/check-release.py --final` in the updated checkout and confirm success.
+- [x] Run `python docs/check_release.py --final` in the updated checkout and confirm success.
 - [x] Visually review rendered README, icons at all sizes and real screenshots.
 
 ## Targeted local regression

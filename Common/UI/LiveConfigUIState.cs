@@ -156,7 +156,7 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
 
         // Only the title bar starts a move. Close and toolbar controls are separate.
-        heading = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f);
+        heading = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f) { TextColor = new Color(131, 185, 245) };
         heading.SetPadding(3);
         heading.Width.Set(-42, 1);
         heading.Height.Set(30, 0);
@@ -312,12 +312,12 @@ internal sealed class LiveConfigUIState : UIState
         {
             foreach (ConfigEntry entry in descriptor.Entries)
             {
-                string prefix = descriptor.Config.Mod.Name + " " + descriptor.Config.Mod.DisplayName + " " +
-                    descriptor.Config.Name + " " + descriptor.Config.DisplayName.Value + " " + entry.Member.Name;
+                string prefix = descriptor.Config.Mod.Name + " " + ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName) + " " +
+                    descriptor.Config.Name + " " + ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value) + " " + entry.Member.Name;
                 try
                 {
                     searchIndex[(descriptor.Config.FullName, entry)] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
-                        " " + ConfigLocalization.Text(descriptor.Config, entry.Member, true) + " " + ConfigLocalization.PlainDisplay(entry.Section);
+                        " " + ConfigLocalization.PlainDisplay(ConfigLocalization.Text(descriptor.Config, entry.Member, true)) + " " + ConfigLocalization.PlainDisplay(entry.Section);
                 }
                 catch (Exception)
                 {
@@ -421,7 +421,7 @@ internal sealed class LiveConfigUIState : UIState
     {
         if (terms.Length == 0)
             return true;
-        string text = config.Mod.Name + " " + config.Mod.DisplayName + " " + config.Name + " " + panel.Id + " " + panel.Title;
+        string text = config.Mod.Name + " " + ConfigLocalization.PlainDisplay(config.Mod.DisplayName) + " " + config.Name + " " + panel.Id + " " + ConfigLocalization.PlainDisplay(panel.Title);
         return terms.All(term => text.Contains(term, StringComparison.OrdinalIgnoreCase));
     }
 
@@ -492,7 +492,7 @@ internal sealed class LiveConfigUIState : UIState
             ConfigAccess.CanEdit(selected.Config) && ReadOnlyPanelRegistry.ForConfig(selected.Config).Contains(selectedPanel))
         {
             selectedTitle = ConfigLocalization.PlainDisplay(selectedPanel.Title);
-            title.SetText(Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
+            title.SetText(RichConfigText.Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
             lastPanelRows = null;
             panelRefreshNeeded = true;
             PollPanel();
@@ -504,8 +504,8 @@ internal sealed class LiveConfigUIState : UIState
         entries.Clear();
         var rows = new List<UIElement>();
         selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
-            L("ChooseConfig") : ConfigLocalization.PlainDisplay(selected.Config.Mod.DisplayName) + " / " + ConfigLocalization.PlainDisplay(selected.Config.DisplayName.Value);
-        title.SetText(Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
+            L("ChooseConfig") : RichConfigText.Normalize(selected.Config.Mod.DisplayName) + " / " + RichConfigText.Normalize(selected.Config.DisplayName.Value);
+        title.SetText(RichConfigText.Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
 
         if (layout.ShowFavorites)
         {
@@ -516,12 +516,15 @@ internal sealed class LiveConfigUIState : UIState
                 var group = descriptor.Entries.Where(entry => IsFavorite(descriptor.Config, entry) && Matches(descriptor.Config, entry, terms)).ToList();
                 if (group.Count == 0)
                     continue;
-                var header = new UIText(Fit(ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName) + " / " +
-                    ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value), Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
+                int before = rows.Count;
+                AddGroupedRows(rows, descriptor, group);
+                if (rows.Count == before)
+                    continue;
+                var header = new UIText(RichConfigText.Fit(RichConfigText.Normalize(descriptor.Config.Mod.DisplayName) + " / " +
+                    RichConfigText.Normalize(descriptor.Config.DisplayName.Value), Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
                 header.Height.Set(23, 0);
                 header.Width.Set(0, 1);
-                rows.Add(header);
-                AddGroupedRows(rows, descriptor, group);
+                rows.Insert(before, header);
             }
         }
         else if (selected != null && ConfigAccess.CanEdit(selected.Config))
@@ -886,7 +889,7 @@ internal sealed class LiveConfigUIState : UIState
             float width = ConfigTitleWidth();
             if (width != lastTitleWidth)
             {
-                title.SetText(Fit(selectedTitle, width, 0.8f));
+                title.SetText(RichConfigText.Fit(selectedTitle, width, 0.8f));
                 lastTitleWidth = width;
             }
         }
@@ -927,9 +930,9 @@ internal sealed class LiveConfigUIState : UIState
             // settings. Count once when rebuilding the list, not while drawing.
             unverifiedCount = allowUnverified
                 ? descriptor.Entries.Count(entry => entry.UnverifiedCustomEditor) : 0;
-            string name = ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName);
+            string name = RichConfigText.Normalize(descriptor.Config.Mod.DisplayName);
             string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
-                + " / " + ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value);
+                + " / " + RichConfigText.Normalize(descriptor.Config.DisplayName.Value);
             fullCaption = name + "\n" + scope;
             Width.Set(0, 1);
             Height.Set(50, 0);
@@ -963,8 +966,8 @@ internal sealed class LiveConfigUIState : UIState
             // unverified editors; the existing row remains one click target.
             float gutter = unverifiedCount > 0 ? 20f : 0f;
             var caption = new UIAutoScaleTextTextPanel<string>(
-                Fit(name, 174 - inset - gutter, 0.67f) + "\n" +
-                Fit(scope, 174 - inset - gutter, 0.67f), 0.67f)
+                RichConfigText.Fit(name, 174 - inset - gutter, 0.67f) + "\n" +
+                RichConfigText.Fit(scope, 174 - inset - gutter, 0.67f), 0.67f)
             {
                 IgnoresMouseInteraction = true,
                 DrawPanel = false

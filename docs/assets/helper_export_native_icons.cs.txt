@@ -20,9 +20,9 @@ public sealed class ExportNativeIcons : ModCommand
         string folder = Path.Combine(Main.SavePath, "NativeIconExport");
         Directory.CreateDirectory(folder);
         Main.instance.LoadItem(ItemID.BluePhaseblade);
-        Save(TextureAssets.Item[ItemID.BluePhaseblade].Value, Path.Combine(folder, "blue-phaseblade.png"));
-        Save(TextureAssets.Trash.Value, Path.Combine(folder, "trash-slot-icon.png"));
-        Save(TextureAssets.InventoryBack7.Value, Path.Combine(folder, "trash-slot-background.png"));
+        Save(TextureAssets.Item[ItemID.BluePhaseblade].Value, Path.Combine(folder, "icon_48x48_blue_phaseblade.png"));
+        Save(TextureAssets.Trash.Value, Path.Combine(folder, "icon_32x32_trash_slot.png"));
+        Save(TextureAssets.InventoryBack7.Value, Path.Combine(folder, "background_52x52_trash_slot.png"));
         caller.Reply("Native icon PNGs exported to " + folder);
     }
 

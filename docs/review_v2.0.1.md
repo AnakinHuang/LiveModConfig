@@ -25,7 +25,7 @@ Reviewed all 15 C# files, both HJSON files, configuration and packaging metadata
 
 Native source references: [ConfigManager.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/ConfigManager.cs), [ModConfig.cs](https://github.com/tModLoader/tModLoader/blob/1.4.4/patches/tModLoader/Terraria/ModLoader/Config/ModConfig.cs). Configs, GetLocalizedLabel/GetLocalizedTooltip, GeneratePopulatedClone, serializerSettings, native Reset and SaveChanges were checked against those sources. This is a static audit; no independent build or measured performance result.
 
-No demonstrated release-blocking defect in the accepted behavior was found. Keep functional freeze, no speculative refactor. Final visual, exceptional compatibility and package checks remain open; see [API](scalar-editor-api.md), [feature freeze](v2.0.1-feature-freeze.md) and [reset acceptance](restore-defaults-validation.md). Published main, tag and package remain unchanged.
+No demonstrated release-blocking defect in the accepted behavior was found. Keep functional freeze, no speculative refactor. Final visual, exceptional compatibility and package checks remain open; see [API](api_scalar_editor.md), [feature freeze](validation_feature_freeze_v2.0.1.md) and [reset acceptance](validation_restore_defaults.md). Published main, tag and package remain unchanged.
 
 ## Final acceptance (pending)
 
@@ -49,7 +49,7 @@ Our reported **34/35** final release validation and **10/10** button alignment v
 
 ## Final individual RC closure
 
-We clarified that the previously unchecked [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration item had already passed and was omitted by mistake. Final release validation is therefore 35/35, with button alignment 10/10. No defect or code change was needed. The three-mod joint gate remains pending; see [joint release validation](joint-release-validation.md). Rebuild after packaged text changes. No independently executed benchmark or runtime test.
+We clarified that the previously unchecked [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration item had already passed and was omitted by mistake. Final release validation is therefore 35/35, with button alignment 10/10. No defect or code change was needed. The three-mod joint gate remains pending; see [joint release validation](validation_joint_release.md). Rebuild after packaged text changes. No independently executed benchmark or runtime test.
 
 ## Final tooltip refinement
 
@@ -57,4 +57,4 @@ All three overlay tooltip call sites now pass through TooltipText.Show. The help
 
 ## Final text and tooltip acceptance
 
-We completed 31/31 joint checks and 14/14 tooltip/publication checks at `637cf75ec1255859278985dd340dd7b5e3983d75`. The subsequent document-only pass leaves all accepted C# and HJSON unchanged. See [joint release validation](joint-release-validation.md). Rebuild the package for final text and retain the tested runtime baseline.
+We completed 31/31 joint checks and 14/14 tooltip/publication checks at `637cf75ec1255859278985dd340dd7b5e3983d75`. The subsequent document-only pass leaves all accepted C# and HJSON unchanged. See [joint release validation](validation_joint_release.md). Rebuild the package for final text and retain the tested runtime baseline.

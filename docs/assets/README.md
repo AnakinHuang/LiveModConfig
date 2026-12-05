@@ -4,9 +4,9 @@ These three PNG files are unchanged copies from [Terraria 1.4.0.1 texture pack t
 
 | PNG | Native identifier | Source dimensions |
 |---|---|---|
-| blue-phaseblade.png | TextureAssets.Item[ItemID.BluePhaseblade], Item_198 | 48 x 48 |
-| trash-slot-icon.png | TextureAssets.Trash, not ItemID.TrashCan | 32 x 32 |
-| trash-slot-background.png | TextureAssets.InventoryBack7 | 52 x 52 |
+| icon_48x48_blue_phaseblade.png | TextureAssets.Item[ItemID.BluePhaseblade], Item_198 | 48 x 48 |
+| icon_32x32_trash_slot.png | TextureAssets.Trash, not ItemID.TrashCan | 32 x 32 |
+| background_52x52_trash_slot.png | TextureAssets.InventoryBack7 | 52 x 52 |
 
 The live launcher uses a native UIPanel and UIImage with BluePhaseblade; the trash slot uses InventoryBack7 and Trash. These are the individual source textures, not a composite or a resource-pack-aware screenshot. README can reference the PNG paths directly.
 
@@ -15,7 +15,7 @@ The live launcher uses a native UIPanel and UIImage with BluePhaseblade; the tra
 Disable resource packs if you want the installed game's default textures rather than their replacements. From the LMC repository root, copy the temporary development command:
 
 ```powershell
-Copy-Item docs/assets/ExportNativeIcons.cs.txt Common/ExportNativeIcons.cs
+Copy-Item docs/assets/helper_export_native_icons.cs.txt Common/ExportNativeIcons.cs
 ```
 
 Build + Reload, enter a world, and type `/lmcexportnativeicons` in game chat. The helper writes PNGs from the loaded native textures into a separate NativeIconExport directory under Main.SavePath. Compare the output, then copy it over the three files in docs/assets and update this provenance note with the actual target build. Remove Common/ExportNativeIcons.cs before the final build; it is not a production feature. No screenshot or AI artwork is involved. The export helper has not been compiled in the connector environment.

@@ -1,6 +1,6 @@
 # v1.1.0 development validation gate
 
-> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
+> Historical development record. For current v2.0.1 status, see [final review](review_v2.0.1.md). Historical checklists describe their respective candidates.
 
 Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c5976073d5f0cdf592082b6). Replaces the unpublished v1.0.1 field whitelist candidate; keep that branch as historical work. The compatibility protocol, decimal precision fix and optional Safe filter toggle change discovery, numeric editing, UI and localization; no network or artwork changes.
 
@@ -12,7 +12,7 @@ Baseline: published v1.0.0 with post-release README links (e8b7588bcd4856ab0c597
 - [ ] Existing reload-required, read-only, unsupported types and host permission tests remain valid; no new dependency; Live Mod Config and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) can run separately.
 - [ ] Final public docs, release notes, changelog and package validation after functional acceptance. Do not publish before both mods are ready.
 
-See [protocol](scalar-editor-api.md). Static review is not a compilation or runtime test.
+See [protocol](api_scalar_editor.md). Static review is not a compilation or runtime test.
 
 ## Numeric precision regression (our report, [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) integration)
 
@@ -37,4 +37,4 @@ Float metadata and float values are canonicalized through their shortest round-t
 
 ## Subsequent acceptance
 
-We reported 19/19 Safe filter checks on 3692f3d, then accepted the later restore-defaults and final UI revisions. Independent third-party registration and exceptional mid-session role transition scenarios are separate final test cases; no claim that every item of the historical gate was exercised. See [final review](review-v2.0.1.md).
+We reported 19/19 Safe filter checks on 3692f3d, then accepted the later restore-defaults and final UI revisions. Independent third-party registration and exceptional mid-session role transition scenarios are separate final test cases; no claim that every item of the historical gate was exercised. See [final review](review_v2.0.1.md).

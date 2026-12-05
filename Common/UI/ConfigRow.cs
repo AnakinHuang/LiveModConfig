@@ -106,7 +106,8 @@ internal sealed class ConfigRow : UIPanel
                 var slider = new LiveSlider(numeric, entry.ValueType,
                     () => NumericSpec.ToNumber(current),
                     Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition,
-                    ConfigPresentation.SliderColor(entry) ?? new Color(72, 149, 225));
+                    HasRiskWarning ? new Color(255, 150, 150) :
+                        ConfigPresentation.SliderColor(entry) ?? new Color(72, 149, 225));
                 slider.Left.Set(38, 0);
                 slider.Top.Set(25, 0);
                 slider.Width.Set(-76, 1);

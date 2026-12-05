@@ -73,16 +73,16 @@ Search updates while typing, matches the current language and internal names, an
 
 <table>
 <tr><th>English</th><th>简体中文</th></tr>
-<tr><td><img src="docs/screenshots/demo_3_en.png" width="400" alt="English restore defaults demonstration"></td><td><img src="docs/screenshots/demo_3_zh.png" width="400" alt="中文恢复默认值演示"></td></tr>
+<tr><td><img src="docs/screenshots/demo_en_3.png" width="400" alt="English restore defaults demonstration"></td><td><img src="docs/screenshots/demo_zh_3.png" width="400" alt="中文恢复默认值演示"></td></tr>
 </table>
 
 ### ⚙️ Configuration Interface / 配置界面
 
 <table>
 <tr><th colspan="2">English</th></tr>
-<tr><td><img src="docs/screenshots/setting_en_1.png" width="400" alt="English configuration interface 1"></td><td><img src="docs/screenshots/setting_en_2.png" width="400" alt="English configuration interface 2"></td></tr>
+<tr><td><img src="docs/screenshots/settings_en_1.png" width="400" alt="English configuration interface 1"></td><td><img src="docs/screenshots/settings_en_2.png" width="400" alt="English configuration interface 2"></td></tr>
 <tr><th colspan="2">简体中文</th></tr>
-<tr><td><img src="docs/screenshots/setting_zh_1.png" width="400" alt="中文配置界面 1"></td><td><img src="docs/screenshots/setting_zh_2.png" width="400" alt="中文配置界面 2"></td></tr>
+<tr><td><img src="docs/screenshots/settings_zh_1.png" width="400" alt="中文配置界面 1"></td><td><img src="docs/screenshots/settings_zh_2.png" width="400" alt="中文配置界面 2"></td></tr>
 </table>
 
 All screenshots were captured in-game by us, including the new restore-defaults demonstrations. Some images may show earlier UI alignment or saved window preferences.
@@ -100,7 +100,7 @@ All screenshots were captured in-game by us, including the new restore-defaults 
 | Single-line string | Current-value text input, up to 4096 UTF-16 code units for new values |
 | Plain Color | RGB/RGBA hex input and swatch |
 
-Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls (by default), flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/scalar-editor-api.md); unregistered custom editors remain excluded by default. Single-player users and Host & Play hosts can turn off **Safe filter** in the overlay sidebar to discover eligible unregistered custom scalar fields by type and metadata. This may bypass editor-specific logic, not native saving or server permissions. Guests always use safe filtering, even with a saved off preference; the preference is local and does not affect other clients. Numeric limits require an explicit finite Range. Declared increments are used when present; otherwise the default step is 1 for int and 0.01 for float/double. No guessed range is introduced.
+Six-digit RGB preserves existing alpha; eight-digit RGBA changes it where allowed. ColorNoAlpha preserves alpha. Unsupported settings are deliberately omitted: reload-required fields, custom NeedsReload configs, JSON-ignored or read-only/init-only members, unsupported custom controls (by default), flags enums, HSL-specific colors, complex collections and nested objects. Custom scalar editors may opt in through the versioned [compatibility API](docs/api_scalar_editor.md); unregistered custom editors remain excluded by default. Single-player users and Host & Play hosts can turn off **Safe filter** in the overlay sidebar to discover eligible unregistered custom scalar fields by type and metadata. This may bypass editor-specific logic, not native saving or server permissions. Guests always use safe filtering, even with a saved off preference; the preference is local and does not affect other clients. Numeric limits require an explicit finite Range. Declared increments are used when present; otherwise the default step is 1 for int and 0.01 for float/double. No guessed range is introduced.
 
 ## 🌐 Multiplayer
 
@@ -118,7 +118,7 @@ The editor discovers active registered configs and submits validated populated c
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-We passed the 27/27 joint regression with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered Live Mod Config integration. See [technical review](docs/review-v2.0.1.md). We subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. We also completed the three-mod joint regression and tooltip validation. No measured profiling is claimed.
+We passed the 27/27 joint regression with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered Live Mod Config integration. See [technical review](docs/review_v2.0.1.md). We subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. We also completed the three-mod joint regression and tooltip validation. No measured profiling is claimed.
 
 ## 📦 Installation
 
@@ -217,13 +217,13 @@ Compact rows retain standard [c/RRGGBB:text] colors and ordinary Unicode support
 
 ### Native section and theme compatibility / 原生分区及主题兼容
 
-LMC mirrors eligible native sections, page/row background colors, slider colors and supported leading item icons. Search and favorites retain only visible eligible settings. Red risk presentation takes precedence; custom UI and unrelated rendering stay owned by the original mod.
+LMC mirrors eligible native sections, right-hand page/row background colors, slider colors, supported rich-text titles and leading item icons. The main shell and neutral sidebar do not inherit selected mod colors. Search and favorites show only eligible settings; empty sections are omitted. Red risk presentation takes precedence; custom UI and unrelated rendering stay owned by the original mod.
 
-实时窗口同步可编辑的原生分区、页面/设置行背景、滑块颜色及受支持的标题物品图标。搜索和收藏仅显示符合条件的设置，红色风险警示优先，不接管第三方自定义界面。
+实时窗口同步可编辑的原生分区、右侧页面/设置行背景、滑块颜色及受支持的富文本标题与物品图标。主窗口和统一侧栏背景不继承所选模组主题。搜索和收藏仅显示可用设置，无空分区，红色风险警示优先，不接管第三方自定义界面。
 
 ### HUD launcher icons / 快捷按钮图标
 
-<img src="docs/assets/blue-phaseblade.png" width="32" alt="Blue Phaseblade"> Blue Phaseblade (launcher icon) · <img src="docs/assets/trash-slot-icon.png" width="24" alt="Inventory trash slot icon"> Inventory trash slot (default anchor)
+<img src="docs/assets/icon_48x48_blue_phaseblade.png" width="32" alt="Blue Phaseblade"> Blue Phaseblade (launcher icon) · <img src="docs/assets/icon_32x32_trash_slot.png" width="24" alt="Inventory trash slot icon"> Inventory trash slot (default anchor) · <img src="docs/assets/background_52x52_trash_slot.png" width="32" alt="Inventory trash slot background"> Native slot background
 
 The native sprite references are documentation-only (Terraria 1.4.0.1 texture template, not a pixel-verified export of the target Stable build). The live launcher always uses the installed game's Blue Phaseblade texture. See [asset provenance and exact local export](docs/assets/README.md).
 

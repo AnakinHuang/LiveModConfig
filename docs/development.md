@@ -1,6 +1,6 @@
 # Development roadmap
 
-> Historical development record. For current v2.0.1 status, see [final review](review-v2.0.1.md). Historical checklists describe their respective candidates.
+> Historical development record. For current v2.0.1 status, see [final review](review_v2.0.1.md). Historical checklists describe their respective candidates.
 
 ## First gate
 
@@ -81,19 +81,19 @@ Match the tModLoader-generated HJSON: tab indentation, unquoted ordinary single-
 
 ## v0.5.0 acceptance gate
 
-v0.4.1 passed all 31 checks. See review-v0.5.0.md for targeted and release regression checks. No new configuration types, networking protocol or dependencies.
+v0.4.1 passed all 31 checks. See review_v0.5.0.md for targeted and release regression checks. No new configuration types, networking protocol or dependencies.
 
 ## v0.5.1 release-readiness gate
 
-We confirmed all 36 v0.5.0 checks, including canonical HJSON first-build behavior. Review [release-readiness-v0.5.1.md](release-readiness-v0.5.1.md). No new features, dependencies, or HJSON keys. Pull, build once, verify git status and run targeted regression before moving to artwork and release packaging. Use `python docs/check-release.py` for the static repository checks; it does not compile C# or inspect the .tmod.
+We confirmed all 36 v0.5.0 checks, including canonical HJSON first-build behavior. Review [release_readiness_v0.5.1.md](release_readiness_v0.5.1.md). No new features, dependencies, or HJSON keys. Pull, build once, verify git status and run targeted regression before moving to artwork and release packaging. Use `python docs/check_release.py` for the static repository checks; it does not compile C# or inspect the .tmod.
 
 ## v0.6.0 release candidate
 
-Our reported v0.5.1 passed all 32 final checks. Freeze C# and canonical HJSON. See [RC gate](release-v0.6.0.md). Public docs and metadata are prepared; actual artwork, screenshots and build/distribution verification are separate gates. No Steam publication or Git tag performed.
+Our reported v0.5.1 passed all 32 final checks. Freeze C# and canonical HJSON. See [RC gate](release_v0.6.0.md). Public docs and metadata are prepared; actual artwork, screenshots and build/distribution verification are separate gates. No Steam publication or Git tag performed.
 
 ## v0.7.0 final release candidate
 
-See [final RC gate](release-v0.7.0.md). Integrate official artwork and six real screenshots, finalize README and static checker, and change only the WindowLayout default/reset opacity from 85 to 75 relative to v0.5.1. Existing layout preferences are retained; search clear text scale remains 0.85f. No new functionality or dependencies. We subsequently reported 19/19 final validation checks passed, including the actual candidate build, regression and package verification.
+See [final RC gate](release_v0.7.0.md). Integrate official artwork and six real screenshots, finalize README and static checker, and change only the WindowLayout default/reset opacity from 85 to 75 relative to v0.5.1. Existing layout preferences are retained; search clear text scale remains 0.85f. No new functionality or dependencies. We subsequently reported 19/19 final validation checks passed, including the actual candidate build, regression and package verification.
 
 ## v1.0.0 initial stable release
 

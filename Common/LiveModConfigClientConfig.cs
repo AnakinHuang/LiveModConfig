@@ -7,46 +7,46 @@ using LiveModConfig.Common.Editing;
 namespace LiveModConfig.Common;
 
 // Native client preferences; no extra packets or per-world configuration.
-[BackgroundColor(64, 55, 37, 216)]
+[BackgroundColor(35, 59, 89, 216)]
 public sealed class LiveModConfigClientConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
     [Header("General")]
     [DefaultValue(false)]
-    [BackgroundColor(98, 80, 52, 224)]
+    [BackgroundColor(54, 84, 119, 224)]
     public bool DebugMode;
 
     [Header("Launcher")]
     [DefaultValue(true)]
-    [BackgroundColor(98, 80, 52, 224)]
+    [BackgroundColor(54, 84, 119, 224)]
     public bool ShowLauncher;
 
     [DefaultValue(true)]
-    [BackgroundColor(98, 80, 52, 224)]
+    [BackgroundColor(54, 84, 119, 224)]
     public bool LauncherInventoryOnly;
 
     [DefaultValue(true)]
-    [BackgroundColor(98, 80, 52, 224)]
+    [BackgroundColor(54, 84, 119, 224)]
     public bool AnchorLauncherToInventory;
 
     [DefaultValue(2)]
     [Range(0, 100)]
     [Increment(1)]
-    [BackgroundColor(98, 80, 52, 224)]
-    [SliderColor(217, 182, 107)]
+    [BackgroundColor(54, 84, 119, 224)]
+    [SliderColor(131, 185, 245)]
     public int LauncherX;
 
     [DefaultValue(70)]
     [Range(0, 100)]
     [Increment(1)]
-    [BackgroundColor(98, 80, 52, 224)]
-    [SliderColor(217, 182, 107)]
+    [BackgroundColor(54, 84, 119, 224)]
+    [SliderColor(131, 185, 245)]
     public int LauncherY;
 
     [Header("Input")]
     [DefaultValue(false)]
-    [BackgroundColor(98, 80, 52, 224)]
+    [BackgroundColor(54, 84, 119, 224)]
     public bool EscapeClosesWindow;
 
     [Header("Safety")]

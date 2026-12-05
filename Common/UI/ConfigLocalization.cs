@@ -54,8 +54,8 @@ internal static class ConfigLocalization
         return tooltip ? string.Empty : Humanize(member.Name);
     }
 
-    // Plain labels remain the default for search, names and other non-rich
-    // callers. Only row presentation opts into bounded color markup.
+    // Plain labels remain the default for search and non-rich callers.
+    // Rows and displayed mod/config titles opt into bounded color markup.
     private static readonly Regex ColorTag = new(@"\[c(?:/[0-9a-fA-F]{6,8})?:([^\]\r\n]*)\]", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex OtherTag = new(@"\[[A-Za-z][A-Za-z0-9]*(?:/[^:\]\r\n]*)?:[^\]\r\n]*\]", RegexOptions.Compiled);
     private static readonly Regex WordBoundary = new(@"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", RegexOptions.Compiled);
