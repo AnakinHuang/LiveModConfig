@@ -35,6 +35,7 @@ UI: {
 	NeedsReload: 此修改需要重载
 	ReadOnly: 当前环境不可修改
 	ClientScope: 本地
+	SourceMod: 所属模组：
 	ServerScope: 服务端
 	Change: 切换
 	On: 开启
