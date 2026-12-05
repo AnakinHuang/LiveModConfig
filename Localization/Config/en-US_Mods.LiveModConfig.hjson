@@ -35,6 +35,7 @@ UI: {
 	NeedsReload: Change requires a reload
 	ReadOnly: Read-only in this session
 	ClientScope: Client
+	SourceMod: Source Mod:
 	ServerScope: Server
 	Change: Change
 	On: On
