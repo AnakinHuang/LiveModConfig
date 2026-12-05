@@ -362,13 +362,6 @@ internal sealed class LiveConfigUIState : UIState
             SetStatus("SaveFailed");
     }
 
-    private static UIElement CreateContentTopInset()
-    {
-        var inset = new UIElement { IgnoresMouseInteraction = true };
-        inset.Height.Set(8, 0);
-        return inset;
-    }
-
     private UIList AddList(float left, float top, float width, float height, float widthPercent)
     {
         // UIList otherwise sorts again using UIElement.CompareTo (default 0).
@@ -531,7 +524,12 @@ internal sealed class LiveConfigUIState : UIState
                     RichConfigText.Normalize(descriptor.Config.DisplayName.Value), Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
                 header.Height.Set(23, 0);
                 header.Width.Set(0, 1);
-                rows.Insert(before, header);
+                header.Top.Set(4, 0);
+                var groupHeader = new UIElement();
+                groupHeader.Width.Set(0, 1);
+                groupHeader.Height.Set(27, 0);
+                groupHeader.Append(header);
+                rows.Insert(before, groupHeader);
             }
         }
         else if (selected != null && ConfigAccess.CanEdit(selected.Config))
@@ -549,7 +547,6 @@ internal sealed class LiveConfigUIState : UIState
 
         if (rows.Count > 0)
         {
-            entries.Add(CreateContentTopInset());
             entries.AddRange(rows);
             entries.Goto(_ => true);
         }
@@ -597,7 +594,6 @@ internal sealed class LiveConfigUIState : UIState
             panelRows.Clear();
             var elements = new List<UIElement>
             {
-                CreateContentTopInset(),
                 PanelButton(L("BackToSettings"), () =>
                 {
                     selectedPanel = null;
