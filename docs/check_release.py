@@ -85,6 +85,8 @@ def keys(lang):
     return result
 
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+require({p.relative_to(root).as_posix() for p in (root / "Localization").rglob("*.hjson")} == {"Localization/Config/en-US_Mods.LiveModConfig.hjson", "Localization/Config/zh-Hans_Mods.LiveModConfig.hjson"}, "Exact native localization paths; review and back up obsolete duplicates")
+require(root.name == "LiveModConfig", "Source folder must be LiveModConfig")
 api = read("LiveModConfig.cs")
 require("GetScalarEditorApiVersion" in api and "RegisterScalarEditor" in api, "Scalar API commands")
 require("ApiVersion = 1" in read("Common/Discovery/ScalarEditorRegistry.cs"), "Scalar API version")
@@ -167,6 +169,9 @@ for path in (root / "docs").rglob("*"):
 for path in root.iterdir():
     if path.is_file() and path.suffix in {".md", ".txt", ".py", ".png"}:
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
+standard_bytes = (root / "docs/development_standard.md").read_bytes()
+standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
+require(standard_hash == "5a2a41d26092d5ce31eb79520d2de456ce9835b0", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
