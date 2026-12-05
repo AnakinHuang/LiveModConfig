@@ -4,25 +4,25 @@ Keybinds.ScanConfigs.DisplayName: 打开 / 关闭模组实时配置器
 Diagnostics: {
 	Unavailable: 模组实时配置器：无法读取配置注册表，请查看 client.log。
 	ScanComplete: 模组实时配置器：发现 {0} 个模组、{1} 个配置、{2} 个候选设置，详情见 client.log。
-	ScanTitle: "配置发现"
+	ScanTitle: 配置发现
 	ScanSummary: "{0} 个可用配置，{1} 项设置；跳过 {2} 个配置或项目。"
-	MoreSkipped: "另有 {0} 项被跳过；详细示例见 client.log。"
-	Permission: "当前会话无服务端配置修改权限"
-	CustomReload: "自定义重载判定"
-	ReadOnlyMember: "只读或不可编辑成员"
-	IgnoredMember: "序列化忽略项"
-	ReloadMember: "需要重载"
-	UnsupportedType: "不支持的值类型"
-	CustomEditor: "未注册自定义控件（安全模式）"
-	InvalidMetadata: "不支持或无效的校验元数据"
-	MetadataError: "第三方元数据或读取失败"
-	EditTitle: "修改未应用 / 诊断"
-	RequestTitle: "服务端配置请求"
-	Observed: "已观测到请求值；不代表已关联确认。"
-	Unconfirmed: "5 秒内未确认；请查看聊天栏原生服务端回复。"
-	SafetyTitle: "安全模式"
-	PanelTitle: "只读扩展面板"
-	PanelFailed: "数据提供端不可用或返回无效数据。"
+	MoreSkipped: 另有 {0} 项被跳过；详细示例见 client.log。
+	Permission: 当前会话无服务端配置修改权限
+	CustomReload: 自定义重载判定
+	ReadOnlyMember: 只读或不可编辑成员
+	IgnoredMember: 序列化忽略项
+	ReloadMember: 需要重载
+	UnsupportedType: 不支持的值类型
+	CustomEditor: 未注册自定义控件（安全模式）
+	InvalidMetadata: 不支持或无效的校验元数据
+	MetadataError: 第三方元数据或读取失败
+	EditTitle: 修改未应用 / 诊断
+	RequestTitle: 服务端配置请求
+	Observed: 已观测到请求值；不代表已关联确认。
+	Unconfirmed: 5 秒内未确认；请查看聊天栏原生服务端回复。
+	SafetyTitle: 安全模式
+	PanelTitle: 只读扩展面板
+	PanelFailed: 数据提供端不可用或返回无效数据。
 }
 
 UI: {
@@ -75,48 +75,56 @@ UI: {
 	InvalidColor: 无效的十六进制颜色
 	TextHint: 在原值上编辑，回车应用；Esc 或点击外部取消。单行文本，最多 4096 字符。
 	InvalidText: 文本无效：仅支持单行，最多 4096 字符
-	LauncherHint: "打开实时模组配置器；右键拖动调整位置"
-	RiskWarning: "风险自负（Take your own risk）"
-	UnsafeEditorHint: "未验证的自定义控件：风险自负（Take your own risk）。LMC 使用通用标量编辑器，可能绕过作者的自定义控件逻辑。"
-	BackToSettings: "返回设置"
-	PanelUnavailable: "当前数据不可用"
-	PanelReadOnly: "只读 · 实时更新"
+	LauncherHint: 打开实时模组配置器；右键拖动调整位置
+	RiskWarning: 风险自负（Take your own risk）
+	UnsafeEditorHint: 未验证的自定义控件：风险自负（Take your own risk）。LMC 使用通用标量编辑器，可能绕过作者的自定义控件逻辑。
+	BackToSettings: 返回设置
+	PanelUnavailable: 当前数据不可用
+	PanelReadOnly: 只读 · 实时更新
 }
 
 Configs: {
 	LiveModConfigClientConfig: {
-		DisplayName: "本地设置"
+		DisplayName: 本地设置
+
 		DebugMode: {
-			Label: "调试模式"
-			Tooltip: "在本地聊天栏输出忽略设置、拒绝修改及待确认服务端请求；实际服务端回复仍由原生机制显示。"
+			Label: 调试模式
+			Tooltip: 在本地聊天栏输出忽略设置、拒绝修改及待确认服务端请求；实际服务端回复仍由原生机制显示。
 		}
+
 		ShowLauncher: {
-			Label: "显示快捷按钮"
-			Tooltip: "显示用于打开实时配置器的原生蓝色光剑按钮。"
+			Label: 显示快捷按钮
+			Tooltip: 显示用于打开实时配置器的原生蓝色光剑按钮。
 		}
+
 		LauncherInventoryOnly: {
-			Label: "仅在物品栏打开时显示"
-			Tooltip: "物品栏关闭时隐藏快捷按钮。"
+			Label: 仅在物品栏打开时显示
+			Tooltip: 物品栏关闭时隐藏快捷按钮。
 		}
+
 		AnchorLauncherToInventory: {
-			Label: "快捷按钮使用右下角默认位置"
-			Tooltip: "默认位于 Boss Checklist 书本位置左侧。关闭后使用下面的相对坐标；右键拖动也会自动切换至自定义位置。"
+			Label: 快捷按钮使用右下角默认位置
+			Tooltip: 默认位于 Boss Checklist 书本位置左侧。关闭后使用下面的相对坐标；右键拖动也会自动切换至自定义位置。
 		}
+
 		LauncherX: {
-			Label: "快捷按钮水平位置"
-			Tooltip: "0 为最左，100 为最右；相对于可用 UI 宽度。"
+			Label: 快捷按钮水平位置
+			Tooltip: 0 为最左，100 为最右；相对于可用 UI 宽度。
 		}
+
 		LauncherY: {
-			Label: "快捷按钮垂直位置"
-			Tooltip: "0 为最上，100 为最下；相对于可用 UI 高度。"
+			Label: 快捷按钮垂直位置
+			Tooltip: 0 为最上，100 为最下；相对于可用 UI 高度。
 		}
+
 		EscapeClosesWindow: {
-			Label: "Esc 关闭窗口"
-			Tooltip: "关闭后 Esc 仍可取消正在编辑的文本，但不会关闭浮动窗口。"
+			Label: Esc 关闭窗口
+			Tooltip: 关闭后 Esc 仍可取消正在编辑的文本，但不会关闭浮动窗口。
 		}
+
 		SafeMode: {
 			Label: "[c/FF9696:安全模式]"
-			Tooltip: "仅显示已验证的标量控件。关闭后允许符合条件的未验证自定义标量，并标红警示；普通联机玩家始终保持安全模式。[c/FF6E6E:风险自负（Take your own risk）]。"
+			Tooltip: 仅显示已验证的标量控件。关闭后允许符合条件的未验证自定义标量，并标红警示；普通联机玩家始终保持安全模式。[c/FF6E6E:风险自负（Take your own risk）]。
 		}
 	}
 }

@@ -4,25 +4,25 @@ Keybinds.ScanConfigs.DisplayName: Open / close Live Mod Config
 Diagnostics: {
 	Unavailable: Live Mod Config: registry unavailable. See client.log.
 	ScanComplete: Live Mod Config: {0} mods, {1} configs, {2} candidate settings. See client.log for details.
-	ScanTitle: "Configuration discovery"
+	ScanTitle: Configuration discovery
 	ScanSummary: "{0} eligible configs, {1} settings; {2} skipped entries/configs."
 	MoreSkipped: "{0} additional skipped entries; detailed examples in client.log."
-	Permission: "Server configuration not editable in this session"
-	CustomReload: "Custom reload predicate"
-	ReadOnlyMember: "Read-only or non-editable member"
-	IgnoredMember: "Ignored by serialization"
-	ReloadMember: "Requires reload"
-	UnsupportedType: "Unsupported value type"
-	CustomEditor: "Unregistered custom editor (Safe mode)"
-	InvalidMetadata: "Unsupported or invalid validation metadata"
-	MetadataError: "Third-party metadata/read failure"
-	EditTitle: "Edit not applied / diagnostic"
-	RequestTitle: "Server configuration request"
-	Observed: "Requested values observed; not a correlated acknowledgement."
-	Unconfirmed: "Not confirmed after 5 seconds; see the native server reply in chat."
-	SafetyTitle: "Safety mode"
-	PanelTitle: "Read-only extension panel"
-	PanelFailed: "Provider unavailable or returned invalid data."
+	Permission: Server configuration not editable in this session
+	CustomReload: Custom reload predicate
+	ReadOnlyMember: Read-only or non-editable member
+	IgnoredMember: Ignored by serialization
+	ReloadMember: Requires reload
+	UnsupportedType: Unsupported value type
+	CustomEditor: Unregistered custom editor (Safe mode)
+	InvalidMetadata: Unsupported or invalid validation metadata
+	MetadataError: Third-party metadata/read failure
+	EditTitle: Edit not applied / diagnostic
+	RequestTitle: Server configuration request
+	Observed: Requested values observed; not a correlated acknowledgement.
+	Unconfirmed: Not confirmed after 5 seconds; see the native server reply in chat.
+	SafetyTitle: Safety mode
+	PanelTitle: Read-only extension panel
+	PanelFailed: Provider unavailable or returned invalid data.
 }
 
 UI: {
@@ -75,48 +75,56 @@ UI: {
 	InvalidColor: Invalid hex color
 	TextHint: Edit current text. Enter: apply; Esc or click outside: cancel. Single line, up to 4096 characters.
 	InvalidText: Invalid text: single line, up to 4096 characters
-	LauncherHint: "Open Live Mod Config; right-drag to reposition"
-	RiskWarning: "Take your own risk"
-	UnsafeEditorHint: "Unverified custom editor: Take your own risk. LMC uses a generic scalar editor and may bypass the author's custom UI logic."
-	BackToSettings: "Back to settings"
-	PanelUnavailable: "No current data available"
-	PanelReadOnly: "Read-only / Live updating"
+	LauncherHint: Open Live Mod Config; right-drag to reposition
+	RiskWarning: Take your own risk
+	UnsafeEditorHint: Unverified custom editor: Take your own risk. LMC uses a generic scalar editor and may bypass the author's custom UI logic.
+	BackToSettings: Back to settings
+	PanelUnavailable: No current data available
+	PanelReadOnly: Read-only / Live updating
 }
 
 Configs: {
 	LiveModConfigClientConfig: {
-		DisplayName: "Local Settings"
+		DisplayName: Local Settings
+
 		DebugMode: {
-			Label: "Debug Mode"
-			Tooltip: "Report skipped settings, rejected local edits and pending server changes in local chat. Actual server replies remain native."
+			Label: Debug Mode
+			Tooltip: Report skipped settings, rejected local edits and pending server changes in local chat. Actual server replies remain native.
 		}
+
 		ShowLauncher: {
-			Label: "Show HUD Button"
-			Tooltip: "Show a small native blue phaseblade button to open the live editor."
+			Label: Show HUD Button
+			Tooltip: Show a small native blue phaseblade button to open the live editor.
 		}
+
 		LauncherInventoryOnly: {
-			Label: "Show Only With Inventory"
-			Tooltip: "Hide the HUD button unless the inventory is open."
+			Label: Show Only With Inventory
+			Tooltip: Hide the HUD button unless the inventory is open.
 		}
+
 		AnchorLauncherToInventory: {
-			Label: "Anchor HUD Button to Bottom Right"
-			Tooltip: "Default slot to the left of Boss Checklist's default book position. Turn off to use the relative positions below; right-drag also switches to custom positioning."
+			Label: Anchor HUD Button to Bottom Right
+			Tooltip: Default slot to the left of Boss Checklist's default book position. Turn off to use the relative positions below; right-drag also switches to custom positioning.
 		}
+
 		LauncherX: {
-			Label: "HUD Button Horizontal Position"
-			Tooltip: "0 = left, 100 = right; relative to available UI width."
+			Label: HUD Button Horizontal Position
+			Tooltip: 0 = left, 100 = right; relative to available UI width.
 		}
+
 		LauncherY: {
-			Label: "HUD Button Vertical Position"
-			Tooltip: "0 = top, 100 = bottom; relative to available UI height."
+			Label: HUD Button Vertical Position
+			Tooltip: 0 = top, 100 = bottom; relative to available UI height.
 		}
+
 		EscapeClosesWindow: {
-			Label: "Escape Closes Window"
-			Tooltip: "When off, Escape still cancels an active text draft but does not close the overlay."
+			Label: Escape Closes Window
+			Tooltip: When off, Escape still cancels an active text draft but does not close the overlay.
 		}
+
 		SafeMode: {
 			Label: "[c/FF9696:Safe Mode]"
-			Tooltip: "Show verified scalar editors only. Turning off permits eligible unverified custom scalars with red warnings; guests remain safe. [c/FF6E6E:Take your own risk.]"
+			Tooltip: Show verified scalar editors only. Turning off permits eligible unverified custom scalars with red warnings; guests remain safe. [c/FF6E6E:Take your own risk.]
 		}
 	}
 }
