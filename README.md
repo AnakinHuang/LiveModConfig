@@ -175,7 +175,7 @@ v2.0.1 整合已验收的标量兼容协议、数值精度修复、安全过滤�
 [🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 - 🧩 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- 🧩 [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- 🧩 [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 All three mods work independently; integration is optional. / 三个模组均可独立运行，联动为可选功能。
 

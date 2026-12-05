@@ -19,7 +19,7 @@ dotnet_style_qualification_for_property = false:suggestion
 dotnet_style_qualification_for_method = false:suggestion
 
 [*.hjson]
-# tModLoader-generated formatting is canonical; see docs/development-standard.md.
+# tModLoader-generated formatting is canonical; see docs/development_standard.md.
 indent_style = tab
 indent_size = 4
 tab_width = 4

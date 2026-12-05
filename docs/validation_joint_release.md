@@ -6,7 +6,7 @@ All three individual RC gates were accepted by us: [Movement Speed Limiter](http
 
 - [Movement Speed Limiter](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/dev/v2.0.1) - [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
 - [Live Mod Config](https://github.com/AnakinHuang/LiveModConfig/tree/dev/v2.0.1) - [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- [Opacity & Transparency Controller](https://github.com/AnakinHuang/ProjectileEffectOpacity/tree/dev/v2.0.1) - [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- [Opacity & Transparency Controller](https://github.com/AnakinHuang/OpacityTransparencyController/tree/dev/v2.0.1) - [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 ## Historical joint gate (superseded by acceptance below)
 
