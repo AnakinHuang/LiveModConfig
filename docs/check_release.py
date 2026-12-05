@@ -42,6 +42,8 @@ require(build.get("homepage") == "https://github.com/AnakinHuang/LiveModConfig",
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
 for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
     require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
+require(".gitattributes" in build.get("buildIgnore", "").split(", "), "Exclude Git attributes")
+require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".gitattributes"), "LF checkout policy")
 # Native nested HJSON, including multiline tooltips and localized sections.
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
