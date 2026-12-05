@@ -21,12 +21,19 @@ internal static class DebugLog
 
     internal static void Clear() => recent.Clear();
 
+    internal static void Notify(string title)
+    {
+        if (Main.dedServ || Main.gameMenu)
+            return;
+        Main.NewText("[LMC]", Accent);
+        Main.NewText(title, Accent);
+    }
+
     internal static void Report(string title, IEnumerable<string> lines)
     {
         if (!Enabled)
             return;
-        Main.NewText("[LMC]", Accent);
-        Main.NewText(title, Accent);
+        Notify(title);
         foreach (string line in lines)
             Main.NewText(line, Accent);
     }

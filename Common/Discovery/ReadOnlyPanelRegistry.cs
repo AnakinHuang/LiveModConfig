@@ -17,7 +17,7 @@ internal static class ReadOnlyPanelRegistry
     private const int MaxPanelsPerMod = 16;
     private const int MaxRows = 128;
     private static readonly List<Panel> panels = new();
-    private static readonly HashSet<Panel> failing = new();
+    private static readonly Dictionary<Panel, long> retryAfter = new();
 
     internal sealed record Panel(Mod Owner, string Id, string TitleKey, string[] ConfigNames, string DataCall)
     {
@@ -69,6 +69,9 @@ internal static class ReadOnlyPanelRegistry
         {
             if (!IsLoaded(panel.Owner) || !panels.Contains(panel))
                 return false;
+            long now = Environment.TickCount64;
+            if (retryAfter.TryGetValue(panel, out long retry) && now < retry)
+                return false;
             if (panel.Owner.Call(panel.DataCall) is not string[][] rows || rows.Length > MaxRows)
                 throw new InvalidOperationException("Invalid row payload.");
 
@@ -84,12 +87,14 @@ internal static class ReadOnlyPanelRegistry
                 copy[i] = (string[])row.Clone();
             }
             result = copy;
-            failing.Remove(panel);
+            retryAfter.Remove(panel);
             return true;
         }
         catch (Exception ex)
         {
-            if (failing.Add(panel))
+            bool firstFailure = !retryAfter.ContainsKey(panel);
+            retryAfter[panel] = Environment.TickCount64 + 1000;
+            if (firstFailure)
             {
                 logger.Logger.Warn($"Live Mod Config read-only panel unavailable: {panel.Owner.Name}/{panel.Id}: {ex.GetType().Name}");
                 DebugLog.Event("PanelTitle", panel.Owner.Name + "/" + panel.Id, DebugLog.L("PanelFailed"));
@@ -101,6 +106,6 @@ internal static class ReadOnlyPanelRegistry
     internal static void Clear()
     {
         panels.Clear();
-        failing.Clear();
+        retryAfter.Clear();
     }
 }

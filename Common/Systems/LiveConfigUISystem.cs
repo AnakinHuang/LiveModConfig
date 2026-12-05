@@ -17,6 +17,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 {
     private UserInterface ui;
     private UserInterface launcher;
+    private LauncherUIState launcherState;
     private bool interfaceAvailable = true;
     private GameTime lastUpdate = new GameTime();
     private bool escapeWasDown;
@@ -46,7 +47,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         bool relaxed = LiveModConfigClientConfig.Relaxed;
         if (!ConfigDiscovery.TryCollect(Mod, out List<ConfigDescriptor> configs, relaxed))
         {
-            Main.NewText(Language.GetTextValue("Mods.LiveModConfig.Diagnostics.Unavailable"));
+            DebugLog.Notify(Language.GetTextValue("Mods.LiveModConfig.Diagnostics.Unavailable"));
             return;
         }
 
@@ -60,7 +61,7 @@ internal sealed class LiveConfigUISystem : ModSystem
             // or a text focus owner behind. Fail closed, log once per attempt.
             Mod.Logger.Warn($"Live Mod Config could not open: {ex.GetType().Name}");
             Close();
-            Main.NewText(Language.GetTextValue("Mods.LiveModConfig.UI.SaveFailed"));
+            DebugLog.Notify(Language.GetTextValue("Mods.LiveModConfig.UI.SaveFailed"));
         }
     }
 
@@ -97,6 +98,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         ConfigEditor.ClearPending();
         DebugLog.Clear();
         launcher?.SetState(null);
+        launcherState = null;
         interfaceAvailable = true;
         consumeEnter = consumeEscape = false;
         escapeWasDown = enterWasDown = false;
@@ -182,12 +184,14 @@ internal sealed class LiveConfigUISystem : ModSystem
             {
                 try
                 {
-                    launcher.SetState(new LauncherUIState(Toggle, () => launcher.MousePosition));
+                    launcherState ??= new LauncherUIState(Toggle, () => launcher.MousePosition);
+                    launcher.SetState(launcherState);
                 }
                 catch (Exception ex)
                 {
                     Mod.Logger.Warn($"Live Mod Config launcher unavailable: {ex.GetType().Name}");
                     launcher = null; // Keep keyboard access; avoid retrying every frame.
+                    launcherState = null;
                 }
             }
             launcher?.Update(gameTime);

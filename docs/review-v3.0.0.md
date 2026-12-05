@@ -32,3 +32,4 @@ Build + Reload; both languages; debug off/on and ignored/rejected logs; native s
 - Prevented launcher click from reaching the new overlay in the same update; pending polling is skipped in main menu.
 - Read-only pages reset their scroll position when the row structure changes; invalid control characters in panel data are rejected, except line breaks/tabs in tooltips.
 - Runtime validation of these refinements remains required.
+- Reuse the launcher UI state across visibility changes within the world; independent error notices share the standalone [LMC] header and gold accent even with Debug Mode disabled. Failed read-only providers retry at most once per second, with a single warning per uninterrupted failure.
