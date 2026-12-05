@@ -89,10 +89,10 @@ Configs: {
 		DisplayName: 本地设置
 
 		Headers: {
-			General: 常规设置
-			Launcher: 快捷按钮
-			Input: 输入行为
-			Safety: 安全模式
+			General: "[i:509] 常规设置"
+			Launcher: "[i:198] 快捷按钮"
+			Input: "[i:530] 输入行为"
+			Safety: "[i:156] 安全模式"
 		}
 
 		DebugMode: {

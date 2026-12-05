@@ -89,10 +89,10 @@ Configs: {
 		DisplayName: Local Settings
 
 		Headers: {
-			General: General
-			Launcher: HUD launcher
-			Input: Input
-			Safety: Safety
+			General: "[i:509] General"
+			Launcher: "[i:198] HUD launcher"
+			Input: "[i:530] Input"
+			Safety: "[i:156] Safety"
 		}
 
 		DebugMode: {
