@@ -174,7 +174,13 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "5a2a41d26092d5ce31eb79520d2de456ce9835b0", "Canonical four-mod standard blob")
+require("inset.Height.Set(8, 0)" in ui_state and ui_state.count("CreateContentTopInset()") == 3, "Scrollable content top clipping inset")
+launcher = read("Common/UI/LauncherUIState.cs")
+for axis in ("X", "Y"):
+    require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
+    require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
+require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
+require(standard_hash == "945865efbdb446292d1a7f3208497e374594eced", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:

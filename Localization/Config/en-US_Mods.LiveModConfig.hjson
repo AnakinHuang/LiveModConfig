@@ -137,12 +137,20 @@ Configs: {
 
 		LauncherX: {
 			Label: HUD Button Horizontal Position
-			Tooltip: 0 = left, 100 = right; relative to available UI width.
+			Tooltip:
+				'''
+				-1 = default trash-slot reference position.
+				0 = left, 100 = right; relative to available UI width.
+				'''
 		}
 
 		LauncherY: {
 			Label: HUD Button Vertical Position
-			Tooltip: 0 = top, 100 = bottom; relative to available UI height.
+			Tooltip:
+				'''
+				-1 = default trash-slot reference position.
+				0 = top, 100 = bottom; relative to available UI height.
+				'''
 		}
 
 		EscapeClosesWindow: {

@@ -30,15 +30,15 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [BackgroundColor(54, 84, 119, 224)]
     public bool AnchorLauncherToInventory;
 
-    [DefaultValue(2)]
-    [Range(0, 100)]
+    [DefaultValue(-1)]
+    [Range(-1, 100)]
     [Increment(1)]
     [BackgroundColor(54, 84, 119, 224)]
     [SliderColor(131, 185, 245)]
     public int LauncherX;
 
-    [DefaultValue(70)]
-    [Range(0, 100)]
+    [DefaultValue(-1)]
+    [Range(-1, 100)]
     [Increment(1)]
     [BackgroundColor(54, 84, 119, 224)]
     [SliderColor(131, 185, 245)]

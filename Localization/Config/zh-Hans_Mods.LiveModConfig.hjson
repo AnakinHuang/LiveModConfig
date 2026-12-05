@@ -131,12 +131,20 @@ Configs: {
 
 		LauncherX: {
 			Label: 快捷按钮水平位置
-			Tooltip: 0 为最左，100 为最右；相对于可用 UI 宽度。
+			Tooltip:
+				'''
+				-1 为垃圾桶下方的默认参考位置。
+				0 为最左，100 为最右；相对于可用 UI 宽度。
+				'''
 		}
 
 		LauncherY: {
 			Label: 快捷按钮垂直位置
-			Tooltip: 0 为最上，100 为最下；相对于可用 UI 高度。
+			Tooltip:
+				'''
+				-1 为垃圾桶下方的默认参考位置。
+				0 为最上，100 为最下；相对于可用 UI 高度。
+				'''
 		}
 
 		EscapeClosesWindow: {

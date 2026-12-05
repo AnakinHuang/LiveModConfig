@@ -68,11 +68,11 @@ internal sealed class LauncherUIState : UIState
         var settings = LiveModConfigClientConfig.Settings;
         float maxX = Math.Max(0, width - ButtonSize);
         float maxY = Math.Max(0, height - ButtonSize);
-        Vector2 anchor = InventoryAnchor();
-        float x = settings.AnchorLauncherToInventory
+        Vector2 anchor = InventoryAnchor(settings.AnchorLauncherToInventory);
+        float x = settings.AnchorLauncherToInventory || settings.LauncherX < 0
             ? Math.Clamp(anchor.X, 0, maxX)
             : maxX * (Math.Clamp(settings.LauncherX, 0, 100) / 100f);
-        float y = settings.AnchorLauncherToInventory
+        float y = settings.AnchorLauncherToInventory || settings.LauncherY < 0
             ? Math.Clamp(anchor.Y, 0, maxY)
             : maxY * (Math.Clamp(settings.LauncherY, 0, 100) / 100f);
 
@@ -117,18 +117,19 @@ internal sealed class LauncherUIState : UIState
     // Terraria 1.4.4 Main.DrawTrashItemSlot uses this inventory-space
     // origin and the tML trashSlotOffset branch. Follow the same layout
     // without touching vanilla input, private methods or global UI state.
-    private static Vector2 InventoryAnchor()
+    // Unbound automatic coordinates use the ordinary trash origin, not transient offsets.
+    private static Vector2 InventoryAnchor(bool followInventory)
     {
         float x = 448f;
         float y = 258f;
         float scale = 0.85f;
-        if ((Main.LocalPlayer.chest != -1 || Main.npcShop > 0) && !Main.recBigList)
+        if (followInventory && (Main.LocalPlayer.chest != -1 || Main.npcShop > 0) && !Main.recBigList)
         {
             x += 5f;
             y += 168f;
             scale = 0.755f;
         }
-        else if (Main.LocalPlayer.chest == -1 || Main.npcShop == -1)
+        else if (followInventory && (Main.LocalPlayer.chest == -1 || Main.npcShop == -1))
         {
             var offset = Main.trashSlotOffset;
             if (offset.X != 0 || offset.Y != 0)
