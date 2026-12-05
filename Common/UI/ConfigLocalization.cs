@@ -97,6 +97,10 @@ internal static class ConfigLocalization
         return string.Join("\n", nameLines) + "\n" + scope;
     }
 
+    internal static string OwnerFooter(ModConfig config) =>
+        "[c/E3C989:" + LiveConfigUIState.L("SourceMod") + "] " +
+        string.Join("\n", RichConfigText.SplitBilingualTitle(config.Mod.DisplayName));
+
     internal static string EnumText(ModConfig config, Type type, object value, bool tooltip = false, bool rich = false)
     {
         if (value == null)
