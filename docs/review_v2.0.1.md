@@ -1,6 +1,6 @@
 # Live Mod Config v2.0.1 final source audit and release gate
 
-Reviewed all 15 C# files, both HJSON files, configuration and packaging metadata, documentation and the GitHub release baseline. Accepted feature baseline: `e68c9ca77de094da70182129080f3806a3070c03`. We report: 27/27 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/Live Mod Config joint regression (9562eac), 19/19 Safe filter (3692f3d), 24/24 restore defaults (15e381d), 4/4 final UI (e68c9ca), [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) final 27/27 including integration. These are our reported results, with overlapping checks, not independently reproduced tests or benchmarks.
+Reviewed all 15 C# files, both HJSON files, configuration and packaging metadata, documentation and the GitHub release baseline. Accepted feature baseline: `e68c9ca77de094da70182129080f3806a3070c03`. We report: 27/27 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/Live Mod Config joint regression (9562eac), 19/19 Safe filter (3692f3d), 24/24 restore defaults (15e381d), 4/4 final UI (e68c9ca), [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) final 27/27 including integration. These are our reported results, with overlapping checks, not independently reproduced tests or benchmarks.
 
 ## Findings and disposition
 
@@ -35,7 +35,7 @@ No demonstrated release-blocking defect in the accepted behavior was found. Keep
 - [ ] Exact zero, +/- across zero, decimal/endpoint/wide range and tiny values, invalid numbers, enum/option strings, free text and colors.
 - [ ] Separate third-party registration fixture: valid owner/type, wrong owner/type, duplicate, wrong API version/arguments, unload/reload, unregistered editors; safe/relaxed behavior.
 - [ ] Restore current page only, confirm/cancel/timeout, unsupported lists and non-editable fields preserved, off-grid valid defaults, invalid defaults and throwing/linked setters understood; no reset button on Favorites.
-- [ ] Single-player, host, guest with saved relaxed preference, remote approval/rejection/pending request handling, role change/reopen, independent client installs and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/[Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) integration.
+- [ ] Single-player, host, guest with saved relaxed preference, remote approval/rejection/pending request handling, role change/reopen, independent client installs and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)/[Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) integration.
 - [ ] Large modpack and UI coexistence, no new log exceptions or noticeable regressions; measure repeatable frame times only if making performance claims.
 - [ ] Final screenshots, exact source and package; tag/release and Workshop only after coordinated series acceptance.
 

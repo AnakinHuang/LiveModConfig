@@ -7,6 +7,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.UI;
+using Terraria.UI.Chat;
 
 namespace LiveModConfig.Common.UI;
 
@@ -16,6 +17,7 @@ namespace LiveModConfig.Common.UI;
 internal sealed class ConfigSectionHeader : UIElement
 {
     private static readonly Regex ItemTag = new(@"^\[(?:i|item|centeritem)(?:/[^:\]\r\n]*)?:(?<item>[^\[\]\r\n]+)\]\s*", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private const float HeaderScale = 0.95f;
     private readonly string caption;
     private readonly string fullCaption;
     private readonly int icon;
@@ -25,7 +27,7 @@ internal sealed class ConfigSectionHeader : UIElement
     internal ConfigSectionHeader(string title)
     {
         Width.Set(0, 1);
-        Height.Set(27, 0);
+        Height.Set(29, 0);
         var match = ItemTag.Match(title);
         if (match.Success && TryVanillaItem(match.Groups["item"].Value, out int id))
         {
@@ -35,7 +37,7 @@ internal sealed class ConfigSectionHeader : UIElement
             title = title[match.Length..];
         }
         caption = RichConfigText.Normalize(title);
-        fullCaption = ConfigLocalization.PlainDisplay(title);
+        fullCaption = caption;
     }
 
     private static bool TryVanillaItem(string value, out int id)
@@ -54,7 +56,7 @@ internal sealed class ConfigSectionHeader : UIElement
         float textWidth = Math.Max(0, width - (showIcon ? 26 : 0));
         if (textWidth != lastWidth)
         {
-            fitted = RichConfigText.Fit(caption, textWidth, 0.85f);
+            fitted = RichConfigText.Fit(caption, textWidth, HeaderScale);
             lastWidth = textWidth;
         }
         float x = area.X + 4;
@@ -67,7 +69,8 @@ internal sealed class ConfigSectionHeader : UIElement
             x += 26;
         }
         if (fitted.Length > 0)
-            Utils.DrawBorderString(spriteBatch, fitted, new Vector2(x, area.Y + 3), new Color(225, 201, 145), 0.85f);
+            ChatManager.DrawColorCodedStringWithShadow(spriteBatch, FontAssets.MouseText.Value, fitted,
+                new Vector2(x, area.Y + 3), Color.White, 0f, Vector2.Zero, new Vector2(HeaderScale), textWidth, 2f);
         if (IsMouseHovering && fullCaption.Length > 0)
             TooltipText.Show(fullCaption);
     }

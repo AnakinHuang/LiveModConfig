@@ -23,7 +23,7 @@ Baseline: v2.0.1 plus collection formatting commit 3ed3ca2. Target release: v3.0
 
 ## Validation gates (NOT RUN)
 
-Build + Reload; both languages; debug off/on and ignored/rejected logs; native server rejection and pending timeout; launcher click, visibility, inventory-only, position and focus; Escape both modes with/without active input; safe preference sync and guest restriction; relaxed custom scalar warning and edit/reset; precise buttons, small window labels and rich tooltips; all existing controls/search/favorites/default restoration; native local/server authorization; MSL v3.0.0 panel data, live refresh, switch back, no MSL installed, unknown/malformed provider, unload/reload; PEOC/Calamity/DragonLens regression.
+Build + Reload; both languages; debug off/on and ignored/rejected logs; native server rejection and pending timeout; launcher click, visibility, inventory-only, position and focus; Escape both modes with/without active input; safe preference sync and guest restriction; relaxed custom scalar warning and edit/reset; precise buttons, small window labels and rich tooltips; all existing controls/search/favorites/default restoration; native local/server authorization; MSL v3.0.0 panel data, live refresh, switch back, no MSL installed, unknown/malformed provider, unload/reload; OTC/Calamity/DragonLens regression.
 
 ## Final source review follow-up
 

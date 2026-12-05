@@ -118,7 +118,7 @@ The editor discovers active registered configs and submits validated populated c
 
 No custom network packets, IL patches, manually allocated textures or additional mod dependencies. The registry and label resolver use isolated reflection against tModLoader 1.4.4. Third-party setters, serialization and callbacks determine actual behavior; changes may be deferred or rejected, and exceptions after persistence are not guaranteed to roll back. Unsupported types remain omitted. Some raw-keyboard mods may ignore native focus. Sensitive strings are not masked automatically. Universal compatibility and zero performance impact are not claimed.
 
-We passed the 27/27 joint regression with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered Live Mod Config integration. See [technical review](docs/review_v2.0.1.md). We subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. We also completed the three-mod joint regression and tooltip validation. No measured profiling is claimed.
+We passed the 27/27 joint regression with [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), 19/19 Safe filter checks, 24/24 restore-defaults checks and 4/4 final UI checks. [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)'s 33/33 acceptance and [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)'s final 27/27 acceptance also covered Live Mod Config integration. See [technical review](docs/review_v2.0.1.md). We subsequently passed 35/35 final release checks and 10/10 button alignment checks, including final package and visual review. We also completed the three-mod joint regression and tooltip validation. No measured profiling is claimed.
 
 ## 📦 Installation
 
@@ -162,7 +162,7 @@ We passed the 27/27 joint regression with [Movement Speed Limiter](https://steam
 
 需要重载、只读、未知自定义控件（默认）、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色等配置暂不支持。单人及房主可在左侧栏关闭默认开启的「安全过滤」，按字段类型及元数据识别未注册的自定义标量配置；可能绕过其特殊编辑逻辑，但不绕过重载、范围及原生联机授权。普通联机玩家强制开启安全过滤。本地偏好不影响其他客户端。数值遵守原声明范围及步进；超宽范围使用精确输入。普通文本仅支持单行，新值最多 4096 个 UTF-16 代码单元；敏感字符串不会自动遮盖。第三方模组的实际应用时机、保存回调及原生完整配置同步机制存在限制，不保证兼容所有模组或零性能开销。
 
-我们已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；[Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 与 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 最终 27/27 验收也覆盖了 Live Mod Config 联动。随后我们通过最终发行验收 35/35 及按钮居中验收 10/10，包含发行包及视觉核对；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
+我们已通过 27/27 联合回归、19/19 安全过滤、24/24 恢复默认值及 4/4 最终 UI 验收；[Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33 与 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) 最终 27/27 验收也覆盖了 Live Mod Config 联动。随后我们通过最终发行验收 35/35 及按钮居中验收 10/10，包含发行包及视觉核对；我们也已通过三模组联合回归及提示优化验收，未进行独立性能基准测量。默认及重置背景不透明度为 75%，已有布局偏好不受影响。可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)，或从 [GitHub Release](https://github.com/AnakinHuang/LiveModConfig/releases/latest) 下载 [LiveModConfig.tmod](https://github.com/AnakinHuang/LiveModConfig/releases/latest/download/LiveModConfig.tmod) 编译文件。源码编译方法见上方 Installation。
 
 ## 📋 Changelog / 更新日志
 
@@ -175,7 +175,7 @@ v2.0.1 整合已验收的标量兼容协议、数值精度修复、安全过滤�
 [🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 - 🧩 [Movement Speed Limiter](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- 🧩 [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- 🧩 [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 All three mods work independently; integration is optional. / 三个模组均可独立运行，联动为可选功能。
 
@@ -221,10 +221,10 @@ LMC mirrors eligible native sections, right-hand page/row background colors, sli
 
 实时窗口同步可编辑的原生分区、右侧页面/设置行背景、滑块颜色及受支持的富文本标题与物品图标。主窗口和统一侧栏背景不继承所选模组主题。搜索和收藏仅显示可用设置，无空分区，红色风险警示优先，不接管第三方自定义界面。
 
-### HUD launcher icons / 快捷按钮图标
+### HUD launcher / 快捷按钮
 
-<img src="docs/assets/icon_48x48_blue_phaseblade.png" width="32" alt="Blue Phaseblade"> Blue Phaseblade (launcher icon) · <img src="docs/assets/icon_32x32_trash_slot.png" width="24" alt="Inventory trash slot icon"> Inventory trash slot (default anchor) · <img src="docs/assets/background_52x52_trash_slot.png" width="32" alt="Inventory trash slot background"> Native slot background
+<img src="docs/assets/icon_44x86_hud_launcher.png" width="88" alt="Native trash slot above the Live Mod Config blue phaseblade launcher">
 
-The native sprite references are documentation-only (Terraria 1.4.0.1 texture template, not a pixel-verified export of the target Stable build). The live launcher always uses the installed game's Blue Phaseblade texture. See [asset provenance and exact local export](docs/assets/README.md).
+Default inventory anchor: the Blue Phaseblade launcher is centered beneath the native trash slot. This is a documentation-only composition of native Terraria 1.4.0.1 reference textures, using the launcher's actual normal-state panel colors and dimensions, not a pixel-verified screenshot of the target Stable build. In game, the launcher always uses the installed game's native textures. See [source textures, provenance, and reproducible composition](docs/assets/README.md).
 
-蓝色光剑为快捷按钮图标，垃圾桶为默认定位参考。以上为原生纹理参考资源，仅用于文档；来源为 Terraria 1.4.0.1 纹理模板，尚未与目标 Stable 的实际纹理逐像素核对。游戏内始终使用当前安装的原生纹理。
+默认定位：蓝色光剑快捷按钮居中显示在原生垃圾桶槽位下方。该示意图由 Terraria 1.4.0.1 原生参考纹理按实际快捷按钮尺寸及正常状态配色程序叠加而成，仅用于文档，并非目标 Stable 版本逐像素验证的实机截图。游戏内始终使用当前安装的原生纹理。详见[原始资源、来源及合成方法](docs/assets/README.md)。

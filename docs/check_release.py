@@ -128,10 +128,12 @@ require("RichConfigText.SplitBilingualTitle" in ui_state and "RichConfigText.Fit
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
 require("BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);" in ui_state, "Neutral sidebar backgrounds")
 require("if (rows.Count == before)" in ui_state, "No empty section heading")
+section = read("Common/UI/ConfigSectionHeader.cs")
+require("ChatManager.DrawColorCodedStringWithShadow" in section and "Color.White" in section and "HeaderScale = 0.95f" in section and "RichConfigText.Fit(caption, textWidth, HeaderScale)" in section, "Native rich Section color and font hierarchy")
 if args.final:
-    for name, size in (("icon_48x48_blue_phaseblade.png", (48, 48)), ("icon_32x32_trash_slot.png", (32, 32)), ("background_52x52_trash_slot.png", (52, 52))):
+    for name, size in (("icon_48x48_blue_phaseblade.png", (48, 48)), ("icon_32x32_trash_slot.png", (32, 32)), ("background_52x52_trash_slot.png", (52, 52)), ("background_28x28_panel.png", (28, 28)), ("frame_28x28_panel.png", (28, 28))):
         require(png_size("docs/assets/" + name) == size and name in read("docs/assets/README.md") and name in read("docs/assets/helper_export_native_icons.cs.txt"), "HUD asset/provenance/export reference " + name)
-    require("icon_48x48_blue_phaseblade.png" in readme and "icon_32x32_trash_slot.png" in readme and "background_52x52_trash_slot.png" in readme, "README HUD reference")
+    require(png_size("docs/assets/icon_44x86_hud_launcher.png") == (44, 86) and "docs/assets/icon_44x86_hud_launcher.png" in readme and "icon_44x86_hud_launcher.png" in read("docs/assets/README.md") and "icon_44x86_hud_launcher.png" in read("docs/assets/compose_hud_launcher.py"), "README composed HUD reference and reproducibility")
     for name in ("icon.png", "icon_workshop.png"):
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/README.md", "docs/api_scalar_editor.md"):
