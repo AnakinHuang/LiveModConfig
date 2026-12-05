@@ -23,8 +23,7 @@ internal sealed class DiscoveryProbePlayer : ModPlayer
 {
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
-        if (Main.gameMenu || Main.drawingPlayerChat || PlayerInput.WritingText ||
-            Main.editSign || Main.editChest || Main.CurrentInputTextTakerOverride != null || Main.inFancyUI || Main.mapFullscreen ||
+        if (Player.whoAmI != Main.myPlayer || !LiveConfigUISystem.CanToggle() ||
             DiscoveryProbe.ScanKey?.JustPressed != true)
             return;
 

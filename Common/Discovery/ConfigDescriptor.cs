@@ -6,5 +6,5 @@ using Terraria.ModLoader.Config;
 namespace LiveModConfig.Common.Discovery;
 
 // Keep descriptors independent of the UI. Do not retain them across mod reloads.
-internal sealed record ConfigEntry(MemberInfo Member, Type ValueType);
+internal sealed record ConfigEntry(MemberInfo Member, Type ValueType, bool UnverifiedCustomEditor = false);
 internal sealed record ConfigDescriptor(ModConfig Config, IReadOnlyList<ConfigEntry> Entries);

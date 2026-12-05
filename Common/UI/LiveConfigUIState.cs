@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using LiveModConfig.Common.Editing;
+using LiveModConfig.Common.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
@@ -40,6 +41,7 @@ internal sealed class LiveConfigUIState : UIState
     private bool resetRelaxed;
     private int lastResetButtonState = -1;
     private bool discoveredRelaxed;
+    private bool discoveredHost;
     private int lastSafetyButtonState = -1;
     private UIText title;
     private UIText status;
@@ -73,6 +75,8 @@ internal sealed class LiveConfigUIState : UIState
         }
     }
 
+    internal bool CanHandleEscape => FocusedInput != null || LiveModConfigClientConfig.Settings.EscapeClosesWindow;
+
     internal void HandleEscape()
     {
         if (FocusedInput != null)
@@ -86,7 +90,7 @@ internal sealed class LiveConfigUIState : UIState
     }
     internal float BackgroundOpacity => layout.Opacity / 100f;
     internal bool AllowUnverifiedCustomEditors =>
-        !layout.SafeCustomEditors && ConfigAccess.CanChangeSafetyFilter();
+        LiveModConfigClientConfig.Relaxed;
     internal void Persist()
     {
         FocusInput(null);
@@ -103,6 +107,7 @@ internal sealed class LiveConfigUIState : UIState
         this.close = close;
         this.mousePosition = mousePosition;
         discoveredRelaxed = AllowUnverifiedCustomEditors;
+        discoveredHost = ConfigAccess.CanChangeSafetyFilter();
     }
 
     internal static string L(string key) => Language.GetTextValue("Mods.LiveModConfig.UI." + key);
@@ -223,8 +228,18 @@ internal sealed class LiveConfigUIState : UIState
             if (!ConfigAccess.CanChangeSafetyFilter())
                 return;
             FocusInput(null);
-            layout.SafeCustomEditors = !layout.SafeCustomEditors;
-            layout.Save(owner);
+            try
+            {
+                if (!LiveModConfigClientConfig.ToggleSafety())
+                    SetStatus("SaveFailed");
+                else
+                    DebugLog.Event("SafetyTitle", L("Title"), L(AllowUnverifiedCustomEditors ? "SafetyFilterOff" : "SafetyFilterOn"));
+            }
+            catch (Exception ex)
+            {
+                owner.Logger.Warn($"Live Mod Config safety preference save failed: {ex.GetType().Name}");
+                SetStatus("SaveFailed");
+            }
             // Rediscover on the next UI update, not during a mouse callback.
         };
         panel.Append(safetyButton);
@@ -301,17 +316,19 @@ internal sealed class LiveConfigUIState : UIState
         lastSafetyButtonState = buttonState;
         safetyButton.SetText(Fit(L(relaxed ? "SafetyFilterOff" : "SafetyFilterOn"), 176, 0.78f));
         safetyButton.BackgroundColor = !canChange ? new Color(42, 48, 60) :
-            relaxed ? new Color(116, 89, 40) : new Color(48, 67, 103);
+            relaxed ? new Color(116, 46, 53) : new Color(48, 67, 103);
     }
 
     private void RefreshSafetyDiscovery()
     {
         bool relaxed = AllowUnverifiedCustomEditors;
-        if (relaxed == discoveredRelaxed)
+        bool host = ConfigAccess.CanChangeSafetyFilter();
+        if (relaxed == discoveredRelaxed && host == discoveredHost)
             return;
 
         FocusInput(null);
         discoveredRelaxed = relaxed;
+        discoveredHost = host;
         bool success = ConfigDiscovery.TryCollect(owner, out List<ConfigDescriptor> configs, relaxed);
         // If discovery fails, clear stale rows rather than retaining
         // unverified rows after a return to safe mode.
@@ -431,7 +448,7 @@ internal sealed class LiveConfigUIState : UIState
         entries.Clear();
         var rows = new List<UIElement>();
         selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
-            L("ChooseConfig") : selected.Config.Mod.DisplayName + " / " + selected.Config.DisplayName.Value;
+            L("ChooseConfig") : ConfigLocalization.PlainDisplay(selected.Config.Mod.DisplayName) + " / " + ConfigLocalization.PlainDisplay(selected.Config.DisplayName.Value);
         title.SetText(Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
 
         if (layout.ShowFavorites)
@@ -443,8 +460,8 @@ internal sealed class LiveConfigUIState : UIState
                 var group = descriptor.Entries.Where(entry => IsFavorite(descriptor.Config, entry) && Matches(descriptor.Config, entry, terms)).ToList();
                 if (group.Count == 0)
                     continue;
-                var header = new UIText(Fit(descriptor.Config.Mod.DisplayName + " / " +
-                    descriptor.Config.DisplayName.Value, Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
+                var header = new UIText(Fit(ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName) + " / " +
+                    ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value), Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
                 header.Height.Set(23, 0);
                 header.Width.Set(0, 1);
                 rows.Add(header);
@@ -473,6 +490,7 @@ internal sealed class LiveConfigUIState : UIState
         }
         catch (Exception ex)
         {
+            DebugLog.Event("EditTitle", descriptor.Config.FullName + "/" + entry.Member.Name, DebugLog.L("MetadataError"));
             owner.Logger.Warn($"Live Mod Config skipped UI row {descriptor.Config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
         }
     }
@@ -551,7 +569,9 @@ internal sealed class LiveConfigUIState : UIState
 
     private UIAutoScaleTextTextPanel<string> ToolButton(string text, float left, float width, Action action)
     {
-        var button = new UIAutoScaleTextTextPanel<string>(text, 0.75f);
+        UIAutoScaleTextTextPanel<string> button = text is "+" or "-"
+            ? new StepButton(text == "+")
+            : new UIAutoScaleTextTextPanel<string>(text, 0.75f);
         button.SetPadding(2);
         button.Left.Set(left, 0);
         button.Top.Set(35, 0);
@@ -734,9 +754,9 @@ internal sealed class LiveConfigUIState : UIState
         {
             this.selected = selected;
             Descriptor = descriptor;
-            string name = descriptor.Config.Mod.DisplayName;
+            string name = ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName);
             string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
-                + " / " + descriptor.Config.DisplayName.Value;
+                + " / " + ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value);
             fullCaption = name + "\n" + scope;
             Width.Set(0, 1);
             Height.Set(50, 0);

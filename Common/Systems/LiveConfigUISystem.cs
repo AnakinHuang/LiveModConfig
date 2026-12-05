@@ -16,6 +16,8 @@ namespace LiveModConfig.Common.Systems;
 internal sealed class LiveConfigUISystem : ModSystem
 {
     private UserInterface ui;
+    private UserInterface launcher;
+    private bool interfaceAvailable = true;
     private GameTime lastUpdate = new GameTime();
     private bool escapeWasDown;
     private bool consumeEscape;
@@ -24,13 +26,15 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     public override void Load()
     {
-        if (!Main.dedServ)
-            ui = new UserInterface();
+        if (Main.dedServ)
+            return;
+        ui = new UserInterface();
+        launcher = new UserInterface();
     }
 
     internal void Toggle()
     {
-        if (ui == null || Main.gameMenu)
+        if (ui == null || !CanToggle())
             return;
         if (ui.CurrentState != null)
         {
@@ -39,7 +43,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         }
 
         var layout = WindowLayout.Load(Mod);
-        bool relaxed = !layout.SafeCustomEditors && ConfigAccess.CanChangeSafetyFilter();
+        bool relaxed = LiveModConfigClientConfig.Relaxed;
         if (!ConfigDiscovery.TryCollect(Mod, out List<ConfigDescriptor> configs, relaxed))
         {
             Main.NewText(Language.GetTextValue("Mods.LiveModConfig.Diagnostics.Unavailable"));
@@ -59,6 +63,16 @@ internal sealed class LiveConfigUISystem : ModSystem
             Main.NewText(Language.GetTextValue("Mods.LiveModConfig.UI.SaveFailed"));
         }
     }
+
+    internal static bool CanToggle() =>
+        Main.hasFocus && !Main.gameMenu && !Main.drawingPlayerChat && !Main.editSign &&
+        !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen && !PlayerInput.WritingText &&
+        Main.CurrentInputTextTakerOverride == null;
+
+    private bool ShowLauncher() =>
+        launcher != null && interfaceAvailable && ui?.CurrentState == null && CanToggle() &&
+        LiveModConfigClientConfig.Settings.ShowLauncher &&
+        (!LiveModConfigClientConfig.Settings.LauncherInventoryOnly || Main.playerInventory);
 
     private void Close()
     {
@@ -81,15 +95,17 @@ internal sealed class LiveConfigUISystem : ModSystem
     {
         Close();
         ConfigEditor.ClearPending();
+        DebugLog.Clear();
+        launcher?.SetState(null);
+        interfaceAvailable = true;
         consumeEnter = consumeEscape = false;
+        escapeWasDown = enterWasDown = false;
     }
 
     public override void Unload()
     {
-        Close();
-        ConfigEditor.ClearPending();
-        consumeEnter = consumeEscape = false;
-        ui = null;
+        OnWorldUnload();
+        ui = launcher = null;
     }
 
     public override void PostUpdateInput()
@@ -135,7 +151,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         }
         if (!down)
             consumeEscape = false;
-        if (down && !escapeWasDown && ui?.CurrentState is LiveConfigUIState state &&
+        if (down && !escapeWasDown && ui?.CurrentState is LiveConfigUIState state && state.CanHandleEscape &&
             !Main.gameMenu && !Main.drawingPlayerChat && !Main.editSign &&
             !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen &&
             (Main.CurrentInputTextTakerOverride == null ||
@@ -155,7 +171,20 @@ internal sealed class LiveConfigUISystem : ModSystem
     public override void UpdateUI(GameTime gameTime)
     {
         lastUpdate = gameTime;
-        if (ui?.CurrentState == null)
+        if (ui == null)
+            return;
+        ConfigEditor.PollPending(Mod);
+
+        if (ShowLauncher())
+        {
+            if (launcher.CurrentState == null)
+                launcher.SetState(new LauncherUIState(Toggle, () => launcher.MousePosition));
+            launcher.Update(gameTime);
+        }
+        else if (launcher?.CurrentState != null)
+            launcher.SetState(null);
+
+        if (ui.CurrentState == null)
             return;
 
         if (Main.gameMenu || Main.inFancyUI || Main.mapFullscreen)
@@ -169,22 +198,29 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
-        if (ui?.CurrentState == null)
+        if (ui == null)
             return;
         int index = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
+        interfaceAvailable = index >= 0;
         if (index < 0)
         {
             // Do not leave an invisible interactive overlay if a UI mod
             // removes the vanilla layer used as our draw anchor.
             Close();
+            launcher?.SetState(null);
             return;
         }
+
+        if (ui.CurrentState == null && launcher?.CurrentState == null)
+            return;
 
         layers.Insert(index, new LegacyGameInterfaceLayer("LiveModConfig: Floating editor",
             () =>
             {
                 if (ui?.CurrentState != null)
                     ui.Draw(Main.spriteBatch, lastUpdate);
+                else if (ShowLauncher() && launcher?.CurrentState != null)
+                    launcher.Draw(Main.spriteBatch, lastUpdate);
                 return true;
             }, InterfaceScaleType.UI));
     }

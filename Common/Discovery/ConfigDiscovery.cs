@@ -6,6 +6,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Microsoft.Xna.Framework;
 using LiveModConfig.Common.Editing;
+using LiveModConfig.Common.Systems;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
@@ -19,6 +20,7 @@ internal static class ConfigDiscovery
         bool allowUnverifiedCustomEditors = false)
     {
         result = new List<ConfigDescriptor>();
+        DebugLog.Scan scan = DebugLog.Enabled ? new DebugLog.Scan(owner) : null;
         try
         {
             FieldInfo registryField = typeof(ConfigManager).GetField(
@@ -41,25 +43,38 @@ internal static class ConfigDiscovery
                     {
                         // Only the local Host & Play host gets the server editor in multiplayer.
                         if (!ConfigAccess.CanEdit(config))
+                        {
+                            scan?.Skip(config.FullName, "Permission");
                             continue;
+                        }
 
                         // A custom reload predicate cannot be inferred from attributes.
                         MethodInfo reload = config.GetType().GetMethod(nameof(ModConfig.NeedsReload),
                             new[] { typeof(ModConfig) });
                         if (reload?.DeclaringType != typeof(ModConfig))
+                        {
+                            scan?.Skip(config.FullName, "CustomReload");
                             continue;
+                        }
 
                         var entries = new List<ConfigEntry>();
                         foreach (MemberInfo member in config.GetType().GetMembers(BindingFlags.Public | BindingFlags.Instance))
                         {
                             try
                             {
-                                if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry, allowUnverifiedCustomEditors))
+                                if (member is not FieldInfo && member is not PropertyInfo)
+                                    continue;
+                                if (member.DeclaringType == typeof(ModConfig))
+                                    continue;
+                                if (ConfigFilter.TryDescribe(config, member, out ConfigEntry entry, out string reason, allowUnverifiedCustomEditors))
                                     entries.Add(entry);
+                                else
+                                    scan?.Skip(config.FullName + "/" + member.Name, reason);
                             }
                             catch (Exception ex)
                             {
                                 // Invalid third-party metadata should not hide its siblings.
+                                scan?.Skip(config.FullName + "/" + member.Name, "MetadataError");
                                 owner.Logger.Warn($"Live Mod Config skipped member {mod.Name}/{config.Name}/{member.Name}: {ex.GetType().Name}");
                             }
                         }
@@ -69,10 +84,12 @@ internal static class ConfigDiscovery
                     }
                     catch (Exception ex)
                     {
+                        scan?.Skip(config.FullName, "MetadataError");
                         owner.Logger.Warn($"Skipping config {mod.Name}/{config.Name}: {ex.GetType().Name}");
                     }
                 }
             }
+            scan?.Finish(result.Count, result.Sum(c => c.Entries.Count));
             return true;
         }
         catch (Exception ex)
@@ -87,13 +104,26 @@ internal static class ConfigDiscovery
 internal static class ConfigFilter
 {
     internal static bool TryDescribe(ModConfig config, MemberInfo member, out ConfigEntry entry,
-        bool allowUnverifiedCustomEditors = false)
+        bool allowUnverifiedCustomEditors = false) =>
+        TryDescribe(config, member, out entry, out _, allowUnverifiedCustomEditors);
+
+    internal static bool TryDescribe(ModConfig config, MemberInfo member, out ConfigEntry entry,
+        out string reason, bool allowUnverifiedCustomEditors = false)
     {
         entry = null;
-        if (member.DeclaringType == typeof(ModConfig) ||
-            Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true) ||
-            Attribute.IsDefined(member, typeof(ReloadRequiredAttribute), true))
+        reason = "ReadOnlyMember";
+        if (member.DeclaringType == typeof(ModConfig))
             return false;
+        if (Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true))
+        {
+            reason = "IgnoredMember";
+            return false;
+        }
+        if (Attribute.IsDefined(member, typeof(ReloadRequiredAttribute), true))
+        {
+            reason = "ReloadMember";
+            return false;
+        }
 
         Type type;
         switch (member)
@@ -112,40 +142,43 @@ internal static class ConfigFilter
                 return false;
         }
 
-        // Only this custom-editor compatibility gate is optional. Ordinary
-        // guests always use it, even if a saved local preference is relaxed.
-        if (!allowUnverifiedCustomEditors || !ConfigAccess.CanChangeSafetyFilter())
+        if (Attribute.IsDefined(type, typeof(ReloadRequiredAttribute), true))
         {
-            // tML resolves member-level editor before value-type editor.
-            var customUI = member.GetCustomAttribute<CustomModConfigItemAttribute>(true) ??
-                           type.GetCustomAttribute<CustomModConfigItemAttribute>(true);
-            if (customUI != null && !ScalarEditorRegistry.IsRegistered(config.Mod, customUI.Type, type))
-                return false;
+            reason = "ReloadMember";
+            return false;
         }
 
+        reason = "UnsupportedType";
         if (type != typeof(bool) && !type.IsEnum && type != typeof(int) &&
             type != typeof(float) && type != typeof(double) &&
             type != typeof(Color) && type != typeof(string))
             return false;
-
         if (type.IsEnum && type.IsDefined(typeof(FlagsAttribute), false))
             return false;
 
-        var candidate = new ConfigEntry(member, type);
-        // Free-form strings are supported, but a malformed explicit choice
-        // list must not silently become an unrestricted text field.
+        // Safe mode only relaxes this exact compatibility gate. We never
+        // instantiate the author's UI or bypass native validation.
+        var customUI = member.GetCustomAttribute<CustomModConfigItemAttribute>(true) ??
+                       type.GetCustomAttribute<CustomModConfigItemAttribute>(true);
+        bool unverified = customUI != null && !ScalarEditorRegistry.IsRegistered(config.Mod, customUI.Type, type);
+        if (unverified && (!allowUnverifiedCustomEditors || !ConfigAccess.CanChangeSafetyFilter()))
+        {
+            reason = "CustomEditor";
+            return false;
+        }
+
+        var candidate = new ConfigEntry(member, type, unverified);
+        reason = "InvalidMetadata";
         if (type == typeof(string) && AdditionalValueTypes.HasStringOptions(candidate) &&
             AdditionalValueTypes.Options(candidate).Length == 0)
             return false;
-        // Hue-only and other HSL-specific editors have different semantics.
         if (type == typeof(Color) && Attribute.IsDefined(member, typeof(ColorHSLSliderAttribute), true))
             return false;
-        if (type == typeof(int) || type == typeof(float) || type == typeof(double))
-        {
-            if (!NumericSpec.TryCreate(candidate, out _))
-                return false;
-        }
+        if ((type == typeof(int) || type == typeof(float) || type == typeof(double)) &&
+            !NumericSpec.TryCreate(candidate, out _))
+            return false;
 
+        reason = "";
         entry = candidate;
         return true;
     }

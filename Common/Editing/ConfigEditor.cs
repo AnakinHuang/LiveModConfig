@@ -10,6 +10,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Systems;
 
 namespace LiveModConfig.Common.Editing;
 
@@ -132,20 +133,46 @@ internal static class ConfigEditor
     private sealed record PendingRequest(IReadOnlyList<(ConfigEntry Entry, object Value)> Changes, long SentAt);
     private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new(ReferenceEqualityComparer.Instance);
 
-    internal static void ClearPending() => pendingRequests.Clear();
+    internal static void ClearPending()
+    {
+        pendingRequests.Clear();
+        lastPoll = 0;
+    }
 
     private static bool IsWaiting(ModConfig config)
     {
         if (!pendingRequests.TryGetValue(config, out var request))
             return false;
-        if (Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5 ||
-            request.Changes.All(change => Equals(Read(config, change.Entry), change.Value)))
+        // Observed values are not a correlated server acknowledgement.
+        bool observed = request.Changes.All(change => Equals(Read(config, change.Entry), change.Value));
+        if (observed || Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5)
         {
             pendingRequests.Remove(config);
+            DebugLog.Event("RequestTitle", config.FullName,
+                DebugLog.L(observed ? "Observed" : "Unconfirmed"));
             return false;
         }
         return true;
     }
+    private static ulong lastPoll;
+
+    internal static void PollPending(Mod owner)
+    {
+        ulong now = Main.GameUpdateCount;
+        if (pendingRequests.Count == 0 || now - lastPoll < 30)
+            return;
+        lastPoll = now;
+        foreach (ModConfig config in pendingRequests.Keys.ToArray())
+        {
+            try { IsWaiting(config); }
+            catch (Exception ex)
+            {
+                pendingRequests.Remove(config);
+                owner.Logger.Warn($"Live Mod Config pending check failed: {config.FullName}: {ex.GetType().Name}");
+            }
+        }
+    }
+
     internal static object Read(ModConfig config, ConfigEntry entry) =>
         entry.Member switch
         {
@@ -225,6 +252,10 @@ internal static class ConfigEditor
             // Do not retry automatically or claim rollback; UI reads the active value.
             owner.Logger.Warn($"Live Mod Config edit failed: {config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
             return false;
+        }
+        finally
+        {
+            DebugLog.Edit(config.FullName + "/" + entry.Member.Name, status);
         }
     }
 
@@ -379,6 +410,10 @@ internal static class ConfigEditor
         {
             owner.Logger.Warn($"Live Mod Config restore defaults failed: {config.FullName}: {ex.GetType().Name}");
             return false;
+        }
+        finally
+        {
+            DebugLog.Edit(config.FullName, status);
         }
     }
 }

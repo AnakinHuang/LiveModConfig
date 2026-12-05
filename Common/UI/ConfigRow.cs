@@ -14,6 +14,7 @@ using Terraria.ModLoader.UI;
 using Terraria.UI;
 using LiveModConfig.Common.Discovery;
 using LiveModConfig.Common.Editing;
+using LiveModConfig.Common.Systems;
 
 namespace LiveModConfig.Common.UI;
 
@@ -63,9 +64,14 @@ internal sealed class ConfigRow : UIPanel
         Width.Set(0, 1);
         Height.Set(entry.ValueType == typeof(bool) ? 36 : 66, 0);
         SetPadding(5);
-        BackgroundColor = new Color(38, 53, 81) * state.BackgroundOpacity;
+        BackgroundColor = RowColor();
 
         nameLabel = new UIText(label, 0.78f);
+        if (entry.UnverifiedCustomEditor)
+        {
+            nameLabel.TextColor = new Color(255, 150, 150);
+            BorderColor = new Color(185, 72, 72);
+        }
         nameLabel.IgnoresMouseInteraction = true;
         nameLabel.Left.Set(26, 0);
         Append(nameLabel);
@@ -166,7 +172,9 @@ internal sealed class ConfigRow : UIPanel
 
     private UIAutoScaleTextTextPanel<string> AddButton(string text, float left, Action click)
     {
-        var button = new UIAutoScaleTextTextPanel<string>(text, 0.8f);
+        UIAutoScaleTextTextPanel<string> button = text is "+" or "-" && isNumeric
+            ? new StepButton(text == "+")
+            : new UIAutoScaleTextTextPanel<string>(text, 0.8f);
         button.Left.Set(left, 0);
         button.Top.Set(25, 0);
         button.Width.Set(32, 0);
@@ -177,10 +185,14 @@ internal sealed class ConfigRow : UIPanel
         return button;
     }
 
+    private Color RowColor() => (entry.UnverifiedCustomEditor
+        ? new Color(75, 36, 48) : new Color(38, 53, 81)) * state.BackgroundOpacity;
+
     private bool SubmitText(string text)
     {
         if (failed || !AdditionalValueTypes.IsValidText(text))
         {
+            DebugLog.Edit(config.FullName + "/" + entry.Member.Name, "InvalidText");
             status("InvalidText");
             return false;
         }
@@ -192,6 +204,7 @@ internal sealed class ConfigRow : UIPanel
         if (failed || current is not Color color ||
             !AdditionalValueTypes.TryParseColor(text, color, noAlpha, out Color result))
         {
+            DebugLog.Edit(config.FullName + "/" + entry.Member.Name, "InvalidColor");
             status("InvalidColor");
             return false;
         }
@@ -202,6 +215,7 @@ internal sealed class ConfigRow : UIPanel
     {
         if (failed || !double.IsFinite(value) || value < numeric.Min || value > numeric.Max)
         {
+            DebugLog.Edit(config.FullName + "/" + entry.Member.Name, "InvalidNumber");
             status("InvalidNumber");
             return false;
         }
@@ -216,6 +230,7 @@ internal sealed class ConfigRow : UIPanel
         if (!double.IsFinite(value))
         {
             // A broken third-party value can still be repaired through direct input.
+            DebugLog.Edit(config.FullName + "/" + entry.Member.Name, "InvalidNumber");
             status("InvalidNumber");
             return;
         }
@@ -323,14 +338,14 @@ internal sealed class ConfigRow : UIPanel
         else
         {
             nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
-            choiceButton.SetText(LiveConfigUIState.Fit(failed ? "-" : Format(current), Math.Max(0, width - 10), 0.8f));
+            choiceButton.SetText(LiveConfigUIState.Fit(failed ? "-" : ConfigLocalization.PlainDisplay(Format(current)), Math.Max(0, width - 10), 0.8f));
         }
     }
 
     public override void Update(GameTime gameTime)
     {
         RefreshValue();
-        BackgroundColor = new Color(38, 53, 81) * state.BackgroundOpacity;
+        BackgroundColor = RowColor();
         base.Update(gameTime);
         UpdateLabels();
     }
@@ -343,6 +358,8 @@ internal sealed class ConfigRow : UIPanel
             string text = config.Mod.DisplayName + " / " + config.DisplayName.Value + "\n" + label + ": " + Format(current);
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
+            if (entry.UnverifiedCustomEditor)
+                text += "\n" + LiveConfigUIState.L("UnsafeEditorHint");
             if (ConfigAccess.IsRemoteServerConfig(config))
                 text += "\n" + LiveConfigUIState.L("HostServerHint");
             if (isNumeric && !useSlider)
