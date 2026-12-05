@@ -77,7 +77,7 @@ UI: {
 	InvalidText: Invalid text: single line, up to 4096 characters
 	LauncherHint: Open Live Mod Config; right-drag to reposition
 	RiskWarning: Take your own risk
-	UnsafeEditorHint: Unverified custom editor: Take your own risk. LMC uses a generic scalar editor and may bypass the author's custom UI logic.
+	UnsafeEditorHint: Unverified custom editor. LMC uses a generic scalar editor and may bypass the author's custom UI logic.
 	BackToSettings: Back to settings
 	PanelUnavailable: No current data available
 	PanelReadOnly: Read-only / Live updating
@@ -94,17 +94,12 @@ Configs: {
 
 		ShowLauncher: {
 			Label: Show HUD Button
-			Tooltip: Show a small native blue phaseblade button to open the live editor.
-		}
-
-		LauncherInventoryOnly: {
-			Label: Show Only With Inventory
-			Tooltip: Hide the HUD button unless the inventory is open.
+			Tooltip: Show a small native blue phaseblade button while the inventory is open.
 		}
 
 		AnchorLauncherToInventory: {
-			Label: Anchor HUD Button to Bottom Right
-			Tooltip: Default slot to the left of Boss Checklist's default book position. Turn off to use the relative positions below; right-drag also switches to custom positioning.
+			Label: Anchor HUD Button Below Trash Slot
+			Tooltip: Default position below the inventory trash slot. Turn off to use the relative coordinates below, or right-drag the button.
 		}
 
 		LauncherX: {

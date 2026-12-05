@@ -68,13 +68,12 @@ internal sealed class LauncherUIState : UIState
         var settings = LiveModConfigClientConfig.Settings;
         float maxX = Math.Max(0, width - ButtonSize);
         float maxY = Math.Max(0, height - ButtonSize);
-        // Match Boss Checklist's bottom-right anchor convention. Its default
-        // log position is (-270, -50); leave a gap to the left of that slot.
+        Vector2 anchor = InventoryAnchor();
         float x = settings.AnchorLauncherToInventory
-            ? Math.Clamp(width - 316, 0, maxX)
+            ? Math.Clamp(anchor.X, 0, maxX)
             : maxX * (Math.Clamp(settings.LauncherX, 0, 100) / 100f);
         float y = settings.AnchorLauncherToInventory
-            ? Math.Clamp(height - 50, 0, maxY)
+            ? Math.Clamp(anchor.Y, 0, maxY)
             : maxY * (Math.Clamp(settings.LauncherY, 0, 100) / 100f);
 
         if (dragging)
@@ -113,6 +112,36 @@ internal sealed class LauncherUIState : UIState
         button.BorderColor = hover || dragging ? new Color(235, 202, 126) : new Color(190, 155, 75);
         button.BackgroundColor = hover || dragging ? new Color(65, 97, 143) : new Color(23, 34, 56, 220);
         base.Update(gameTime);
+    }
+
+    // Terraria 1.4.4 Main.DrawTrashItemSlot uses this inventory-space
+    // origin and the tML trashSlotOffset branch. Follow the same layout
+    // without touching vanilla input, private methods or global UI state.
+    private static Vector2 InventoryAnchor()
+    {
+        float x = 448f;
+        float y = 258f;
+        float scale = 0.85f;
+        if ((Main.LocalPlayer.chest != -1 || Main.npcShop > 0) && !Main.recBigList)
+        {
+            x += 5f;
+            y += 168f;
+            scale = 0.755f;
+        }
+        else if (Main.LocalPlayer.chest == -1 || Main.npcShop == -1)
+        {
+            var offset = Main.trashSlotOffset;
+            if (offset.X != 0 || offset.Y != 0)
+            {
+                x += offset.X;
+                y += offset.Y;
+                scale = 0.755f;
+            }
+        }
+
+        var slot = TextureAssets.InventoryBack.Value;
+        return new Vector2(x + (slot.Width * scale - ButtonSize) / 2f,
+            y + slot.Height * scale + 6f);
     }
 
     public override void OnDeactivate()

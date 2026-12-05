@@ -6,7 +6,7 @@
 
 ## ✨ What's new
 
-- Lower window opacity to 10%; refine outlined pixel +/- icons; use a blue phaseblade launcher with Boss Checklist-style bottom-right placement and right-drag positioning; show persistent red risk warnings and a red native Safe Mode row.
+- Lower window opacity to 10%; refine outlined pixel +/- icons; use an inventory-only blue phaseblade launcher below the native trash slot with right-drag positioning; Escape-to-close defaults off; red risk warnings appear only in hover tooltips, with red native Safe Mode row.
 
 - Native client preferences: local debug diagnostics, a configurable blue phaseblade HUD button, optional Escape-to-close, and synchronized Safe mode.
 - Red risk-marked generic scalar rows for eligible unverified custom editors when Safe mode is off. Native permissions, reload checks and unsupported-type exclusions remain.
@@ -22,7 +22,7 @@
 
 ## 🇨🇳 中文更新日志
 
-- 窗口最低不透明度降至 10%；统一更小的描边加减图标；蓝色光剑快捷按钮默认采用 Boss Checklist 风格右下角定位并支持右键拖动；持续显示红色风险文字及原生安全模式红色设置行。
+- 窗口最低不透明度降至 10%；统一更小的描边加减图标；蓝色光剑快捷按钮仅在物品栏显示，默认位于垃圾桶下方并支持右键拖动；Esc 关窗默认关闭；红色风险提示仅在悬停时显示，保留原生安全模式红色设置行。
 
 - 原生客户端设置：本地调试日志、可配置的蓝色光剑快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
 - 关闭安全模式后，符合条件的未验证自定义标量控件以红色风险行显示；保留原生权限、重载及不支持类型限制。

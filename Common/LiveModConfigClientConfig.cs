@@ -18,9 +18,6 @@ public sealed class LiveModConfigClientConfig : ModConfig
     public bool ShowLauncher;
 
     [DefaultValue(true)]
-    public bool LauncherInventoryOnly;
-
-    [DefaultValue(true)]
     public bool AnchorLauncherToInventory;
 
     [DefaultValue(2)]
@@ -33,7 +30,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [Increment(1)]
     public int LauncherY;
 
-    [DefaultValue(true)]
+    [DefaultValue(false)]
     public bool EscapeClosesWindow;
 
     [DefaultValue(true)]

@@ -72,8 +72,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     private bool ShowLauncher() =>
         launcher != null && interfaceAvailable && ui?.CurrentState == null && CanToggle() &&
-        LiveModConfigClientConfig.Settings.ShowLauncher &&
-        (!LiveModConfigClientConfig.Settings.LauncherInventoryOnly || Main.playerInventory);
+        Main.playerInventory && LiveModConfigClientConfig.Settings.ShowLauncher;
 
     private void Close()
     {
