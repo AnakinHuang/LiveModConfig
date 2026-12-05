@@ -91,7 +91,10 @@ api = read("LiveModConfig.cs")
 require("GetScalarEditorApiVersion" in api and "RegisterScalarEditor" in api, "Scalar API commands")
 require("ApiVersion = 1" in read("Common/Discovery/ScalarEditorRegistry.cs"), "Scalar API version")
 require("MovementSpeedLimiter" not in read("Common/Discovery/ConfigDiscovery.cs"), "Mod-specific discovery whitelist")
-require("SafeCustomEditors = true" in read("Common/UI/WindowLayout.cs"), "Default safe filter")
+# Safety preference is a native ModConfig field, not a window-layout preference.
+safety_config = read("Common/LiveModConfigClientConfig.cs")
+require(re.search(r"\[DefaultValue\(true\)\]\s*(?:\[[^\]\r\n]+\]\s*)*public\s+bool\s+SafeMode\s*(?:=\s*true\s*)?;", safety_config) is not None, "Default safe filter")
+require("!Settings.SafeMode && ConfigAccess.CanChangeSafetyFilter()" in safety_config, "Effective safe filter policy")
 require("TryRestoreDefaults" in read("Common/Editing/ConfigEditor.cs"), "Restore defaults action")
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
