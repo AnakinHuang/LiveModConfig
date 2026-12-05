@@ -34,6 +34,7 @@ internal sealed class ConfigRow : UIPanel
     private readonly ConfigEntry entry;
     private readonly Action<string> status;
     private readonly string label;
+    private readonly string configCaption;
     private readonly string tooltip;
     private readonly string declaredWarning;
     private readonly Color nativeRowColor;
@@ -62,6 +63,7 @@ internal sealed class ConfigRow : UIPanel
         nativeRowColor = ConfigPresentation.RowColor(entry) ?? new Color(38, 53, 81);
         this.status = status;
         label = ConfigLocalization.Text(config, entry.Member, rich: true);
+        configCaption = ConfigLocalization.ConfigCaption(config, out _, out _);
         string nativeTooltip = ConfigLocalization.Text(config, entry.Member, true);
         // Recognize the series' native, localized first-line warning format.
         // Presentation only: this must not change discovery or safety policy.
@@ -429,7 +431,7 @@ internal sealed class ConfigRow : UIPanel
     {
         if (IsMouseHovering && state.FocusedInput == null)
         {
-            string text = config.Mod.DisplayName + " / " + config.DisplayName.Value + "\n" + label + ": " + (entry.ValueType.IsEnum ? ChoiceCaption() : Format(current));
+            string text = configCaption + "\n" + label + ": " + (entry.ValueType.IsEnum ? ChoiceCaption() : Format(current));
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
             if (entry.UnverifiedCustomEditor)

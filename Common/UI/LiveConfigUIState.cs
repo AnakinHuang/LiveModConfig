@@ -954,10 +954,7 @@ internal sealed class LiveConfigUIState : UIState
             // settings. Count once when rebuilding the list, not while drawing.
             unverifiedCount = allowUnverified
                 ? descriptor.Entries.Count(entry => entry.UnverifiedCustomEditor) : 0;
-            string[] nameLines = RichConfigText.SplitBilingualTitle(descriptor.Config.Mod.DisplayName);
-            string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
-                + " / " + RichConfigText.Normalize(descriptor.Config.DisplayName.Value);
-            fullCaption = string.Join("\n", nameLines) + "\n" + scope;
+            fullCaption = ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope);
             Width.Set(0, 1);
             Height.Set(50, 0);
             SetPadding(3);

@@ -87,6 +87,16 @@ internal static class ConfigLocalization
         return string.IsNullOrWhiteSpace(formatted) ? label : formatted;
     }
 
+    // Shared by the navigation button and the full editable-row tooltip.
+    // The sidebar fits its own copy; tooltips retain the complete caption.
+    internal static string ConfigCaption(ModConfig config, out string[] nameLines, out string scope)
+    {
+        nameLines = RichConfigText.SplitBilingualTitle(config.Mod.DisplayName);
+        scope = LiveConfigUIState.L(config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
+            + " / " + RichConfigText.Normalize(config.DisplayName.Value);
+        return string.Join("\n", nameLines) + "\n" + scope;
+    }
+
     internal static string EnumText(ModConfig config, Type type, object value, bool tooltip = false, bool rich = false)
     {
         if (value == null)

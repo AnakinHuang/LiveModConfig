@@ -135,7 +135,10 @@ require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible nat
 theme_config = read("Common/LiveModConfigClientConfig.cs")
 require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 7 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
-require("RichConfigText.SplitBilingualTitle" in ui_state and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
+localization = read("Common/UI/ConfigLocalization.cs")
+require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
+require(all(token in localization for token in ('config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope"', 'RichConfigText.Normalize(config.DisplayName.Value)', 'return string.Join("\\n", nameLines) + "\\n" + scope;')), "Shared full caption and localized scope")
+require("ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope)" in ui_state and "configCaption = ConfigLocalization.ConfigCaption(config, out _, out _);" in row and 'string text = configCaption + "\\n" + label' in row and "TooltipText.Show(text, declaredWarning ??" in row, "Shared navigation and editable-row tooltip caption")
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
 require("BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);" in ui_state, "Neutral sidebar backgrounds")
 require("if (rows.Count == before)" in ui_state, "No empty section heading")
@@ -184,7 +187,7 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "9f91c8415442dac36c55320907145205f8819e01", "Canonical four-mod standard blob")
+require(standard_hash == "3b26d93ea19a46e9b6358f883cfe0f2269261349", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
