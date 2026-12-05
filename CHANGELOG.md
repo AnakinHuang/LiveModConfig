@@ -2,14 +2,18 @@
 
 ## 3.0.0 - Live Extensions & Diagnostics
 
-- Native client preferences: local debug diagnostics, a configurable wrench HUD button, optional Escape-to-close, and synchronized Safe mode.
+- Lower window opacity to 10%; refine outlined pixel +/- icons; use a blue phaseblade launcher with Boss Checklist-style bottom-right placement and right-drag positioning; show persistent red risk warnings and a red native Safe Mode row.
+
+- Native client preferences: local debug diagnostics, a configurable blue phaseblade HUD button, optional Escape-to-close, and synchronized Safe mode.
 - Red risk-marked generic scalar rows for eligible unverified custom editors when Safe mode is off. Native permissions, reload checks and unsupported-type exclusions remain.
 - Font-independent step symbols and safer localized text fitting for narrow windows.
 - Generic Read-only Panel API v1; live read-only pages for registered providers, including Movement Speed Limiter v3.0.0. No hard dependencies.
 
 ### 🇨🇳 中文更新日志
 
-- 原生客户端设置：本地调试日志、可配置的扳手快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
+- 窗口最低不透明度降至 10%；统一更小的描边加减图标；蓝色光剑快捷按钮默认采用 Boss Checklist 风格右下角定位并支持右键拖动；持续显示红色风险文字及原生安全模式红色设置行。
+
+- 原生客户端设置：本地调试日志、可配置的蓝色光剑快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
 - 关闭安全模式后，符合条件的未验证自定义标量控件以红色风险行显示；保留原生权限、重载及不支持类型限制。
 - 加减符号采用独立像素绘制，优化窄窗口的本地化文本显示。
 - 通用只读面板 API v1：支持注册模组实时只读子页，包括 Movement Speed Limiter v3.0.0；无强制依赖。

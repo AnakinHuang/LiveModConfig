@@ -32,7 +32,7 @@ That's why I created Live Mod Config.
 
 ## ✨ Features
 
-- Native client preferences: local debug diagnostics, a configurable wrench HUD button, optional Escape-to-close, and synchronized Safe mode.
+- Native client preferences: local debug diagnostics, a configurable blue phaseblade HUD button, optional Escape-to-close, and synchronized Safe mode.
 - Red risk-marked generic scalar rows for eligible unverified custom editors when Safe mode is off. Native permissions, reload checks and unsupported-type exclusions remain.
 - Font-independent step symbols and safer localized text fitting for narrow windows.
 - Generic Read-only Panel API v1; live read-only pages for registered providers, including Movement Speed Limiter v3.0.0. No hard dependencies.
@@ -45,7 +45,7 @@ That's why I created Live Mod Config.
 - Compact checkboxes, bounded sliders, step buttons, precise numeric input, enum and explicit string choices, single-line text and RGB/RGBA hex colors.
 - Native mod icons, localized labels and tooltips when available; long tooltips wrap automatically to fit the UI viewport, with a line budget for exceptionally long text.
 - Restore defaults for the selected configuration's eligible scalar settings in one confirmed save (including entries hidden by search; not unsupported lists or reload-required settings). The button is hidden on Favorites.
-- Movable, resizable window, adjustable background opacity (20-100%, default 75%), locking and reset; remembers layout and last page.
+- Movable, resizable window, adjustable background opacity (10-100%, default 75%), locking and reset; remembers layout and last page.
 - Client-only; Host & Play hosts may request eligible server settings using native server approval.
 - English and Simplified Chinese. No additional mod dependencies.
 
@@ -146,7 +146,7 @@ We passed the 27/27 joint regression with [Movement Speed Limiter](https://steam
 - 可选通用标量控件协议、默认开启的安全过滤，以及当前配置的二次确认恢复默认值功能。
 - 游戏内实时搜索、跨模组独立收藏及模组图标。
 - 复选框、滑块、加减按钮、精确数值、枚举、限定选项、单行文本和 RGB/RGBA 颜色输入。
-- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 20-100%（默认 75%），自动记忆布局及收藏。
+- 浮动窗口可拖动、缩放、锁定、重置，背景不透明度 10-100%（默认 75%），自动记忆布局及收藏。
 - 简体中文与英文；兼容性允许时使用原生名称及提示，长提示自动换行。
 - 纯客户端；Host & Play 房主通过原生机制请求修改服务端配置。
 
@@ -201,7 +201,7 @@ Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-
 
 ## v3.0.0 功能
 
-- 原生客户端设置：本地调试日志、可配置的扳手快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
+- 原生客户端设置：本地调试日志、可配置的蓝色光剑快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
 - 关闭安全模式后，符合条件的未验证自定义标量控件以红色风险行显示；保留原生权限、重载及不支持类型限制。
 - 加减符号采用独立像素绘制，优化窄窗口的本地化文本显示。
 - 通用只读面板 API v1：支持注册模组实时只读子页，包括 Movement Speed Limiter v3.0.0；无强制依赖。

@@ -716,7 +716,7 @@ internal sealed class LiveConfigUIState : UIState
 
     private void ChangeOpacity(int delta)
     {
-        layout.Opacity = Math.Clamp(layout.Opacity + delta, 20, 100);
+        layout.Opacity = Math.Clamp(layout.Opacity + delta, 10, 100);
         ApplyLayout();
         UpdateToolbar();
         layout.Save(owner);

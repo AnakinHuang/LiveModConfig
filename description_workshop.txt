@@ -13,14 +13,14 @@ Uses native configuration discovery and saving instead of replacing tModLoader's
 [h2]✨ Features[/h2]
 [list]
 [*]Non-pausing floating editor; automatically discovers eligible loaded mod settings.
-[*]Configurable wrench HUD button, optional Escape close, local debug diagnostics, synchronized Safe mode and red risk warnings.
+[*]Configurable blue phaseblade HUD button, optional Escape close, local debug diagnostics, synchronized Safe mode and red risk warnings.
 [*]Generic live read-only extension panel API (MSL v3.0.0 supports Movement Statistics).
 [*]Live search by mod, setting or tooltip; cross-mod per-setting favorites.
 [*]Checkboxes, sliders, precise input, step buttons, enums, string choices, text and hex colors.
 [*]Versioned optional scalar editor API; default-on Safe filter, adjustable by single-player users or hosts.
 [*]Restore eligible defaults for the selected config with a second click within five seconds; hidden on Favorites.
 [*]Native icons and localized labels; centered buttons and automatic tooltip wrapping.
-[*]Move, resize, lock or reset layout; 20-100% background opacity (default 75%); remembers layout, filter, favorites and last page.
+[*]Move, resize, lock or reset layout; 10-100% background opacity (default 75%); remembers layout, filter, favorites and last page.
 [*]Client-only; English and Simplified Chinese.
 [/list]
 
@@ -51,7 +51,7 @@ Other players and servers need not install this mod; target mod requirements rem
 [*]版本化可选标量控件协议；安全过滤默认开启，仅单人及房主可切换。
 [*]五秒内二次确认恢复当前配置符合条件的默认值，收藏页隐藏按钮。
 [*]原生图标和本地化名称、按钮居中、长提示自动换行。
-[*]窗口可拖动、缩放、锁定及重置，背景不透明度 20-100%（默认 75%）；记忆布局、过滤偏好、收藏及上次页面。
+[*]窗口可拖动、缩放、锁定及重置，背景不透明度 10-100%（默认 75%）；记忆布局、过滤偏好、收藏及上次页面。
 [*]纯客户端，中英双语。
 [/list]
 
@@ -83,4 +83,4 @@ Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/
 [b]献给每一位希望不中断游戏、自由调整泰拉瑞亚体验的玩家。[/b]
 
 [h2]v3.0.0 实时扩展与诊断[/h2]
-支持本地调试模式、可配置扳手快捷按钮、Esc 关闭开关、同步安全模式与红色风险提示，以及通用实时只读面板（MSL v3.0.0 提供运动统计）。
+支持本地调试模式、可配置蓝色光剑快捷按钮、Esc 关闭开关、同步安全模式与红色风险提示，以及通用实时只读面板（MSL v3.0.0 提供运动统计）。

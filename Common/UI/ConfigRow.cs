@@ -37,6 +37,7 @@ internal sealed class ConfigRow : UIPanel
     private UIText precisionHint;
     private NumericInput numericInput;
     private UIText nameLabel;
+    private UIText riskLabel;
     private UIAutoScaleTextTextPanel<string> choiceButton;
     private float lastWidth = -1;
     private object current;
@@ -62,7 +63,8 @@ internal sealed class ConfigRow : UIPanel
         useSlider = isNumeric && (numeric.Max - numeric.Min) / numeric.Step <= 10000d;
 
         Width.Set(0, 1);
-        Height.Set(entry.ValueType == typeof(bool) ? 36 : 66, 0);
+        int baseHeight = entry.ValueType == typeof(bool) ? 36 : 66;
+        Height.Set(baseHeight + (entry.UnverifiedCustomEditor ? 20 : 0), 0);
         SetPadding(5);
         BackgroundColor = RowColor();
 
@@ -71,6 +73,13 @@ internal sealed class ConfigRow : UIPanel
         {
             nameLabel.TextColor = new Color(255, 150, 150);
             BorderColor = new Color(185, 72, 72);
+            riskLabel = new UIText(LiveConfigUIState.L("RiskWarning"), 0.75f)
+            {
+                TextColor = new Color(255, 110, 110),
+                IgnoresMouseInteraction = true
+            };
+            riskLabel.Top.Set(baseHeight - 9, 0);
+            Append(riskLabel);
         }
         nameLabel.IgnoresMouseInteraction = true;
         nameLabel.Left.Set(26, 0);
@@ -79,7 +88,12 @@ internal sealed class ConfigRow : UIPanel
         var favorite = new FavoriteMark(() => state.IsFavorite(favoriteKey),
             () => state.ToggleFavorite(favoriteKey));
         if (entry.ValueType == typeof(bool))
-            favorite.VAlign = 0.5f;
+        {
+            if (entry.UnverifiedCustomEditor)
+                favorite.Top.Set(2, 0);
+            else
+                favorite.VAlign = 0.5f;
+        }
         Append(favorite);
 
         if (isNumeric)
@@ -119,12 +133,18 @@ internal sealed class ConfigRow : UIPanel
         }
         else if (entry.ValueType == typeof(bool))
         {
-            nameLabel.VAlign = 0.5f;
+            if (entry.UnverifiedCustomEditor)
+                nameLabel.Top.Set(3, 0);
+            else
+                nameLabel.VAlign = 0.5f;
             var checkbox = new CheckMark(() => !failed && current is true);
             checkbox.Width.Set(22, 0);
             checkbox.Height.Set(22, 0);
             checkbox.HAlign = 1f;
-            checkbox.VAlign = 0.5f;
+            if (entry.UnverifiedCustomEditor)
+                checkbox.Top.Set(2, 0);
+            else
+                checkbox.VAlign = 0.5f;
             checkbox.IgnoresMouseInteraction = true;
             Append(checkbox);
             // Like a native toggle, handle one mouse-down on the row.
@@ -325,6 +345,7 @@ internal sealed class ConfigRow : UIPanel
         if (!force && width == lastWidth)
             return;
         lastWidth = width;
+        riskLabel?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("RiskWarning"), Math.Max(0, width - 4), 0.75f));
 
         if (isNumeric)
         {
@@ -379,7 +400,7 @@ internal sealed class ConfigRow : UIPanel
                 if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
                     text += "\n" + enumTooltip;
             }
-            TooltipText.Show(text);
+            TooltipText.Show(text, entry.UnverifiedCustomEditor ? LiveConfigUIState.L("RiskWarning") : null);
         }
     }
 

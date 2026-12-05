@@ -17,14 +17,28 @@ internal sealed class StepButton : UIAutoScaleTextTextPanel<string>
         BackgroundColor = IsMouseHovering ? new Color(65, 97, 143) : new Color(48, 67, 103);
         base.DrawSelf(spriteBatch);
         Rectangle r = GetDimensions().ToRectangle();
-        int length = Math.Min(12, Math.Min(r.Width, r.Height) - 6);
+        int length = Math.Min(10, Math.Min(r.Width, r.Height) - 8);
         if (length < 4)
             return;
-        const int thickness = 3;
+        const int thickness = 2;
         var pixel = TextureAssets.MagicPixel.Value;
         Color color = IsMouseHovering ? new Color(255, 222, 151) : Color.White;
-        spriteBatch.Draw(pixel, new Rectangle(r.Center.X - length / 2, r.Center.Y - thickness / 2, length, thickness), color);
+        Rectangle horizontal = new(r.Center.X - length / 2, r.Center.Y - thickness / 2, length, thickness);
+        Rectangle vertical = new(r.Center.X - thickness / 2, r.Center.Y - length / 2, thickness, length);
+
+        // Draw the complete one-pixel dark outline before the fill, just
+        // like native outlined text. No inner seam in the plus intersection.
+        Rectangle outline = horizontal;
+        outline.Inflate(1, 1);
+        spriteBatch.Draw(pixel, outline, Color.Black);
         if (plus)
-            spriteBatch.Draw(pixel, new Rectangle(r.Center.X - thickness / 2, r.Center.Y - length / 2, thickness, length), color);
+        {
+            outline = vertical;
+            outline.Inflate(1, 1);
+            spriteBatch.Draw(pixel, outline, Color.Black);
+        }
+        spriteBatch.Draw(pixel, horizontal, color);
+        if (plus)
+            spriteBatch.Draw(pixel, vertical, color);
     }
 }

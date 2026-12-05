@@ -75,7 +75,8 @@ UI: {
 	InvalidColor: 无效的十六进制颜色
 	TextHint: 在原值上编辑，回车应用；Esc 或点击外部取消。单行文本，最多 4096 字符。
 	InvalidText: 文本无效：仅支持单行，最多 4096 字符
-	LauncherHint: "打开实时模组配置器"
+	LauncherHint: "打开实时模组配置器；右键拖动调整位置"
+	RiskWarning: "风险自负（Take your own risk）"
 	UnsafeEditorHint: "未验证的自定义控件：风险自负（Take your own risk）。LMC 使用通用标量编辑器，可能绕过作者的自定义控件逻辑。"
 	BackToSettings: "返回设置"
 	PanelUnavailable: "当前数据不可用"
@@ -91,11 +92,15 @@ Configs: {
 		}
 		ShowLauncher: {
 			Label: "显示快捷按钮"
-			Tooltip: "显示用于打开实时配置器的原生扳手按钮。"
+			Tooltip: "显示用于打开实时配置器的原生蓝色光剑按钮。"
 		}
 		LauncherInventoryOnly: {
 			Label: "仅在物品栏打开时显示"
 			Tooltip: "物品栏关闭时隐藏快捷按钮。"
+		}
+		AnchorLauncherToInventory: {
+			Label: "快捷按钮使用右下角默认位置"
+			Tooltip: "默认位于 Boss Checklist 书本位置左侧。关闭后使用下面的相对坐标；右键拖动也会自动切换至自定义位置。"
 		}
 		LauncherX: {
 			Label: "快捷按钮水平位置"
@@ -110,8 +115,8 @@ Configs: {
 			Tooltip: "关闭后 Esc 仍可取消正在编辑的文本，但不会关闭浮动窗口。"
 		}
 		SafeMode: {
-			Label: "安全模式"
-			Tooltip: "仅显示已验证的标量控件。关闭后允许符合条件的未验证自定义标量，并标红警示；普通联机玩家始终保持安全模式。风险自负。"
+			Label: "[c/FF9696:安全模式]"
+			Tooltip: "仅显示已验证的标量控件。关闭后允许符合条件的未验证自定义标量，并标红警示；普通联机玩家始终保持安全模式。[c/FF6E6E:风险自负（Take your own risk）]。"
 		}
 	}
 }

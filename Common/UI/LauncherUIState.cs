@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -17,7 +18,10 @@ internal sealed class LauncherUIState : UIState
     private readonly Action toggle;
     private readonly Func<Vector2> pointer;
     private UIPanel button;
+    private const int ButtonSize = 36;
     private float lastX = -1, lastY = -1;
+    private bool dragging;
+    private Vector2 dragOffset;
 
     internal LauncherUIState(Action toggle, Func<Vector2> pointer)
     {
@@ -33,10 +37,10 @@ internal sealed class LauncherUIState : UIState
             BackgroundColor = new Color(23, 34, 56, 220)
         };
         button.SetPadding(2);
-        button.Width.Set(36, 0);
-        button.Height.Set(36, 0);
-        Main.instance.LoadItem(ItemID.Wrench);
-        var icon = new UIImage(TextureAssets.Item[ItemID.Wrench])
+        button.Width.Set(ButtonSize, 0);
+        button.Height.Set(ButtonSize, 0);
+        Main.instance.LoadItem(ItemID.BluePhaseblade);
+        var icon = new UIImage(TextureAssets.Item[ItemID.BluePhaseblade])
         {
             ScaleToFit = true,
             IgnoresMouseInteraction = true
@@ -44,7 +48,15 @@ internal sealed class LauncherUIState : UIState
         icon.Width.Set(0, 1);
         icon.Height.Set(0, 1);
         button.Append(icon);
-        button.OnLeftClick += (_, _) => toggle();
+        button.OnLeftClick += (_, _) => { if (!dragging) toggle(); };
+        button.OnRightMouseDown += (evt, _) =>
+        {
+            if (!Main.hasFocus)
+                return;
+            var bounds = button.GetDimensions();
+            dragOffset = evt.MousePosition - new Vector2(bounds.X, bounds.Y);
+            dragging = true;
+        };
         Append(button);
     }
 
@@ -54,8 +66,35 @@ internal sealed class LauncherUIState : UIState
         float width = view.Width > 0 ? view.Width : Main.screenWidth / Main.UIScale;
         float height = view.Height > 0 ? view.Height : Main.screenHeight / Main.UIScale;
         var settings = LiveModConfigClientConfig.Settings;
-        float x = Math.Max(0, width - 36) * (Math.Clamp(settings.LauncherX, 0, 100) / 100f);
-        float y = Math.Max(0, height - 36) * (Math.Clamp(settings.LauncherY, 0, 100) / 100f);
+        float maxX = Math.Max(0, width - ButtonSize);
+        float maxY = Math.Max(0, height - ButtonSize);
+        // Match Boss Checklist's bottom-right anchor convention. Its default
+        // log position is (-270, -50); leave a gap to the left of that slot.
+        float x = settings.AnchorLauncherToInventory
+            ? Math.Clamp(width - 316, 0, maxX)
+            : maxX * (Math.Clamp(settings.LauncherX, 0, 100) / 100f);
+        float y = settings.AnchorLauncherToInventory
+            ? Math.Clamp(height - 50, 0, maxY)
+            : maxY * (Math.Clamp(settings.LauncherY, 0, 100) / 100f);
+
+        if (dragging)
+        {
+            if (!Main.hasFocus)
+                dragging = false;
+            else
+            {
+                Vector2 target = pointer() - dragOffset;
+                x = Math.Clamp(target.X, 0, maxX);
+                y = Math.Clamp(target.Y, 0, maxY);
+                if (Mouse.GetState().RightButton != ButtonState.Pressed)
+                {
+                    dragging = false;
+                    int horizontal = maxX > 0 ? (int)Math.Round(x / maxX * 100) : 0;
+                    int vertical = maxY > 0 ? (int)Math.Round(y / maxY * 100) : 0;
+                    LiveModConfigClientConfig.SaveLauncherPosition(horizontal, vertical);
+                }
+            }
+        }
         if (x != lastX || y != lastY)
         {
             lastX = x;
@@ -66,19 +105,26 @@ internal sealed class LauncherUIState : UIState
         }
 
         bool hover = button.ContainsPoint(pointer());
-        if (hover)
+        if (hover || dragging)
         {
             Main.LocalPlayer.mouseInterface = true;
             PlayerInput.LockVanillaMouseScroll("LiveModConfig/Launcher");
         }
-        button.BackgroundColor = hover ? new Color(65, 97, 143) : new Color(23, 34, 56, 220);
+        button.BorderColor = hover || dragging ? new Color(235, 202, 126) : new Color(190, 155, 75);
+        button.BackgroundColor = hover || dragging ? new Color(65, 97, 143) : new Color(23, 34, 56, 220);
         base.Update(gameTime);
+    }
+
+    public override void OnDeactivate()
+    {
+        dragging = false;
+        base.OnDeactivate();
     }
 
     public override void Draw(SpriteBatch spriteBatch)
     {
         base.Draw(spriteBatch);
-        if (button?.IsMouseHovering == true)
+        if (!dragging && button?.IsMouseHovering == true)
             TooltipText.Show(LiveConfigUIState.L("LauncherHint"));
     }
 }

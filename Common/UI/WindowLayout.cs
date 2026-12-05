@@ -35,7 +35,7 @@ internal sealed class WindowLayout
                     result.Height = float.IsFinite(result.Height) ? Math.Clamp(result.Height, 320, 1400) : 500;
                     result.X = float.IsFinite(result.X) ? Math.Clamp(result.X, -1, 10000) : -1;
                     result.Y = float.IsFinite(result.Y) ? Math.Clamp(result.Y, -1, 10000) : -1;
-                    result.Opacity = Math.Clamp(result.Opacity, 20, 100);
+                    result.Opacity = Math.Clamp(result.Opacity, 10, 100);
                     result.SelectedConfig ??= "";
                     result.Favorites = new HashSet<string>(result.Favorites ?? new HashSet<string>(), StringComparer.Ordinal);
                     return result;
