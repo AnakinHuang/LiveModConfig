@@ -64,7 +64,8 @@ UI: {
 	WaitingForServer: Waiting for server / try again after reply or 5 seconds
 	HostServerHint: Host server config: slider commits on release; server decides whether to accept.
 	SearchPlaceholder: Search mods or settings...
-	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; X clears the filter.
+	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; the trash icon clears the filter.
+	ClearSearch: Clear search
 	Favorites: Favorites
 	Favorite: Add to favorites
 	Unfavorite: Remove from favorites

@@ -64,7 +64,8 @@ UI: {
 	WaitingForServer: 等待服务器回复 / 回复后或 5 秒后再试
 	HostServerHint: 房主服务端配置：滑块松开后提交，由服务器决定是否接受。
 	SearchPlaceholder: 搜索模组或设置...
-	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，X 清空筛选。
+	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，垃圾桶图标清空筛选。
+	ClearSearch: 清空搜索
 	Favorites: 收藏
 	Favorite: 添加收藏
 	Unfavorite: 取消收藏

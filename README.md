@@ -59,7 +59,7 @@ That's why I created Live Mod Config.
 6. Drag the title bar or bottom-right grip to move or resize. Adjust opacity or lock the window; Reset restores the centered default layout without deleting favorites.
 7. Press the bound hotkey, Esc (after releasing active text focus), or X to close.
 
-Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with X. The last page, layout, safe-filter preference and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
+Search updates while typing, matches the current language and internal names, and is not persisted. Clear it with the native trash icon (the upper-right X closes the window). The last page, layout, safe-filter preference and favorites are stored in `<tModLoader SavePath>/LiveModConfig/layout.json`.
 
 ## 📸 Screenshots / 游戏截图
 

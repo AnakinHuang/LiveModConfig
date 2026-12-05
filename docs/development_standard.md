@@ -21,6 +21,7 @@ EditorConfig specifies basic whitespace only; it does not reproduce tML's serial
 - Keep each mod independently usable; optional integrations negotiate versioned APIs.
 - Chat reports use one standalone [MOD] header line followed by localized content in the mod's accent color.
 - Precise +/- icons: at most 10 UI pixels, two-pixel fill stroke, one-pixel black outline, white normal and gold hover. Preserve hitboxes and native input semantics.
+- Distinguish window close (X) from clearing a transient search. LMC search clear uses the existing native `TextureAssets.Trash` sprite, centered in a 22x22 UI-pixel image inside the original 32x26 button, with unchanged hitbox, neutral button style, and localized hover hint (Clear search / 清空搜索). The child icon ignores mouse interaction; the parent clears only the current query and input focus. Use loaded game assets, no bundled duplicate sprite, and no global UI hook.
 - Floating-window background opacity: 10–100%, default 75%, five-percent steps where applicable.
 - Keep release metadata, bilingual documentation, existing publication identity and artwork aligned. Develop on dev/v3.0.0; release only after actual validation.
 

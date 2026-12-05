@@ -65,3 +65,7 @@ CalamityConfig.cs uses class/member BackgroundColor and SliderColor; tML UIModCo
 ## Final visual refinement (pending in-game acceptance)
 
 The v3.0.0 feature freeze remains unchanged. The shared palette, localized titles, LMC title rich-text/isolated shell behavior and documentation asset names follow the [development standard](development_standard.md). Original PNG blobs are preserved; final icon replacement and target-build visual validation remain separate. Static checks do not establish compilation or runtime acceptance.
+
+## Final search-clear affordance (pending local acceptance)
+
+Replace the search-clear X with the native Trash sprite and bilingual hover hint. Preserve the separate window-close X, original button bounds, focus release and SetQuery("") behavior. No changes to favorite/config values or gameplay. Verify both languages, UI scaling, clearing active/empty searches, and subsequent input. Build and release checkers require local execution.

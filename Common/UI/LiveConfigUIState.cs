@@ -213,7 +213,7 @@ internal sealed class LiveConfigUIState : UIState
         search.Height.Set(26, 0);
         panel.Append(search);
 
-        var clear = new UIAutoScaleTextTextPanel<string>("X", 0.85f);
+        var clear = new ClearSearchButton();
         clear.SetPadding(2);
         clear.HAlign = 1;
         clear.Top.Set(69, 0);
@@ -892,6 +892,32 @@ internal sealed class LiveConfigUIState : UIState
                 title.SetText(RichConfigText.Fit(selectedTitle, width, 0.8f));
                 lastTitleWidth = width;
             }
+        }
+    }
+
+    // The native trash sprite distinguishes clearing the transient query
+    // from closing the window. The parent remains the only click target.
+    private sealed class ClearSearchButton : UIAutoScaleTextTextPanel<string>
+    {
+        internal ClearSearchButton() : base("", 0.85f)
+        {
+            var icon = new UIImage(TextureAssets.Trash)
+            {
+                ScaleToFit = true,
+                IgnoresMouseInteraction = true,
+                HAlign = 0.5f,
+                VAlign = 0.5f
+            };
+            icon.Width.Set(22, 0);
+            icon.Height.Set(22, 0);
+            Append(icon);
+        }
+
+        protected override void DrawSelf(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch)
+        {
+            base.DrawSelf(spriteBatch);
+            if (IsMouseHovering)
+                TooltipText.Show(L("ClearSearch"));
         }
     }
 
