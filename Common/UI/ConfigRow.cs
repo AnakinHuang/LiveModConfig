@@ -51,7 +51,7 @@ internal sealed class ConfigRow : UIPanel
         this.config = config;
         this.entry = entry;
         this.status = status;
-        label = ConfigLocalization.Text(config, entry.Member);
+        label = ConfigLocalization.Text(config, entry.Member, rich: true);
         string nativeTooltip = ConfigLocalization.Text(config, entry.Member, true);
         // Recognize the series' native, localized first-line warning format.
         // Presentation only: this must not change discovery or safety policy.
@@ -72,7 +72,8 @@ internal sealed class ConfigRow : UIPanel
         SetPadding(5);
         BackgroundColor = RowColor();
 
-        nameLabel = new UIText(label, 0.78f);
+        // Fit after layout rather than assigning an unbounded native minimum width.
+        nameLabel = new UIText("", 0.78f);
         if (HasRiskWarning)
         {
             nameLabel.TextColor = new Color(255, 150, 150);
@@ -171,7 +172,7 @@ internal sealed class ConfigRow : UIPanel
         }
         else
         {
-            choiceButton = AddButton(ConfigLocalization.PlainDisplay(Format(current)), 0, Cycle);
+            choiceButton = AddButton("", 0, Cycle);
             choiceButton.Width.Set(0, 1);
         }
     }
@@ -281,6 +282,12 @@ internal sealed class ConfigRow : UIPanel
         }
     }
 
+    private string DisplayLabel => HasRiskWarning ? ConfigLocalization.PlainDisplay(label) : label;
+
+    private string ChoiceCaption() => failed ? "-" : entry.ValueType.IsEnum
+        ? ConfigLocalization.EnumText(config, entry.ValueType, current, rich: true)
+        : ConfigLocalization.PlainDisplay(Format(current));
+
     private string Format(object value) =>
         value is Color color ? AdditionalValueTypes.FormatColor(color, noAlpha) :
         value is bool boolean ? LiveConfigUIState.L(boolean ? "On" : "Off") :
@@ -341,16 +348,16 @@ internal sealed class ConfigRow : UIPanel
                 numericInput.Recalculate();
             }
             precisionHint?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("PreciseMode"), Math.Max(0, width - 84), 0.72f));
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - valueWidth - 36), 0.78f));
+            nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - valueWidth - 36), 0.78f));
         }
         else if (entry.ValueType == typeof(bool))
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 56), 0.78f));
+            nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - 56), 0.78f));
         else if (isColor || isFreeText)
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
+            nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - 26), 0.78f));
         else
         {
-            nameLabel.SetText(LiveConfigUIState.Fit(label, Math.Max(0, width - 26), 0.78f));
-            choiceButton.SetText(LiveConfigUIState.Fit(failed ? "-" : ConfigLocalization.PlainDisplay(Format(current)), Math.Max(0, width - 10), 0.8f));
+            nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - 26), 0.78f));
+            choiceButton.SetText(RichConfigText.Fit(ChoiceCaption(), Math.Max(0, width - 10), 0.8f));
         }
     }
 
@@ -406,7 +413,7 @@ internal sealed class ConfigRow : UIPanel
     {
         if (IsMouseHovering && state.FocusedInput == null)
         {
-            string text = config.Mod.DisplayName + " / " + config.DisplayName.Value + "\n" + label + ": " + Format(current);
+            string text = config.Mod.DisplayName + " / " + config.DisplayName.Value + "\n" + label + ": " + (entry.ValueType.IsEnum ? ChoiceCaption() : Format(current));
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
             if (entry.UnverifiedCustomEditor)

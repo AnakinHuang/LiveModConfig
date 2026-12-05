@@ -19,7 +19,7 @@ internal static class ConfigLocalization
         BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public,
         null, new[] { typeof(PropertyFieldWrapper) }, null);
 
-    internal static string Text(ModConfig config, MemberInfo member, bool tooltip = false)
+    internal static string Text(ModConfig config, MemberInfo member, bool tooltip = false, bool rich = false)
     {
         try
         {
@@ -32,7 +32,7 @@ internal static class ConfigLocalization
             var method = tooltip ? Tooltip : Label;
             if (wrapper != null && method != null &&
                 method.Invoke(null, new object[] { wrapper }) is string text)
-                return tooltip ? text : CleanLabel(text, member.Name);
+                return tooltip ? text : CleanLabel(text, member.Name, rich);
         }
         catch (Exception)
         {
@@ -49,13 +49,13 @@ internal static class ConfigLocalization
         {
             string value = Language.GetTextValue(key);
             if (!string.IsNullOrWhiteSpace(value))
-                return tooltip ? value : CleanLabel(value, member.Name);
+                return tooltip ? value : CleanLabel(value, member.Name, rich);
         }
         return tooltip ? string.Empty : Humanize(member.Name);
     }
 
-    // Fit plain labels, not partially cut Terraria chat markup. Preserve the
-    // original rich tooltip. Missing keys fall back to a readable member name.
+    // Plain labels remain the default for search, names and other non-rich
+    // callers. Only row presentation opts into bounded color markup.
     private static readonly Regex ColorTag = new(@"\[c(?:/[0-9a-fA-F]{6,8})?:([^\]\r\n]*)\]", RegexOptions.Compiled);
     private static readonly Regex OtherTag = new(@"\[[A-Za-z][A-Za-z0-9]*(?:/[^:\]\r\n]*)?:[^\]\r\n]*\]", RegexOptions.Compiled);
     private static readonly Regex WordBoundary = new(@"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", RegexOptions.Compiled);
@@ -71,7 +71,7 @@ internal static class ConfigLocalization
         return OtherTag.Replace(value, "").Replace('\r', ' ').Replace('\n', ' ').Trim();
     }
 
-    private static string CleanLabel(string value, string fallback)
+    private static string CleanLabel(string value, string fallback, bool rich)
     {
         string key = value?.TrimStart('$');
         if (!string.IsNullOrEmpty(key) && key != value && Language.Exists(key))
@@ -81,10 +81,10 @@ internal static class ConfigLocalization
             label.StartsWith("Mods.", StringComparison.Ordinal) ||
             label.StartsWith("tModLoader.", StringComparison.Ordinal))
             return Humanize(fallback);
-        return label;
+        return rich ? RichConfigText.Normalize(value) : label;
     }
 
-    internal static string EnumText(ModConfig config, Type type, object value, bool tooltip = false)
+    internal static string EnumText(ModConfig config, Type type, object value, bool tooltip = false, bool rich = false)
     {
         if (value == null)
             return string.Empty;
@@ -92,6 +92,6 @@ internal static class ConfigLocalization
         if (name == null)
             return tooltip ? string.Empty : Language.GetTextValue("tModLoader.ModConfigUnknownEnum");
         FieldInfo field = type.GetField(name);
-        return field == null ? (tooltip ? string.Empty : name) : Text(config, field, tooltip);
+        return field == null ? (tooltip ? string.Empty : name) : Text(config, field, tooltip, rich);
     }
 }
