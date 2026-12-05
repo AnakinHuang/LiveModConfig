@@ -94,7 +94,12 @@ Configs: {
 
 		ShowLauncher: {
 			Label: Show HUD Button
-			Tooltip: Show a small native blue phaseblade button while the inventory is open.
+			Tooltip: Show a small native blue phaseblade button to open the live editor.
+		}
+
+		LauncherInventoryOnly: {
+			Label: Show Only With Inventory
+			Tooltip: When enabled, show the button only while the inventory is open. When disabled, keep it visible at the same position outside the inventory.
 		}
 
 		AnchorLauncherToInventory: {

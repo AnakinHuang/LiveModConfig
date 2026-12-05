@@ -94,7 +94,12 @@ Configs: {
 
 		ShowLauncher: {
 			Label: 显示快捷按钮
-			Tooltip: 仅在物品栏打开时显示原生蓝色光剑快捷按钮。
+			Tooltip: 显示用于打开实时配置器的原生蓝色光剑快捷按钮。
+		}
+
+		LauncherInventoryOnly: {
+			Label: 仅在物品栏打开时显示
+			Tooltip: 开启时仅在物品栏打开时显示；关闭后在物品栏关闭时也保持同一位置显示。
 		}
 
 		AnchorLauncherToInventory: {

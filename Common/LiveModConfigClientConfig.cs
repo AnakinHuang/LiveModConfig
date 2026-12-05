@@ -18,6 +18,9 @@ public sealed class LiveModConfigClientConfig : ModConfig
     public bool ShowLauncher;
 
     [DefaultValue(true)]
+    public bool LauncherInventoryOnly;
+
+    [DefaultValue(true)]
     public bool AnchorLauncherToInventory;
 
     [DefaultValue(2)]
