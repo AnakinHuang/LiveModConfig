@@ -27,6 +27,8 @@ internal sealed class ConfigRow : UIPanel
     private readonly Action<string> status;
     private readonly string label;
     private readonly string tooltip;
+    private readonly string declaredWarning;
+    private bool HasRiskWarning => entry.UnverifiedCustomEditor || declaredWarning != null;
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
     private readonly bool useSlider;
@@ -50,7 +52,11 @@ internal sealed class ConfigRow : UIPanel
         this.entry = entry;
         this.status = status;
         label = ConfigLocalization.Text(config, entry.Member);
-        tooltip = ConfigLocalization.Text(config, entry.Member, true);
+        string nativeTooltip = ConfigLocalization.Text(config, entry.Member, true);
+        // Recognize the series' native, localized first-line warning format.
+        // Presentation only: this must not change discovery or safety policy.
+        declaredWarning = ExtractDeclaredWarning(ref nativeTooltip);
+        tooltip = nativeTooltip;
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
         isColor = entry.ValueType == typeof(Color);
@@ -67,7 +73,7 @@ internal sealed class ConfigRow : UIPanel
         BackgroundColor = RowColor();
 
         nameLabel = new UIText(label, 0.78f);
-        if (entry.UnverifiedCustomEditor)
+        if (HasRiskWarning)
         {
             nameLabel.TextColor = new Color(255, 150, 150);
             BorderColor = new Color(185, 72, 72);
@@ -191,7 +197,7 @@ internal sealed class ConfigRow : UIPanel
         status(key);
     }
 
-    private Color RowColor() => (entry.UnverifiedCustomEditor
+    private Color RowColor() => (HasRiskWarning
         ? new Color(75, 36, 48) : new Color(38, 53, 81)) * state.BackgroundOpacity;
 
     private bool SubmitText(string text)
@@ -359,7 +365,7 @@ internal sealed class ConfigRow : UIPanel
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
-        if (!entry.UnverifiedCustomEditor)
+        if (!HasRiskWarning)
             ShowRowTooltip();
     }
 
@@ -368,8 +374,32 @@ internal sealed class ConfigRow : UIPanel
         base.Draw(spriteBatch);
         // Child controls may provide their own tooltip. For a risky row,
         // render the warning last so the red heading is never replaced.
-        if (entry.UnverifiedCustomEditor)
+        if (HasRiskWarning)
             ShowRowTooltip();
+    }
+
+    private static string ExtractDeclaredWarning(ref string text)
+    {
+        const string prefix = "[c/FF6E6E:［";
+        const string suffix = "］]";
+        if (string.IsNullOrEmpty(text))
+            return null;
+
+        int newline = text.IndexOf('\n');
+        string first = (newline < 0 ? text : text[..newline]).TrimEnd('\r');
+        if (!first.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+            !first.EndsWith(suffix, StringComparison.Ordinal) ||
+            first.Length <= prefix.Length + suffix.Length)
+            return null;
+
+        string warning = first.Substring(prefix.Length, first.Length - prefix.Length - suffix.Length);
+        // Bound the opt-in heading and reject nested rich text.
+        if (warning.Length > 80 || warning.IndexOf('[') >= 0 || warning.IndexOf(']') >= 0 ||
+            string.IsNullOrWhiteSpace(warning))
+            return null;
+
+        text = newline < 0 ? string.Empty : text[(newline + 1)..];
+        return warning;
     }
 
     private void ShowRowTooltip()
@@ -394,7 +424,7 @@ internal sealed class ConfigRow : UIPanel
                 if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
                     text += "\n" + enumTooltip;
             }
-            TooltipText.Show(text, entry.UnverifiedCustomEditor ? LiveConfigUIState.L("RiskWarning") : null);
+            TooltipText.Show(text, declaredWarning ?? (entry.UnverifiedCustomEditor ? LiveConfigUIState.L("RiskWarning") : null));
         }
     }
 
