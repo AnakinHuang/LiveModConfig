@@ -97,6 +97,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         Close();
         ConfigEditor.ClearPending();
         DebugLog.Clear();
+        TooltipText.Clear();
         launcher?.SetState(null);
         launcherState = null;
         interfaceAvailable = true;

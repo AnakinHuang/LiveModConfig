@@ -868,7 +868,7 @@ internal sealed class LiveConfigUIState : UIState
         {
             base.DrawSelf(spriteBatch);
             if (IsMouseHovering)
-                TooltipText.Show(hint());
+                TooltipText.Show(hint(), L("RiskWarning"));
         }
     }
 

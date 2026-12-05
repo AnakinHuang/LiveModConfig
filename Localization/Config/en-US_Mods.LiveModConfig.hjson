@@ -89,22 +89,41 @@ Configs: {
 
 		DebugMode: {
 			Label: Debug Mode
-			Tooltip: Report skipped settings, rejected local edits and pending server changes in local chat. Actual server replies remain native.
+			Tooltip:
+				'''
+				Report skipped settings, rejected local edits
+				and pending server changes in local chat.
+				Actual server replies remain native.
+				'''
 		}
 
 		ShowLauncher: {
 			Label: Show HUD Button
-			Tooltip: Show a small native blue phaseblade button to open the live editor.
+			Tooltip:
+				'''
+				Show a small native blue phaseblade button
+				to open the live editor.
+				'''
 		}
 
 		LauncherInventoryOnly: {
 			Label: Show Only With Inventory
-			Tooltip: When enabled, show the button only while the inventory is open. When disabled, keep it visible at the same position outside the inventory.
+			Tooltip:
+				'''
+				When enabled, show the button only while the inventory is open.
+				When disabled, keep it visible at the same position
+				outside the inventory.
+				'''
 		}
 
 		AnchorLauncherToInventory: {
 			Label: Anchor HUD Button Below Trash Slot
-			Tooltip: Default position below the inventory trash slot. Turn off to use the relative coordinates below, or right-drag the button.
+			Tooltip:
+				'''
+				Default position below the inventory trash slot.
+				Turn off to use the relative coordinates below,
+				or right-drag the button.
+				'''
 		}
 
 		LauncherX: {
@@ -119,12 +138,22 @@ Configs: {
 
 		EscapeClosesWindow: {
 			Label: Escape Closes Window
-			Tooltip: When off, Escape still cancels an active text draft but does not close the overlay.
+			Tooltip:
+				'''
+				When off, Escape still cancels an active text draft
+				but does not close the overlay.
+				'''
 		}
 
 		SafeMode: {
 			Label: "[c/FF9696:Safe Mode]"
-			Tooltip: Show verified scalar editors only. Turning off permits eligible unverified custom scalars with red warnings; guests remain safe. [c/FF6E6E:Take your own risk.]
+			Tooltip:
+				'''
+				[c/FF6E6E:［Take your own risk］]
+				Show verified scalar editors only.
+				Turning off permits eligible unverified custom scalars
+				with red warnings; guests remain safe.
+				'''
 		}
 	}
 }

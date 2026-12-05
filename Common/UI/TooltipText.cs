@@ -1,46 +1,171 @@
 using System;
-using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.Xna.Framework;
+using ReLogic.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader.UI;
+using Terraria.UI.Chat;
 
 namespace LiveModConfig.Common.UI;
 
-// Wrap only the overlay's own tooltip text. Keep the native tooltip renderer,
-// placement, opacity setting and input behavior; no global UI hook.
+// Only our overlay's tooltips: preserve native drawing and complete chat tags.
 internal static class TooltipText
 {
+    private const int PreferredWidth = 480;
+    private const int MaxLines = 24;
+    private const string EastAsian = @"\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef";
+    private static readonly Regex PlainTokens = new(
+        @"\r\n|\r|\n|[^\S\r\n]+|[" + EastAsian + @"]|[^\s" + EastAsian + @"]+",
+        RegexOptions.Compiled);
+
+    private static string lastText, lastWarning, lastResult;
+    private static DynamicSpriteFont lastFont;
+    private static int lastWidth, lastLines;
+
     internal static void Show(string text, string warning = null)
     {
         if (string.IsNullOrEmpty(text) && string.IsNullOrEmpty(warning))
             return;
 
         text ??= "";
-        string WithWarning(string body) => string.IsNullOrEmpty(warning) ? body :
-            "[c/FF6E6E:" + warning + "]\n" + body;
-
         var font = FontAssets.MouseText.Value;
         float scale = Math.Max(0.1f, Main.UIScale);
-        int width = Math.Clamp((int)(Main.screenWidth / scale) - 100, 100, 480);
+        int width = Math.Clamp((int)(Main.screenWidth / scale) - 100, 100, PreferredWidth);
         float lineHeight = Math.Max(20f, font.MeasureString("Ag").Y + 4f);
-        int maxLines = Math.Clamp((int)((Main.screenHeight / scale - 100) / lineHeight), 2, 24);
+        int lines = Math.Clamp((int)((Main.screenHeight / scale - 100) / lineHeight), 2, MaxLines);
         if (!string.IsNullOrEmpty(warning))
-            maxLines = Math.Max(1, maxLines - 1);
+            lines = Math.Max(1, lines - 1);
 
-        // Most hints fit already. Wrap only the long ones, using tML's
-        // existing font-aware word wrapping and preserving explicit breaks.
-        var size = font.MeasureString(text);
-        if (size.X <= width && size.Y <= maxLines * lineHeight)
+        if (text != lastText || warning != lastWarning || font != lastFont ||
+            width != lastWidth || lines != lastLines)
         {
-            UICommon.TooltipMouseText(WithWarning(text));
-            return;
+            string body = Wrap(text, font, width, lines);
+            // The vanilla tag parser treats ASCII ']' as the closing
+            // delimiter. Fullwidth brackets keep the entire heading red.
+            lastResult = string.IsNullOrEmpty(warning) ? body :
+                "[c/FF6E6E:［" + warning + "］]\n" + body;
+            lastText = text;
+            lastWarning = warning;
+            lastFont = font;
+            lastWidth = width;
+            lastLines = lines;
+        }
+        UICommon.TooltipMouseText(lastResult);
+    }
+
+    private static IEnumerable<(string Text, bool Tag)> Tokens(string text)
+    {
+        int start = 0;
+        foreach (Match tag in ChatManager.Regexes.Format.Matches(text))
+        {
+            foreach (Match token in PlainTokens.Matches(text.Substring(start, tag.Index - start)))
+                yield return (token.Value, false);
+            yield return (tag.Value, true);
+            start = tag.Index + tag.Length;
+        }
+        foreach (Match token in PlainTokens.Matches(text.Substring(start)))
+            yield return (token.Value, false);
+    }
+
+    private static string Wrap(string text, DynamicSpriteFont font, int width, int maxLines)
+    {
+        var lines = new List<string>();
+        var line = new StringBuilder();
+        float used = 0f;
+        bool pendingSpace = false;
+        bool truncated = false;
+        float spaceWidth = font.MeasureString(" ").X;
+
+        bool FinishLine()
+        {
+            lines.Add(line.ToString());
+            line.Clear();
+            used = 0f;
+            pendingSpace = false;
+            return lines.Count < maxLines;
         }
 
-        string[] wrapped = Utils.WordwrapString(text, font, width, maxLines + 1, out _);
-        string[] lines = wrapped.Where(line => line != null)
-            .Select(line => line.TrimEnd('\r', '\n')).ToArray();
-        if (lines.Length > maxLines)
-            lines[maxLines - 1] = "...";
-        UICommon.TooltipMouseText(WithWarning(string.Join("\n", lines.Take(maxLines))));
+        bool AppendPart(string part, float size)
+        {
+            float gap = pendingSpace && line.Length > 0 ? spaceWidth : 0f;
+            if (line.Length > 0 && used + gap + size > width)
+            {
+                if (!FinishLine())
+                    return false;
+                gap = 0f;
+            }
+            if (gap > 0f)
+                line.Append(' ');
+            line.Append(part);
+            used += gap + size;
+            pendingSpace = false;
+            return true;
+        }
+
+        foreach (var token in Tokens(text))
+        {
+            string part = token.Text;
+            if (!token.Tag && (part is "\n" or "\r" or "\r\n"))
+            {
+                if (!FinishLine())
+                {
+                    truncated = true;
+                    break;
+                }
+                continue;
+            }
+            if (!token.Tag && string.IsNullOrWhiteSpace(part))
+            {
+                pendingSpace = true;
+                continue;
+            }
+
+            // A complete rich tag is indivisible, even if an external
+            // mod supplies an unusually wide tag. Never expose tag syntax.
+            float size = token.Tag
+                ? ChatManager.GetStringSize(font, part, Vector2.One).X
+                : font.MeasureString(part).X;
+            if (token.Tag || size <= width)
+            {
+                if (!AppendPart(part, size))
+                {
+                    truncated = true;
+                    break;
+                }
+                continue;
+            }
+
+            // Long unbroken words / CJK text: use Unicode text elements,
+            // not synthetic hyphens or raw UTF-16 character cuts.
+            var elements = StringInfo.GetTextElementEnumerator(part);
+            while (elements.MoveNext())
+            {
+                string element = elements.GetTextElement();
+                if (!AppendPart(element, font.MeasureString(element).X))
+                {
+                    truncated = true;
+                    break;
+                }
+            }
+            if (truncated)
+                break;
+        }
+
+        if (lines.Count < maxLines && (line.Length > 0 || lines.Count == 0))
+            lines.Add(line.ToString());
+        if (truncated && lines.Count > 0)
+            lines[lines.Count - 1] = "...";
+        return string.Join("\n", lines);
+    }
+
+    internal static void Clear()
+    {
+        lastText = lastWarning = lastResult = null;
+        lastFont = null;
+        lastWidth = lastLines = 0;
     }
 }

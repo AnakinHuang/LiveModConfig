@@ -23,3 +23,10 @@ EditorConfig specifies basic whitespace only; it does not reproduce tML's serial
 - Precise +/- icons: at most 10 UI pixels, two-pixel fill stroke, one-pixel black outline, white normal and gold hover. Preserve hitboxes and native input semantics.
 - Floating-window background opacity: 10–100%, default 75%, five-percent steps where applicable.
 - Keep release metadata, bilingual documentation, existing publication identity and artwork aligned. Develop on dev/v3.0.0; release only after actual validation.
+
+## Tooltip presentation
+
+- Native ModConfig: use concise localized HJSON text; use canonical triple-quoted multiline values for longer descriptions. Break at meaningful sentence or clause boundaries, not arbitrary character counts. Prefer roughly 50–65 English characters or 20–30 Chinese characters per line; shorter when needed. Preserve formulas, names, placeholders and complete rich-text tags.
+- Custom in-game windows: keep native tooltip rendering and use measured font-aware wrapping in UI coordinates, with a preferred width of 480 UI pixels and a viewport-dependent height limit (up to 24 lines). Preserve explicit line breaks, wrap at word or CJK text-element boundaries, and never cut complete native chat tags. Unusually wide third-party tags may remain indivisible. Use a final ellipsis if content exceeds the available height.
+- Safety warnings: the first tooltip line is a standalone red (FF6E6E) localized bracketed heading, ［Take your own risk］ or ［风险自负］, followed by a newline and normal descriptive text. Use fullwidth brackets inside native color tags because ASCII closing brackets terminate those tags. Do not mix languages or repeat the warning on each config row. Apply the same heading to native Safe Mode, its overlay toggle and unverified setting tooltips.
+- No global tooltip detours merely for styling. Keep short hints short, retain native tooltip background/placement settings, and verify native and custom tooltips in both languages at supported resolutions and UI scales. Third-party native tooltips remain owned by their respective mods.
