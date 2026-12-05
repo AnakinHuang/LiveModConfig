@@ -77,6 +77,7 @@ UI: {
 	InvalidText: Invalid text: single line, up to 4096 characters
 	LauncherHint: Open Live Mod Config; right-drag to reposition
 	RiskWarning: Take your own risk
+	UnverifiedConfigHint: Contains {0} eligible unverified settings.
 	UnsafeEditorHint: Unverified custom editor. LMC uses a generic scalar editor and may bypass the author's custom UI logic.
 	BackToSettings: Back to settings
 	PanelUnavailable: No current data available

@@ -77,6 +77,7 @@ UI: {
 	InvalidText: 文本无效：仅支持单行，最多 4096 字符
 	LauncherHint: 打开实时模组配置器；右键拖动调整位置
 	RiskWarning: 风险自负
+	UnverifiedConfigHint: 包含 {0} 项符合条件的未验证设置。
 	UnsafeEditorHint: 未验证的自定义控件。LMC 使用通用标量编辑器，可能绕过作者的自定义控件逻辑。
 	BackToSettings: 返回设置
 	PanelUnavailable: 当前数据不可用

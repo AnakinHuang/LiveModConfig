@@ -223,7 +223,8 @@ internal sealed class LiveConfigUIState : UIState
         // One fixed sidebar control, separate from favorites and search results.
         // Guests see the effective safe state but cannot change the preference.
         safetyButton = new SafetyFilterButton(
-            () => L(!ConfigAccess.CanChangeSafetyFilter() ? "SafetyFilterLockedHint" : "SafetyFilterHint"));
+            () => L(!ConfigAccess.CanChangeSafetyFilter() ? "SafetyFilterLockedHint" : "SafetyFilterHint"),
+            showRiskWarning: true);
         safetyButton.Top.Set(104, 0);
         safetyButton.Width.Set(186, 0);
         safetyButton.Height.Set(34, 0);
@@ -452,7 +453,8 @@ internal sealed class LiveConfigUIState : UIState
                 layout.SelectedConfig = descriptor.Config.FullName;
                 UpdateFavoritesButton();
                 rowsRefreshNeeded = true;
-            }, () => !layout.ShowFavorites && ReferenceEquals(selected, descriptor)));
+            }, () => !layout.ShowFavorites && ReferenceEquals(selected, descriptor),
+                AllowUnverifiedCustomEditors));
 
         modList.AddRange(buttons);
         if (!layout.ShowFavorites && selected != null)
@@ -862,13 +864,19 @@ internal sealed class LiveConfigUIState : UIState
     private sealed class SafetyFilterButton : UIAutoScaleTextTextPanel<string>
     {
         private readonly Func<string> hint;
-        internal SafetyFilterButton(Func<string> hint) : base("", 0.78f) => this.hint = hint;
+        private readonly bool showRiskWarning;
+
+        internal SafetyFilterButton(Func<string> hint, bool showRiskWarning = false) : base("", 0.78f)
+        {
+            this.hint = hint;
+            this.showRiskWarning = showRiskWarning;
+        }
 
         protected override void DrawSelf(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch)
         {
             base.DrawSelf(spriteBatch);
             if (IsMouseHovering)
-                TooltipText.Show(hint(), L("RiskWarning"));
+                TooltipText.Show(hint(), showRiskWarning ? L("RiskWarning") : null);
         }
     }
 
@@ -876,12 +884,18 @@ internal sealed class LiveConfigUIState : UIState
     {
         private readonly string fullCaption;
         private readonly Func<bool> selected;
+        private readonly int unverifiedCount;
         internal ConfigDescriptor Descriptor { get; }
 
-        internal ConfigButton(ConfigDescriptor descriptor, Action choose, Func<bool> selected)
+        internal ConfigButton(ConfigDescriptor descriptor, Action choose, Func<bool> selected,
+            bool allowUnverified)
         {
             this.selected = selected;
             Descriptor = descriptor;
+            // The descriptor already contains the permission-checked, eligible
+            // settings. Count once when rebuilding the list, not while drawing.
+            unverifiedCount = allowUnverified
+                ? descriptor.Entries.Count(entry => entry.UnverifiedCustomEditor) : 0;
             string name = ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName);
             string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
                 + " / " + ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value);
@@ -914,20 +928,27 @@ internal sealed class LiveConfigUIState : UIState
                 inset = 38;
             }
 
-            // Center the two-line label in the available area beside the
-            // icon, not over the icon. Use the native centered text renderer.
+            // Reserve a small right gutter only for pages containing
+            // unverified editors; the existing row remains one click target.
+            float gutter = unverifiedCount > 0 ? 20f : 0f;
             var caption = new UIAutoScaleTextTextPanel<string>(
-                Fit(name, 174 - inset, 0.67f) + "\n" +
-                Fit(scope, 174 - inset, 0.67f), 0.67f)
+                Fit(name, 174 - inset - gutter, 0.67f) + "\n" +
+                Fit(scope, 174 - inset - gutter, 0.67f), 0.67f)
             {
                 IgnoresMouseInteraction = true,
                 DrawPanel = false
             };
             caption.SetPadding(0);
             caption.Left.Set(inset, 0);
-            caption.Width.Set(-inset, 1f);
+            caption.Width.Set(-inset - gutter, 1f);
             caption.Height.Set(0, 1f);
             Append(caption);
+            if (unverifiedCount > 0)
+            {
+                var mark = new RiskMark { IgnoresMouseInteraction = true, VAlign = 0.5f };
+                mark.Left.Set(-16f, 1f);
+                Append(mark);
+            }
             OnLeftClick += (_, _) => choose();
         }
 
@@ -936,7 +957,14 @@ internal sealed class LiveConfigUIState : UIState
             BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);
             base.DrawSelf(spriteBatch);
             if (IsMouseHovering)
-                TooltipText.Show(fullCaption);
+            {
+                if (unverifiedCount > 0)
+                    TooltipText.Show(fullCaption + "\n" +
+                        Language.GetTextValue("Mods.LiveModConfig.UI.UnverifiedConfigHint", unverifiedCount),
+                        L("RiskWarning"));
+                else
+                    TooltipText.Show(fullCaption);
+            }
         }
     }
 }
