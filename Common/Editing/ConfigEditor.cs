@@ -1,16 +1,16 @@
 using System;
-using System.Globalization;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
-using Microsoft.Xna.Framework;
+using System.Globalization;
 using System.Linq;
+using System.Reflection;
+using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Systems;
+using Microsoft.Xna.Framework;
 using Newtonsoft.Json;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
-using LiveModConfig.Common.Discovery;
-using LiveModConfig.Common.Systems;
 
 namespace LiveModConfig.Common.Editing;
 
@@ -132,6 +132,7 @@ internal static class ConfigEditor
     // Native server reply messages are shown in chat; no optimistic local write.
     private sealed record PendingRequest(IReadOnlyList<(ConfigEntry Entry, object Value)> Changes, long SentAt);
     private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new(ReferenceEqualityComparer.Instance);
+    private static ulong lastPoll;
 
     internal static void ClearPending()
     {
@@ -154,7 +155,6 @@ internal static class ConfigEditor
         }
         return true;
     }
-    private static ulong lastPoll;
 
     internal static void PollPending(Mod owner)
     {

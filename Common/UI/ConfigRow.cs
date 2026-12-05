@@ -1,6 +1,9 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
+using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Editing;
+using LiveModConfig.Common.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -12,9 +15,6 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
-using LiveModConfig.Common.Discovery;
-using LiveModConfig.Common.Editing;
-using LiveModConfig.Common.Systems;
 
 namespace LiveModConfig.Common.UI;
 
@@ -85,7 +85,7 @@ internal sealed class ConfigRow : UIPanel
         if (isNumeric)
         {
             numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
-                SubmitNumber, status, initialDraft: () => Format(current));
+                SubmitNumber, ReportInputStatus, initialDraft: () => Format(current));
             Append(numericInput);
         }
 
@@ -138,7 +138,7 @@ internal sealed class ConfigRow : UIPanel
         else if (isColor)
         {
             numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
-                null, status, textSubmit: SubmitColor, initialDraft: () => Format(current),
+                null, ReportInputStatus, textSubmit: SubmitColor, initialDraft: () => Format(current),
                 hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
             numericInput.Top.Set(25, 0);
             numericInput.Width.Set(-38, 1);
@@ -154,7 +154,7 @@ internal sealed class ConfigRow : UIPanel
         else if (isFreeText)
         {
             numericInput = new NumericInput(state, () => failed ? "-" :
-                (current as string ?? ""), null, status, textSubmit: SubmitText,
+                (current as string ?? ""), null, ReportInputStatus, textSubmit: SubmitText,
                 initialDraft: () => current as string ?? "", hintKey: "TextHint",
                 maxLength: AdditionalValueTypes.MaxTextLength);
             numericInput.HAlign = 0;
@@ -183,6 +183,12 @@ internal sealed class ConfigRow : UIPanel
         button.OnLeftClick += (_, _) => click();
         Append(button);
         return button;
+    }
+
+    private void ReportInputStatus(string key)
+    {
+        DebugLog.Edit(config.FullName + "/" + entry.Member.Name, key);
+        status(key);
     }
 
     private Color RowColor() => (entry.UnverifiedCustomEditor

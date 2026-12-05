@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
-using Terraria.GameInput;
-using Terraria;
-using Terraria.Localization;
-using Terraria.ModLoader;
-using Terraria.UI;
 using LiveModConfig.Common.Discovery;
 using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.UI;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
+using Terraria;
+using Terraria.GameInput;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace LiveModConfig.Common.Systems;
 
@@ -173,7 +173,8 @@ internal sealed class LiveConfigUISystem : ModSystem
         lastUpdate = gameTime;
         if (ui == null)
             return;
-        ConfigEditor.PollPending(Mod);
+        if (!Main.gameMenu)
+            ConfigEditor.PollPending(Mod);
 
         if (ShowLauncher())
         {
@@ -190,6 +191,9 @@ internal sealed class LiveConfigUISystem : ModSystem
                 }
             }
             launcher?.Update(gameTime);
+            // A launcher click can open the overlay during this update.
+            // Do not pass the same physical click to the newly opened editor.
+            return;
         }
         else if (launcher?.CurrentState != null)
             launcher.SetState(null);

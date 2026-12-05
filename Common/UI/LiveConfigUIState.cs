@@ -1,20 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LiveModConfig.Common.Discovery;
 using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
-using Terraria.GameContent.UI.Elements;
 using Terraria.GameContent;
+using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
-using LiveModConfig.Common.Discovery;
 
 namespace LiveModConfig.Common.UI;
 
@@ -231,7 +231,10 @@ internal sealed class LiveConfigUIState : UIState
         safetyButton.OnLeftClick += (_, _) =>
         {
             if (!ConfigAccess.CanChangeSafetyFilter())
+            {
+                DebugLog.Edit(L("SafetyFilterOn"), "ReadOnly");
                 return;
+            }
             FocusInput(null);
             try
             {
@@ -596,6 +599,7 @@ internal sealed class LiveConfigUIState : UIState
                 elements.Add(element);
             }
             entries.AddRange(elements);
+            entries.Goto(item => ReferenceEquals(item, elements[0]));
         }
         for (int i = 0; i < rows.Length; i++)
             panelRows[i].SetRow(rows[i]);

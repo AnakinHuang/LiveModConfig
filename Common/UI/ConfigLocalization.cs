@@ -1,6 +1,6 @@
 using System;
-using System.Reflection;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Terraria.Localization;
 using Terraria.ModLoader.Config;
@@ -73,18 +73,7 @@ internal static class ConfigLocalization
 
     private static string CleanLabel(string value, string fallback)
     {
-        string key = value?.TrimStart('(ModConfig config, Type type, object value, bool tooltip = false)
-    {
-        if (value == null)
-            return string.Empty;
-        string name = Enum.GetName(type, value);
-        if (name == null)
-            return tooltip ? string.Empty : Language.GetTextValue("tModLoader.ModConfigUnknownEnum");
-        FieldInfo field = type.GetField(name);
-        return field == null ? (tooltip ? string.Empty : name) : Text(config, field, tooltip);
-    }
-}
-);
+        string key = value?.TrimStart('$');
         if (!string.IsNullOrEmpty(key) && key != value && Language.Exists(key))
             value = Language.GetTextValue(key);
         string label = PlainDisplay(value);

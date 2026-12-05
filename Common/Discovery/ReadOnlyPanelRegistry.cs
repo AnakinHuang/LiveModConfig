@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LiveModConfig.Common.Systems;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
-using LiveModConfig.Common.Systems;
 
 namespace LiveModConfig.Common.Discovery;
 
@@ -58,8 +58,9 @@ internal static class ReadOnlyPanelRegistry
             p.ConfigNames.Contains(config.Name, StringComparer.Ordinal))
             .OrderBy(p => p.Id, StringComparer.Ordinal);
 
-    private static bool ValidText(string value, int max) =>
-        value != null && value.Length <= max;
+    private static bool ValidText(string value, int max, bool multiline = false) =>
+        value != null && value.Length <= max &&
+        value.All(c => !char.IsControl(c) || (multiline && (c is '\r' or '\n' or '\t')));
 
     internal static bool TryRead(Mod logger, Panel panel, out string[][] result)
     {
@@ -78,7 +79,7 @@ internal static class ReadOnlyPanelRegistry
                 string[] row = rows[i];
                 if (row == null || row.Length != 5 || !ValidToken(row[0], 128) ||
                     !ids.Add(row[0]) || !ValidText(row[1], 128) ||
-                    !ValidText(row[2], 256) || !ValidText(row[3], 256) || !ValidText(row[4], 1024))
+                    !ValidText(row[2], 256) || !ValidText(row[3], 256) || !ValidText(row[4], 1024, multiline: true))
                     throw new InvalidOperationException("Invalid row schema.");
                 copy[i] = (string[])row.Clone();
             }
