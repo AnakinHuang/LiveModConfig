@@ -12,6 +12,9 @@ namespace LiveModConfig.Common.UI;
 // property getters; invalid style metadata must not affect eligibility.
 internal static class ConfigPresentation
 {
+    private static readonly MethodInfo LocalizedHeader = typeof(ConfigManager).GetMethod("GetLocalizedHeader",
+        BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public,
+        null, new[] { typeof(MemberInfo) }, null);
     internal static string Header(ModConfig config, MemberInfo member)
     {
         try
@@ -20,6 +23,16 @@ internal static class ConfigPresentation
             if (data == null || data.ConstructorArguments.Count != 1 ||
                 data.ConstructorArguments[0].Value is not string name || string.IsNullOrWhiteSpace(name))
                 return null;
+
+            // The native resolver knows the declaring assembly's localization
+            // owner (including inherited configs). Failure only affects style.
+            try
+            {
+                if (LocalizedHeader?.Invoke(null, new object[] { member }) is HeaderAttribute header &&
+                    !string.IsNullOrWhiteSpace(header.Header))
+                    return header.Header;
+            }
+            catch (Exception) { }
 
             string key = name.StartsWith("$", StringComparison.Ordinal)
                 ? name[1..] : $"Mods.{config.Mod.Name}.Configs.{member.DeclaringType?.Name}.Headers.{name}";

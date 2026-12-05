@@ -10,11 +10,12 @@ using Terraria.UI;
 
 namespace LiveModConfig.Common.UI;
 
-// One compact native item icon plus width-fitted text. Only a leading
-// vanilla numeric item tag is interpreted; no third-party tag callbacks.
+// One compact native item icon plus width-fitted text. Decode a leading
+// item or centered-item tag as static vanilla item metadata; do not invoke
+// the third-party handler or reproduce its stack/offset/hover behavior.
 internal sealed class ConfigSectionHeader : UIElement
 {
-    private static readonly Regex ItemTag = new(@"^\[i:(\d+)\]\s*", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static readonly Regex ItemTag = new(@"^\[(?:i|item|centeritem)(?:/[^:\]\r\n]*)?:(?<item>[^\[\]\r\n]+)\]\s*", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private readonly string caption;
     private readonly string fullCaption;
     private readonly int icon;
@@ -26,7 +27,7 @@ internal sealed class ConfigSectionHeader : UIElement
         Width.Set(0, 1);
         Height.Set(27, 0);
         var match = ItemTag.Match(title);
-        if (match.Success && int.TryParse(match.Groups[1].Value, out int id) && id > 0 && id < ItemID.Count)
+        if (match.Success && TryVanillaItem(match.Groups["item"].Value, out int id))
         {
             icon = id;
             try { Main.instance.LoadItem(icon); }
@@ -37,11 +38,19 @@ internal sealed class ConfigSectionHeader : UIElement
         fullCaption = ConfigLocalization.PlainDisplay(title);
     }
 
+    private static bool TryVanillaItem(string value, out int id)
+    {
+        if (!int.TryParse(value, out id) && !ItemID.Search.TryGetId(value, out id))
+            return false;
+        return id > 0 && id < ItemID.Count;
+    }
+
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         var area = GetDimensions();
         float width = Math.Max(0, area.Width - 8);
-        bool showIcon = icon > 0 && width >= 44 && TextureAssets.Item[icon]?.State == AssetState.Loaded;
+        bool showIcon = icon > 0 && width >= 44 && TextureAssets.Item != null &&
+            icon < TextureAssets.Item.Length && TextureAssets.Item[icon]?.State == AssetState.Loaded;
         float textWidth = Math.Max(0, width - (showIcon ? 26 : 0));
         if (textWidth != lastWidth)
         {

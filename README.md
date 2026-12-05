@@ -214,3 +214,9 @@ Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-
 Compact rows retain standard [c/RRGGBB:text] colors and ordinary Unicode supported by Terraria fonts. Unsupported inline icons/custom tags may be omitted; search remains plain, complete supported labels remain in hover tooltips, and author-declared risks do not alter Safe Mode permissions.
 
 紧凑设置行保留标准颜色标签及 Terraria 字体支持的 Unicode 字符；不支持的内联图标/自定义标签可能省略，搜索仍用纯文本，悬停提示保留完整受支持名称，作者声明的风险不改变安全模式权限。
+
+### Native section and theme compatibility / 原生分区及主题兼容
+
+LMC mirrors eligible native sections, page/row background colors, slider colors and supported leading item icons. Search and favorites retain only visible eligible settings. Red risk presentation takes precedence; custom UI and unrelated rendering stay owned by the original mod.
+
+实时窗口同步可编辑的原生分区、页面/设置行背景、滑块颜色及受支持的标题物品图标。搜索和收藏仅显示符合条件的设置，红色风险警示优先，不接管第三方自定义界面。

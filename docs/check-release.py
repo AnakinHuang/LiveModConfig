@@ -114,6 +114,9 @@ for path in root.rglob("*"):
                 "Corrupt text/control character: " + str(path.relative_to(root)))
 require("RichConfigText.Fit" in read("Common/UI/ConfigRow.cs"), "Width-safe rich captions")
 require("ExtractDeclaredWarning" in read("Common/UI/ConfigRow.cs"), "Declared risk presentation")
+require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
+require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
+require("BackgroundColor(64, 55, 37, 216)" in read("Common/LiveModConfigClientConfig.cs"), "Native theme")
 if args.final:
     for name in ("icon.png", "icon_workshop.png"):
         require(name in readme, "Missing README icon reference " + name)
