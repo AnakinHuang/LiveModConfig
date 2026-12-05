@@ -156,7 +156,7 @@ internal sealed class LiveConfigUIState : UIState
         ApplyLayout();
 
         // Only the title bar starts a move. Close and toolbar controls are separate.
-        heading = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f) { TextColor = new Color(131, 185, 245) };
+        heading = new UIAutoScaleTextTextPanel<string>(RichConfigText.Normalize(owner.DisplayName), 1f) { TextColor = new Color(131, 185, 245) };
         heading.SetPadding(3);
         heading.Width.Set(-42, 1);
         heading.Height.Set(30, 0);
@@ -930,10 +930,10 @@ internal sealed class LiveConfigUIState : UIState
             // settings. Count once when rebuilding the list, not while drawing.
             unverifiedCount = allowUnverified
                 ? descriptor.Entries.Count(entry => entry.UnverifiedCustomEditor) : 0;
-            string name = RichConfigText.Normalize(descriptor.Config.Mod.DisplayName);
+            string[] nameLines = RichConfigText.SplitBilingualTitle(descriptor.Config.Mod.DisplayName);
             string scope = L(descriptor.Config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope")
                 + " / " + RichConfigText.Normalize(descriptor.Config.DisplayName.Value);
-            fullCaption = name + "\n" + scope;
+            fullCaption = string.Join("\n", nameLines) + "\n" + scope;
             Width.Set(0, 1);
             Height.Set(50, 0);
             SetPadding(3);
@@ -965,9 +965,13 @@ internal sealed class LiveConfigUIState : UIState
             // Reserve a small right gutter only for pages containing
             // unverified editors; the existing row remains one click target.
             float gutter = unverifiedCount > 0 ? 20f : 0f;
+            float captionWidth = 174 - inset - gutter;
+            string[] fittedName = RichConfigText.FitTitleLines(nameLines, captionWidth, 0.67f);
+            if (nameLines.Length > 1)
+                Height.Set(Math.Max(50, 12 + 18 * (fittedName.Length + 1)), 0);
             var caption = new UIAutoScaleTextTextPanel<string>(
-                RichConfigText.Fit(name, 174 - inset - gutter, 0.67f) + "\n" +
-                RichConfigText.Fit(scope, 174 - inset - gutter, 0.67f), 0.67f)
+                string.Join("\n", fittedName) + "\n" +
+                RichConfigText.Fit(scope, captionWidth, 0.67f), 0.67f)
             {
                 IgnoresMouseInteraction = true,
                 DrawPanel = false

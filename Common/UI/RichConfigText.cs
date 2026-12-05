@@ -37,6 +37,89 @@ internal static class RichConfigText
         return normalized.Trim();
     }
 
+    // Split a Latin/CJK bilingual title only between complete native color
+    // tags. Unrecognized third-party titles retain their original caption.
+    internal static string[] SplitBilingualTitle(string value)
+    {
+        value = Normalize(value);
+        foreach (Match boundary in Regex.Matches(value, @"(?<=\]) +(?=\[c/[0-9a-fA-F]{6}:[\u3400-\u9FFF])"))
+        {
+            string first = value[..boundary.Index];
+            string second = value[(boundary.Index + boundary.Length)..];
+            string plainFirst = ConfigLocalization.PlainDisplay(first);
+            if (Regex.IsMatch(plainFirst, "[A-Za-z]") && !Regex.IsMatch(plainFirst, @"[\u3400-\u9FFF]"))
+                return new[] { first, second };
+        }
+        return new[] { value };
+    }
+
+    internal static string[] FitTitleLines(string[] lines, float pixels, float scale)
+    {
+        if (lines.Length == 1)
+            return new[] { Fit(lines[0], pixels, scale) };
+
+        // The sidebar is narrow; allow one extra line per language. Measure
+        // native rich text and rebuild complete tags, never split raw markup.
+        var result = new List<string>();
+        try
+        {
+            var font = FontAssets.MouseText.Value;
+            foreach (string line in lines)
+            {
+                if (Measure(font, line, scale) <= pixels || pixels <= 0f)
+                {
+                    result.Add(Fit(line, pixels, scale));
+                    continue;
+                }
+
+                List<Part> parts = ParseParts(line);
+                int count = 0;
+                foreach (Part part in parts)
+                    count += part.Offsets.Length;
+                int lo = 0, hi = count;
+                while (lo < hi)
+                {
+                    int mid = lo + (hi - lo + 1) / 2;
+                    if (Measure(font, Slice(parts, 0, mid), scale) <= pixels)
+                        lo = mid;
+                    else
+                        hi = mid - 1;
+                }
+
+                if (lo == 0 || lo == count)
+                {
+                    result.Add(Fit(line, pixels, scale));
+                    continue;
+                }
+
+                // Prefer a word boundary in English; CJK may break between
+                // complete Unicode text elements. Keep all non-space text.
+                int split = lo;
+                for (int i = lo; i > 1; i--)
+                {
+                    if (string.IsNullOrWhiteSpace(ConfigLocalization.PlainDisplay(Slice(parts, i - 1, 1))))
+                    {
+                        split = i;
+                        break;
+                    }
+                }
+                result.Add(Slice(parts, 0, split).TrimEnd());
+                while (split < count && string.IsNullOrWhiteSpace(ConfigLocalization.PlainDisplay(Slice(parts, split, 1))))
+                    split++;
+                if (split < count)
+                    result.Add(Fit(Slice(parts, split, count - split), pixels, scale));
+            }
+            return result.ToArray();
+        }
+        catch (Exception)
+        {
+            result.Clear();
+            foreach (string line in lines)
+                result.Add(Fit(line, pixels, scale));
+            return result.ToArray();
+        }
+    }
+
     internal static string Fit(string value, float pixels, float scale)
     {
         if (string.IsNullOrEmpty(value) || pixels <= 0f || scale <= 0f)
@@ -57,18 +140,7 @@ internal static class RichConfigText
 
             // Split only complete, supported tags. Binary-search visible text
             // elements and rebuild balanced color tags for the chosen prefix.
-            var parts = new List<Part>();
-            int start = 0;
-            foreach (Match native in ChatManager.Regexes.Format.Matches(value))
-            {
-                Match tag = ColorTag.Match(native.Value);
-                if (!tag.Success || tag.Length != native.Length)
-                    continue;
-                Add(parts, value.Substring(start, native.Index - start), null);
-                Add(parts, tag.Groups["text"].Value, tag.Groups["color"].Value);
-                start = native.Index + native.Length;
-            }
-            Add(parts, value[start..], null);
+            var parts = ParseParts(value);
 
             int count = 0;
             foreach (var part in parts)
@@ -103,18 +175,45 @@ internal static class RichConfigText
             parts.Add(new Part(text, color, StringInfo.ParseCombiningCharacters(text)));
     }
 
-    private static string Prefix(List<Part> parts, int count)
+    private static List<Part> ParseParts(string value)
+    {
+        var parts = new List<Part>();
+        int start = 0;
+        foreach (Match native in ChatManager.Regexes.Format.Matches(value))
+        {
+            Match tag = ColorTag.Match(native.Value);
+            if (!tag.Success || tag.Length != native.Length)
+                continue;
+            Add(parts, value.Substring(start, native.Index - start), null);
+            Add(parts, tag.Groups["text"].Value, tag.Groups["color"].Value);
+            start = native.Index + native.Length;
+        }
+        Add(parts, value[start..], null);
+        return parts;
+    }
+
+    private static string Prefix(List<Part> parts, int count) => Slice(parts, 0, count);
+
+    private static string Slice(List<Part> parts, int skip, int count)
     {
         var result = new StringBuilder();
         foreach (var part in parts)
         {
             if (count <= 0)
                 break;
-            int take = Math.Min(count, part.Offsets.Length);
-            int end = take == part.Offsets.Length ? part.Text.Length : part.Offsets[take];
+            if (skip >= part.Offsets.Length)
+            {
+                skip -= part.Offsets.Length;
+                continue;
+            }
+            int take = Math.Min(count, part.Offsets.Length - skip);
+            int begin = part.Offsets[skip];
+            int stop = skip + take;
+            int end = stop == part.Offsets.Length ? part.Text.Length : part.Offsets[stop];
             if (part.Color != null)
                 result.Append("[c/").Append(part.Color).Append(':');
-            result.Append(part.Text, 0, end);
+            result.Append(part.Text, begin, end - begin);
+            skip = 0;
             if (part.Color != null)
                 result.Append(']');
             count -= take;

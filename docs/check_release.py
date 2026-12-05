@@ -32,6 +32,10 @@ def png_size(name):
     return struct.unpack(">II", h[16:24])
 
 build = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
+expected_title = "[c/83B9F5:Live Mod] [c/E3C989:Config] [c/83B9F5:模组实时][c/E3C989:配置器]"
+require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
+clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
+require(clean_title == "Live Mod Config 模组实时配置器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
 require(build.get("version") == "3.0.0", "Expected v3.0.0")
 require(build.get("side") == "Client", "Expected Client side")
 require(build.get("homepage") == "https://github.com/AnakinHuang/LiveModConfig", "Source homepage")
@@ -42,7 +46,7 @@ for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.m
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
-    require(any(line.startswith("DisplayName:") and "[c/83B9F5:" in line for line in data.splitlines()), lang + ": localized mod title accent")
+    require(data.splitlines()[0] == 'DisplayName: "' + expected_title + '"', lang + ": identical bilingual native title")
     stack, result = [], []
     multiline = False
     for line in data.splitlines():
@@ -120,7 +124,7 @@ require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible nat
 theme_config = read("Common/LiveModConfigClientConfig.cs")
 require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 7 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
-require("RichConfigText.Fit(name" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Rich mod/config title captions")
+require("RichConfigText.SplitBilingualTitle" in ui_state and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
 require("BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);" in ui_state, "Neutral sidebar backgrounds")
 require("if (rows.Count == before)" in ui_state, "No empty section heading")

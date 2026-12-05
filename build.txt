@@ -1,4 +1,4 @@
-displayName = Live Mod Config
+displayName = [c/83B9F5:Live Mod] [c/E3C989:Config] [c/83B9F5:模组实时][c/E3C989:配置器]
 author = Yuesong Huang
 version = 3.0.0
 homepage = https://github.com/AnakinHuang/LiveModConfig

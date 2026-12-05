@@ -2,7 +2,7 @@
 
 <img src="./icon.png" width="80" alt="Live Mod Config icon">
 
-# Live Mod Config
+# Live Mod Config 模组实时配置器
 
 **Your settings. Your control.**
 
