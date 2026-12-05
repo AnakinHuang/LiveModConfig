@@ -941,6 +941,7 @@ internal sealed class LiveConfigUIState : UIState
     private sealed class ConfigButton : UIPanel
     {
         private readonly string fullCaption;
+        private readonly string ownerFooter;
         private readonly Func<bool> selected;
         private readonly int unverifiedCount;
         internal ConfigDescriptor Descriptor { get; }
@@ -954,7 +955,9 @@ internal sealed class LiveConfigUIState : UIState
             // settings. Count once when rebuilding the list, not while drawing.
             unverifiedCount = allowUnverified
                 ? descriptor.Entries.Count(entry => entry.UnverifiedCustomEditor) : 0;
-            fullCaption = ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope);
+            ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope);
+            fullCaption = scope;
+            ownerFooter = ConfigLocalization.OwnerFooter(descriptor.Config);
             Width.Set(0, 1);
             Height.Set(50, 0);
             SetPadding(3);
@@ -1020,9 +1023,9 @@ internal sealed class LiveConfigUIState : UIState
                 if (unverifiedCount > 0)
                     TooltipText.Show(fullCaption + "\n" +
                         Language.GetTextValue("Mods.LiveModConfig.UI.UnverifiedConfigHint", unverifiedCount),
-                        L("RiskWarning"));
+                        L("RiskWarning"), ownerFooter);
                 else
-                    TooltipText.Show(fullCaption);
+                    TooltipText.Show(fullCaption, footer: ownerFooter);
             }
         }
     }
