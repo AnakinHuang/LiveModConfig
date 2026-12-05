@@ -77,7 +77,7 @@ internal static class ConfigLocalization
         if (!string.IsNullOrEmpty(key) && key != value && Language.Exists(key))
             value = Language.GetTextValue(key);
         string label = PlainDisplay(value);
-        if (label.Length == 0 || label == fallback || label.StartsWith("$") ||
+        if (label.Length == 0 || (label == fallback && (!rich || value == fallback)) || label.StartsWith("$") ||
             label.StartsWith("Mods.", StringComparison.Ordinal) ||
             label.StartsWith("tModLoader.", StringComparison.Ordinal))
             return Humanize(fallback);

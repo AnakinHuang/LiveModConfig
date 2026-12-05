@@ -15,7 +15,7 @@ namespace LiveModConfig.Common.UI;
 internal static class RichConfigText
 {
     private static readonly Regex ColorTag = new(
-        @"\[c/(?<color>[0-9a-fA-F]{6}):(?<text>[^\[\]\r\n]+)\]", RegexOptions.Compiled);
+        @"\[c/(?<color>[0-9a-fA-F]{6}):(?<text>[^\[\]\r\n]+)\]", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     internal static string Normalize(string value)
     {
@@ -24,18 +24,22 @@ internal static class RichConfigText
 
         // Native format matching also recognizes arbitrary registered handlers.
         // Never pass those handlers through for compact row captions.
-        string normalized = ChatManager.Regexes.Format.Replace(value, match =>
+        string normalized = ChatManager.Regexes.Format.Replace(value.Replace('\r', ' ').Replace('\n', ' '), match =>
         {
             Match color = ColorTag.Match(match.Value);
             return color.Success && color.Index == 0 && color.Length == match.Length
                 ? color.Value : " ";
         });
-        return normalized.Replace('\r', ' ').Replace('\n', ' ').Trim();
+        return normalized.Trim();
     }
 
     internal static string Fit(string value, float pixels, float scale)
     {
         if (string.IsNullOrEmpty(value) || pixels <= 0f || scale <= 0f)
+            return string.Empty;
+
+        value = Normalize(value);
+        if (value.Length == 0)
             return string.Empty;
 
         var font = FontAssets.MouseText.Value;
@@ -51,11 +55,14 @@ internal static class RichConfigText
             // elements and rebuild balanced color tags for the chosen prefix.
             var parts = new List<Part>();
             int start = 0;
-            foreach (Match tag in ColorTag.Matches(value))
+            foreach (Match native in ChatManager.Regexes.Format.Matches(value))
             {
-                Add(parts, value.Substring(start, tag.Index - start), null);
+                Match tag = ColorTag.Match(native.Value);
+                if (!tag.Success || tag.Length != native.Length)
+                    continue;
+                Add(parts, value.Substring(start, native.Index - start), null);
                 Add(parts, tag.Groups["text"].Value, tag.Groups["color"].Value);
-                start = tag.Index + tag.Length;
+                start = native.Index + native.Length;
             }
             Add(parts, value[start..], null);
 

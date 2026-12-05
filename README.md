@@ -205,3 +205,12 @@ Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-
 - 关闭安全模式后，符合条件的未验证自定义标量控件以红色风险行显示；保留原生权限、重载及不支持类型限制。
 - 加减符号采用独立像素绘制，优化窄窗口的本地化文本显示。
 - 通用只读面板 API v1：支持注册模组实时只读子页，包括 Movement Speed Limiter v3.0.0；无强制依赖。
+
+### Native text and risk presentation / 原生文本与风险显示
+
+- Preserve native color-tagged setting labels and localized enum choices with width-safe truncation; generically honor author-declared red risk tooltips without changing safety policy.
+- 保留原生设置名称及本地化枚举选项的颜色标签，窄窗口安全截断；通用识别作者声明的红色风险提示，不改变安全策略。
+
+Compact rows retain standard [c/RRGGBB:text] colors and ordinary Unicode supported by Terraria fonts. Unsupported inline icons/custom tags may be omitted; search remains plain, complete supported labels remain in hover tooltips, and author-declared risks do not alter Safe Mode permissions.
+
+紧凑设置行保留标准颜色标签及 Terraria 字体支持的 Unicode 字符；不支持的内联图标/自定义标签可能省略，搜索仍用纯文本，悬停提示保留完整受支持名称，作者声明的风险不改变安全模式权限。

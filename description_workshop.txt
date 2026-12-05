@@ -84,3 +84,4 @@ Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/
 
 [h2]v3.0.0 实时扩展与诊断[/h2]
 支持本地调试模式、可配置蓝色光剑快捷按钮、Esc 关闭开关、同步安全模式与红色风险提示，以及通用实时只读面板（MSL v3.0.0 提供运动统计）。
+Native color labels and localized enum choices with narrow-window fitting; author-declared risk tooltips. / 原生彩色名称与本地化枚举，窄窗口适配及作者声明的风险提示。

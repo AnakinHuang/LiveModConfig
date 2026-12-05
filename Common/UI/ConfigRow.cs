@@ -172,7 +172,7 @@ internal sealed class ConfigRow : UIPanel
         }
         else
         {
-            choiceButton = AddButton("", 0, Cycle);
+            choiceButton = AddButton(ConfigLocalization.PlainDisplay(Format(current)), 0, Cycle);
             choiceButton.Width.Set(0, 1);
         }
     }

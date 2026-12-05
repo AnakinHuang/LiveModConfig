@@ -6,11 +6,13 @@
 
 - Native client preferences: local debug diagnostics, a configurable blue phaseblade HUD button, optional Escape-to-close, and synchronized Safe mode.
 - Red risk-marked generic scalar rows for eligible unverified custom editors when Safe mode is off. Native permissions, reload checks and unsupported-type exclusions remain.
+- Preserve native color-tagged setting labels and localized enum choices with width-safe truncation; generically honor author-declared red risk tooltips without changing safety policy.
 - Font-independent step symbols and safer localized text fitting for narrow windows.
 - Generic Read-only Panel API v1; live read-only pages for registered providers, including Movement Speed Limiter v3.0.0. No hard dependencies.
 
 ### 🇨🇳 中文更新日志
 
+- 保留原生设置名称及本地化枚举选项的颜色标签，窄窗口安全截断；通用识别作者声明的红色风险提示，不改变安全策略。
 - 窗口最低不透明度降至 10%；统一更小的描边加减图标；蓝色光剑快捷按钮默认仅在物品栏显示（可关闭限制），默认位于垃圾桶下方并支持右键拖动；Esc 关窗默认关闭；红色风险提示仅在悬停时显示，保留原生安全模式红色设置行。
 
 - 原生客户端设置：本地调试日志、可配置的蓝色光剑快捷按钮、可关闭的 Esc 关窗行为及同步安全模式。
