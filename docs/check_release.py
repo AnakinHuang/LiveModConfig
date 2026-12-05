@@ -129,6 +129,8 @@ require("RichConfigText.SplitBilingualTitle" in ui_state and "RichConfigText.Fit
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
 require("BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);" in ui_state, "Neutral sidebar backgrounds")
 require("if (rows.Count == before)" in ui_state, "No empty section heading")
+require("elements.Add(new ConfigSectionHeader(group));" in ui_state, "Read-only group shares native Section typography")
+require("👈 <strong>Click / 点击</strong>" in read("README.md"), "HUD launcher direction hint")
 require("var clear = new ClearSearchButton();" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state and 'TooltipText.Show(L("ClearSearch"))' in ui_state and 'clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };' in ui_state and 'var dismiss = new UIAutoScaleTextTextPanel<string>("X", 1f);' in ui_state, "Native trash search-clear icon, distinct window close and unchanged clear action")
 section = read("Common/UI/ConfigSectionHeader.cs")
 require("ChatManager.DrawColorCodedStringWithShadow" in section and "Color.White" in section and "HeaderScale = 0.95f" in section and "RichConfigText.Fit(caption, textWidth, HeaderScale)" in section, "Native rich Section color and font hierarchy")

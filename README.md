@@ -223,7 +223,12 @@ LMC mirrors eligible native sections, right-hand page/row background colors, sli
 
 ### HUD launcher / 快捷按钮
 
-<img src="docs/assets/icon_44x86_hud_launcher.png" width="88" alt="Native trash slot above the Live Mod Config blue phaseblade launcher">
+<table>
+  <tr>
+    <td><img src="docs/assets/icon_44x86_hud_launcher.png" width="88" alt="Native trash slot above the Live Mod Config blue phaseblade launcher"></td>
+    <td valign="bottom">👈 <strong>Click / 点击</strong></td>
+  </tr>
+</table>
 
 Default inventory anchor: the Blue Phaseblade launcher is centered beneath the native trash slot. This is a documentation-only composition of native Terraria 1.4.0.1 reference textures, using the launcher's actual normal-state panel colors and dimensions, not a pixel-verified screenshot of the target Stable build. In game, the launcher always uses the installed game's native textures. See [source textures, provenance, and reproducible composition](docs/assets/README.md).
 

@@ -601,16 +601,7 @@ internal sealed class LiveConfigUIState : UIState
                     group = row[1];
                     if (!string.IsNullOrEmpty(group))
                     {
-                        var heading = new UIAutoScaleTextTextPanel<string>(ConfigLocalization.PlainDisplay(group), 0.82f)
-                        {
-                            DrawPanel = false,
-                            TextColor = new Color(227, 201, 137),
-                            IgnoresMouseInteraction = true,
-                            TextOriginX = 0
-                        };
-                        heading.Width.Set(0, 1);
-                        heading.Height.Set(23, 0);
-                        elements.Add(heading);
+                        elements.Add(new ConfigSectionHeader(group));
                     }
                 }
                 var element = new ReadOnlyPanelRow(this);

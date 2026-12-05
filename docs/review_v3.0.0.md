@@ -69,3 +69,7 @@ The v3.0.0 feature freeze remains unchanged. The shared palette, localized title
 ## Final search-clear affordance (pending local acceptance)
 
 Replace the search-clear X with the native Trash sprite and bilingual hover hint. Preserve the separate window-close X, original button bounds, focus release and SetQuery("") behavior. No changes to favorite/config values or gameplay. Verify both languages, UI scaling, clearing active/empty searches, and subsequent input. Build and release checkers require local execution.
+
+## Final cross-window typography and HUD annotation (pending local acceptance)
+
+Use ConfigSectionHeader for read-only provider groups, including MSL statistics, to preserve the same default white text, 0.95 scale, 29-pixel height and bounded rich-color policy as config Sections. Add a separate left-pointing Click / 点击 README hint to the existing launcher composition without altering PNG bytes. Validate actual in-game rendering and GitHub README alignment.
