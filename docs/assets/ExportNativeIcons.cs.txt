@@ -1,0 +1,34 @@
+// Optional local development helper. Copy to Common/ExportNativeIcons.cs,
+// build, run /lmcexportnativeicons in a world, then remove before release.
+using System.IO;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace LiveModConfig.Common;
+
+public sealed class ExportNativeIcons : ModCommand
+{
+    public override CommandType Type => CommandType.Chat;
+    public override string Command => "lmcexportnativeicons";
+    public override string Description => "Export native HUD textures for documentation.";
+
+    public override void Action(CommandCaller caller, string input, string[] args)
+    {
+        string folder = Path.Combine(Main.SavePath, "NativeIconExport");
+        Directory.CreateDirectory(folder);
+        Main.instance.LoadItem(ItemID.BluePhaseblade);
+        Save(TextureAssets.Item[ItemID.BluePhaseblade].Value, Path.Combine(folder, "blue-phaseblade.png"));
+        Save(TextureAssets.Trash.Value, Path.Combine(folder, "trash-slot-icon.png"));
+        Save(TextureAssets.InventoryBack7.Value, Path.Combine(folder, "trash-slot-background.png"));
+        caller.Reply("Native icon PNGs exported to " + folder);
+    }
+
+    private static void Save(Texture2D texture, string path)
+    {
+        using var stream = File.Create(path);
+        texture.SaveAsPng(stream, texture.Width, texture.Height);
+    }
+}

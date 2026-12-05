@@ -220,3 +220,11 @@ Compact rows retain standard [c/RRGGBB:text] colors and ordinary Unicode support
 LMC mirrors eligible native sections, page/row background colors, slider colors and supported leading item icons. Search and favorites retain only visible eligible settings. Red risk presentation takes precedence; custom UI and unrelated rendering stay owned by the original mod.
 
 实时窗口同步可编辑的原生分区、页面/设置行背景、滑块颜色及受支持的标题物品图标。搜索和收藏仅显示符合条件的设置，红色风险警示优先，不接管第三方自定义界面。
+
+### HUD launcher icons / 快捷按钮图标
+
+<img src="docs/assets/blue-phaseblade.png" width="32" alt="Blue Phaseblade"> Blue Phaseblade (launcher icon) · <img src="docs/assets/trash-slot-icon.png" width="24" alt="Inventory trash slot icon"> Inventory trash slot (default anchor)
+
+The native sprite references are documentation-only (Terraria 1.4.0.1 texture template, not a pixel-verified export of the target Stable build). The live launcher always uses the installed game's Blue Phaseblade texture. See [asset provenance and exact local export](docs/assets/README.md).
+
+蓝色光剑为快捷按钮图标，垃圾桶为默认定位参考。以上为原生纹理参考资源，仅用于文档；来源为 Terraria 1.4.0.1 纹理模板，尚未与目标 Stable 的实际纹理逐像素核对。游戏内始终使用当前安装的原生纹理。
