@@ -22,13 +22,13 @@ internal static class TooltipText
         @"\r\n|\r|\n|[^\S\r\n]+|[" + EastAsian + @"]|[^\s" + EastAsian + @"]+",
         RegexOptions.Compiled);
 
-    private static string lastText, lastWarning, lastResult;
+    private static string lastText, lastWarning, lastFooter, lastResult;
     private static DynamicSpriteFont lastFont;
     private static int lastWidth, lastLines;
 
-    internal static void Show(string text, string warning = null)
+    internal static void Show(string text, string warning = null, string footer = null)
     {
-        if (string.IsNullOrEmpty(text) && string.IsNullOrEmpty(warning))
+        if (string.IsNullOrEmpty(text) && string.IsNullOrEmpty(warning) && string.IsNullOrEmpty(footer))
             return;
 
         text ??= "";
@@ -40,16 +40,22 @@ internal static class TooltipText
         if (!string.IsNullOrEmpty(warning))
             lines = Math.Max(1, lines - 1);
 
-        if (text != lastText || warning != lastWarning || font != lastFont ||
+        if (text != lastText || warning != lastWarning || footer != lastFooter || font != lastFont ||
             width != lastWidth || lines != lastLines)
         {
-            string body = Wrap(text, font, width, lines);
+            string tail = string.IsNullOrEmpty(footer) ? "" : Wrap(footer, font, width, lines);
+            int tailLines = tail.Length == 0 ? 0 : tail.Split('\n').Length;
+            int bodyLines = Math.Max(0, lines - tailLines);
+            string body = bodyLines == 0 ? "" : Wrap(text, font, width, bodyLines);
+            if (tail.Length > 0)
+                body = body.Length == 0 ? tail : body + "\n" + tail;
             // The vanilla tag parser treats ASCII ']' as the closing
             // delimiter. Fullwidth brackets keep the entire heading red.
             lastResult = string.IsNullOrEmpty(warning) ? body :
                 "[c/FF6E6E:［" + warning + "］]\n" + body;
             lastText = text;
             lastWarning = warning;
+            lastFooter = footer;
             lastFont = font;
             lastWidth = width;
             lastLines = lines;
@@ -164,7 +170,7 @@ internal static class TooltipText
 
     internal static void Clear()
     {
-        lastText = lastWarning = lastResult = null;
+        lastText = lastWarning = lastFooter = lastResult = null;
         lastFont = null;
         lastWidth = lastLines = 0;
     }
