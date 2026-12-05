@@ -88,6 +88,13 @@ Configs: {
 	LiveModConfigClientConfig: {
 		DisplayName: 本地设置
 
+		Headers: {
+			General: 常规设置
+			Launcher: 快捷按钮
+			Input: 输入行为
+			Safety: 安全模式
+		}
+
 		DebugMode: {
 			Label: 调试模式
 			Tooltip:

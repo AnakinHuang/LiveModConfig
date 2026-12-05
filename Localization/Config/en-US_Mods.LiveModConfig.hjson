@@ -88,6 +88,13 @@ Configs: {
 	LiveModConfigClientConfig: {
 		DisplayName: Local Settings
 
+		Headers: {
+			General: General
+			Launcher: HUD launcher
+			Input: Input
+			Safety: Safety
+		}
+
 		DebugMode: {
 			Label: Debug Mode
 			Tooltip:

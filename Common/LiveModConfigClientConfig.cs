@@ -11,9 +11,11 @@ public sealed class LiveModConfigClientConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
+    [Header("General")]
     [DefaultValue(false)]
     public bool DebugMode;
 
+    [Header("Launcher")]
     [DefaultValue(true)]
     public bool ShowLauncher;
 
@@ -33,9 +35,11 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [Increment(1)]
     public int LauncherY;
 
+    [Header("Input")]
     [DefaultValue(false)]
     public bool EscapeClosesWindow;
 
+    [Header("Safety")]
     [DefaultValue(true)]
     [BackgroundColor(116, 46, 53)]
     public bool SafeMode;
