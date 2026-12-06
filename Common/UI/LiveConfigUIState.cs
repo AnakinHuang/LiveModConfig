@@ -1,4 +1,5 @@
 using System;
+using AnakinsQoL.Internal;
 using System.Collections.Generic;
 using System.Linq;
 using LiveModConfig.Common.Discovery;
@@ -973,12 +974,7 @@ internal sealed class LiveConfigUIState : UIState
             float inset = 0;
             if (asset != null)
             {
-                var icon = new UIImage(asset)
-                {
-                    ScaleToFit = true,
-                    IgnoresMouseInteraction = true,
-                    VAlign = 0.5f
-                };
+                var icon = new RoundedIconElement(asset) { VAlign = 0.5f };
                 icon.Width.Set(30, 0);
                 icon.Height.Set(30, 0);
                 icon.Left.Set(2, 0);

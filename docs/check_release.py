@@ -190,7 +190,17 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "5552a41c224227f6f5e69566d035db3a79c82a1e", "Canonical four-mod standard blob")
+require(standard_hash == "177617d9c5c11ff3e08d07250f86ff94e8cd91ef", "Canonical four-mod standard blob")
+# Shared owned UI icon renderer; other native item sprites remain unchanged.
+rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
+rounded_raw = (root / "Common/UI/RoundedIcon.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "8a7eefa1d4d0cde286b3da78fa39c757a064b4f5", "Shared rounded icon RoundedIcon.cs blob")
+rounded_raw = (root / "docs/rounded_icon_tests.cs.txt").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "a3c36ebe50608b5ff85efd5986c8bde43731909b", "Shared rounded icon rounded_icon_tests.cs.txt blob")
+rounded_raw = (root / "docs/test_rounded_icons.py").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "808127ae3e04f479e83b1b2fad5f70e0b2309d47", "Shared rounded icon test_rounded_icons.py blob")
+require("new RoundedIconElement(asset)" in ui_state and "icon.Width.Set(30, 0)" in ui_state and "icon.Height.Set(30, 0)" in ui_state and "mod.SmallModIcon" in ui_state and "Mod.PlaceholderModIcon" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state, "Rounded mod list icons with unchanged native search clear and real asset fallback")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
