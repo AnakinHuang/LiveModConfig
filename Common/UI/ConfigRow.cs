@@ -169,13 +169,14 @@ internal sealed class ConfigRow : UIPanel
                 null, ReportInputStatus, textSubmit: SubmitColor, initialDraft: () => Format(current),
                 hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
             numericInput.Top.Set(LowerBandTop, 0);
-            numericInput.Width.Set(-38, 1);
+            numericInput.Width.Set(-34, 1);
             numericInput.Height.Set(LowerBandHeight, 0);
             Append(numericInput);
             var swatch = new ColorSwatch(() => current is Color c ? c : Color.Transparent);
-            swatch.Top.Set(LowerBandTop, 0);
-            swatch.Width.Set(28, 0);
-            swatch.Height.Set(LowerBandHeight, 0);
+            swatch.HAlign = 1f;
+            swatch.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0);
+            swatch.Width.Set(24, 0);
+            swatch.Height.Set(24, 0);
             swatch.IgnoresMouseInteraction = true;
             Append(swatch);
         }
@@ -465,7 +466,7 @@ internal sealed class ConfigRow : UIPanel
         {
             Rectangle r = GetDimensions().ToRectangle();
             var pixel = TextureAssets.MagicPixel.Value;
-            spriteBatch.Draw(pixel, r, Color.White);
+            spriteBatch.Draw(pixel, r, Color.Black);
             for (int y = 1; y < r.Height - 1; y += 5)
                 for (int x = 1; x < r.Width - 1; x += 5)
                     spriteBatch.Draw(pixel, new Rectangle(r.X + x, r.Y + y,
