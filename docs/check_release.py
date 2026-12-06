@@ -189,7 +189,7 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "dd8ef0a2f714d5d6d3f06ce65a35aee0c36c5aa0", "Canonical four-mod standard blob")
+require(standard_hash == "41344e9f10d2289dbd0269fb9c7f64d8ff7f7e49", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
