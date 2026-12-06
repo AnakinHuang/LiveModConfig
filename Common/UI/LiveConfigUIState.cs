@@ -178,14 +178,15 @@ internal sealed class LiveConfigUIState : UIState
         opacityLabel.Top.Set(41, 0);
         panel.Append(opacityLabel);
         ToolButton("+", 178, 28, () => ChangeOpacity(5));
-        lockButton = ToolButton("", 214, 100, () =>
+        lockButton = ToolButton("", 0, 100, () =>
         {
             layout.Locked = !layout.Locked;
             EndGesture();
             UpdateToolbar();
             layout.Save(owner);
         });
-        ToolButton(L("ResetLayout"), 322, 108, () =>
+        lockButton.Left.Set(-216, 1);
+        var resetLayout = ToolButton(L("ResetLayout"), 0, 108, () =>
         {
             gesture = 0;
             layout.Reset();
@@ -193,6 +194,7 @@ internal sealed class LiveConfigUIState : UIState
             UpdateToolbar();
             layout.Save(owner);
         });
+        resetLayout.Left.Set(-108, 1);
         UpdateToolbar();
         mouseWasDown = Mouse.GetState().LeftButton == ButtonState.Pressed;
 

@@ -630,10 +630,18 @@ internal sealed class ConfigRow : UIPanel
             int x = (int)area.X;
             int y = (int)(area.Y + area.Height / 2);
             var pixel = TextureAssets.MagicPixel.Value;
-            spriteBatch.Draw(pixel, new Rectangle(x, y - 3, width, 6), new Color(12, 19, 32));
-            spriteBatch.Draw(pixel, new Rectangle(x, y - 3, (int)(width * proportion), 6), fillColor);
-            int thumbWidth = Math.Min(6, width);
-            spriteBatch.Draw(pixel, new Rectangle(x + (int)((width - thumbWidth) * proportion), y - 9, thumbWidth, 18), Color.LightGoldenrodYellow);
+            spriteBatch.Draw(pixel, new Rectangle(x, y - 4, width, 8), Color.Black);
+            if (width > 2)
+            {
+                spriteBatch.Draw(pixel, new Rectangle(x + 1, y - 3, width - 2, 6), new Color(12, 19, 32));
+                int filled = (int)((width - 2) * proportion);
+                if (filled > 0) spriteBatch.Draw(pixel, new Rectangle(x + 1, y - 3, filled, 6), fillColor);
+            }
+            int thumbWidth = Math.Min(8, width);
+            int thumbX = x + (int)((width - thumbWidth) * proportion);
+            spriteBatch.Draw(pixel, new Rectangle(thumbX, y - 9, thumbWidth, 18), Color.Black);
+            if (thumbWidth > 2)
+                spriteBatch.Draw(pixel, new Rectangle(thumbX + 1, y - 8, thumbWidth - 2, 16), Color.White);
         }
     }
 }
