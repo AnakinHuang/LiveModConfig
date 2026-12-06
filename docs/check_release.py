@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 import struct
+from normalize_text import localization_issues
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--final", action="store_true")
@@ -189,7 +190,11 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "ecb968e408c598817eb3ccf31b0f901d04fcc832", "Canonical four-mod standard blob")
+require(standard_hash == "85204a531a42b1f823da97a39ed6508fd62bbda8", "Canonical four-mod standard blob")
+# Shared canonical localization lint (read-only, never rewrite translations).
+for loc in sorted((root / "Localization").rglob("*.hjson")):
+    for issue in localization_issues(loc.read_bytes()):
+        require(False, f"{loc.relative_to(root)}: {issue}")
 for error in errors:
     print("ERROR:", error)
 if errors:
