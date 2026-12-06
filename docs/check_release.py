@@ -202,6 +202,7 @@ require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded
 rounded_raw = (root / "docs/test_rounded_icons.py").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "808127ae3e04f479e83b1b2fad5f70e0b2309d47", "Shared rounded icon test_rounded_icons.py blob")
 require("new RoundedIconElement(asset)" in ui_state and "icon.Width.Set(30, 0)" in ui_state and "icon.Height.Set(30, 0)" in ui_state and "mod.SmallModIcon" in ui_state and "Mod.PlaceholderModIcon" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state, "Rounded mod list icons with unchanged native search clear and real asset fallback")
+require("lockButton.Left.Set(-216, 1)" in ui_state and "resetLayout.Left.Set(-108, 1)" in ui_state and "new Rectangle(thumbX, y - 9, thumbWidth, 18), Color.Black" in row and "new Rectangle(thumbX + 1, y - 8, thumbWidth - 2, 16), Color.White" in row, "Right toolbar and black outlined white slider thumb")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -211,5 +212,3 @@ for error in errors:
 if errors:
     raise SystemExit(1)
 print("Static checks passed; compilation, visual review and package inspection remain separate.")
-
-require("lockButton.Left.Set(-216, 1)" in ui_state and "resetLayout.Left.Set(-108, 1)" in ui_state and "new Rectangle(thumbX, y - 9, thumbWidth, 18), Color.Black" in row and "new Rectangle(thumbX + 1, y - 8, thumbWidth - 2, 16), Color.White" in row, "Right toolbar and black outlined white slider thumb")
