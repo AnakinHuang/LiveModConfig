@@ -611,10 +611,10 @@ internal sealed class LiveConfigUIState : UIState
                     group = row[1];
                     if (!string.IsNullOrEmpty(group))
                     {
-                        elements.Add(new ConfigSectionHeader(group));
+                        elements.Add(new ReadOnlySection(group));
                     }
                 }
-                var element = new ReadOnlyPanelRow(this);
+                var element = new ReadOnlyPanelRow(this, selected.Config);
                 panelRows.Add(element);
                 elements.Add(element);
             }

@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent.UI.Elements;
+using Terraria.ModLoader.Config;
 
 namespace LiveModConfig.Common.UI;
 
@@ -8,24 +9,27 @@ namespace LiveModConfig.Common.UI;
 internal sealed class ReadOnlyPanelRow : UIPanel
 {
     private readonly LiveConfigUIState state;
+    private readonly ModConfig source;
     private readonly UIText name;
     private readonly UIText value;
     private string label = "", formatted = "", tooltip = "";
     private float lastWidth = -1;
 
-    internal ReadOnlyPanelRow(LiveConfigUIState state)
+    internal ReadOnlyPanelRow(LiveConfigUIState state, ModConfig source)
     {
         this.state = state;
+        this.source = source;
         SetPadding(5);
         Width.Set(0, 1);
-        Height.Set(48, 0);
-        name = new UIText("", 0.78f) { IgnoresMouseInteraction = true };
-        value = new UIText("", 0.78f)
+        // Preserve LMC's existing padded row panel; give native-size text two full bands.
+        Height.Set(64, 0);
+        name = new UIText("", 1f) { IgnoresMouseInteraction = true };
+        value = new UIText("", 1f)
         {
             IgnoresMouseInteraction = true,
             TextColor = new Color(179, 231, 213)
         };
-        value.Top.Set(20, 0);
+        value.Top.Set(27, 0);
         Append(name);
         Append(value);
     }
@@ -44,8 +48,8 @@ internal sealed class ReadOnlyPanelRow : UIPanel
     {
         float width = GetInnerDimensions().Width;
         lastWidth = width;
-        name.SetText(LiveConfigUIState.Fit(ConfigLocalization.PlainDisplay(label), width, 0.78f));
-        value.SetText(LiveConfigUIState.Fit(ConfigLocalization.PlainDisplay(formatted), width, 0.78f));
+        name.SetText(ReadOnlySection.Fit(label, width));
+        value.SetText(ReadOnlySection.Fit(formatted, width));
     }
 
     public override void Update(GameTime gameTime)
@@ -60,6 +64,8 @@ internal sealed class ReadOnlyPanelRow : UIPanel
     {
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && state.FocusedInput == null)
-            TooltipText.Show(label + ": " + formatted + (tooltip.Length > 0 ? "\n" + tooltip : ""));
+            TooltipText.Show("[c/E3C989:" + ReadOnlySection.SafeCaption(label) + "]\n" +
+                ReadOnlySection.SafeCaption(formatted) + (tooltip.Length > 0 ? "\n" + tooltip : ""),
+                footer: ConfigLocalization.OwnerFooter(source));
     }
 }

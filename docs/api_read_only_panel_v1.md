@@ -20,3 +20,7 @@ The provider's Mod.Call receives only the data call name. Return string[][], exa
 Registration validates loaded owner identity, exact supported API version, bounded identifiers and config names; duplicate identical registrations are idempotent. A maximum of 128 panels globally and 16 per owner, 128 rows per result. Each ID unique; per-field limits 128/128/256/256/1024 characters. Control characters are rejected (line breaks/tabs permitted in tooltips only). Rows are copied; malformed responses or exceptions fail closed with an unavailable state, a one-second retry cooldown and a single warning per uninterrupted failure. This is not a sandbox or proof of provider behavior. No mod-specific names or custom UI code are required by LMC.
 
 MSL v3.0.0 already registers MovementStatistics using this contract. No dependency or additional packets. Full cross-mod in-game tests remain required.
+
+## IV-D-r1 presentation candidate
+
+Use the same 34 UI-pixel gold-accent read-only section band as SBM/MSL, separate from editable configuration headers. Native-size fitted label and value, two full text bands inside the existing padded row panel, complete hover text with source-owner footer. The row data, permission checks, polling, navigation and registration contract are unchanged. This is a presentation candidate pending target Build + Reload and visual acceptance; shared DS remains pinned until that acceptance.
