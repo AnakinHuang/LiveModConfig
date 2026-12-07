@@ -18,7 +18,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     public bool DebugMode;
 
     [DefaultValue(false)]
-    [BackgroundColor(54, 84, 119, 224)]
+    [BackgroundColor(116, 46, 53)]
     public bool ShowOwnSettings;
 
     [Header("Launcher")]

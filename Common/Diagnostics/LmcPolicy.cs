@@ -11,8 +11,11 @@ internal static class LmcPolicy
 
     internal static bool IncludeOwner(bool own, bool showOwn) => !own || showOwn;
 
-    internal static bool CanEditOwnMember(bool showOwn, bool safetyMember, bool canChangeSafety) =>
-        showOwn && (!safetyMember || canChangeSafety);
+    internal static int OwnerOrder(bool own) => own ? 0 : 1;
+
+    internal static bool CanEditOwnMember(bool showOwn, bool safetyMember, bool canChangeSafety,
+        bool visibilityMember = false) =>
+        showOwn && !visibilityMember && (!safetyMember || canChangeSafety);
 
     internal static bool SameDiscoveryContext(bool oldRelaxed, bool oldHost, bool oldOwn,
         bool relaxed, bool host, bool own) => oldRelaxed == relaxed && oldHost == host && oldOwn == own;

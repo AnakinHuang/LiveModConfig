@@ -45,5 +45,8 @@ Check("guest can edit ordinary own local settings", LmcPolicy.CanEditOwnMember(t
 Check("guest cannot change own safety preference", !LmcPolicy.CanEditOwnMember(true, true, false));
 Check("host can change own safety preference", LmcPolicy.CanEditOwnMember(true, true, true));
 Check("discovery context reacts once to own toggle", LmcPolicy.SameDiscoveryContext(false, true, true, false, true, true) && !LmcPolicy.SameDiscoveryContext(false, true, false, false, true, true));
-if (passed != 36) throw new Exception($"Unexpected LMC policy cases: {passed}/36");
-Console.WriteLine($"LMC navigation, HUD, status and self-edit policy: {passed}/36 PASS");
+Check("own page pinned first", LmcPolicy.OwnerOrder(true) < LmcPolicy.OwnerOrder(false));
+Check("own visibility switch native only even for host", !LmcPolicy.CanEditOwnMember(true, false, true, true));
+Check("own visibility switch native only for guest", !LmcPolicy.CanEditOwnMember(true, false, false, true));
+if (passed != 39) throw new Exception($"Unexpected LMC policy cases: {passed}/39");
+Console.WriteLine($"LMC navigation, HUD, status and self-edit policy: {passed}/39 PASS");

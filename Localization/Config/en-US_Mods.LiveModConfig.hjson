@@ -109,8 +109,15 @@ Configs: {
 		}
 
 		ShowOwnSettings: {
-			Label: Show Own Settings
-			Tooltip: Include this mod's local settings in the live editor. Turning off hides them; re-enable from native Mod Configuration.
+			Label: "[c/FF9696:Show Own Settings]"
+			Tooltip:
+				'''
+				[c/FF6E6E:［Take your own risk］]
+				Pin this mod's own local settings to the top of the live config list.
+				Changing the editor's own settings may affect its behavior.
+				This switch is hidden from the live editor to prevent self-removal.
+				Enable or disable it in native Mod Configuration only.
+				'''
 		}
 
 		ShowLauncher: {

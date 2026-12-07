@@ -140,7 +140,8 @@ internal static class ConfigFilter
         // remains host/single-player only, even in reset and stale rows.
         if (config is LiveModConfigClientConfig &&
             !LmcPolicy.CanEditOwnMember(LiveModConfigClientConfig.Settings.ShowOwnSettings,
-                member.Name == nameof(LiveModConfigClientConfig.SafeMode), ConfigAccess.CanChangeSafetyFilter()))
+                member.Name == nameof(LiveModConfigClientConfig.SafeMode), ConfigAccess.CanChangeSafetyFilter(),
+                member.Name == nameof(LiveModConfigClientConfig.ShowOwnSettings)))
         {
             reason = "Permission";
             return false;

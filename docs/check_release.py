@@ -135,7 +135,7 @@ require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spr
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
 theme_config = read("Common/LiveModConfigClientConfig.cs")
-require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 10 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
+require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 9 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
@@ -196,6 +196,10 @@ require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "i
 # V-D-r1: optional self-editing, with the same permission and refresh boundaries.
 require(re.search(r"\[DefaultValue\(false\)\]\s*\[BackgroundColor\([^\n]+\)\]\s*public bool ShowOwnSettings;", theme_config) is not None, "Own settings opt-in")
 require("LmcPolicy.IncludeOwner" in read("Common/Discovery/ConfigDiscovery.cs") and "LmcPolicy.CanEditOwnMember" in read("Common/Discovery/ConfigDiscovery.cs") and "LmcPolicy.IncludeOwner" in read("Common/Editing/ConfigAccess.cs") and "LmcPolicy.SameDiscoveryContext" in ui_state, "Self editing permission and deferred discovery")
+require("[BackgroundColor(116, 46, 53)]\n    public bool ShowOwnSettings;" in theme_config and "LmcPolicy.OwnerOrder" in ui_state and "nameof(LiveModConfigClientConfig.ShowOwnSettings)" in read("Common/Discovery/ConfigDiscovery.cs"), "Own page pinned, native-only visibility switch")
+for lang, heading in (("en-US", "［Take your own risk］"), ("zh-Hans", "［风险自负］")):
+    own_loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson").split("ShowOwnSettings: {", 1)[1].split("\n\t\t}", 1)[0]
+    require("[c/FF9696:" in own_loc and "[c/FF6E6E:" + heading + "]" in own_loc, lang + ": own settings risk styling")
 # V-B/C: aggregate discovery, truthful HUD and native action consumer.
 stats = read("Common/Diagnostics/LmcStatistics.cs")
 policy = read("Common/Diagnostics/LmcPolicy.cs")

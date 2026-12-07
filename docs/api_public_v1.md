@@ -17,3 +17,5 @@ HUD states are independent of preference and instance existence: unavailable loc
 Native Status Buff uses the exact root small icon asset and the accepted 180/60/30 lifetime. Native right-click queues a bounded request; normal UpdateUI revalidates context and actual active Buff before toggling the existing editor. Optional SBM Native Action registration (pin true, index 0) keeps the same action without panel or row publication. Legacy SBM lacking this capability may group the unregistered Buff normally; never silently register Panel Mode. No external UI callbacks or API mutation commands. See SBM status_buff_api.md for the additive capability. Full joint public API V2 remains a later milestone.
 
 Candidate pending target tests, Build + Reload, visual/functional acceptance and Strict HJSON.
+
+Final own-page refinement: ShowOwnSettings remains a default-off native-only visibility preference and is excluded from the live editable descriptors and defaults restoration. Own page is first when enabled; aggregate counts reflect eligible members only. No schema change. New presentation/filter changes are deferred to final joint validation per maintainer.
