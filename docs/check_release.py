@@ -129,9 +129,9 @@ for path in root.rglob("*"):
 row = read("Common/UI/ConfigRow.cs")
 require("RichConfigText.Fit" in row, "Width-safe rich captions")
 require(all(token in row for token in ("RowHorizontalPadding = 5f", "RowVerticalPadding = 8f", "TwoBandOpticalTopInset = 2f", "TopBandHeight = 22f", "BandGap = 4f", "LowerBandHeight = 26f", "LowerBandTop = TopBandHeight + BandGap", "float topPadding = RowVerticalPadding + (singleBand ? 0f : TwoBandOpticalTopInset)", "PaddingTop = topPadding", "PaddingBottom = RowVerticalPadding", "Height.Set(topPadding + RowVerticalPadding + (singleBand ? TopBandHeight : LowerBandTop + LowerBandHeight), 0)")), "Balanced editable row layout")
-require(row.count("numericInput.Top.Set(LowerBandTop, 0)") == 2 and row.count("numericInput.Height.Set(LowerBandHeight, 0)") == 2 and all(token in row for token in ("slider.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0)", "precisionHint.Top.Set(LowerBandTop + 4f, 0)", "swatch.HAlign = 1f", "swatch.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0)", "swatch.Width.Set(24, 0)", "swatch.Height.Set(24, 0)", "button.Top.Set(LowerBandTop, 0)", "button.Height.Set(LowerBandHeight, 0)")), "Common lower control band")
+require(row.count("numericInput.Top.Set(LowerBandTop, 0)") == 2 and row.count("numericInput.Height.Set(LowerBandHeight, 0)") == 2 and all(token in row for token in ("slider.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0)", "precisionHint.Top.Set(LowerBandTop + 4f, 0)", "swatch.HAlign = 1f", "swatch.Top.Set(LowerBandTop + (LowerBandHeight - 22f) / 2f, 0)", "swatch.Width.Set(22, 0)", "swatch.Height.Set(22, 0)", "button.Top.Set(LowerBandTop, 0)", "button.Height.Set(LowerBandHeight, 0)")), "Common lower control band")
 require("ExtractDeclaredWarning" in read("Common/UI/ConfigRow.cs"), "Declared risk presentation")
-require("numericInput.Width.Set(-34, 1)" in row and "spriteBatch.Draw(pixel, r, Color.Black);" in row and "swatch.IgnoresMouseInteraction = true" in row, "Right-aligned black-bordered color preview square")
+require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spriteBatch, r" in row and "swatch.IgnoresMouseInteraction = true" in row, "Left-aligned input and right-aligned rounded checkbox-size color preview")
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
 theme_config = read("Common/LiveModConfigClientConfig.cs")
@@ -191,7 +191,7 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "eb7de5e46ce80f07c4533f6d697aae0bc5a1e927", "Canonical four-mod standard blob")
+require(standard_hash == "0395e2aff663730326f08e5562ce99ff624befcd", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -203,6 +203,7 @@ rounded_raw = (root / "docs/test_rounded_icons.py").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "808127ae3e04f479e83b1b2fad5f70e0b2309d47", "Shared rounded icon test_rounded_icons.py blob")
 require("new RoundedIconElement(asset)" in ui_state and "icon.Width.Set(30, 0)" in ui_state and "icon.Height.Set(30, 0)" in ui_state and "mod.SmallModIcon" in ui_state and "Mod.PlaceholderModIcon" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state, "Rounded mod list icons with unchanged native search clear and real asset fallback")
 require("lockButton.Left.Set(-216, 1)" in ui_state and "resetLayout.Left.Set(-108, 1)" in ui_state and "new Rectangle(thumbX, y - 9, thumbWidth, 18), Color.Black" in row and "new Rectangle(thumbX + 1, y - 8, thumbWidth - 2, 16), Color.White" in row, "Right toolbar and black outlined white slider thumb")
+require("RegisterTextPalette" in api and "RegisterTextPalette" in read("Common/Discovery/ScalarEditorRegistry.cs") and "RefreshPalette()" in row and "ScalarEditorRegistry.TextPalette(config.Mod, config, entry.Member.Name)" in row and "numericInput.HAlign = 0" in row and "ConfigControlFrame.Draw" in row and "PaletteCaption" in read("Common/UI/NumericInput.cs") and "Size = 22, Border = 2" in read("Common/UI/ConfigControlFrame.cs"), "Scoped linked text palette and shared rounded control styling")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):

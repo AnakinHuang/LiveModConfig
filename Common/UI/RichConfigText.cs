@@ -37,6 +37,26 @@ internal static class RichConfigText
         return normalized.Trim();
     }
 
+    // Keep only complete color tags; paint all ordinary text in the paired
+    // palette, without passing other chat handlers or rewriting saved text.
+    internal static string PaletteCaption(string value, Color palette)
+    {
+        string safe = (value ?? "").Replace('\r', ' ').Replace('\n', ' ');
+        string hex = $"{palette.R:X2}{palette.G:X2}{palette.B:X2}";
+        string Paint(string text) => text.Length == 0 ? "" :
+            "[c/" + hex + ":" + text.Replace('[', '［').Replace(']', '］') + "]";
+        var result = new StringBuilder();
+        int start = 0;
+        foreach (Match tag in ColorTag.Matches(safe))
+        {
+            result.Append(Paint(safe.Substring(start, tag.Index - start)));
+            result.Append(tag.Value);
+            start = tag.Index + tag.Length;
+        }
+        result.Append(Paint(safe[start..]));
+        return result.ToString();
+    }
+
     // Split a Latin/CJK bilingual title only between complete native color
     // tags. Unrecognized third-party titles retain their original caption.
     internal static string[] SplitBilingualTitle(string value)

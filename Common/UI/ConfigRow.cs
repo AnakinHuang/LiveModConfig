@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.Globalization;
+using System.Reflection;
+using AnakinsQoL.Internal;
 using LiveModConfig.Common.Discovery;
 using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.Systems;
@@ -47,6 +49,8 @@ internal sealed class ConfigRow : UIPanel
     private readonly bool isFreeText;
     private readonly string[] options;
     private readonly bool noAlpha;
+    private readonly PropertyInfo textPalette;
+    private Color? currentPalette;
     private UIText precisionHint;
     private NumericInput numericInput;
     private UIText nameLabel;
@@ -77,6 +81,8 @@ internal sealed class ConfigRow : UIPanel
         isColor = entry.ValueType == typeof(Color);
         isFreeText = AdditionalValueTypes.IsFreeText(entry);
         noAlpha = isColor && AdditionalValueTypes.NoAlpha(entry);
+        textPalette = isFreeText ? ScalarEditorRegistry.TextPalette(config.Mod, config, entry.Member.Name) : null;
+        RefreshPalette();
         options = entry.ValueType == typeof(string) ? AdditionalValueTypes.Options(entry) : Array.Empty<string>();
         // A finite declared range is not necessarily practical for an absolute
         // slider. Never replace the author's validation limits with guessed ones.
@@ -167,16 +173,17 @@ internal sealed class ConfigRow : UIPanel
         {
             numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
                 null, ReportInputStatus, textSubmit: SubmitColor, initialDraft: () => Format(current),
-                hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
+                hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint", leftAligned: true);
+            numericInput.HAlign = 0;
             numericInput.Top.Set(LowerBandTop, 0);
-            numericInput.Width.Set(-34, 1);
+            numericInput.Width.Set(-28, 1);
             numericInput.Height.Set(LowerBandHeight, 0);
             Append(numericInput);
             var swatch = new ColorSwatch(() => current is Color c ? c : Color.Transparent);
             swatch.HAlign = 1f;
-            swatch.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0);
-            swatch.Width.Set(24, 0);
-            swatch.Height.Set(24, 0);
+            swatch.Top.Set(LowerBandTop + (LowerBandHeight - 22f) / 2f, 0);
+            swatch.Width.Set(22, 0);
+            swatch.Height.Set(22, 0);
             swatch.IgnoresMouseInteraction = true;
             Append(swatch);
         }
@@ -185,7 +192,8 @@ internal sealed class ConfigRow : UIPanel
             numericInput = new NumericInput(state, () => failed ? "-" :
                 (current as string ?? ""), null, ReportInputStatus, textSubmit: SubmitText,
                 initialDraft: () => current as string ?? "", hintKey: "TextHint",
-                maxLength: AdditionalValueTypes.MaxTextLength);
+                maxLength: AdditionalValueTypes.MaxTextLength, palette: () => currentPalette,
+                leftAligned: true);
             numericInput.HAlign = 0;
             numericInput.Top.Set(LowerBandTop, 0);
             numericInput.Width.Set(0, 1);
@@ -383,9 +391,17 @@ internal sealed class ConfigRow : UIPanel
         }
     }
 
+    private void RefreshPalette()
+    {
+        if (textPalette == null) return;
+        try { currentPalette = textPalette.GetValue(config) is Color color ? color : null; }
+        catch (Exception) { currentPalette = null; }
+    }
+
     public override void Update(GameTime gameTime)
     {
         RefreshValue();
+        RefreshPalette();
         BackgroundColor = RowColor();
         base.Update(gameTime);
         UpdateLabels();
@@ -465,18 +481,8 @@ internal sealed class ConfigRow : UIPanel
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             Rectangle r = GetDimensions().ToRectangle();
-            var pixel = TextureAssets.MagicPixel.Value;
-            spriteBatch.Draw(pixel, r, Color.Black);
-            for (int y = 1; y < r.Height - 1; y += 5)
-                for (int x = 1; x < r.Width - 1; x += 5)
-                    spriteBatch.Draw(pixel, new Rectangle(r.X + x, r.Y + y,
-                        Math.Min(5, r.Width - 1 - x), Math.Min(5, r.Height - 1 - y)),
-                        ((x - 1) / 5 + (y - 1) / 5) % 2 == 0 ? Color.White : Color.Gray);
             Color c = read();
-            Rectangle inner = r;
-            inner.Inflate(-1, -1);
-            if (inner.Width > 0 && inner.Height > 0)
-                spriteBatch.Draw(pixel, inner, new Color(c.R, c.G, c.B) * (c.A / 255f));
+            ConfigControlFrame.Draw(spriteBatch, r, new Color(96, 111, 138), c, checker: true);
         }
     }
 
@@ -490,15 +496,10 @@ internal sealed class ConfigRow : UIPanel
             Rectangle r = GetDimensions().ToRectangle();
             var pixel = TextureAssets.MagicPixel.Value;
             bool active = read();
-            spriteBatch.Draw(pixel, r, active ? new Color(88, 166, 128) : new Color(96, 111, 138));
-            var inner = r;
-            inner.Inflate(-2, -2);
-            spriteBatch.Draw(pixel, inner, active ? new Color(38, 93, 70) : new Color(17, 25, 39));
-            if (!active)
-                return;
-            // Draw a bounded pixel-art check with destination rectangles.
-            // MagicPixel is not necessarily a 1x1 texture; avoid scaling
-            // its native dimensions as if it were a single pixel.
+            ConfigControlFrame.Draw(spriteBatch, r,
+                active ? new Color(88, 166, 128) : new Color(96, 111, 138),
+                active ? new Color(38, 93, 70) : new Color(17, 25, 39));
+            if (!active) return;
             for (int i = 0; i < 5; i++)
                 spriteBatch.Draw(pixel, new Rectangle(r.X + 4 + i, r.Y + 9 + i, 3, 3), Color.White);
             for (int i = 0; i < 9; i++)

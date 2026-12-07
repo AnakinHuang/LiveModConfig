@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using Terraria.ModLoader.Config;
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config.UI;
@@ -29,7 +31,35 @@ internal static class ScalarEditorRegistry
     internal static bool IsRegistered(Mod owner, Type editor, Type value) =>
         editor != null && registrations.Contains((owner, editor, value));
 
-    internal static void Clear() => registrations.Clear();
+    private static readonly Dictionary<(Mod Owner, Type Config, string Name), PropertyInfo> palettes = new();
+
+    // Optional presentation-only pairing. Resolve only public instance
+    // properties on the registering owner's own config, never a callback.
+    internal static bool RegisterTextPalette(Mod owner, Type config, string text, string color)
+    {
+        if (owner == null || config == null || config.Assembly != owner.Code ||
+            !typeof(ModConfig).IsAssignableFrom(config) ||
+            !ModLoader.TryGetMod(owner.Name, out Mod loaded) || !ReferenceEquals(owner, loaded) ||
+            string.IsNullOrEmpty(text) || string.IsNullOrEmpty(color)) return false;
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance;
+        var name = config.GetProperty(text, flags);
+        var palette = config.GetProperty(color, flags);
+        if (name?.PropertyType != typeof(string) || palette?.PropertyType != typeof(Color) ||
+            name.GetMethod?.IsPublic != true || palette.GetMethod?.IsPublic != true ||
+            name.GetIndexParameters().Length != 0 || palette.GetIndexParameters().Length != 0 ||
+            name.DeclaringType?.Assembly != owner.Code || palette.DeclaringType?.Assembly != owner.Code) return false;
+        palettes[(owner, config, text)] = palette;
+        return true;
+    }
+
+    internal static PropertyInfo TextPalette(Mod owner, ModConfig config, string name) =>
+        palettes.TryGetValue((owner, config.GetType(), name), out var palette) ? palette : null;
+
+    internal static void Clear()
+    {
+        registrations.Clear();
+        palettes.Clear();
+    }
 
     private static bool IsSupportedScalar(Type type) =>
         type == typeof(bool) || type == typeof(int) || type == typeof(float) ||

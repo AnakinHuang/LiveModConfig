@@ -22,6 +22,11 @@ public sealed class LiveModConfigMod : Mod
             args[1] is Mod owner && args[2] is Type editor && args[3] is Type value)
             return ScalarEditorRegistry.Register(owner, editor, value);
 
+        if (args is { Length: 5 } && args[0] is "RegisterTextPalette" &&
+            args[1] is Mod paletteOwner && args[2] is Type configType &&
+            args[3] is string textMember && args[4] is string colorMember)
+            return ScalarEditorRegistry.RegisterTextPalette(paletteOwner, configType, textMember, colorMember);
+
         if (args is { Length: 1 } && args[0] is "GetReadOnlyPanelApiVersion")
             return ReadOnlyPanelRegistry.ApiVersion;
 

@@ -25,6 +25,8 @@ internal sealed class NumericInput : UIPanel
     private readonly Action<string> changed;
     private readonly string hintKey;
     private readonly int maxLength;
+    private readonly Func<Color?> palette;
+    private Color? displayedPalette;
     private string draft = "";
     private string originalDraft = "";
     private string displayed = "";
@@ -35,7 +37,8 @@ internal sealed class NumericInput : UIPanel
     internal NumericInput(LiveConfigUIState state, Func<string> read,
         Func<double, bool> submit, Action<string> status,
         Func<string, bool> textSubmit = null, Func<string> initialDraft = null,
-        Action<string> changed = null, string hintKey = "NumericHint", int maxLength = 48)
+        Action<string> changed = null, string hintKey = "NumericHint", int maxLength = 48,
+        Func<Color?> palette = null, bool leftAligned = false)
     {
         this.state = state;
         this.read = read;
@@ -46,6 +49,7 @@ internal sealed class NumericInput : UIPanel
         this.changed = changed;
         this.hintKey = hintKey;
         this.maxLength = maxLength;
+        this.palette = palette;
         SetPadding(2);
         Width.Set(104, 0);
         Height.Set(22, 0);
@@ -54,7 +58,7 @@ internal sealed class NumericInput : UIPanel
         BorderColor = new Color(89, 115, 151);
         text = new UIText("", 0.76f)
         {
-            HAlign = 0.5f,
+            HAlign = leftAligned ? 0f : 0.5f,
             VAlign = 0.5f,
             IgnoresMouseInteraction = true
         };
@@ -106,13 +110,20 @@ internal sealed class NumericInput : UIPanel
     {
         string value = Focused ? draft + "|" : read() ?? "";
         float width = GetInnerDimensions().Width;
-        if (value == displayed && width == displayedWidth)
+        Color? tint = palette?.Invoke();
+        if (value == displayed && width == displayedWidth && tint == displayedPalette)
             return;
         displayed = value;
         displayedWidth = width;
+        displayedPalette = tint;
         float available = Math.Max(0, width - 2);
-        text.SetText(Focused ? FitTail(value, available) :
-            LiveConfigUIState.Fit(value, available, 0.76f));
+        text.TextColor = tint.HasValue && Focused ? new Color(tint.Value.R, tint.Value.G, tint.Value.B) : Color.White;
+        if (tint.HasValue && !Focused)
+            text.SetText(RichConfigText.Fit(RichConfigText.PaletteCaption(value, tint.Value), available, 0.76f));
+        else if (tint.HasValue && Focused)
+            text.SetText(FitTail(value, available).Replace('[', '［').Replace(']', '］'));
+        else
+            text.SetText(Focused ? FitTail(value, available) : LiveConfigUIState.Fit(value, available, 0.76f));
     }
 
     // Terraria's native GetInputText appends at the end. Show the end of
