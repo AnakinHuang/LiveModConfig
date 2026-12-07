@@ -45,7 +45,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     private bool CanUseStatus() =>
         ui != null && interfaceAvailable && CanToggle() && !Main.ingameOptionsWindow &&
-        LmcStatistics.TryLocalPlayer(out _) &&
+        LmcStatistics.TryLocalPlayer(out Player player) && !player.dead &&
         LiveModConfigClientConfig.Settings.ShowStatusBuff;
 
     // The native Buff callback may run inside the native/compact draw stack.
@@ -68,6 +68,9 @@ internal sealed class LiveConfigUISystem : ModSystem
         if (now < statusToggleTick || now - statusToggleTick > 2UL || !CanUseStatus() ||
             !LmcStatistics.TryLocalPlayer(out Player player)) return false;
         int type = ModContent.BuffType<LiveConfigStatusBuff>();
+        int capacity = Player.MaxBuffs;
+        if (capacity <= 0 || player.buffType.Length != capacity || player.buffTime.Length != capacity)
+            return false;
         int slot = player.FindBuffIndex(type);
         if (slot < 0 || slot >= player.buffTime.Length || player.buffTime[slot] <= 0)
             return false;

@@ -118,6 +118,7 @@ internal static class ConfigDiscovery
         catch (Exception ex)
         {
             result.Clear();
+            LmcStatistics.InvalidateDiscovery();
             owner.Logger.Warn($"Live Mod Config discovery failed: {ex.GetType().Name}");
             return false;
         }

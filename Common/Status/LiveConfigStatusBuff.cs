@@ -19,14 +19,14 @@ public sealed class LiveConfigStatusBuff : ModBuff
 
     public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
     {
-        if (!LmcStatistics.TryLocalPlayer(out _)) return;
-        tip = LmcStatistics.StatusSummary() + "\n[c/E3C989:" + tip + "]\n" +
+        if (!LmcStatistics.TryLocalPlayer(out Player player) || player.dead) return;
+        tip = LmcStatistics.StatusSummary() + "\n" + tip + "\n" +
             "[c/E3C989:" + LmcStatistics.L("StatusSource") + "]\n" + Mod.DisplayName;
     }
 
     public override bool RightClick(int buffIndex)
     {
-        if (LmcStatistics.TryLocalPlayer(out Player player) &&
+        if (LmcStatistics.TryLocalPlayer(out Player player) && !player.dead &&
             LiveModConfigClientConfig.Settings.ShowStatusBuff &&
             buffIndex >= 0 && buffIndex < player.buffType.Length && buffIndex < player.buffTime.Length &&
             player.buffType[buffIndex] == Type && player.buffTime[buffIndex] > 0)

@@ -62,7 +62,7 @@ Implement V-B/C in scoped commits, then combine local source-only IV-E proof wit
 
 All LMC source coverage, high-risk semantic review, cleanup, performance (measured where available), compatibility/lifecycle, audit/freeze records. No speculative optimization or cosmetic churn. Four public APIs V2 implemented/published together during final joint cross-series review per DS section 6.4; preserve V1 exact-version negotiation. Carry the accepted additive native action capability forward into joint V2; preserve old V1 semantics. No release metadata/tag changes now.
 
-V-A-r1 is a documentation-only maintainer scope refinement. V-B/C implementation and target test/build pending. Keep SBM/MSL frozen, shared DS unchanged.
+V-A-r1 was a documentation-only maintainer scope refinement. V-B/C source candidate follows below; SBM interaction amendment requires scoped regression; MSL remains frozen. Shared DS unchanged.
 
 ## Phase V implementation candidate
 

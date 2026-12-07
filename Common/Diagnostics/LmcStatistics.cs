@@ -42,7 +42,7 @@ internal static class LmcStatistics
         if (Main.dedServ || Main.gameMenu || Main.netMode == NetmodeID.Server ||
             Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers) return false;
         player = Main.LocalPlayer;
-        return player != null && player.active && !player.dead && player.whoAmI == Main.myPlayer;
+        return player != null && player.active && player.whoAmI == Main.myPlayer;
     }
 
     internal static void InvalidateDiscovery() => last = null;

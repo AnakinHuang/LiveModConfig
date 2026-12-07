@@ -1,0 +1,19 @@
+# LMC public Statistics and HUD V1 — Phase V candidate
+
+Use on the game thread. Unknown or malformed calls return null; unavailable valid lists return empty arrays. Existing scalar, text palette, tooltip catalog and read-only panel registration contracts remain unchanged.
+
+| Call | Result |
+| --- | --- |
+| GetStatisticsApiVersion | int 1 |
+| GetStatisticsRowsV1 | fresh string[][], 24 five-column rows when local active player exists; empty otherwise |
+| GetHudApiVersion | int 1 |
+| GetHudSurfaceIdsV1 | fresh string[]: Launcher, ConfigWindow |
+| GetHudStateV1, string surfaceId | Unavailable, Disabled, Hidden, Suspended, Visible; unknown ID null |
+
+Exact case and arity. Rows: stable Section.Key ID, localized section, label, formatted value, tooltip. Order: Environment (4), Discovery (7), Types (7), Registrations (4), Hud (2). See LmcStatistics.GetRows and Statistics localization. LoadedMods is the actual local content-load count excluding ModLoader, not installed/subscribed or server-only mods. Discovery counts cover the last successful normal discovery in the current world/permission/safety context; invalidated on discovery failure or world boundary. N/A before discovery or when context differs. Setting type counts partition the eligible editable descriptors; no config values or extra reflection scans. MetadataErrors counts only caught config/member metadata exceptions in that pass, independently of Debug Mode. No global log parsing or global mod error count. Registry counts are actual records, not attachments.
+
+HUD states are independent of preference and instance existence: unavailable local context first; launcher disabled preference; ordinary not-requested/closed hidden; requested but blocked or no recent successful draw suspended; visible requires committed draw within two ticks and current eligible context. Death is not by itself an unavailable editing context. The Status Buff is alive-only and is not a public HUD surface; no fake per-cell observation.
+
+Native Status Buff uses the exact root small icon asset and the accepted 180/60/30 lifetime. Native right-click queues a bounded request; normal UpdateUI revalidates context and actual active Buff before toggling the existing editor. Optional SBM Native Action registration (pin true, index 0) keeps the same action without panel or row publication. Legacy SBM lacking this capability may group the unregistered Buff normally; never silently register Panel Mode. No external UI callbacks or API mutation commands. See SBM status_buff_api.md for the additive capability. Full joint public API V2 remains a later milestone.
+
+Candidate pending target tests, Build + Reload, visual/functional acceptance and Strict HJSON.
