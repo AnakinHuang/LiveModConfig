@@ -1,0 +1,36 @@
+using Terraria;
+using Terraria.ModLoader;
+using LiveModConfig.Common.Diagnostics;
+using LiveModConfig.Common.Systems;
+
+namespace LiveModConfig.Common.Status;
+
+// Local presentation-only Buff. Inherit native drawing for SBM admission.
+public sealed class LiveConfigStatusBuff : ModBuff
+{
+    public override void SetStaticDefaults()
+    {
+        Main.buffNoSave[Type] = true;
+        Main.buffNoTimeDisplay[Type] = true;
+        Main.debuff[Type] = false;
+        Main.vanityPet[Type] = false;
+        Main.lightPet[Type] = false;
+    }
+
+    public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
+    {
+        if (!LmcStatistics.TryLocalPlayer(out _)) return;
+        tip = LmcStatistics.StatusSummary() + "\n[c/E3C989:" + tip + "]\n" +
+            "[c/E3C989:" + LmcStatistics.L("StatusSource") + "]\n" + Mod.DisplayName;
+    }
+
+    public override bool RightClick(int buffIndex)
+    {
+        if (LmcStatistics.TryLocalPlayer(out Player player) &&
+            LiveModConfigClientConfig.Settings.ShowStatusBuff &&
+            buffIndex >= 0 && buffIndex < player.buffType.Length && buffIndex < player.buffTime.Length &&
+            player.buffType[buffIndex] == Type && player.buffTime[buffIndex] > 0)
+            ModContent.GetInstance<LiveConfigUISystem>().RequestStatusToggle();
+        return false;
+    }
+}

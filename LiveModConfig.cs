@@ -1,20 +1,35 @@
 using System;
 using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Diagnostics;
+using LiveModConfig.Common.Systems;
 using Terraria.ModLoader;
 
 namespace LiveModConfig;
 
 public sealed class LiveModConfigMod : Mod
 {
+    public override void PostSetupContent() => LmcStatistics.Initialize();
+
     public override void Unload()
     {
         ScalarEditorRegistry.Clear();
         ReadOnlyPanelRegistry.Clear();
+        LmcStatistics.ClearAll();
     }
 
     // Versioned, optional interoperability API. Call during PostSetupContent.
     public override object Call(params object[] args)
     {
+        if (args is { Length: 1 } && args[0] is "GetStatisticsApiVersion" or "GetHudApiVersion")
+            return 1;
+        if (args is { Length: 1 } && args[0] is "GetStatisticsRowsV1")
+            return LmcStatistics.GetRows();
+        if (args is { Length: 1 } && args[0] is "GetHudSurfaceIdsV1")
+            return new[] { "Launcher", "ConfigWindow" };
+        if (args is { Length: 2 } && args[0] is "GetHudStateV1" && args[1] is string surface)
+            return surface is "Launcher" or "ConfigWindow"
+                ? ModContent.GetInstance<LiveConfigUISystem>().PublicState(surface) : null;
+
         if (args is { Length: 1 } && args[0] is "GetScalarEditorApiVersion")
             return ScalarEditorRegistry.ApiVersion;
 

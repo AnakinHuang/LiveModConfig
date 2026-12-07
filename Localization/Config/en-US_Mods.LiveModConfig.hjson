@@ -93,6 +93,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] General"
 			Launcher: "[i:198] HUD launcher"
+			StatusDisplay: "[i:395] Status display"
 			Input: "[i:530] Input"
 			Safety: "[i:156] Safety"
 		}
@@ -111,8 +112,7 @@ Configs: {
 			Label: Show HUD Button
 			Tooltip:
 				'''
-				Show a small native blue phaseblade button
-				to open the live editor.
+				Show a small HUD button to open the live editor.
 				'''
 		}
 
@@ -154,6 +154,21 @@ Configs: {
 				'''
 		}
 
+		UseLegacyLauncherIcon: {
+			Label: Use Alternate Launcher Appearance
+			Tooltip: Use the original blue phaseblade appearance without changing position or interaction.
+		}
+
+		ShowStatusBuff: {
+			Label: Show Status Buff
+			Tooltip:
+				'''
+				Show the native status Buff shortcut to the live config window.
+				Uses one native slot; waits when all slots are occupied.
+				Right-click to open or close the config window.
+				'''
+		}
+
 		EscapeClosesWindow: {
 			Label: Escape Closes Window
 			Tooltip:
@@ -173,5 +188,92 @@ Configs: {
 				with red warnings; guests remain safe.
 				'''
 		}
+	}
+}
+
+Statistics: {
+	Unavailable: N/A
+	On: Enabled
+	Off: Disabled
+	SinglePlayer: Single Player
+	Host: Host
+	Guest: Guest
+	StatusSource: Source Mod:
+
+	Sections: {
+		Environment: Environment
+		Discovery: Last discovery
+		Types: Setting types
+		Registrations: Compatibility registrations
+		Hud: HUD
+	}
+
+	Labels: {
+		LoadedMods: Loaded mods
+		AccessMode: Access mode
+		SafeMode: Effective safe mode
+		DebugMode: Debug mode
+		Encountered: Config instances checked
+		Owners: Manageable mods
+		EditablePages: Editable pages
+		PanelOnlyPages: Read-only pages
+		EditableSettings: Editable settings
+		Unverified: Unverified settings
+		MetadataErrors: Discovery metadata errors
+		Boolean: Boolean
+		Enum: Enum
+		Int32: Int32
+		Single: Single
+		Double: Double
+		Color: Color
+		String: String
+		ScalarEditor: Scalar editor registrations
+		TextPalette: Text palette registrations
+		TooltipCatalog: Tooltip catalog registrations
+		ReadOnlyPanel: Read-only panel registrations
+		Launcher: Launcher
+		ConfigWindow: Config window
+	}
+
+	Tooltips: {
+		LoadedMods: Actual locally loaded mods, excluding the loader pseudo-mod.
+		AccessMode: Current local editing context. Native server authorization still applies.
+		SafeMode: Guests always use safe filtering regardless of the saved preference.
+		DebugMode: Local optional diagnostic output preference.
+		Encountered: Last discovery, before permission filtering; excludes LMC and loader configs.
+		Owners: Distinct owners with retained pages after permission and navigation filtering.
+		EditablePages: Retained pages with at least one eligible editable member.
+		PanelOnlyPages: Retained pages with no editable members but an independent panel.
+		EditableSettings: Eligible members from the last discovery, independent of search and favorites.
+		Unverified: Eligible unverified custom scalar editors exposed by the last discovery.
+		MetadataErrors: Caught config or member metadata exceptions in the last discovery only; not global mod errors.
+		Boolean: Eligible Boolean settings in the last discovery.
+		Enum: Eligible enum settings; unsupported flags enums excluded.
+		Int32: Eligible integer settings.
+		Single: Eligible single-precision settings.
+		Double: Eligible double-precision settings.
+		Color: Eligible color settings.
+		String: Eligible strings, including string option lists.
+		ScalarEditor: Actual scalar compatibility registration records this load.
+		TextPalette: Actual text palette registration records this load.
+		TooltipCatalog: Actual tooltip catalog registration records this load.
+		ReadOnlyPanel: Actual read-only panel registrations, not attachment count.
+		Launcher: Observed launcher surface state, not merely the preference.
+		ConfigWindow: Observed editor surface state, not merely an existing UI instance.
+	}
+
+	States: {
+		Unavailable: Unavailable
+		Disabled: Disabled
+		Hidden: Hidden
+		Suspended: Suspended
+		Visible: Visible
+	}
+}
+
+Buffs: {
+	LiveConfigStatusBuff: {
+		DisplayName: "[c/83B9F5:Live Mod] [c/E3C989:Config]"
+		Description: Right-click to open or close the live config window.
 	}
 }

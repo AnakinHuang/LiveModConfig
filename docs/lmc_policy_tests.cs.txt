@@ -1,0 +1,41 @@
+using System;
+using System.Collections.Generic;
+using LiveModConfig.Common.Diagnostics;
+
+int passed = 0;
+void Check(string name, bool ok)
+{
+    if (!ok) throw new Exception(name);
+    passed++;
+}
+var reachable = new HashSet<string> { "owner/panel" };
+Check("editable always kept", LmcPolicy.KeepPage(true, Array.Empty<string>(), reachable));
+Check("no member or panel hidden", !LmcPolicy.KeepPage(false, Array.Empty<string>(), reachable));
+Check("duplicate panel hidden", !LmcPolicy.KeepPage(false, new[] { "owner/panel" }, reachable));
+Check("unique panel kept", LmcPolicy.KeepPage(false, new[] { "owner/unique" }, reachable));
+Check("mixed panels kept", LmcPolicy.KeepPage(false, new[] { "owner/panel", "owner/unique" }, reachable));
+Check("no eligible alternative kept", LmcPolicy.KeepPage(false, new[] { "owner/panel" }, new HashSet<string>()));
+Check("other owner same ID not duplicate", LmcPolicy.KeepPage(false, new[] { "other/panel" }, reachable));
+Check("unavailable precedence", LmcPolicy.HudState(false, false, false, false, false, 0, 0) == "Unavailable");
+Check("disabled", LmcPolicy.HudState(true, false, true, true, true, 5, 5) == "Disabled");
+Check("hidden", LmcPolicy.HudState(true, true, false, true, true, 5, 5) == "Hidden");
+Check("uncommitted suspended", LmcPolicy.HudState(true, true, true, true, false, 5, 5) == "Suspended");
+Check("blocked context suspended", LmcPolicy.HudState(true, true, true, false, true, 5, 5) == "Suspended");
+Check("actual recent commit", LmcPolicy.HudState(true, true, true, true, true, 5, 7) == "Visible");
+Check("stale commit", LmcPolicy.HudState(true, true, true, true, true, 5, 8) == "Suspended");
+Check("clock rewind", LmcPolicy.HudState(true, true, true, true, true, 5, 4) == "Suspended");
+Check("last slot allowed", LmcPolicy.DecideStatus(true, true, -1, 1, 0, true) == StatusAction.Add);
+Check("full not forced", LmcPolicy.DecideStatus(true, true, -1, 0, 0, true) == StatusAction.None);
+Check("full retained", LmcPolicy.DecideStatus(true, true, 1, 0, 61, true) == StatusAction.None);
+Check("full refreshed", LmcPolicy.DecideStatus(true, true, 1, 0, 60, true) == StatusAction.Refresh);
+Check("disabled removes own", LmcPolicy.DecideStatus(false, true, 1, 0, 180, true) == StatusAction.Remove);
+Check("death removes own", LmcPolicy.DecideStatus(true, false, 1, 5, 180, true) == StatusAction.Remove);
+Check("disabled never adds", LmcPolicy.DecideStatus(false, true, -1, 5, 0, true) == StatusAction.None);
+Check("dead never adds", LmcPolicy.DecideStatus(true, false, -1, 5, 0, true) == StatusAction.None);
+Check("retry throttles", LmcPolicy.DecideStatus(true, true, -1, 5, 0, false) == StatusAction.None);
+Check("due first", LmcPolicy.Due(false, 100, 100, 30));
+Check("due exact boundary", LmcPolicy.Due(true, 100, 130, 30));
+Check("not due before boundary", !LmcPolicy.Due(true, 100, 129, 30));
+Check("rewind due", LmcPolicy.Due(true, 100, 10, 30));
+if (passed != 28) throw new Exception($"Unexpected LMC policy cases: {passed}/28");
+Console.WriteLine($"LMC navigation, HUD and status policy: {passed}/28 PASS");

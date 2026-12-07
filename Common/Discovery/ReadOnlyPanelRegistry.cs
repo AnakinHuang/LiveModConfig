@@ -13,6 +13,7 @@ namespace LiveModConfig.Common.Discovery;
 internal static class ReadOnlyPanelRegistry
 {
     internal const int ApiVersion = 1;
+    internal static int Count => panels.Count;
     private const int MaxPanels = 128;
     private const int MaxPanelsPerMod = 16;
     private const int MaxRows = 128;

@@ -44,6 +44,15 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [SliderColor(131, 185, 245)]
     public int LauncherY;
 
+    [DefaultValue(false)]
+    [BackgroundColor(54, 84, 119, 224)]
+    public bool UseLegacyLauncherIcon;
+
+    [Header("StatusDisplay")]
+    [DefaultValue(true)]
+    [BackgroundColor(54, 84, 119, 224)]
+    public bool ShowStatusBuff;
+
     [Header("Input")]
     [DefaultValue(false)]
     [BackgroundColor(54, 84, 119, 224)]

@@ -80,7 +80,7 @@ def keys(lang):
                 "UI.DefaultsRestored", "UI.ResetInvalidDefault", "UI.RiskWarning"):
         require(key in result, lang + ": missing " + key)
     require("UI.ClearSearch" in result, lang + ": localized search clear hint")
-    for section in ("General", "Launcher", "Input", "Safety"):
+    for section in ("General", "Launcher", "StatusDisplay", "Input", "Safety"):
         require("Configs.LiveModConfigClientConfig.Headers." + section in result,
                 lang + ": missing section " + section)
     return result
@@ -135,7 +135,7 @@ require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spr
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
 theme_config = read("Common/LiveModConfigClientConfig.cs")
-require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 7 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
+require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 9 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
@@ -193,6 +193,24 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
+# V-B/C: aggregate discovery, truthful HUD and native action consumer.
+stats = read("Common/Diagnostics/LmcStatistics.cs")
+policy = read("Common/Diagnostics/LmcPolicy.cs")
+status = read("Common/Status/LiveConfigStatusSystem.cs")
+status_buff = read("Common/Status/LiveConfigStatusBuff.cs")
+ui_system = read("Common/Systems/LiveConfigUISystem.cs")
+require(all(token in api for token in ("GetStatisticsApiVersion", "GetStatisticsRowsV1", "GetHudApiVersion", "GetHudSurfaceIdsV1", "GetHudStateV1")), "Common V1 contracts")
+require(stats.count('Row("') == 24 and "InvalidateDiscovery()" in stats and "RecordDiscovery" in stats and "ModLoader.Mods.Count" in stats and "ReadOnlyPanelRegistry.Count" in stats, "24 aggregate rows, scoped discovery and registration facts")
+require("LmcPolicy.KeepPage" in read("Common/Discovery/ConfigDiscovery.cs") and "metadataErrors++" in read("Common/Discovery/ConfigDiscovery.cs"), "Generic duplicate-only navigation and discovery errors")
+require(all(token in ui_system for token in ("windowCommitted = true", "launcherCommitted = true", "LmcPolicy.HudState", "ConsumeStatusToggle()", "RequestStatusToggle()")), "Committed HUD observations and deferred native action")
+require(all(token in status for token in ("GetStatusBuffNativeActionApiVersion", "RegisterStatusBuffNativeActionV1", "UnregisterStatusBuffV1", "LmcPolicy.DecideStatus", "Player.MaxBuffs", "drawObservation=not-instrumented")) and "PublishStatusBuffRowsV1" not in status and "IsStatusBuffPanelOpenV1" not in status, "Optional native action registration without panel polling")
+require("public override bool RightClick" in status_buff and "return false;" in status_buff and "RequestStatusToggle" in status_buff and "override bool PreDraw" not in status_buff and "override void PostDraw" not in status_buff, "Native status right-click and inherited draw")
+require("UseLegacyLauncherIcon" in launcher and "icon.SetImage" in launcher and "icon.Width.Set(30, 0)" in launcher and "ItemID.BluePhaseblade" in launcher, "Small icon default and legacy appearance")
+require(png_size("Common/Status/LiveConfigStatusBuff.png") == (30, 30) and (root / "Common/Status/LiveConfigStatusBuff.png").read_bytes() == (root / "icon_small.png").read_bytes(), "Exact small icon copy")
+require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy cases" in read("docs/lmc_policy_tests.cs.txt"), "Independent LMC policy fixtures")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
+    require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
 require(standard_hash == "2786912641fc0887966b39386f5f1f19cb04d8a9", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()

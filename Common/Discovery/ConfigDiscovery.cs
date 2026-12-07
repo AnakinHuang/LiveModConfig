@@ -6,6 +6,7 @@ using System.Linq;
 using Newtonsoft.Json;
 using Microsoft.Xna.Framework;
 using LiveModConfig.Common.Editing;
+using LiveModConfig.Common.Diagnostics;
 using LiveModConfig.Common.Systems;
 using LiveModConfig.Common.UI;
 using Terraria.ModLoader;
@@ -21,6 +22,8 @@ internal static class ConfigDiscovery
         bool allowUnverifiedCustomEditors = false)
     {
         result = new List<ConfigDescriptor>();
+        LmcStatistics.InvalidateDiscovery();
+        int encountered = 0, metadataErrors = 0;
         DebugLog.Scan scan = DebugLog.Enabled ? new DebugLog.Scan(owner) : null;
         try
         {
@@ -40,6 +43,7 @@ internal static class ConfigDiscovery
 
                 foreach (ModConfig config in configs)
                 {
+                    encountered++;
                     try
                     {
                         // Only the local Host & Play host gets the server editor in multiplayer.
@@ -84,6 +88,7 @@ internal static class ConfigDiscovery
                             catch (Exception ex)
                             {
                                 // Invalid third-party metadata should not hide its siblings.
+                                metadataErrors++;
                                 scan?.Skip(config.FullName + "/" + member.Name, "MetadataError");
                                 owner.Logger.Warn($"Live Mod Config skipped member {mod.Name}/{config.Name}/{member.Name}: {ex.GetType().Name}");
                             }
@@ -94,11 +99,19 @@ internal static class ConfigDiscovery
                     }
                     catch (Exception ex)
                     {
+                        metadataErrors++;
                         scan?.Skip(config.FullName, "MetadataError");
                         owner.Logger.Warn($"Skipping config {mod.Name}/{config.Name}: {ex.GetType().Name}");
                     }
                 }
             }
+            // Suppress only redundant panel-only pages. The same registered
+            // panel object is shared across its eligible attachments.
+            var reachable = result.Where(c => c.Entries.Count > 0)
+                .SelectMany(c => ReadOnlyPanelRegistry.ForConfig(c.Config)).ToHashSet();
+            result.RemoveAll(c => !LmcPolicy.KeepPage(c.Entries.Count > 0,
+                ReadOnlyPanelRegistry.ForConfig(c.Config), reachable));
+            LmcStatistics.RecordDiscovery(result, encountered, metadataErrors, allowUnverifiedCustomEditors);
             scan?.Finish(result.Count, result.Sum(c => c.Entries.Count));
             return true;
         }

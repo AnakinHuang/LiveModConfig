@@ -2,6 +2,9 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using ReLogic.Content;
+using Terraria.ModLoader;
+using LiveModConfig.Common.Status;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -18,6 +21,9 @@ internal sealed class LauncherUIState : UIState
     private readonly Action toggle;
     private readonly Func<Vector2> pointer;
     private UIPanel button;
+    private UIImage icon;
+    private bool? legacyAppearance;
+    internal bool PointerOwned => dragging || button?.ContainsPoint(pointer()) == true;
     private const int ButtonSize = 36;
     private float lastX = -1, lastY = -1;
     private bool dragging;
@@ -39,15 +45,16 @@ internal sealed class LauncherUIState : UIState
         button.SetPadding(2);
         button.Width.Set(ButtonSize, 0);
         button.Height.Set(ButtonSize, 0);
-        Main.instance.LoadItem(ItemID.BluePhaseblade);
-        var icon = new UIImage(TextureAssets.Item[ItemID.BluePhaseblade])
+        // The Buff texture is a byte-identical copy of the root small icon.
+        // Native UIImage owns the normal UI transform, no sampler change.
+        icon = new UIImage(ModContent.Request<Texture2D>(
+            ModContent.GetInstance<LiveConfigStatusBuff>().Texture, AssetRequestMode.ImmediateLoad))
         {
-            ScaleToFit = true,
-            IgnoresMouseInteraction = true
+            IgnoresMouseInteraction = true,
+            AllowResizingDimensions = false
         };
-        icon.Width.Set(0, 1);
-        icon.Height.Set(0, 1);
         button.Append(icon);
+        ApplyAppearance(LiveModConfigClientConfig.Settings.UseLegacyLauncherIcon);
         button.OnLeftClick += (_, _) => { if (!dragging) toggle(); };
         button.OnRightMouseDown += (evt, _) =>
         {
@@ -60,12 +67,38 @@ internal sealed class LauncherUIState : UIState
         Append(button);
     }
 
+    private void ApplyAppearance(bool legacy)
+    {
+        if (legacyAppearance == legacy) return;
+        legacyAppearance = legacy;
+        if (legacy)
+        {
+            Main.instance.LoadItem(ItemID.BluePhaseblade);
+            icon.SetImage(TextureAssets.Item[ItemID.BluePhaseblade]);
+            icon.ScaleToFit = true;
+            icon.HAlign = icon.VAlign = 0f;
+            icon.Width.Set(0, 1);
+            icon.Height.Set(0, 1);
+        }
+        else
+        {
+            icon.SetImage(ModContent.Request<Texture2D>(
+                ModContent.GetInstance<LiveConfigStatusBuff>().Texture, AssetRequestMode.ImmediateLoad));
+            icon.ScaleToFit = false;
+            icon.HAlign = icon.VAlign = .5f;
+            icon.Width.Set(30, 0);
+            icon.Height.Set(30, 0);
+        }
+        button.Recalculate();
+    }
+
     public override void Update(GameTime gameTime)
     {
         var view = GetDimensions();
         float width = view.Width > 0 ? view.Width : Main.screenWidth / Main.UIScale;
         float height = view.Height > 0 ? view.Height : Main.screenHeight / Main.UIScale;
         var settings = LiveModConfigClientConfig.Settings;
+        ApplyAppearance(settings.UseLegacyLauncherIcon);
         float maxX = Math.Max(0, width - ButtonSize);
         float maxY = Math.Max(0, height - ButtonSize);
         Vector2 anchor = InventoryAnchor(settings.AnchorLauncherToInventory);

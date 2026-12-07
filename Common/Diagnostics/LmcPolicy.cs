@@ -1,0 +1,42 @@
+using System.Collections.Generic;
+
+namespace LiveModConfig.Common.Diagnostics;
+
+internal enum StatusAction { None, Add, Refresh, Remove }
+
+internal static class LmcPolicy
+{
+    internal const int Duration = 180, RefreshThreshold = 60;
+    internal const ulong RetryTicks = 30;
+
+    internal static bool KeepPage<T>(bool hasEditable, IEnumerable<T> panels, HashSet<T> reachable)
+    {
+        if (hasEditable) return true;
+        foreach (T panel in panels)
+            if (!reachable.Contains(panel)) return true;
+        return false;
+    }
+
+    internal static bool Due(bool attempted, ulong last, ulong now, ulong interval) =>
+        !attempted || now < last || now - last >= interval;
+
+    internal static StatusAction DecideStatus(bool enabled, bool alive, int own, int free, int time, bool due)
+    {
+        if (own >= 0)
+        {
+            if (!enabled || !alive) return StatusAction.Remove;
+            return time <= RefreshThreshold ? StatusAction.Refresh : StatusAction.None;
+        }
+        return enabled && alive && free > 0 && due ? StatusAction.Add : StatusAction.None;
+    }
+
+    internal static string HudState(bool available, bool enabled, bool requested, bool context,
+        bool committed, ulong lastTick, ulong now)
+    {
+        if (!available) return "Unavailable";
+        if (!enabled) return "Disabled";
+        if (!requested) return "Hidden";
+        return context && committed && now >= lastTick && now - lastTick <= 2UL
+            ? "Visible" : "Suspended";
+    }
+}

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Diagnostics;
+using LiveModConfig.Common.Status;
 using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.UI;
 using Microsoft.Xna.Framework;
@@ -24,6 +26,54 @@ internal sealed class LiveConfigUISystem : ModSystem
     private bool consumeEscape;
     private bool enterWasDown;
     private bool consumeEnter;
+    private bool launcherCommitted, windowCommitted, statusTogglePending;
+    private ulong launcherTick, windowTick, statusToggleTick;
+
+    internal string PublicState(string surface)
+    {
+        bool available = LmcStatistics.TryLocalPlayer(out _);
+        if (!available) return "Unavailable";
+        var settings = LiveModConfigClientConfig.Settings;
+        if (surface == "Launcher")
+            return LmcPolicy.HudState(true, settings.ShowLauncher,
+                ui?.CurrentState == null && (!settings.LauncherInventoryOnly || Main.playerInventory),
+                launcher != null && interfaceAvailable && CanToggle(), launcherCommitted, launcherTick, Main.GameUpdateCount);
+        return LmcPolicy.HudState(true, true, ui?.CurrentState != null,
+            interfaceAvailable && !Main.inFancyUI && !Main.mapFullscreen,
+            windowCommitted, windowTick, Main.GameUpdateCount);
+    }
+
+    private bool CanUseStatus() =>
+        ui != null && interfaceAvailable && CanToggle() && !Main.ingameOptionsWindow &&
+        LmcStatistics.TryLocalPlayer(out _) &&
+        LiveModConfigClientConfig.Settings.ShowStatusBuff;
+
+    // The native Buff callback may run inside the native/compact draw stack.
+    // Only record an edge here; discover configs and open the editor in UpdateUI.
+    internal void RequestStatusToggle()
+    {
+        if (!CanUseStatus() ||
+            (ui?.CurrentState is LiveConfigUIState editor && editor.PointerOwned) ||
+            (launcher?.CurrentState != null && launcherState?.PointerOwned == true))
+            return;
+        statusTogglePending = true;
+        statusToggleTick = Main.GameUpdateCount;
+    }
+
+    private bool ConsumeStatusToggle()
+    {
+        if (!statusTogglePending) return false;
+        statusTogglePending = false;
+        ulong now = Main.GameUpdateCount;
+        if (now < statusToggleTick || now - statusToggleTick > 2UL || !CanUseStatus() ||
+            !LmcStatistics.TryLocalPlayer(out Player player)) return false;
+        int type = ModContent.BuffType<LiveConfigStatusBuff>();
+        int slot = player.FindBuffIndex(type);
+        if (slot < 0 || slot >= player.buffTime.Length || player.buffTime[slot] <= 0)
+            return false;
+        Toggle();
+        return true;
+    }
 
     public override void Load()
     {
@@ -43,6 +93,7 @@ internal sealed class LiveConfigUISystem : ModSystem
             return;
         }
 
+        windowCommitted = launcherCommitted = false;
         var layout = WindowLayout.Load(Mod);
         bool relaxed = LiveModConfigClientConfig.Relaxed;
         if (!ConfigDiscovery.TryCollect(Mod, out List<ConfigDescriptor> configs, relaxed))
@@ -77,6 +128,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     private void Close()
     {
+        windowCommitted = false;
         try
         {
             if (ui?.CurrentState is LiveConfigUIState state)
@@ -92,6 +144,8 @@ internal sealed class LiveConfigUISystem : ModSystem
         }
     }
 
+    public override void OnWorldLoad() => LmcStatistics.InvalidateDiscovery();
+
     public override void OnWorldUnload()
     {
         Close();
@@ -101,6 +155,9 @@ internal sealed class LiveConfigUISystem : ModSystem
         launcher?.SetState(null);
         launcherState = null;
         interfaceAvailable = true;
+        launcherCommitted = windowCommitted = statusTogglePending = false;
+        launcherTick = windowTick = statusToggleTick = 0;
+        LmcStatistics.InvalidateDiscovery();
         consumeEnter = consumeEscape = false;
         escapeWasDown = enterWasDown = false;
     }
@@ -176,6 +233,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         lastUpdate = gameTime;
         if (ui == null)
             return;
+        if (ConsumeStatusToggle()) return;
         if (!Main.gameMenu)
             ConfigEditor.PollPending(Mod);
 
@@ -200,8 +258,11 @@ internal sealed class LiveConfigUISystem : ModSystem
             // Do not pass the same physical click to the newly opened editor.
             return;
         }
-        else if (launcher?.CurrentState != null)
-            launcher.SetState(null);
+        else
+        {
+            launcherCommitted = false;
+            if (launcher?.CurrentState != null) launcher.SetState(null);
+        }
 
         if (ui.CurrentState == null)
             return;
@@ -226,6 +287,7 @@ internal sealed class LiveConfigUISystem : ModSystem
             // Do not leave an invisible interactive overlay if a UI mod
             // removes the vanilla layer used as our draw anchor.
             Close();
+            launcherCommitted = statusTogglePending = false;
             launcher?.SetState(null);
             return;
         }
@@ -236,10 +298,19 @@ internal sealed class LiveConfigUISystem : ModSystem
         layers.Insert(index, new LegacyGameInterfaceLayer("LiveModConfig: Floating editor",
             () =>
             {
+                windowCommitted = launcherCommitted = false;
                 if (ui?.CurrentState != null)
+                {
                     ui.Draw(Main.spriteBatch, lastUpdate);
+                    windowTick = Main.GameUpdateCount;
+                    windowCommitted = true;
+                }
                 else if (ShowLauncher() && launcher?.CurrentState != null)
+                {
                     launcher.Draw(Main.spriteBatch, lastUpdate);
+                    launcherTick = Main.GameUpdateCount;
+                    launcherCommitted = true;
+                }
                 return true;
             }, InterfaceScaleType.UI));
     }

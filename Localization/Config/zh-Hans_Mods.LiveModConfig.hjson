@@ -93,6 +93,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] 常规设置"
 			Launcher: "[i:198] 快捷按钮"
+			StatusDisplay: "[i:395] 状态显示"
 			Input: "[i:530] 输入行为"
 			Safety: "[i:156] 安全模式"
 		}
@@ -109,7 +110,7 @@ Configs: {
 
 		ShowLauncher: {
 			Label: 显示快捷按钮
-			Tooltip: 显示用于打开实时配置器的原生蓝色光剑快捷按钮。
+			Tooltip: 显示用于打开实时配置器的快捷按钮。
 		}
 
 		LauncherInventoryOnly: {
@@ -148,6 +149,21 @@ Configs: {
 				'''
 		}
 
+		UseLegacyLauncherIcon: {
+			Label: 启用备用快捷入口外观
+			Tooltip: 使用原有蓝色光剑外观，不改变位置和交互。
+		}
+
+		ShowStatusBuff: {
+			Label: 显示状态 Buff
+			Tooltip:
+				'''
+				显示用于打开实时配置窗口的原生状态 Buff。
+				占用一个原生栏位；满栏时等待空位。
+				右键打开或关闭配置窗口。
+				'''
+		}
+
 		EscapeClosesWindow: {
 			Label: Esc 关闭窗口
 			Tooltip:
@@ -167,5 +183,92 @@ Configs: {
 				普通联机玩家始终保持安全模式。
 				'''
 		}
+	}
+}
+
+Statistics: {
+	Unavailable: 未采集 / 不可用
+	On: 开启
+	Off: 关闭
+	SinglePlayer: 单机
+	Host: 房主
+	Guest: 普通联机玩家
+	StatusSource: 所属模组：
+
+	Sections: {
+		Environment: 运行环境
+		Discovery: 配置发现（上次）
+		Types: 设置类型（上次）
+		Registrations: 兼容性注册
+		Hud: 界面状态
+	}
+
+	Labels: {
+		LoadedMods: 已加载模组
+		AccessMode: 权限模式
+		SafeMode: 有效安全过滤
+		DebugMode: 调试模式
+		Encountered: 已检查配置实例
+		Owners: 可管理模组
+		EditablePages: 可编辑配置页
+		PanelOnlyPages: 独立只读配置页
+		EditableSettings: 可编辑设置
+		Unverified: 未验证设置
+		MetadataErrors: 配置发现元数据错误
+		Boolean: 布尔值 Boolean
+		Enum: 枚举 Enum
+		Int32: 整数 Int32
+		Single: 单精度浮点 Single
+		Double: 双精度浮点 Double
+		Color: 颜色 Color
+		String: 字符串 String
+		ScalarEditor: 标量编辑器注册
+		TextPalette: 文本调色板注册
+		TooltipCatalog: 提示目录注册
+		ReadOnlyPanel: 只读面板注册
+		Launcher: 快捷入口
+		ConfigWindow: 配置窗口
+	}
+
+	Tooltips: {
+		LoadedMods: 实际本地已加载的模组，不含加载器本身。
+		AccessMode: 当前本地编辑权限环境，服务端仍执行原生审批。
+		SafeMode: 普通联机玩家始终使用安全过滤，不受本地保存偏好影响。
+		DebugMode: 本地可选诊断输出设置。
+		Encountered: 上次配置发现中检查的实例数，权限过滤前，不含 LMC 和加载器配置。
+		Owners: 权限及导航过滤后保留配置页的不同模组数量。
+		EditablePages: 至少有一个符合条件的可编辑成员的保留配置页。
+		PanelOnlyPages: 没有可编辑成员但保留独立面板的配置页。
+		EditableSettings: 上次发现中符合条件的成员数量，不受搜索和收藏影响。
+		Unverified: 上次发现开放的未验证自定义标量设置。
+		MetadataErrors: 仅统计上次配置发现捕获的配置或成员元数据异常，不是全局模组报错数。
+		Boolean: 上次发现符合条件的布尔值设置。
+		Enum: 符合条件的枚举设置，不含不支持的位标志枚举。
+		Int32: 符合条件的整数设置。
+		Single: 符合条件的单精度浮点设置。
+		Double: 符合条件的双精度浮点设置。
+		Color: 符合条件的颜色设置。
+		String: 符合条件的字符串设置，包含字符串选项列表。
+		ScalarEditor: 本次加载周期实际标量兼容注册记录数。
+		TextPalette: 本次加载周期实际文本调色板注册记录数。
+		TooltipCatalog: 本次加载周期实际提示目录注册记录数。
+		ReadOnlyPanel: 实际只读面板注册数，不是附加配置页数量。
+		Launcher: 快捷入口实际呈现状态，而非仅配置开关。
+		ConfigWindow: 编辑窗口实际呈现状态，而非仅窗口实例存在。
+	}
+
+	States: {
+		Unavailable: 不可用
+		Disabled: 已禁用
+		Hidden: 已隐藏
+		Suspended: 已暂停
+		Visible: 已显示
+	}
+}
+
+Buffs: {
+	LiveConfigStatusBuff: {
+		DisplayName: "[c/83B9F5:模组实时][c/E3C989:配置器]"
+		Description: 右键打开或关闭实时配置窗口。
 	}
 }

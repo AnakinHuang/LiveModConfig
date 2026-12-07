@@ -67,6 +67,7 @@ internal sealed class LiveConfigUIState : UIState
     private float lastTitleWidth = -1;
     internal Vector2 PointerPosition => mousePosition();
     internal NumericInput FocusedInput { get; private set; }
+    internal bool PointerOwned => gesture != 0 || panel?.ContainsPoint(mousePosition()) == true;
     internal void FocusInput(NumericInput input)
     {
         if (ReferenceEquals(FocusedInput, input))

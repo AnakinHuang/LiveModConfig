@@ -75,6 +75,10 @@ internal static class ScalarEditorRegistry
     internal static string[] TooltipCatalog(Mod owner, ModConfig config, string name) =>
         catalogs.TryGetValue((owner, config.GetType(), name), out var items) ? items : null;
 
+    internal static int ScalarCount => registrations.Count;
+    internal static int PaletteCount => palettes.Count;
+    internal static int CatalogCount => catalogs.Count;
+
     internal static void Clear()
     {
         registrations.Clear();
