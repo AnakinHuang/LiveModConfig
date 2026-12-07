@@ -206,6 +206,7 @@ require("lockButton.Left.Set(-216, 1)" in ui_state and "resetLayout.Left.Set(-10
 require("RegisterTooltipCatalog" in api and "RegisterTooltipCatalog" in read("Common/Discovery/ScalarEditorRegistry.cs") and "catalogs.Clear()" in read("Common/Discovery/ScalarEditorRegistry.cs") and "tooltipCatalog?.Update" in row and "tooltipCatalog.Text" in row and "Keys.PageUp" in read("Common/UI/TooltipCatalogPager.cs"), "Bounded metadata-only hover catalog paging")
 require("RegisterTextPalette" in api and "RegisterTextPalette" in read("Common/Discovery/ScalarEditorRegistry.cs") and "RefreshPalette()" in row and "ScalarEditorRegistry.TextPalette(config.Mod, config, entry.Member.Name)" in row and "numericInput.HAlign = 0" in row and "ConfigControlFrame.Draw" in row and "PaletteCaption" in read("Common/UI/NumericInput.cs") and "Size = 22, Border = 2" in read("Common/UI/ConfigControlFrame.cs"), "Scoped linked text palette and shared rounded control styling")
 require(row.count("numericInput.HAlign = 0;") == 2 and row.count("numericInput.Left.Set(0, 0);") == 2 and "numericInput.Width.Set(-28, 1)" in row and "swatch.HAlign = 1f" in row and "HAlign = 0.5f," in read("Common/UI/NumericInput.cs") and "leftAligned" not in row and "leftAligned" not in read("Common/UI/NumericInput.cs"), "Left outer editor and right swatch with centered input text")
+require("TooltipCatalogPage.Decorate" in read("Common/UI/TooltipCatalogPager.cs") and "GetPublishIdLocal" in read("Common/UI/TooltipCatalogPager.cs") and "mod.DisplayName" in read("Common/UI/TooltipCatalogPager.cs") and "page.Render(display)" in read("Common/UI/TooltipCatalogPager.cs"), "Identity-separated local rich catalog captions")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
@@ -215,5 +216,3 @@ for error in errors:
 if errors:
     raise SystemExit(1)
 print("Static checks passed; compilation, visual review and package inspection remain separate.")
-
-require("TooltipCatalogPage.Decorate" in read("Common/UI/TooltipCatalogPager.cs") and "GetPublishIdLocal" in read("Common/UI/TooltipCatalogPager.cs") and "mod.DisplayName" in read("Common/UI/TooltipCatalogPager.cs") and "page.Render(display)" in read("Common/UI/TooltipCatalogPager.cs"), "Identity-separated local rich catalog captions")
