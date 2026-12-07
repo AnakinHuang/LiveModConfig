@@ -37,7 +37,7 @@ internal static class ConfigDiscovery
 
             foreach (Mod mod in ModLoader.Mods)
             {
-                if (mod == owner || mod.Name == "ModLoader" ||
+                if (!LmcPolicy.IncludeOwner(mod == owner, LiveModConfigClientConfig.Settings.ShowOwnSettings) || mod.Name == "ModLoader" ||
                     !registry.TryGetValue(mod, out List<ModConfig> configs))
                     continue;
 
@@ -136,6 +136,15 @@ internal static class ConfigFilter
     {
         entry = null;
         reason = "ReadOnlyMember";
+        // Self-editing uses the same native pipeline; the safety preference
+        // remains host/single-player only, even in reset and stale rows.
+        if (config is LiveModConfigClientConfig &&
+            !LmcPolicy.CanEditOwnMember(LiveModConfigClientConfig.Settings.ShowOwnSettings,
+                member.Name == nameof(LiveModConfigClientConfig.SafeMode), ConfigAccess.CanChangeSafetyFilter()))
+        {
+            reason = "Permission";
+            return false;
+        }
         if (member.DeclaringType == typeof(ModConfig))
             return false;
         if (Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true))

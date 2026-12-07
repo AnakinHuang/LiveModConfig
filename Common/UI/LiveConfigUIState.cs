@@ -3,6 +3,7 @@ using AnakinsQoL.Internal;
 using System.Collections.Generic;
 using System.Linq;
 using LiveModConfig.Common.Discovery;
+using LiveModConfig.Common.Diagnostics;
 using LiveModConfig.Common.Editing;
 using LiveModConfig.Common.Systems;
 using Microsoft.Xna.Framework;
@@ -50,6 +51,7 @@ internal sealed class LiveConfigUIState : UIState
     private int lastResetButtonState = -1;
     private bool discoveredRelaxed;
     private bool discoveredHost;
+    private bool discoveredOwnSettings;
     private int lastSafetyButtonState = -1;
     private UIText title;
     private UIText status;
@@ -117,6 +119,7 @@ internal sealed class LiveConfigUIState : UIState
         this.mousePosition = mousePosition;
         discoveredRelaxed = AllowUnverifiedCustomEditors;
         discoveredHost = ConfigAccess.CanChangeSafetyFilter();
+        discoveredOwnSettings = LiveModConfigClientConfig.Settings.ShowOwnSettings;
     }
 
     internal static string L(string key) => Language.GetTextValue("Mods.LiveModConfig.UI." + key);
@@ -350,12 +353,16 @@ internal sealed class LiveConfigUIState : UIState
     {
         bool relaxed = AllowUnverifiedCustomEditors;
         bool host = ConfigAccess.CanChangeSafetyFilter();
-        if (relaxed == discoveredRelaxed && host == discoveredHost)
+        bool ownSettings = LiveModConfigClientConfig.Settings.ShowOwnSettings;
+        if (LmcPolicy.SameDiscoveryContext(discoveredRelaxed, discoveredHost, discoveredOwnSettings,
+                relaxed, host, ownSettings))
             return;
 
         FocusInput(null);
         discoveredRelaxed = relaxed;
         discoveredHost = host;
+        discoveredOwnSettings = ownSettings;
+        resetTarget = null;
         selectedPanel = null;
         bool success = ConfigDiscovery.TryCollect(owner, out List<ConfigDescriptor> configs, relaxed);
         // If discovery fails, clear stale rows rather than retaining

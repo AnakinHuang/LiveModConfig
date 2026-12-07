@@ -108,12 +108,14 @@ Configs: {
 				'''
 		}
 
+		ShowOwnSettings: {
+			Label: Show Own Settings
+			Tooltip: Include this mod's local settings in the live editor. Turning off hides them; re-enable from native Mod Configuration.
+		}
+
 		ShowLauncher: {
 			Label: Show HUD Button
-			Tooltip:
-				'''
-				Show a small HUD button to open the live editor.
-				'''
+			Tooltip: Show a small HUD button to open the live editor.
 		}
 
 		LauncherInventoryOnly: {
@@ -240,7 +242,7 @@ Statistics: {
 		AccessMode: Current local editing context. Native server authorization still applies.
 		SafeMode: Guests always use safe filtering regardless of the saved preference.
 		DebugMode: Local optional diagnostic output preference.
-		Encountered: Last discovery, before permission filtering; excludes LMC and loader configs.
+		Encountered: Last discovery, before permission filtering; excludes loader configs and includes LMC only when own settings are enabled.
 		Owners: Distinct owners with retained pages after permission and navigation filtering.
 		EditablePages: Retained pages with at least one eligible editable member.
 		PanelOnlyPages: Retained pages with no editable members but an independent panel.

@@ -9,6 +9,14 @@ internal static class LmcPolicy
     internal const int Duration = 180, RefreshThreshold = 60;
     internal const ulong RetryTicks = 30;
 
+    internal static bool IncludeOwner(bool own, bool showOwn) => !own || showOwn;
+
+    internal static bool CanEditOwnMember(bool showOwn, bool safetyMember, bool canChangeSafety) =>
+        showOwn && (!safetyMember || canChangeSafety);
+
+    internal static bool SameDiscoveryContext(bool oldRelaxed, bool oldHost, bool oldOwn,
+        bool relaxed, bool host, bool own) => oldRelaxed == relaxed && oldHost == host && oldOwn == own;
+
     internal static bool KeepPage<T>(bool hasEditable, IEnumerable<T> panels, HashSet<T> reachable)
     {
         if (hasEditable) return true;

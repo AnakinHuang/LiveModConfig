@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader.Config;
+using LiveModConfig.Common.Diagnostics;
 
 namespace LiveModConfig.Common.Editing;
 
@@ -13,6 +14,8 @@ internal static class ConfigAccess
     internal static bool CanEdit(ModConfig config)
     {
         if (Main.gameMenu || Main.dedServ)
+            return false;
+        if (config is LiveModConfigClientConfig && !LmcPolicy.IncludeOwner(true, LiveModConfigClientConfig.Settings.ShowOwnSettings))
             return false;
         if (config.Mode == ConfigScope.ClientSide || Main.netMode == NetmodeID.SinglePlayer)
             return true;

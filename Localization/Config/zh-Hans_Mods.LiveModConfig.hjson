@@ -108,6 +108,11 @@ Configs: {
 				'''
 		}
 
+		ShowOwnSettings: {
+			Label: 在实时配置器中显示自身设置
+			Tooltip: 在实时配置列表中包含本模组的本地设置。关闭后从列表移除；可在原生模组配置中重新启用。
+		}
+
 		ShowLauncher: {
 			Label: 显示快捷按钮
 			Tooltip: 显示用于打开实时配置器的快捷按钮。
@@ -235,7 +240,7 @@ Statistics: {
 		AccessMode: 当前本地编辑权限环境，服务端仍执行原生审批。
 		SafeMode: 普通联机玩家始终使用安全过滤，不受本地保存偏好影响。
 		DebugMode: 本地可选诊断输出设置。
-		Encountered: 上次配置发现中检查的实例数，权限过滤前，不含 LMC 和加载器配置。
+		Encountered: 上次配置发现中检查的实例数，权限过滤前；不含加载器配置，自身设置按显示开关计入。
 		Owners: 权限及导航过滤后保留配置页的不同模组数量。
 		EditablePages: 至少有一个符合条件的可编辑成员的保留配置页。
 		PanelOnlyPages: 没有可编辑成员但保留独立面板的配置页。

@@ -135,7 +135,7 @@ require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spr
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
 theme_config = read("Common/LiveModConfigClientConfig.cs")
-require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 9 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
+require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 10 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
@@ -193,6 +193,9 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
+# V-D-r1: optional self-editing, with the same permission and refresh boundaries.
+require(re.search(r"\[DefaultValue\(false\)\]\s*\[BackgroundColor\([^\n]+\)\]\s*public bool ShowOwnSettings;", theme_config) is not None, "Own settings opt-in")
+require("LmcPolicy.IncludeOwner" in read("Common/Discovery/ConfigDiscovery.cs") and "LmcPolicy.CanEditOwnMember" in read("Common/Discovery/ConfigDiscovery.cs") and "LmcPolicy.IncludeOwner" in read("Common/Editing/ConfigAccess.cs") and "LmcPolicy.SameDiscoveryContext" in ui_state, "Self editing permission and deferred discovery")
 # V-B/C: aggregate discovery, truthful HUD and native action consumer.
 stats = read("Common/Diagnostics/LmcStatistics.cs")
 policy = read("Common/Diagnostics/LmcPolicy.cs")
@@ -210,7 +213,7 @@ require(png_size("Common/Status/LiveConfigStatusBuff.png") == (30, 30) and (root
 require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy cases" in read("docs/lmc_policy_tests.cs.txt"), "Independent LMC policy fixtures")
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
-    require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
+    require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
 require(standard_hash == "2786912641fc0887966b39386f5f1f19cb04d8a9", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
