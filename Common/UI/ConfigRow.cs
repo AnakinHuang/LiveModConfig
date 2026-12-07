@@ -39,6 +39,7 @@ internal sealed class ConfigRow : UIPanel
     private readonly string configCaption;
     private readonly string ownerFooter;
     private readonly string tooltip;
+    private readonly TooltipCatalogPager tooltipCatalog;
     private readonly string declaredWarning;
     private readonly Color nativeRowColor;
     private bool HasRiskWarning => entry.UnverifiedCustomEditor || declaredWarning != null;
@@ -76,6 +77,8 @@ internal sealed class ConfigRow : UIPanel
         // Presentation only: this must not change discovery or safety policy.
         declaredWarning = ExtractDeclaredWarning(ref nativeTooltip);
         tooltip = nativeTooltip;
+        var catalog = ScalarEditorRegistry.TooltipCatalog(config.Mod, config, entry.Member.Name);
+        if (catalog != null) tooltipCatalog = new TooltipCatalogPager(catalog);
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
         isColor = entry.ValueType == typeof(Color);
@@ -401,6 +404,7 @@ internal sealed class ConfigRow : UIPanel
 
     public override void Update(GameTime gameTime)
     {
+        tooltipCatalog?.Update(IsMouseHovering && state.FocusedInput == null);
         RefreshValue();
         RefreshPalette();
         BackgroundColor = RowColor();
@@ -455,6 +459,8 @@ internal sealed class ConfigRow : UIPanel
             string text = configCaption + "\n" + label + ": " + (entry.ValueType.IsEnum ? ChoiceCaption() : Format(current));
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
+            if (tooltipCatalog != null)
+                text += "\n" + tooltipCatalog.Text;
             if (entry.UnverifiedCustomEditor)
                 text += "\n" + LiveConfigUIState.L("UnsafeEditorHint");
             if (ConfigAccess.IsRemoteServerConfig(config))

@@ -27,6 +27,11 @@ public sealed class LiveModConfigMod : Mod
             args[3] is string textMember && args[4] is string colorMember)
             return ScalarEditorRegistry.RegisterTextPalette(paletteOwner, configType, textMember, colorMember);
 
+        if (args is { Length: 5 } && args[0] is "RegisterTooltipCatalog" &&
+            args[1] is Mod catalogOwner && args[2] is Type catalogConfig &&
+            args[3] is string catalogMember && args[4] is string[] catalogItems)
+            return ScalarEditorRegistry.RegisterTooltipCatalog(catalogOwner, catalogConfig, catalogMember, catalogItems);
+
         if (args is { Length: 1 } && args[0] is "GetReadOnlyPanelApiVersion")
             return ReadOnlyPanelRegistry.ApiVersion;
 

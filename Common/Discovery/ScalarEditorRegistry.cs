@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -55,10 +56,30 @@ internal static class ScalarEditorRegistry
     internal static PropertyInfo TextPalette(Mod owner, ModConfig config, string name) =>
         palettes.TryGetValue((owner, config.GetType(), name), out var palette) ? palette : null;
 
+    private static readonly Dictionary<(Mod Owner, Type Config, string Name), string[]> catalogs = new();
+
+    // Presentation-only, bounded copied data on an owned public field.
+    // No callbacks, reflection reads of values or custom editor execution.
+    internal static bool RegisterTooltipCatalog(Mod owner, Type config, string name, string[] items)
+    {
+        if (owner == null || config == null || config.Assembly != owner.Code ||
+            !typeof(ModConfig).IsAssignableFrom(config) ||
+            !ModLoader.TryGetMod(owner.Name, out Mod loaded) || !ReferenceEquals(owner, loaded) ||
+            string.IsNullOrEmpty(name) || !TooltipCatalogPage.Valid(items)) return false;
+        var field = config.GetField(name, BindingFlags.Public | BindingFlags.Instance);
+        if (field?.DeclaringType?.Assembly != owner.Code || field.FieldType != typeof(bool)) return false;
+        catalogs[(owner, config, name)] = (string[])items.Clone();
+        return true;
+    }
+
+    internal static string[] TooltipCatalog(Mod owner, ModConfig config, string name) =>
+        catalogs.TryGetValue((owner, config.GetType(), name), out var items) ? items : null;
+
     internal static void Clear()
     {
         registrations.Clear();
         palettes.Clear();
+        catalogs.Clear();
     }
 
     private static bool IsSupportedScalar(Type type) =>
