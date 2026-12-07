@@ -191,7 +191,7 @@ for axis in ("X", "Y"):
     require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
-require(standard_hash == "0395e2aff663730326f08e5562ce99ff624befcd", "Canonical four-mod standard blob")
+require(standard_hash == "68122d6d0b7ecefebcdf8ed32328a37a9933cb28", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -204,6 +204,7 @@ require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded
 require("new RoundedIconElement(asset)" in ui_state and "icon.Width.Set(30, 0)" in ui_state and "icon.Height.Set(30, 0)" in ui_state and "mod.SmallModIcon" in ui_state and "Mod.PlaceholderModIcon" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state, "Rounded mod list icons with unchanged native search clear and real asset fallback")
 require("lockButton.Left.Set(-216, 1)" in ui_state and "resetLayout.Left.Set(-108, 1)" in ui_state and "new Rectangle(thumbX, y - 9, thumbWidth, 18), Color.Black" in row and "new Rectangle(thumbX + 1, y - 8, thumbWidth - 2, 16), Color.White" in row, "Right toolbar and black outlined white slider thumb")
 require("RegisterTextPalette" in api and "RegisterTextPalette" in read("Common/Discovery/ScalarEditorRegistry.cs") and "RefreshPalette()" in row and "ScalarEditorRegistry.TextPalette(config.Mod, config, entry.Member.Name)" in row and "numericInput.HAlign = 0" in row and "ConfigControlFrame.Draw" in row and "PaletteCaption" in read("Common/UI/NumericInput.cs") and "Size = 22, Border = 2" in read("Common/UI/ConfigControlFrame.cs"), "Scoped linked text palette and shared rounded control styling")
+require(row.count("numericInput.HAlign = 0;") == 2 and row.count("numericInput.Left.Set(0, 0);") == 2 and "numericInput.Width.Set(-28, 1)" in row and "swatch.HAlign = 1f" in row and "HAlign = 0.5f," in read("Common/UI/NumericInput.cs") and "leftAligned" not in row and "leftAligned" not in read("Common/UI/NumericInput.cs"), "Left outer editor and right swatch with centered input text")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):

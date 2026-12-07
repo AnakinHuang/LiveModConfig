@@ -173,8 +173,9 @@ internal sealed class ConfigRow : UIPanel
         {
             numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
                 null, ReportInputStatus, textSubmit: SubmitColor, initialDraft: () => Format(current),
-                hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint", leftAligned: true);
+                hintKey: noAlpha ? "ColorRGBHint" : "ColorRGBAHint");
             numericInput.HAlign = 0;
+            numericInput.Left.Set(0, 0);
             numericInput.Top.Set(LowerBandTop, 0);
             numericInput.Width.Set(-28, 1);
             numericInput.Height.Set(LowerBandHeight, 0);
@@ -192,9 +193,9 @@ internal sealed class ConfigRow : UIPanel
             numericInput = new NumericInput(state, () => failed ? "-" :
                 (current as string ?? ""), null, ReportInputStatus, textSubmit: SubmitText,
                 initialDraft: () => current as string ?? "", hintKey: "TextHint",
-                maxLength: AdditionalValueTypes.MaxTextLength, palette: () => currentPalette,
-                leftAligned: true);
+                maxLength: AdditionalValueTypes.MaxTextLength, palette: () => currentPalette);
             numericInput.HAlign = 0;
+            numericInput.Left.Set(0, 0);
             numericInput.Top.Set(LowerBandTop, 0);
             numericInput.Width.Set(0, 1);
             numericInput.Height.Set(LowerBandHeight, 0);

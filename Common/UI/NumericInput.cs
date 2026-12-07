@@ -38,7 +38,7 @@ internal sealed class NumericInput : UIPanel
         Func<double, bool> submit, Action<string> status,
         Func<string, bool> textSubmit = null, Func<string> initialDraft = null,
         Action<string> changed = null, string hintKey = "NumericHint", int maxLength = 48,
-        Func<Color?> palette = null, bool leftAligned = false)
+        Func<Color?> palette = null)
     {
         this.state = state;
         this.read = read;
@@ -58,7 +58,7 @@ internal sealed class NumericInput : UIPanel
         BorderColor = new Color(89, 115, 151);
         text = new UIText("", 0.76f)
         {
-            HAlign = leftAligned ? 0f : 0.5f,
+            HAlign = 0.5f,
             VAlign = 0.5f,
             IgnoresMouseInteraction = true
         };
