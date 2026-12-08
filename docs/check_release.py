@@ -135,7 +135,7 @@ require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spr
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
 theme_config = read("Common/LiveModConfigClientConfig.cs")
-require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 9 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
+require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 11 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
@@ -252,6 +252,9 @@ debug_log = read("Common/Systems/DebugLog.cs")
 require(all(t in debug_log for t in ("[LMC][DEBUG] event=", "[LMC][DEBUG][SCAN]", "now - time < 3000", "ChatLimit = 12", "FileLimit = 256", "LogText(target)")), "Bounded metadata-only LMC debug file evidence")
 require("ShowSourceMod = true" in read("Common/LiveModConfigClientConfig.cs") and "LmcStatistics.StatusSummary()" in read("Common/UI/LauncherUIState.cs") and "LmcStatistics.StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff, "Shared launcher/status summary and no self footer")
 require("internal const int SeriesTooltipContract = 1;" in read("Common/Status/LiveConfigStatusBuff.cs"), "Reviewed local tooltip presentation capability")
+# Ten baseline ordinary rows (including ShowSourceMod), plus the welcome preference.
+require("public bool ShowWelcomeMessage = true;" in theme_config, "Default local welcome")
+require("GetServerConfigGuestEditV1" in read("Common/Editing/ConfigAccess.cs") and "RestrictServerConfigChanges" in read("Common/Editing/ConfigAccess.cs") and "ConfigAccess.CanEditMember" in read("Common/Discovery/ConfigDiscovery.cs"), "Explicit series capability and member protection")
 for error in errors:
     print("ERROR:", error)
 if errors:
