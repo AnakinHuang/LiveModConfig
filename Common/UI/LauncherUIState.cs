@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using ReLogic.Content;
 using Terraria.ModLoader;
 using LiveModConfig.Common.Status;
+using LiveModConfig.Common.Diagnostics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
@@ -188,6 +189,7 @@ internal sealed class LauncherUIState : UIState
     {
         base.Draw(spriteBatch);
         if (!dragging && button?.IsMouseHovering == true)
-            TooltipText.Show(LiveConfigUIState.L("LauncherHint"));
+            TooltipText.Show(Lang.GetBuffName(ModContent.BuffType<LiveConfigStatusBuff>()) + "\n" +
+                LmcStatistics.StatusSummary() + "\n" + LiveConfigUIState.L("LauncherHint"));
     }
 }

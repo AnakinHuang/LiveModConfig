@@ -37,7 +37,6 @@ internal sealed class ConfigRow : UIPanel
     private readonly Action<string> status;
     private readonly string label;
     private readonly string configCaption;
-    private readonly string ownerFooter;
     private readonly string tooltip;
     private readonly TooltipCatalogPager tooltipCatalog;
     private readonly string declaredWarning;
@@ -71,7 +70,6 @@ internal sealed class ConfigRow : UIPanel
         label = ConfigLocalization.Text(config, entry.Member, rich: true);
         ConfigLocalization.ConfigCaption(config, out _, out string scope);
         configCaption = scope;
-        ownerFooter = ConfigLocalization.OwnerFooter(config);
         string nativeTooltip = ConfigLocalization.Text(config, entry.Member, true);
         // Recognize the series' native, localized first-line warning format.
         // Presentation only: this must not change discovery or safety policy.
@@ -476,7 +474,7 @@ internal sealed class ConfigRow : UIPanel
                 if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
                     text += "\n" + enumTooltip;
             }
-            TooltipText.Show(text, declaredWarning ?? (entry.UnverifiedCustomEditor ? LiveConfigUIState.L("RiskWarning") : null), ownerFooter);
+            TooltipText.Show(text, declaredWarning ?? (entry.UnverifiedCustomEditor ? LiveConfigUIState.L("RiskWarning") : null), ConfigLocalization.OwnerFooter(config));
         }
     }
 

@@ -98,6 +98,7 @@ internal static class ConfigLocalization
     }
 
     internal static string OwnerFooter(ModConfig config) =>
+        !LiveModConfigClientConfig.Settings.ShowSourceMod || config.Mod.Name == "LiveModConfig" ? "" :
         "[c/E3C989:" + LiveConfigUIState.L("SourceMod") + "] " +
         string.Join("\n", RichConfigText.SplitBilingualTitle(config.Mod.DisplayName));
 

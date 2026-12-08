@@ -77,7 +77,11 @@ UI: {
 	InvalidColor: Invalid hex color
 	TextHint: Edit current text. Enter: apply; Esc or click outside: cancel. Single line, up to 4096 characters.
 	InvalidText: Invalid text: single line, up to 4096 characters
-	LauncherHint: Open Live Mod Config; right-drag to reposition
+	LauncherHint:
+		'''
+		Left-click to open or close the live config window.
+		Right-drag to reposition the launcher.
+		'''
 	RiskWarning: Take your own risk
 	UnverifiedConfigHint: Contains {0} eligible unverified settings.
 	UnsafeEditorHint: Unverified custom editor. LMC uses a generic scalar editor and may bypass the author's custom UI logic.
@@ -93,6 +97,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] General"
 			Launcher: "[i:198] HUD launcher"
+			Appearance: "[i:289] Appearance"
 			Input: "[i:530] Input"
 			Safety: "[i:156] Safety"
 			StatusDisplay: "[i:395] Status display"
@@ -157,6 +162,16 @@ Configs: {
 		UseLegacyLauncherIcon: {
 			Label: Use Alternate Launcher Appearance
 			Tooltip: Use the original blue phaseblade appearance without changing position or interaction.
+		}
+
+		ShowSourceMod: {
+			Label: Show source mod
+			Tooltip:
+				'''
+				Default on.
+				Show the owning mod in tooltips for external content.
+				Does not affect warnings or the content itself.
+				'''
 		}
 
 		EscapeClosesWindow: {

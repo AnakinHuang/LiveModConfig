@@ -80,7 +80,7 @@ def keys(lang):
                 "UI.DefaultsRestored", "UI.ResetInvalidDefault", "UI.RiskWarning"):
         require(key in result, lang + ": missing " + key)
     require("UI.ClearSearch" in result, lang + ": localized search clear hint")
-    for section in ("General", "Launcher", "Input", "Safety", "StatusDisplay", "Diagnostics"):
+    for section in ("General", "Launcher", "Appearance", "Input", "Safety", "StatusDisplay", "Diagnostics"):
         require("Configs.LiveModConfigClientConfig.Headers." + section in result,
                 lang + ": missing section " + section)
     return result
@@ -141,7 +141,7 @@ localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
 require(all(token in localization for token in ('config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope"', 'RichConfigText.Normalize(config.DisplayName.Value)', 'return string.Join("\\n", nameLines) + "\\n" + scope;')), "Shared full caption and localized scope")
 require("ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope)" in ui_state and "ConfigLocalization.ConfigCaption(config, out _, out string scope);" in row and "configCaption = scope;" in row and "fullCaption = scope;" in ui_state and 'string text = configCaption + "\\n" + label' in row and "TooltipText.Show(text, declaredWarning ??" in row, "Shared navigation and editable-row tooltip scope")
-require('"[c/E3C989:" + LiveConfigUIState.L("SourceMod") + "] "' in localization and "ownerFooter = ConfigLocalization.OwnerFooter(config);" in row and "ownerFooter = ConfigLocalization.OwnerFooter(descriptor.Config);" in ui_state and 'null), ownerFooter);' in row and 'L("RiskWarning"), ownerFooter);' in ui_state and "TooltipText.Show(fullCaption, footer: ownerFooter);" in ui_state, "Shared ownership footer in navigation and editable-row tooltips")
+require("LiveModConfigClientConfig.Settings.ShowSourceMod" in localization and 'config.Mod.Name == "LiveModConfig"' in localization and "ConfigLocalization.OwnerFooter(config)" in row and "ConfigLocalization.OwnerFooter(Descriptor.Config)" in ui_state and "ownerFooter =" not in row and "ownerFooter =" not in ui_state, "Live optional external ownership footer")
 require("footer != lastFooter" in read("Common/UI/TooltipText.cs") and "lines - tailLines" in read("Common/UI/TooltipText.cs") and 'body + "\\n" + tail' in read("Common/UI/TooltipText.cs"), "Ownership footer cache, placement and reserved lines")
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
 require("BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);" in ui_state, "Neutral sidebar backgrounds")
@@ -218,7 +218,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "92167d690ae9726e42bf0260192a7da316955f47", "Canonical four-mod standard blob")
+require(standard_hash == "cb56f90391bb53d6355fdde5333693bc04f42e16", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -250,6 +250,8 @@ require("SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))" i
 
 debug_log = read("Common/Systems/DebugLog.cs")
 require(all(t in debug_log for t in ("[LMC][DEBUG] event=", "[LMC][DEBUG][SCAN]", "now - time < 3000", "ChatLimit = 12", "FileLimit = 256", "LogText(target)")), "Bounded metadata-only LMC debug file evidence")
+require("ShowSourceMod = true" in read("Common/LiveModConfigClientConfig.cs") and "LmcStatistics.StatusSummary()" in read("Common/UI/LauncherUIState.cs") and "LmcStatistics.StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff, "Shared launcher/status summary and no self footer")
+require("internal const int SeriesTooltipContract = 1;" in read("Common/Status/LiveConfigStatusBuff.cs"), "Reviewed local tooltip presentation capability")
 for error in errors:
     print("ERROR:", error)
 if errors:

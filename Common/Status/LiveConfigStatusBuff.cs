@@ -8,6 +8,9 @@ namespace LiveModConfig.Common.Status;
 // Local presentation-only Buff. Inherit native drawing for SBM admission.
 public sealed class LiveConfigStatusBuff : ModBuff
 {
+    // Local presentation capability, not a public Mod.Call API version.
+    internal const int SeriesTooltipContract = 1;
+
     public override void SetStaticDefaults()
     {
         Main.buffNoSave[Type] = true;
@@ -20,8 +23,7 @@ public sealed class LiveConfigStatusBuff : ModBuff
     public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
     {
         if (!LmcStatistics.TryLocalPlayer(out Player player) || player.dead) return;
-        tip = LmcStatistics.StatusSummary() + "\n" + tip + "\n" +
-            "[c/E3C989:" + LmcStatistics.L("StatusSource") + "]\n" + Mod.DisplayName;
+        tip = LmcStatistics.StatusSummary() + (string.IsNullOrEmpty(tip) ? "" : "\n" + tip);
     }
 
     public override bool RightClick(int buffIndex)

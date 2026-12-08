@@ -77,7 +77,11 @@ UI: {
 	InvalidColor: 无效的十六进制颜色
 	TextHint: 在原值上编辑，回车应用；Esc 或点击外部取消。单行文本，最多 4096 字符。
 	InvalidText: 文本无效：仅支持单行，最多 4096 字符
-	LauncherHint: 打开实时模组配置器；右键拖动调整位置
+	LauncherHint:
+		'''
+		左键打开或关闭实时配置窗口。
+		按住右键拖动调整位置。
+		'''
 	RiskWarning: 风险自负
 	UnverifiedConfigHint: 包含 {0} 项符合条件的未验证设置。
 	UnsafeEditorHint: 未验证的自定义控件。LMC 使用通用标量编辑器，可能绕过作者的自定义控件逻辑。
@@ -93,6 +97,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] 常规设置"
 			Launcher: "[i:198] 快捷按钮"
+			Appearance: "[i:289] 外观"
 			Input: "[i:530] 输入行为"
 			Safety: "[i:156] 安全模式"
 			StatusDisplay: "[i:395] 状态显示"
@@ -155,6 +160,16 @@ Configs: {
 		UseLegacyLauncherIcon: {
 			Label: 启用备用快捷入口外观
 			Tooltip: 使用原有蓝色光剑外观，不改变位置和交互。
+		}
+
+		ShowSourceMod: {
+			Label: 显示所属模组
+			Tooltip:
+				'''
+				默认开启。
+				在外部内容的悬停提示中显示其所属模组。
+				不影响警告提示及内容本身。
+				'''
 		}
 
 		EscapeClosesWindow: {

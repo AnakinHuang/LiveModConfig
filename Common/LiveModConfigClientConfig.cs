@@ -48,6 +48,11 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [BackgroundColor(54, 84, 119, 224)]
     public bool UseLegacyLauncherIcon;
 
+    [Header("Appearance")]
+    [DefaultValue(true)]
+    [BackgroundColor(54, 84, 119, 224)]
+    public bool ShowSourceMod = true;
+
     [Header("Input")]
     [DefaultValue(false)]
     [BackgroundColor(54, 84, 119, 224)]
