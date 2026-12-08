@@ -17,7 +17,7 @@ namespace LiveModConfig.Common.Diagnostics;
 // config values or references retained in the snapshot.
 internal static class LmcStatistics
 {
-    private readonly record struct Context(int NetMode, bool Host, bool Relaxed, bool OwnSettings);
+    private readonly record struct Context(int NetMode, bool Host, bool Relaxed, bool OwnSettings, int SeriesPermissions);
     private readonly record struct Summary(Context Context, int Encountered, int Owners,
         int EditablePages, int PanelOnlyPages, int Editable, int Unverified, int Errors,
         int Boolean, int Enum, int Int32, int Single, int Double, int Color, int String);
@@ -28,7 +28,8 @@ internal static class LmcStatistics
     private static string Count(int? value) => value?.ToString(CultureInfo.CurrentCulture) ?? L("Unavailable");
     private static string Toggle(bool value) => L(value ? "On" : "Off");
     private static Context Current(bool relaxed) =>
-        new(Main.netMode, ConfigAccess.CanChangeSafetyFilter(), relaxed, LiveModConfigClientConfig.Settings.ShowOwnSettings);
+        new(Main.netMode, ConfigAccess.CanChangeSafetyFilter(), relaxed, LiveModConfigClientConfig.Settings.ShowOwnSettings,
+            ConfigAccess.SeriesPermissionMask());
 
     internal static void Initialize()
     {

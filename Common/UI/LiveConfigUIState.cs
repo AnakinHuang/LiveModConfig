@@ -51,6 +51,7 @@ internal sealed class LiveConfigUIState : UIState
     private int lastResetButtonState = -1;
     private bool discoveredRelaxed;
     private bool discoveredHost;
+    private int discoveredSeriesPermissions;
     private bool discoveredOwnSettings;
     private int lastSafetyButtonState = -1;
     private UIText title;
@@ -119,6 +120,7 @@ internal sealed class LiveConfigUIState : UIState
         this.mousePosition = mousePosition;
         discoveredRelaxed = AllowUnverifiedCustomEditors;
         discoveredHost = ConfigAccess.CanChangeSafetyFilter();
+        discoveredSeriesPermissions = ConfigAccess.SeriesPermissionMask();
         discoveredOwnSettings = LiveModConfigClientConfig.Settings.ShowOwnSettings;
     }
 
@@ -355,13 +357,15 @@ internal sealed class LiveConfigUIState : UIState
         bool relaxed = AllowUnverifiedCustomEditors;
         bool host = ConfigAccess.CanChangeSafetyFilter();
         bool ownSettings = LiveModConfigClientConfig.Settings.ShowOwnSettings;
+        int seriesPermissions = ConfigAccess.SeriesPermissionMask();
         if (LmcPolicy.SameDiscoveryContext(discoveredRelaxed, discoveredHost, discoveredOwnSettings,
-                relaxed, host, ownSettings))
+                relaxed, host, ownSettings) && discoveredSeriesPermissions == seriesPermissions)
             return;
 
         FocusInput(null);
         discoveredRelaxed = relaxed;
         discoveredHost = host;
+        discoveredSeriesPermissions = seriesPermissions;
         discoveredOwnSettings = ownSettings;
         resetTarget = null;
         selectedPanel = null;

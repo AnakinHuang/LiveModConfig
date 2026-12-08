@@ -63,7 +63,7 @@ UI: {
 	ResizeLocked: 窗口已锁定
 	RequestSent: 请求已发送 / 请查看聊天框中的服务器回复
 	WaitingForServer: 等待服务器回复 / 回复后或 5 秒后再试
-	HostServerHint: 房主服务端配置：滑块松开后提交，由服务器决定是否接受。
+	HostServerHint: 服务端配置：滑块松开后提交，由服务器决定是否接受。
 	SearchPlaceholder: 搜索模组或设置...
 	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，垃圾桶图标清空筛选。
 	ClearSearch: 清空搜索
@@ -102,6 +102,11 @@ Configs: {
 			Safety: "[i:156] 安全模式"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3099] 调试诊断"
+		}
+
+		ShowWelcomeMessage: {
+			Label: 显示欢迎语
+			Tooltip: 默认开启；进入世界时显示简短操作指南，独立于调试模式。
 		}
 
 		ShowOwnSettings: {
@@ -300,4 +305,17 @@ Buffs: {
 		DisplayName: "[c/83B9F5:模组实时][c/E3C989:配置器]"
 		Description: 右键打开或关闭实时配置窗口。
 	}
+}
+
+Welcome: {
+	Title: "[c/83B9F5:［LMC］模组实时][c/E3C989:配置器]"
+	Greeting: "欢迎使用！"
+	Separator: "；"
+	End: "。"
+	InventoryLauncher: "左键物品栏启动器打开实时配置"
+	Launcher: "左键启动器打开实时配置"
+	Status: "右键状态 Buff 开关实时配置"
+	Drag: "右键拖动启动器调整位置"
+	Toggle: "按 {0} 开关实时配置"
+	Settings: "在模组设置中调整本模组偏好"
 }

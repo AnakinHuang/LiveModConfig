@@ -46,7 +46,7 @@ internal static class ConfigDiscovery
                     encountered++;
                     try
                     {
-                        // Only the local Host & Play host gets the server editor in multiplayer.
+                        // Native server authority decides; explicitly opted-in series configs may expose guest editing.
                         if (!ConfigAccess.CanEdit(config))
                         {
                             scan?.Skip(config.FullName, "Permission");
@@ -136,6 +136,11 @@ internal static class ConfigFilter
     {
         entry = null;
         reason = "ReadOnlyMember";
+        if (!ConfigAccess.CanEditMember(config, member.Name))
+        {
+            reason = "Permission";
+            return false;
+        }
         // Self-editing uses the same native pipeline; the safety preference
         // remains host/single-player only, even in reset and stale rows.
         if (config is LiveModConfigClientConfig &&

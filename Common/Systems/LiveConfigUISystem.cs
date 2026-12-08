@@ -151,6 +151,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     public override void OnWorldUnload()
     {
+        ConfigAccess.ClearSeriesPermissionCache();
         Close();
         ConfigEditor.ClearPending();
         DebugLog.Clear();
@@ -167,6 +168,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     public override void Unload()
     {
+        ConfigAccess.ClearSeriesPermissionCache();
         OnWorldUnload();
         ui = launcher = null;
     }

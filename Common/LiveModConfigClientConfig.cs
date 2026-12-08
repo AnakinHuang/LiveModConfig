@@ -13,6 +13,10 @@ public sealed class LiveModConfigClientConfig : ModConfig
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
     [Header("General")]
+    [DefaultValue(true)]
+    [BackgroundColor(54, 84, 119, 224)]
+    public bool ShowWelcomeMessage = true;
+
     [DefaultValue(false)]
     [BackgroundColor(116, 46, 53)]
     public bool ShowOwnSettings;

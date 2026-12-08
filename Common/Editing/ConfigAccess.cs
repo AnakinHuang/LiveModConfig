@@ -1,5 +1,6 @@
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using LiveModConfig.Common.Diagnostics;
 
@@ -19,7 +20,73 @@ internal static class ConfigAccess
             return false;
         if (config.Mode == ConfigScope.ClientSide || Main.netMode == NetmodeID.SinglePlayer)
             return true;
-        return CanChangeSafetyFilter();
+        return CanChangeSafetyFilter() || SeriesGuestAllowed(config);
+    }
+
+    // Explicitly reviewed series capability only. No field-name reflection,
+    // arbitrary third-party callbacks or alteration of native server validation.
+    private static bool IsSeriesConfig(string owner, string name) =>
+        (owner, name) is ("SummonBuffManager", "MinionAuthorityConfig") or
+            ("SummonBuffManager", "BuffCapacityConfig") or
+            ("MovementSpeedLimiter", "MovementSpeedServerConfig") or
+            ("EquipmentVanitySwitch", "EVSServerConfig");
+
+    private static bool ReadGuestPermission(Mod mod, string configName)
+    {
+        if (mod == null || !IsSeriesConfig(mod.Name, configName))
+            return false;
+        try
+        {
+            return mod.Call("GetServerConfigGuestEditV1", configName) is true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private static bool SeriesGuestAllowed(ModConfig config) =>
+        IsRemoteServerConfig(config) && ReadGuestPermission(config.Mod, config.Name);
+
+    internal static bool CanEditMember(ModConfig config, string memberName) =>
+        !IsRemoteServerConfig(config) || CanChangeSafetyFilter() ||
+        (SeriesGuestAllowed(config) && memberName != "RestrictServerConfigChanges");
+
+    // Only known owners, no registry discovery; cached within the current game
+    // tick for UI and last-discovery context checks. Actual edits query anew.
+    private static ulong permissionTick = ulong.MaxValue;
+    private static int permissionMask;
+
+    internal static int SeriesPermissionMask()
+    {
+        if (Main.gameMenu || Main.dedServ || Main.netMode != NetmodeID.MultiplayerClient ||
+            CanChangeSafetyFilter())
+        {
+            permissionTick = ulong.MaxValue;
+            permissionMask = 0;
+            return 0;
+        }
+        ulong now = Main.GameUpdateCount;
+        if (permissionTick == now)
+            return permissionMask;
+        permissionTick = now;
+        permissionMask = 0;
+        if (ModLoader.TryGetMod("SummonBuffManager", out Mod sbm) &&
+            ReadGuestPermission(sbm, "MinionAuthorityConfig"))
+            permissionMask |= 1;
+        if (ModLoader.TryGetMod("MovementSpeedLimiter", out Mod msl) &&
+            ReadGuestPermission(msl, "MovementSpeedServerConfig"))
+            permissionMask |= 2;
+        if (ModLoader.TryGetMod("EquipmentVanitySwitch", out Mod evs) &&
+            ReadGuestPermission(evs, "EVSServerConfig"))
+            permissionMask |= 4;
+        return permissionMask;
+    }
+
+    internal static void ClearSeriesPermissionCache()
+    {
+        permissionTick = ulong.MaxValue;
+        permissionMask = 0;
     }
 
     // Same local host policy as the existing server editor. The preference

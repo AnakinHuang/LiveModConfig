@@ -63,7 +63,7 @@ UI: {
 	ResizeLocked: Window is locked
 	RequestSent: Request sent / see server reply in chat
 	WaitingForServer: Waiting for server / try again after reply or 5 seconds
-	HostServerHint: Host server config: slider commits on release; server decides whether to accept.
+	HostServerHint: Server configuration: slider commits on release; the server decides whether to accept.
 	SearchPlaceholder: Search mods or settings...
 	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; the trash icon clears the filter.
 	ClearSearch: Clear search
@@ -102,6 +102,11 @@ Configs: {
 			Safety: "[i:156] Safety"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3099] Diagnostics"
+		}
+
+		ShowWelcomeMessage: {
+			Label: Show welcome message
+			Tooltip: Default on. Show a short entry guide on entering a world, independently of Debug Mode.
 		}
 
 		ShowOwnSettings: {
@@ -302,4 +307,17 @@ Buffs: {
 		DisplayName: "[c/83B9F5:Live Mod] [c/E3C989:Config]"
 		Description: Right-click to open or close the live config window.
 	}
+}
+
+Welcome: {
+	Title: "[c/83B9F5:［LMC］ Live Mod] [c/E3C989:Config]"
+	Greeting: "Welcome! "
+	Separator: "; "
+	End: "."
+	InventoryLauncher: "Left-click the inventory launcher to open live config"
+	Launcher: "Left-click the launcher to open live config"
+	Status: "Right-click the Status Buff to toggle live config"
+	Drag: "Right-drag the launcher to reposition"
+	Toggle: "Press {0} to toggle live config"
+	Settings: "adjust preferences in Mod Configuration"
 }
