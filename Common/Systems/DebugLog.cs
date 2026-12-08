@@ -21,6 +21,17 @@ internal static class DebugLog
 
     internal static void Clear() => recent.Clear();
 
+    // Only metadata identities and localized reasons, never config values.
+    private static string LogText(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        int length = Math.Min(text.Length, 512);
+        var chars = text.AsSpan(0, length).ToArray();
+        for (int i = 0; i < chars.Length; i++)
+            if (char.IsControl(chars[i])) chars[i] = ' ';
+        return new string(chars);
+    }
+
     internal static void Notify(string title)
     {
         if (Main.dedServ || Main.gameMenu)
@@ -49,6 +60,8 @@ internal static class DebugLog
         if (recent.Count >= 256)
             recent.Clear();
         recent[id] = now;
+        ModContent.GetInstance<LiveModConfigMod>().Logger.Info(
+            $"[LMC][DEBUG] event={LogText(key)} target={LogText(target)} detail={LogText(detail)}");
         Report(L(key), new[] { target + ": " + detail });
     }
 
@@ -80,7 +93,7 @@ internal static class DebugLog
             if (examples.Count < ChatLimit)
                 examples.Add(detail);
             if (total <= FileLimit)
-                owner.Logger.Info("[LMC] " + detail);
+                owner.Logger.Info("[LMC][DEBUG][SCAN] target=" + LogText(target) + " reason=" + LogText(reason));
         }
 
         internal void Finish(int configs, int entries)
@@ -91,6 +104,7 @@ internal static class DebugLog
             lines.AddRange(examples);
             if (total > examples.Count)
                 lines.Add(L("MoreSkipped", total - examples.Count));
+            owner.Logger.Info($"[LMC][DEBUG][SCAN] configs={configs} entries={entries} skipped={total} detailed={Math.Min(total, FileLimit)}");
             Report(L("ScanTitle"), lines);
         }
     }

@@ -218,7 +218,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "58e8e6e658c69a4e2d82419b106b98eab56a2ebc", "Canonical four-mod standard blob")
+require(standard_hash == "92167d690ae9726e42bf0260192a7da316955f47", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -248,6 +248,8 @@ value_palette_raw = (root / "Common/UI/SeriesValueColor.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(value_palette_raw)).encode() + b"\0" + value_palette_raw).hexdigest() == "b4539cde726dfa87c0dd8350fc32dbf32c251e92", "Shared provider value palette")
 require("SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))" in read("Common/UI/ReadOnlyPanelRow.cs"), "Read-only values use selected provider palette")
 
+debug_log = read("Common/Systems/DebugLog.cs")
+require(all(t in debug_log for t in ("[LMC][DEBUG] event=", "[LMC][DEBUG][SCAN]", "now - time < 3000", "ChatLimit = 12", "FileLimit = 256", "LogText(target)")), "Bounded metadata-only LMC debug file evidence")
 for error in errors:
     print("ERROR:", error)
 if errors:

@@ -193,9 +193,10 @@ Configs: {
 			Label: Debug Mode
 			Tooltip:
 				'''
-				Report skipped settings, rejected local edits
-				and pending server changes in local chat.
-				Actual server replies remain native. Off by default.
+				Default off. Report discovery skips, rejected edits
+				and pending requests in local chat and client.log.
+				Bounded, deduplicated metadata only; no config values.
+				Actual server replies remain native.
 				'''
 		}
 	}
