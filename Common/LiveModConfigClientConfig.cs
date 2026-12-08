@@ -14,10 +14,6 @@ public sealed class LiveModConfigClientConfig : ModConfig
 
     [Header("General")]
     [DefaultValue(false)]
-    [BackgroundColor(54, 84, 119, 224)]
-    public bool DebugMode;
-
-    [DefaultValue(false)]
     [BackgroundColor(116, 46, 53)]
     public bool ShowOwnSettings;
 
@@ -52,11 +48,6 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [BackgroundColor(54, 84, 119, 224)]
     public bool UseLegacyLauncherIcon;
 
-    [Header("StatusDisplay")]
-    [DefaultValue(true)]
-    [BackgroundColor(54, 84, 119, 224)]
-    public bool ShowStatusBuff;
-
     [Header("Input")]
     [DefaultValue(false)]
     [BackgroundColor(54, 84, 119, 224)]
@@ -66,6 +57,16 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [DefaultValue(true)]
     [BackgroundColor(116, 46, 53)]
     public bool SafeMode;
+
+    [Header("StatusDisplay")]
+    [DefaultValue(true)]
+    [BackgroundColor(54, 84, 119, 224)]
+    public bool ShowStatusBuff;
+
+    [Header("Diagnostics")]
+    [DefaultValue(false)]
+    [BackgroundColor(54, 84, 119, 224)]
+    public bool DebugMode;
 
     internal static LiveModConfigClientConfig Settings => ModContent.GetInstance<LiveModConfigClientConfig>();
     internal static bool Relaxed => !Settings.SafeMode && ConfigAccess.CanChangeSafetyFilter();

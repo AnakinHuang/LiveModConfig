@@ -93,19 +93,10 @@ Configs: {
 		Headers: {
 			General: "[i:509] General"
 			Launcher: "[i:198] HUD launcher"
-			StatusDisplay: "[i:395] Status display"
 			Input: "[i:530] Input"
 			Safety: "[i:156] Safety"
-		}
-
-		DebugMode: {
-			Label: Debug Mode
-			Tooltip:
-				'''
-				Report skipped settings, rejected local edits
-				and pending server changes in local chat.
-				Actual server replies remain native.
-				'''
+			StatusDisplay: "[i:395] Status display"
+			Diagnostics: "[i:3099] Diagnostics"
 		}
 
 		ShowOwnSettings: {
@@ -168,16 +159,6 @@ Configs: {
 			Tooltip: Use the original blue phaseblade appearance without changing position or interaction.
 		}
 
-		ShowStatusBuff: {
-			Label: Show Status Buff
-			Tooltip:
-				'''
-				Show the native status Buff shortcut to the live config window.
-				Uses one native slot; waits when all slots are occupied.
-				Right-click to open or close the config window.
-				'''
-		}
-
 		EscapeClosesWindow: {
 			Label: Escape Closes Window
 			Tooltip:
@@ -195,6 +176,26 @@ Configs: {
 				Default on: show verified scalar editors only.
 				Turning off permits eligible unverified custom scalars
 				with red warnings; multiplayer guests remain in safe mode.
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: Show Status Buff
+			Tooltip:
+				'''
+				Show the native status Buff shortcut to the live config window.
+				Uses one native slot; waits for a free slot when full.
+				Right-click to open or close the config window.
+				'''
+		}
+
+		DebugMode: {
+			Label: Debug Mode
+			Tooltip:
+				'''
+				Report skipped settings, rejected local edits
+				and pending server changes in local chat.
+				Actual server replies remain native. Off by default.
 				'''
 		}
 	}

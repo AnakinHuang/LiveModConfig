@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent.UI.Elements;
@@ -27,7 +28,7 @@ internal sealed class ReadOnlyPanelRow : UIPanel
         value = new UIText("", 1f)
         {
             IgnoresMouseInteraction = true,
-            TextColor = new Color(179, 231, 213)
+            TextColor = SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))
         };
         value.Top.Set(27, 0);
         Append(name);

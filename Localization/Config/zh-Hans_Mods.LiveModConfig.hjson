@@ -93,19 +93,10 @@ Configs: {
 		Headers: {
 			General: "[i:509] 常规设置"
 			Launcher: "[i:198] 快捷按钮"
-			StatusDisplay: "[i:395] 状态显示"
 			Input: "[i:530] 输入行为"
 			Safety: "[i:156] 安全模式"
-		}
-
-		DebugMode: {
-			Label: 调试模式
-			Tooltip:
-				'''
-				在本地聊天栏输出忽略设置、拒绝修改
-				及待确认服务端请求；
-				实际服务端回复仍由原生机制显示。
-				'''
+			StatusDisplay: "[i:395] 状态显示"
+			Diagnostics: "[i:3099] 调试诊断"
 		}
 
 		ShowOwnSettings: {
@@ -166,16 +157,6 @@ Configs: {
 			Tooltip: 使用原有蓝色光剑外观，不改变位置和交互。
 		}
 
-		ShowStatusBuff: {
-			Label: 显示状态 Buff
-			Tooltip:
-				'''
-				显示用于打开实时配置窗口的原生状态 Buff。
-				占用一个原生栏位；满栏时等待空位。
-				右键打开或关闭配置窗口。
-				'''
-		}
-
 		EscapeClosesWindow: {
 			Label: Esc 关闭窗口
 			Tooltip:
@@ -193,6 +174,26 @@ Configs: {
 				默认开启，仅显示已验证的标量控件。
 				关闭后允许符合条件的未验证自定义标量，并标红警示；
 				普通联机玩家始终保持安全模式。
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: 显示状态 Buff
+			Tooltip:
+				'''
+				显示用于打开实时配置窗口的原生状态 Buff。
+				占用一个原生栏位；满栏时等待空位。
+				右键打开或关闭配置窗口。
+				'''
+		}
+
+		DebugMode: {
+			Label: 调试模式
+			Tooltip:
+				'''
+				在本地聊天栏输出忽略设置、拒绝修改
+				及待确认服务端请求；
+				实际服务端回复仍由原生机制显示。默认关闭。
 				'''
 		}
 	}

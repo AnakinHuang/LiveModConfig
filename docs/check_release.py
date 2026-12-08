@@ -80,7 +80,7 @@ def keys(lang):
                 "UI.DefaultsRestored", "UI.ResetInvalidDefault", "UI.RiskWarning"):
         require(key in result, lang + ": missing " + key)
     require("UI.ClearSearch" in result, lang + ": localized search clear hint")
-    for section in ("General", "Launcher", "StatusDisplay", "Input", "Safety"):
+    for section in ("General", "Launcher", "Input", "Safety", "StatusDisplay", "Diagnostics"):
         require("Configs.LiveModConfigClientConfig.Headers." + section in result,
                 lang + ": missing section " + section)
     return result
@@ -218,7 +218,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "2a48fc4d06ebd98b18cbcf121b23286369e75ffc", "Canonical four-mod standard blob")
+require(standard_hash == "58e8e6e658c69a4e2d82419b106b98eab56a2ebc", "Canonical four-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -238,6 +238,16 @@ require("TooltipCatalogPage.Decorate" in read("Common/UI/TooltipCatalogPager.cs"
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
         require(False, f"{loc.relative_to(root)}: {issue}")
+# Shared config order and provider value presentation.
+ordered_config = read("Common/LiveModConfigClientConfig.cs")
+require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
+    require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc, lang + ": shared icons")
+value_palette_raw = (root / "Common/UI/SeriesValueColor.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(value_palette_raw)).encode() + b"\0" + value_palette_raw).hexdigest() == "b4539cde726dfa87c0dd8350fc32dbf32c251e92", "Shared provider value palette")
+require("SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))" in read("Common/UI/ReadOnlyPanelRow.cs"), "Read-only values use selected provider palette")
+
 for error in errors:
     print("ERROR:", error)
 if errors:
