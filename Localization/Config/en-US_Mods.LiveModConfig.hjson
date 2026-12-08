@@ -192,9 +192,9 @@ Configs: {
 			Tooltip:
 				'''
 				[c/FF6E6E:［Take your own risk］]
-				Show verified scalar editors only.
+				Default on: show verified scalar editors only.
 				Turning off permits eligible unverified custom scalars
-				with red warnings; guests remain safe.
+				with red warnings; multiplayer guests remain in safe mode.
 				'''
 		}
 	}
