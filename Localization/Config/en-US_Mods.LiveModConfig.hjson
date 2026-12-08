@@ -314,10 +314,10 @@ Welcome: {
 	Greeting: "Welcome! "
 	Separator: "; "
 	End: "."
-	InventoryLauncher: "Left-click the inventory launcher to open live config"
-	Launcher: "Left-click the launcher to open live config"
-	Status: "Right-click the Status Buff to toggle live config"
-	Drag: "Right-drag the launcher to reposition"
-	Toggle: "Press {0} to toggle live config"
-	Settings: "adjust preferences in Mod Configuration"
+	InventoryLauncher: Left-click the inventory launcher to open live config
+	Launcher: Left-click the launcher to open live config
+	Status: Right-click the Status Buff to toggle live config
+	Drag: Right-drag the launcher to reposition
+	Toggle: Press {0} to toggle live config
+	Settings: adjust preferences in Mod Configuration
 }

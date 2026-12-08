@@ -312,10 +312,10 @@ Welcome: {
 	Greeting: "欢迎使用！"
 	Separator: "；"
 	End: "。"
-	InventoryLauncher: "左键物品栏启动器打开实时配置"
-	Launcher: "左键启动器打开实时配置"
-	Status: "右键状态 Buff 开关实时配置"
-	Drag: "右键拖动启动器调整位置"
-	Toggle: "按 {0} 开关实时配置"
-	Settings: "在模组设置中调整本模组偏好"
+	InventoryLauncher: 左键物品栏启动器打开实时配置
+	Launcher: 左键启动器打开实时配置
+	Status: 右键状态 Buff 开关实时配置
+	Drag: 右键拖动启动器调整位置
+	Toggle: 按 {0} 开关实时配置
+	Settings: 在模组设置中调整本模组偏好
 }
