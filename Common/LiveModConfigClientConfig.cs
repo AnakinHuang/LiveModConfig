@@ -1,3 +1,4 @@
+using LiveModConfig.Common.UI;
 using System;
 using System.ComponentModel;
 using Terraria.ModLoader;
@@ -39,6 +40,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [Increment(1)]
     [BackgroundColor(54, 84, 119, 224)]
     [SliderColor(131, 185, 245)]
+    [CustomModConfigItem(typeof(IntegerPrecisionElement))]
     public int LauncherX;
 
     [DefaultValue(-1)]
@@ -46,6 +48,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [Increment(1)]
     [BackgroundColor(54, 84, 119, 224)]
     [SliderColor(131, 185, 245)]
+    [CustomModConfigItem(typeof(IntegerPrecisionElement))]
     public int LauncherY;
 
     [DefaultValue(false)]

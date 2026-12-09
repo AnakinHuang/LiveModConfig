@@ -108,7 +108,7 @@ Configs: {
 		}
 
 		ShowOwnSettings: {
-			Label: "[c/FF9696:在实时配置器中显示自身设置]"
+			Label: "[c/FF9696:显示实时配置器自身设置]"
 			Tooltip:
 				'''
 				[c/FF6E6E:［风险自负］]
@@ -125,7 +125,7 @@ Configs: {
 		}
 
 		LauncherInventoryOnly: {
-			Label: 仅在物品栏打开时显示
+			Label: 仅在物品栏打开时显示快捷按钮
 			Tooltip:
 				'''
 				开启时仅在物品栏打开时显示；
@@ -134,7 +134,7 @@ Configs: {
 		}
 
 		AnchorLauncherToInventory: {
-			Label: 快捷按钮定位于垃圾桶下方
+			Label: 将快捷按钮定位于垃圾桶下方
 			Tooltip:
 				'''
 				默认位于物品栏垃圾桶下方。
@@ -161,12 +161,12 @@ Configs: {
 		}
 
 		UseLegacyLauncherIcon: {
-			Label: 启用备用快捷入口外观
+			Label: 启用备用快捷按钮外观
 			Tooltip: 使用原有蓝色光剑外观，不改变位置和交互。
 		}
 
 		EscapeClosesWindow: {
-			Label: Esc 关闭窗口
+			Label: 启用 Esc 关闭窗口
 			Tooltip:
 				'''
 				关闭后 Esc 仍可取消正在编辑的文本，
@@ -195,7 +195,7 @@ Configs: {
 		}
 
 		SafeMode: {
-			Label: "[c/FF9696:安全模式]"
+			Label: "[c/FF9696:启用安全模式]"
 			Tooltip:
 				'''
 				[c/FF6E6E:［风险自负］]
@@ -206,7 +206,7 @@ Configs: {
 		}
 
 		DebugMode: {
-			Label: 调试模式
+			Label: 启用调试模式
 			Tooltip:
 				'''
 				默认关闭。仅在 client.log 记录

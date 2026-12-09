@@ -1,3 +1,4 @@
+using LiveModConfig.Common.UI;
 using System;
 using LiveModConfig.Common.Discovery;
 using LiveModConfig.Common.Diagnostics;
@@ -8,7 +9,12 @@ namespace LiveModConfig;
 
 public sealed class LiveModConfigMod : Mod
 {
-    public override void PostSetupContent() => LmcStatistics.Initialize();
+    public override void PostSetupContent()
+    {
+        if (!ScalarEditorRegistry.Register(this, typeof(IntegerPrecisionElement), typeof(int)))
+            Logger.Warn("[LMC] Own integer precision scalar registration rejected");
+        LmcStatistics.Initialize();
+    }
 
     public override void Unload()
     {

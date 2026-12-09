@@ -30,6 +30,7 @@ internal sealed class ConfigRow : UIPanel
     private const float BandGap = 4f;
     private const float LowerBandHeight = 26f;
     private const float LowerBandTop = TopBandHeight + BandGap;
+    private const float NumericStepWidth = 22f, NumericStepGap = 2f, NumericStepReserve = 48f;
     private readonly LiveConfigUIState state;
     private readonly Mod owner;
     private readonly ModConfig config;
@@ -125,12 +126,14 @@ internal sealed class ConfigRow : UIPanel
         {
             numericInput = new NumericInput(state, () => failed ? "-" : Format(current),
                 SubmitNumber, ReportInputStatus, initialDraft: () => Format(current));
+            numericInput.Left.Set(-NumericStepReserve, 0);
             Append(numericInput);
         }
 
         if (isNumeric)
         {
-            AddButton("-", 0, () => Step(-1));
+            var minus = AddButton("-", -(NumericStepWidth + NumericStepGap), () => Step(-1));
+            minus.HAlign = 1f;
             if (useSlider)
             {
                 var slider = new LiveSlider(numeric, entry.ValueType,
@@ -138,9 +141,9 @@ internal sealed class ConfigRow : UIPanel
                     Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition,
                     HasRiskWarning ? new Color(255, 150, 150) :
                         ConfigPresentation.SliderColor(entry) ?? new Color(72, 149, 225));
-                slider.Left.Set(38, 0);
+                slider.Left.Set(0, 0);
                 slider.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0);
-                slider.Width.Set(-76, 1);
+                slider.Width.Set(0, 1);
                 slider.Height.Set(24, 0);
                 Append(slider);
             }
@@ -221,9 +224,18 @@ internal sealed class ConfigRow : UIPanel
             ? new StepButton(text == "+")
             : new UIAutoScaleTextTextPanel<string>(text, 0.8f);
         button.Left.Set(left, 0);
-        button.Top.Set(LowerBandTop, 0);
-        button.Width.Set(32, 0);
-        button.Height.Set(LowerBandHeight, 0);
+        if (isNumeric && (text is "+" or "-"))
+        {
+            button.Top.Set(0, 0);
+            button.Width.Set(NumericStepWidth, 0);
+            button.Height.Set(TopBandHeight, 0);
+        }
+        else
+        {
+            button.Top.Set(LowerBandTop, 0);
+            button.Width.Set(32, 0);
+            button.Height.Set(LowerBandHeight, 0);
+        }
         button.SetPadding(2);
         button.OnLeftClick += (_, _) => click();
         Append(button);
@@ -377,14 +389,14 @@ internal sealed class ConfigRow : UIPanel
 
         if (isNumeric)
         {
-            float valueWidth = Math.Max(48, Math.Min(112, width * 0.38f));
+            float valueWidth = Math.Max(48, Math.Min(112, (width - NumericStepReserve) * 0.38f));
             if (numericInput.Width.Pixels != valueWidth)
             {
                 numericInput.Width.Set(valueWidth, 0);
                 numericInput.Recalculate();
             }
-            precisionHint?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("PreciseMode"), Math.Max(0, width - 84), 0.72f));
-            nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - valueWidth - 36), 0.78f));
+            precisionHint?.SetText(LiveConfigUIState.Fit(LiveConfigUIState.L("PreciseMode"), Math.Max(0, width - 8), 0.72f));
+            nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - valueWidth - NumericStepReserve - 36), 0.78f));
         }
         else if (entry.ValueType == typeof(bool))
             nameLabel.SetText(RichConfigText.Fit(DisplayLabel, Math.Max(0, width - 56), 0.78f));

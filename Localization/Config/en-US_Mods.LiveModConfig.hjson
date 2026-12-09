@@ -108,7 +108,7 @@ Configs: {
 		}
 
 		ShowOwnSettings: {
-			Label: "[c/FF9696:Show Own Settings]"
+			Label: "[c/FF9696:Show own settings]"
 			Tooltip:
 				'''
 				[c/FF6E6E:［Take your own risk］]
@@ -120,12 +120,12 @@ Configs: {
 		}
 
 		ShowLauncher: {
-			Label: Show HUD Button
+			Label: Show launcher
 			Tooltip: Show a small HUD button to open the live editor.
 		}
 
 		LauncherInventoryOnly: {
-			Label: Show Only With Inventory
+			Label: Show only with inventory open
 			Tooltip:
 				'''
 				When enabled, show the button only while the inventory is open.
@@ -135,7 +135,7 @@ Configs: {
 		}
 
 		AnchorLauncherToInventory: {
-			Label: Anchor HUD Button Below Trash Slot
+			Label: Anchor launcher below trash slot
 			Tooltip:
 				'''
 				Default position below the inventory trash slot.
@@ -145,7 +145,7 @@ Configs: {
 		}
 
 		LauncherX: {
-			Label: HUD Button Horizontal Position
+			Label: Launcher horizontal position
 			Tooltip:
 				'''
 				-1 = default trash-slot reference position.
@@ -154,7 +154,7 @@ Configs: {
 		}
 
 		LauncherY: {
-			Label: HUD Button Vertical Position
+			Label: Launcher vertical position
 			Tooltip:
 				'''
 				-1 = default trash-slot reference position.
@@ -163,12 +163,12 @@ Configs: {
 		}
 
 		UseLegacyLauncherIcon: {
-			Label: Use Alternate Launcher Appearance
+			Label: Enable alternate launcher appearance
 			Tooltip: Use the original blue phaseblade appearance without changing position or interaction.
 		}
 
 		EscapeClosesWindow: {
-			Label: Escape Closes Window
+			Label: Enable Esc to close window
 			Tooltip:
 				'''
 				When off, Escape still cancels an active text draft
@@ -177,7 +177,7 @@ Configs: {
 		}
 
 		ShowStatusBuff: {
-			Label: Show Status Buff
+			Label: Show status Buff
 			Tooltip:
 				'''
 				Show the native status Buff shortcut to the live config window.
@@ -197,7 +197,7 @@ Configs: {
 		}
 
 		SafeMode: {
-			Label: "[c/FF9696:Safe Mode]"
+			Label: "[c/FF9696:Enable safe mode]"
 			Tooltip:
 				'''
 				[c/FF6E6E:［Take your own risk］]
@@ -208,7 +208,7 @@ Configs: {
 		}
 
 		DebugMode: {
-			Label: Debug Mode
+			Label: Enable debug mode
 			Tooltip:
 				'''
 				Default off. Report discovery skips, rejected edits

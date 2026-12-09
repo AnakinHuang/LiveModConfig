@@ -218,7 +218,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "476a205a198dfc9eca3bbb5780c1168fb833f3ea", "Canonical five-mod standard blob")
+require(standard_hash == "46bb7f1bd42ab31f206ac002cbb6bdc178ba704d", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -300,6 +300,11 @@ typed_raw = (root / "Common/UI/StatisticsRows.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(typed_raw)).encode() + b"\0" + typed_raw).hexdigest() == "ad5ac30f1b7da341b78a1c86550a9796f988ac37", "Shared V2 statistics source")
 require(all(t in api for t in ("GetStatisticsApiVersionV2", "GetStatisticsRowsV2", "GetReadOnlyPanelApiVersionV2", "RegisterReadOnlyPanelV2")), "Additive V2 statistics and panel")
 require("StatisticsRows.TryCopy" in read("Common/Discovery/ReadOnlyPanelRegistry.cs") and "StatisticsRows.Hex" in read_only_row, "Typed validation and palette")
+require(theme_config.count("[CustomModConfigItem(typeof(IntegerPrecisionElement))]") == 2 and "ScalarEditorRegistry.Register(this, typeof(IntegerPrecisionElement), typeof(int))" in api, "Own native precision and scalar compatibility")
+require(all(token in row for token in ("NumericStepWidth = 22f", "NumericStepReserve = 48f", "numericInput.Left.Set(-NumericStepReserve, 0)", "button.Height.Set(TopBandHeight, 0)", "slider.Left.Set(0, 0)", "slider.Width.Set(0, 1)")), "Upper-band numeric input and step controls")
+for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "584bb7703e75ade7703c477815e79df2fa27e304"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
+    raw = (root / rel).read_bytes()
+    require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
 for error in errors:
     print("ERROR:", error)
 if errors:
