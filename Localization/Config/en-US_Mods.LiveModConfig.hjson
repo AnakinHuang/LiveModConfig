@@ -20,7 +20,7 @@ Diagnostics: {
 	RequestTitle: Server configuration request
 	Observed: Expected changed scalar values observed; not a correlated acknowledgement.
 	Unconfirmed: Not confirmed after 5 seconds; see the native server reply in chat.
-	SafetyTitle: Safety mode
+	SafetyTitle: Safe mode
 	PanelTitle: Read-only extension panel
 	PanelFailed: Provider unavailable or returned invalid data.
 }
@@ -47,13 +47,23 @@ UI: {
 	RestoreDefaults: Restore defaults
 	ConfirmDefaultsButton: Confirm reset
 	ConfirmDefaults: Click again within 5 seconds to restore this configuration's eligible settings
-	RestoreDefaultsHint: Restore this configuration's eligible scalar settings to native defaults, including settings hidden by search. Unsupported settings and lists are not reset. Click twice to confirm.
+	RestoreDefaultsHint:
+		'''
+		Restore this configuration's eligible scalar settings
+		to native defaults, including settings hidden by search.
+		Unsupported settings and lists are not reset.
+		Click twice to confirm.
+		'''
 	DefaultsRestored: Eligible defaults restored
 	ResetInvalidDefault: Reset cancelled; a default cannot be safely applied
-	SafetyFilterOn: Safe filter: On
-	SafetyFilterOff: Safe filter: Off
+	SafetyFilterOn: Safe mode: On
+	SafetyFilterOff: Safe mode: Off
 	SafetyFilterHint: When off, eligible unregistered custom scalar editors are shown. Their custom behavior may be bypassed. Range, reload and permission checks remain active.
-	SafetyFilterLockedHint: Safe filter is required for multiplayer guests. Only single-player or the host can change this local preference.
+	SafetyFilterLockedHint:
+		'''
+		Safe mode is required for multiplayer guests.
+		Only single-player or the host can change this local preference.
+		'''
 	NumericHint: Click to enter a number. Enter: apply; Esc or click outside: cancel.
 	InvalidNumber: Invalid number or outside allowed range
 	PreciseMode: Direct input
@@ -104,7 +114,11 @@ Configs: {
 
 		ShowWelcomeMessage: {
 			Label: Show welcome message
-			Tooltip: Default on. Show a short entry guide on entering a world, independently of Debug Mode.
+			Tooltip:
+				'''
+				Default on. Show a short entry guide on entering a world.
+				Independent of debug mode.
+				'''
 		}
 
 		ShowOwnSettings: {
@@ -112,6 +126,7 @@ Configs: {
 			Tooltip:
 				'''
 				[c/FF6E6E:［Take your own risk］]
+				Default off.
 				Pin this mod's own local settings to the top of the live config list.
 				Changing the editor's own settings may affect its behavior.
 				This switch is hidden from the live editor to prevent self-removal.
@@ -121,13 +136,18 @@ Configs: {
 
 		ShowLauncher: {
 			Label: Show launcher
-			Tooltip: Show a small HUD button to open the live editor.
+			Tooltip:
+				'''
+				Default on. Show a small HUD button to open or close
+				the live config window.
+				'''
 		}
 
 		LauncherInventoryOnly: {
 			Label: Show only with inventory open
 			Tooltip:
 				'''
+				Default on.
 				When enabled, show the button only while the inventory is open.
 				When disabled, keep it visible at the same position
 				outside the inventory.
@@ -138,6 +158,7 @@ Configs: {
 			Label: Anchor launcher below trash slot
 			Tooltip:
 				'''
+				Default on.
 				Default position below the inventory trash slot.
 				Turn off to use the relative coordinates below,
 				or right-drag the button.
@@ -148,8 +169,10 @@ Configs: {
 			Label: Launcher horizontal position
 			Tooltip:
 				'''
-				-1 = default trash-slot reference position.
-				0 = left, 100 = right; relative to available UI width.
+				Range −1 to 100, default −1, step 1.
+				−1 uses the default trash-slot reference position.
+				0 to 100 is relative to available UI width.
+				Used when inventory anchoring is off.
 				'''
 		}
 
@@ -157,20 +180,27 @@ Configs: {
 			Label: Launcher vertical position
 			Tooltip:
 				'''
-				-1 = default trash-slot reference position.
-				0 = top, 100 = bottom; relative to available UI height.
+				Range −1 to 100, default −1, step 1.
+				−1 uses the default trash-slot reference position.
+				0 to 100 is relative to available UI height.
+				Used when inventory anchoring is off.
 				'''
 		}
 
 		UseLegacyLauncherIcon: {
 			Label: Enable alternate launcher appearance
-			Tooltip: Use the original blue phaseblade appearance without changing position or interaction.
+			Tooltip:
+				'''
+				Default off.
+				Use the original blue phaseblade appearance without changing position or interaction.
+				'''
 		}
 
 		EscapeClosesWindow: {
 			Label: Enable Esc to close window
 			Tooltip:
 				'''
+				Default off.
 				When off, Escape still cancels an active text draft
 				but does not close the overlay.
 				'''
@@ -180,9 +210,11 @@ Configs: {
 			Label: Show status Buff
 			Tooltip:
 				'''
-				Show the native status Buff shortcut to the live config window.
-				Uses one native slot; waits for a free slot when full.
-				Right-click to open or close the config window.
+				Default on. Show a status Buff shortcut
+				to the live config window.
+				Uses one native Buff slot; waits for a free slot when full.
+				Right-click to open or close the live config window.
+				Provides no gameplay bonuses.
 				'''
 		}
 
@@ -309,11 +341,11 @@ Buffs: {
 
 Welcome: {
 	Title: "[c/83B9F5:［LMC］ Live Mod] [c/E3C989:Config]"
-	Greeting: "Welcome!"
-	InventoryLauncher: Left-click the inventory launcher to open live config.
-	Launcher: Left-click the launcher to open live config.
-	Status: Right-click the Status Buff to toggle live config.
-	Drag: Right-drag the launcher to reposition.
-	Toggle: Press {0} to toggle live config.
-	Settings: Adjust preferences in Mod Configuration.
+	Greeting: Welcome!
+	InventoryLauncher: Left-click the inventory launcher to open or close live config
+	Launcher: Left-click the launcher to open or close live config
+	Status: Right-click the status Buff to toggle the live config window
+	Drag: Right-drag the launcher to reposition it
+	Toggle: Press {0} to toggle the live config window
+	Settings: Adjust preferences in Mod Configuration
 }

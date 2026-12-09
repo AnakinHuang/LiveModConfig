@@ -47,13 +47,22 @@ UI: {
 	RestoreDefaults: 恢复默认值
 	ConfirmDefaultsButton: 确认恢复
 	ConfirmDefaults: 5 秒内再次点击，恢复当前配置中符合条件的设置
-	RestoreDefaultsHint: 恢复当前配置中符合条件的标量设置，包括被搜索隐藏的设置；不重置不支持的设置及列表。再次点击确认。
+	RestoreDefaultsHint:
+		'''
+		将当前配置中符合条件的标量设置恢复为原生默认值，
+		包括被搜索隐藏的设置。
+		不重置不支持的设置及列表；再次点击确认。
+		'''
 	DefaultsRestored: 已恢复符合条件的默认值
 	ResetInvalidDefault: 已取消恢复，存在无法安全应用的默认值
-	SafetyFilterOn: 安全过滤：开启
-	SafetyFilterOff: 安全过滤：关闭
+	SafetyFilterOn: 安全模式：开启
+	SafetyFilterOff: 安全模式：关闭
 	SafetyFilterHint: 关闭后显示符合条件但未注册的自定义标量配置，可能绕过目标控件的特殊行为。数值范围、重载限制及权限检查仍然有效。
-	SafetyFilterLockedHint: 普通联机玩家必须使用安全过滤。仅单人游戏或房主可修改此本地偏好。
+	SafetyFilterLockedHint:
+		'''
+		普通联机玩家必须使用安全模式。
+		仅单人游戏或房主可修改此本地偏好。
+		'''
 	NumericHint: 点击输入数值，回车应用；Esc 或点击外部取消。
 	InvalidNumber: 数值无效或超出允许范围
 	PreciseMode: 精确输入
@@ -104,7 +113,11 @@ Configs: {
 
 		ShowWelcomeMessage: {
 			Label: 显示欢迎语
-			Tooltip: 默认开启；进入世界时显示简短操作指南，独立于调试模式。
+			Tooltip:
+				'''
+				默认开启。进入世界时显示简短操作指南。
+				独立于调试模式。
+				'''
 		}
 
 		ShowOwnSettings: {
@@ -112,6 +125,7 @@ Configs: {
 			Tooltip:
 				'''
 				[c/FF6E6E:［风险自负］]
+				默认关闭。
 				将本模组的本地设置置于实时配置列表顶部。
 				修改配置器自身设置可能影响其运行行为。
 				为防止自身页面意外移除，本开关不会显示在实时配置器中。
@@ -121,13 +135,14 @@ Configs: {
 
 		ShowLauncher: {
 			Label: 显示快捷按钮
-			Tooltip: 显示用于打开实时配置器的快捷按钮。
+			Tooltip: 默认开启。显示用于打开或关闭实时配置窗口的快捷按钮。
 		}
 
 		LauncherInventoryOnly: {
 			Label: 仅在物品栏打开时显示快捷按钮
 			Tooltip:
 				'''
+				默认开启。
 				开启时仅在物品栏打开时显示；
 				关闭后在物品栏关闭时也保持同一位置显示。
 				'''
@@ -137,6 +152,7 @@ Configs: {
 			Label: 将快捷按钮定位于垃圾桶下方
 			Tooltip:
 				'''
+				默认开启。
 				默认位于物品栏垃圾桶下方。
 				关闭后使用下面的相对坐标，也可右键拖动按钮。
 				'''
@@ -146,8 +162,10 @@ Configs: {
 			Label: 快捷按钮水平位置
 			Tooltip:
 				'''
-				-1 为垃圾桶下方的默认参考位置。
-				0 为最左，100 为最右；相对于可用 UI 宽度。
+				范围 −1～100，默认 −1，步长 1。
+				−1 使用垃圾桶下方的默认参考位置。
+				0～100 相对于可用 UI 宽度。
+				关闭物品栏定位时生效。
 				'''
 		}
 
@@ -155,20 +173,27 @@ Configs: {
 			Label: 快捷按钮垂直位置
 			Tooltip:
 				'''
-				-1 为垃圾桶下方的默认参考位置。
-				0 为最上，100 为最下；相对于可用 UI 高度。
+				范围 −1～100，默认 −1，步长 1。
+				−1 使用垃圾桶下方的默认参考位置。
+				0～100 相对于可用 UI 高度。
+				关闭物品栏定位时生效。
 				'''
 		}
 
 		UseLegacyLauncherIcon: {
 			Label: 启用备用快捷按钮外观
-			Tooltip: 使用原有蓝色光剑外观，不改变位置和交互。
+			Tooltip:
+				'''
+				默认关闭。
+				使用原有蓝色光剑外观，不改变位置和交互。
+				'''
 		}
 
 		EscapeClosesWindow: {
 			Label: 启用 Esc 关闭窗口
 			Tooltip:
 				'''
+				默认关闭。
 				关闭后 Esc 仍可取消正在编辑的文本，
 				但不会关闭浮动窗口。
 				'''
@@ -178,9 +203,10 @@ Configs: {
 			Label: 显示状态 Buff
 			Tooltip:
 				'''
-				显示用于打开实时配置窗口的原生状态 Buff。
-				占用一个原生栏位；满栏时等待空位。
-				右键打开或关闭配置窗口。
+				默认开启。显示实时配置窗口的状态 Buff 快捷入口。
+				占用一个原生 Buff 栏位；满栏时等待空位。
+				右键打开或关闭实时配置窗口。
+				不提供额外属性。
 				'''
 		}
 
@@ -238,7 +264,7 @@ Statistics: {
 	Labels: {
 		LoadedMods: 已加载模组
 		AccessMode: 权限模式
-		SafeMode: 有效安全过滤
+		SafeMode: 实际安全模式
 		DebugMode: 调试模式
 		Encountered: 已检查配置实例
 		Owners: 可管理模组
@@ -258,7 +284,7 @@ Statistics: {
 		TextPalette: 文本调色板注册
 		TooltipCatalog: 提示目录注册
 		ReadOnlyPanel: 只读面板注册
-		Launcher: 快捷入口
+		Launcher: 快捷按钮
 		ConfigWindow: 配置窗口
 	}
 
@@ -285,7 +311,7 @@ Statistics: {
 		TextPalette: 本次加载周期实际文本调色板注册记录数。
 		TooltipCatalog: 本次加载周期实际提示目录注册记录数。
 		ReadOnlyPanel: 实际只读面板注册数，不是附加配置页数量。
-		Launcher: 快捷入口实际呈现状态，而非仅配置开关。
+		Launcher: 快捷按钮实际呈现状态，而非仅配置开关。
 		ConfigWindow: 编辑窗口实际呈现状态，而非仅窗口实例存在。
 	}
 
@@ -307,11 +333,11 @@ Buffs: {
 
 Welcome: {
 	Title: "[c/83B9F5:［LMC］模组实时][c/E3C989:配置器]"
-	Greeting: "欢迎使用！"
-	InventoryLauncher: 左键物品栏启动器打开实时配置。
-	Launcher: 左键启动器打开实时配置。
-	Status: 右键状态 Buff 开关实时配置。
-	Drag: 右键拖动启动器调整位置。
-	Toggle: 按 {0} 开关实时配置。
-	Settings: 在模组设置中调整本模组偏好。
+	Greeting: 欢迎使用！
+	InventoryLauncher: 左键物品栏快捷按钮打开或关闭实时配置窗口
+	Launcher: 左键快捷按钮打开或关闭实时配置窗口
+	Status: 右键状态 Buff 打开或关闭实时配置窗口
+	Drag: 右键拖动快捷按钮调整位置
+	Toggle: 按 {0} 打开或关闭实时配置窗口
+	Settings: 在模组设置中调整本模组偏好
 }
