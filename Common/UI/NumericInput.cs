@@ -1,3 +1,4 @@
+using LiveModConfig.Common.Systems;
 using System;
 using System.Globalization;
 using Microsoft.Xna.Framework;
@@ -65,9 +66,7 @@ internal sealed class NumericInput : UIPanel
         Append(text);
         OnLeftClick += (_, _) =>
         {
-            if (Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-                (Main.CurrentInputTextTakerOverride != null &&
-                 !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+            if (!LiveConfigUISystem.CanInteract(Focused ? this : null))
                 return;
             if (!Focused)
             {
@@ -92,9 +91,7 @@ internal sealed class NumericInput : UIPanel
     {
         if (Focused)
         {
-            if (!Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-                (Main.CurrentInputTextTakerOverride != null &&
-                 !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)) ||
+            if (!LiveConfigUISystem.CanInteract(this) ||
                 (Mouse.GetState().LeftButton == ButtonState.Pressed && !ContainsPoint(state.PointerPosition)))
                 Cancel();
             else
@@ -123,7 +120,7 @@ internal sealed class NumericInput : UIPanel
         else if (tint.HasValue && Focused)
             text.SetText(FitTail(value, available).Replace('[', '［').Replace(']', '］'));
         else
-            text.SetText(Focused ? FitTail(value, available) : LiveConfigUIState.Fit(value, available, 0.76f));
+            text.SetText(Focused ? FitTail(ReadOnlySection.SafeCaption(value), available) : LiveConfigUIState.Fit(ReadOnlySection.SafeCaption(value), available, 0.76f));
     }
 
     // Terraria's native GetInputText appends at the end. Show the end of
@@ -166,9 +163,7 @@ internal sealed class NumericInput : UIPanel
     {
         if (!Focused)
             return;
-        if (!Main.hasFocus || Main.editSign || Main.editChest || Main.drawingPlayerChat ||
-            (Main.CurrentInputTextTakerOverride != null &&
-             !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+        if (!LiveConfigUISystem.CanInteract(this))
         {
             Cancel();
             return;
@@ -222,9 +217,7 @@ internal sealed class NumericInput : UIPanel
         {
             // Another UI may have acquired text ownership since UpdateUI.
             // Drawing must not steal that focus back.
-            if (!Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-                (Main.CurrentInputTextTakerOverride != null &&
-                 !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+            if (!LiveConfigUISystem.CanInteract(this))
                 Cancel();
             else
             {

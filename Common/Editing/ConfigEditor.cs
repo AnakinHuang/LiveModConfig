@@ -14,123 +14,12 @@ using Terraria.ModLoader.Config;
 
 namespace LiveModConfig.Common.Editing;
 
-internal readonly record struct NumericSpec(double Min, double Max, double Step)
-{
-    internal static bool TryCreate(ConfigEntry entry, out NumericSpec spec)
-    {
-        spec = default;
-        if (entry.ValueType != typeof(int) && entry.ValueType != typeof(float) &&
-            entry.ValueType != typeof(double))
-            return false;
-
-        // Only expose numbers with an explicitly declared finite range in v0.2.
-        // A generic editor must not invent a potentially unsafe range.
-        var range = entry.Member.GetCustomAttribute<RangeAttribute>();
-        if (range == null)
-            return false;
-
-        double min = ToNumber(range.Min);
-        double max = ToNumber(range.Max);
-        var increment = entry.Member.GetCustomAttribute<IncrementAttribute>();
-        double step = increment == null
-            ? (entry.ValueType == typeof(int) ? 1d : 0.01d)
-            : ToNumber(increment.Increment);
-
-        if (!double.IsFinite(min) || !double.IsFinite(max) || !double.IsFinite(step) ||
-            !double.IsFinite(max - min) || max <= min || step <= 0 ||
-            !double.IsFinite((max - min) / step) ||
-            (entry.ValueType == typeof(int) &&
-             (min < int.MinValue || max > int.MaxValue || min != Math.Truncate(min) ||
-              max != Math.Truncate(max) || step != Math.Truncate(step))) ||
-            (entry.ValueType == typeof(float) &&
-             (!float.IsFinite((float)min) || !float.IsFinite((float)max))))
-            return false;
-
-        spec = new NumericSpec(min, max, step);
-        return true;
-    }
-
-    // A float attribute such as 0.1f means the decimal step 0.1, not
-    // the longer binary approximation obtained by widening it to double.
-    // Round-trip text preserves the original float, including tiny values.
-    internal static double ToNumber(object value) =>
-        value is float single
-            ? double.Parse(single.ToString("R", CultureInfo.InvariantCulture),
-                NumberStyles.Float, CultureInfo.InvariantCulture)
-            : Convert.ToDouble(value, CultureInfo.InvariantCulture);
-
-    private static bool TryExactDecimal(double value, out decimal result) =>
-        decimal.TryParse(value.ToString("R", CultureInfo.InvariantCulture),
-            NumberStyles.Float, CultureInfo.InvariantCulture, out result) &&
-        (double)result == value;
-
-    private double Snap(double value)
-    {
-        // For ordinary decimal ranges, snap exactly on the declared grid.
-        // Do not use an arbitrary epsilon: small legitimate steps must survive.
-        if (TryExactDecimal(Min, out decimal min) &&
-            TryExactDecimal(Max, out decimal max) &&
-            TryExactDecimal(Step, out decimal step) && step > 0 &&
-            TryExactDecimal(value, out decimal number))
-        {
-            try
-            {
-                decimal snapped = min + decimal.Round((number - min) / step,
-                    0, MidpointRounding.AwayFromZero) * step;
-                return (double)Math.Clamp(snapped, min, max);
-            }
-            catch (OverflowException)
-            {
-                // Valid extreme ranges may exceed decimal arithmetic.
-            }
-        }
-
-        // Preserve support for finite ranges/steps outside decimal's domain.
-        return Math.Clamp(Min + Math.Round((value - Min) / Step,
-            MidpointRounding.AwayFromZero) * Step, Min, Max);
-    }
-
-    internal double Next(double value, int direction)
-    {
-        if (TryExactDecimal(value, out decimal number) &&
-            TryExactDecimal(Step, out decimal step) && step > 0)
-        {
-            try
-            {
-                return Math.Clamp((double)(number + direction * step), Min, Max);
-            }
-            catch (OverflowException) { }
-        }
-        return Math.Clamp(value + direction * Step, Min, Max);
-    }
-
-    internal object Normalize(double value, Type type)
-    {
-        if (!double.IsFinite(value))
-            throw new ArgumentOutOfRangeException(nameof(value));
-        // Both declared endpoints are legal, even if the interval is not
-        // divisible by Step (e.g. 0..104, step 10). Keep normalization
-        // idempotent at these endpoints when the editor validates again.
-        if (value <= Min)
-            value = Min;
-        else if (value >= Max)
-            value = Max;
-        else
-            value = Snap(value);
-        if (type == typeof(int))
-            return checked((int)Math.Round(value));
-        if (type == typeof(float))
-            return (float)value;
-        return value;
-    }
-}
-
 internal static class ConfigEditor
 {
     // Native SaveChanges sends the entire pending config. Avoid sending a second
     // clone of the stale active config while the previous request is in flight.
     // Native server reply messages are shown in chat; no optimistic local write.
-    private sealed record PendingRequest(IReadOnlyList<(ConfigEntry Entry, object Value)> Changes, long SentAt);
+    private sealed record PendingRequest(IReadOnlyList<(ConfigEntry Entry, object Value)> Changes, bool Complete, long SentAt);
     private static readonly Dictionary<ModConfig, PendingRequest> pendingRequests = new(ReferenceEqualityComparer.Instance);
     private static ulong lastPoll;
 
@@ -145,7 +34,9 @@ internal static class ConfigEditor
         if (!pendingRequests.TryGetValue(config, out var request))
             return false;
         // Observed values are not a correlated server acknowledgement.
-        bool observed = request.Changes.All(change => Equals(Read(config, change.Entry), change.Value));
+        bool observed = false;
+        try { observed = ConfigTransactionPolicy.Observed(request.Changes, request.Complete, entry => Read(config, entry)); }
+        catch { /* A failed observation is not an acknowledgement. Keep waiting until timeout. */ }
         if (observed || Stopwatch.GetElapsedTime(request.SentAt).TotalSeconds >= 5)
         {
             pendingRequests.Remove(config);
@@ -159,7 +50,7 @@ internal static class ConfigEditor
     internal static void PollPending(Mod owner)
     {
         ulong now = Main.GameUpdateCount;
-        if (pendingRequests.Count == 0 || now - lastPoll < 30)
+        if (pendingRequests.Count == 0 || (now >= lastPoll && now - lastPoll < 30))
             return;
         lastPoll = now;
         foreach (ModConfig config in pendingRequests.Keys.ToArray())
@@ -167,7 +58,6 @@ internal static class ConfigEditor
             try { IsWaiting(config); }
             catch (Exception ex)
             {
-                pendingRequests.Remove(config);
                 owner.Logger.Warn($"Live Mod Config pending check failed: {config.FullName}: {ex.GetType().Name}");
             }
         }
@@ -181,12 +71,15 @@ internal static class ConfigEditor
             _ => throw new NotSupportedException()
         };
 
-    internal static bool TrySave(Mod owner, ModConfig config, ConfigEntry entry,
+    internal static bool TrySave(Mod owner, ConfigDescriptor descriptor, ConfigEntry entry,
         object proposed, out string status, bool allowUnverifiedCustomEditors = false)
     {
         status = "SaveFailed";
+        ModConfig config = descriptor.Config;
         try
         {
+            ConfigAccess.ClearSeriesPermissionCache();
+            allowUnverifiedCustomEditors &= LiveModConfigClientConfig.Relaxed;
             if (!ConfigAccess.CanEdit(config))
             {
                 status = "ReadOnly";
@@ -218,22 +111,24 @@ internal static class ConfigEditor
             if (pending == null || ReferenceEquals(pending, config))
                 return false;
 
-            switch (current.Member)
+            Write(pending, current, value);
+            // Observe the actual clone, not a second implementation of linked setters.
+            bool complete = false;
+            var changes = remote ? CaptureChanges(config, pending, descriptor.Entries,
+                allowUnverifiedCustomEditors, out complete) : null;
+            // A fresh permission check immediately before native submission.
+            ConfigAccess.ClearSeriesPermissionCache();
+            allowUnverifiedCustomEditors &= LiveModConfigClientConfig.Relaxed;
+            if (!ConfigAccess.CanEdit(config) ||
+                !ConfigFilter.TryDescribe(config, current.Member, out _, allowUnverifiedCustomEditors))
             {
-                case FieldInfo field:
-                    field.SetValue(pending, value);
-                    break;
-                case PropertyInfo property:
-                    property.SetValue(pending, value);
-                    break;
-                default:
-                    return false;
+                status = "ReadOnly";
+                return false;
             }
-
             ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: remote);
             if (result == ConfigSaveResult.RequestSentToServer)
             {
-                pendingRequests[config] = new PendingRequest(new[] { (current, value) }, Stopwatch.GetTimestamp());
+                pendingRequests[config] = new PendingRequest(changes ?? Array.Empty<(ConfigEntry, object)>(), complete, Stopwatch.GetTimestamp());
                 status = "RequestSent";
                 return true; // submitted, not accepted; active value is refreshed from the server
             }
@@ -257,6 +152,35 @@ internal static class ConfigEditor
         {
             DebugLog.Edit(config.FullName + "/" + entry.Member.Name, status);
         }
+    }
+
+    private static void Write(ModConfig config, ConfigEntry entry, object value)
+    {
+        if (entry.Member is FieldInfo field) field.SetValue(config, value);
+        else if (entry.Member is PropertyInfo property) property.SetValue(config, value);
+        else throw new NotSupportedException();
+    }
+
+    // Only already-discovered eligible members, only at an explicit remote
+    // submission. Failed observation must not block an otherwise native edit.
+    private static IReadOnlyList<(ConfigEntry Entry, object Value)> CaptureChanges(
+        ModConfig active, ModConfig pending, IReadOnlyList<ConfigEntry> entries,
+        bool relaxed, out bool complete)
+    {
+        var changes = new List<(ConfigEntry, object)>();
+        complete = true;
+        foreach (ConfigEntry entry in entries)
+        {
+            try
+            {
+                if (!ConfigFilter.TryDescribe(active, entry.Member, out var current, relaxed))
+                    continue;
+                object before = Read(active, current), after = Read(pending, current);
+                if (!Equals(before, after)) changes.Add((current, after));
+            }
+            catch { complete = false; }
+        }
+        return changes;
     }
 
     private static bool TryValidateValue(ModConfig config, ConfigEntry current, object proposed,
@@ -317,6 +241,8 @@ internal static class ConfigEditor
         ModConfig config = descriptor.Config;
         try
         {
+            ConfigAccess.ClearSeriesPermissionCache();
+            allowUnverifiedCustomEditors &= LiveModConfigClientConfig.Relaxed;
             if (!ConfigAccess.CanEdit(config))
             {
                 status = "ReadOnly";
@@ -338,7 +264,7 @@ internal static class ConfigEditor
                 return false;
             JsonConvert.PopulateObject("{}", defaults, ConfigManager.serializerSettings);
 
-            var changes = new List<(ConfigEntry Entry, object Value)>();
+            var targets = new List<(ConfigEntry Entry, object Value)>();
             foreach (ConfigEntry entry in descriptor.Entries)
             {
                 // Recheck every member and effective filter at commit time.
@@ -352,49 +278,41 @@ internal static class ConfigEditor
                     status = "ResetInvalidDefault";
                     return false;
                 }
-                if (!Equals(Read(config, current), value))
-                    changes.Add((current, value));
+                targets.Add((current, value));
             }
 
-            if (changes.Count == 0)
+            if (targets.All(target => Equals(Read(config, target.Entry), target.Value)))
             {
                 status = "DefaultsRestored";
                 return true;
             }
 
-            foreach (var change in changes)
-            {
-                switch (change.Entry.Member)
-                {
-                    case FieldInfo field:
-                        field.SetValue(pending, change.Value);
-                        break;
-                    case PropertyInfo property:
-                        property.SetValue(pending, change.Value);
-                        break;
-                    default:
-                        return false;
-                }
-            }
-
-            // Detect a setter that rejects or changes a requested value.
-            // Do not submit a partially applied batch.
-            if (changes.Any(change => !Equals(Read(pending, change.Entry), change.Value)))
+            // Include initially equal fields: an earlier setter may have
+            // changed one. Apply once in native member order, then verify all.
+            if (!ConfigTransactionPolicy.ApplyTargets(targets,
+                    entry => Read(pending, entry), (entry, value) => Write(pending, entry, value)))
             {
                 status = "ResetInvalidDefault";
                 return false;
             }
-            if (!ConfigAccess.CanEdit(config))
+
+            ConfigAccess.ClearSeriesPermissionCache();
+            allowUnverifiedCustomEditors &= LiveModConfigClientConfig.Relaxed;
+            if (!ConfigAccess.CanEdit(config) || targets.Any(target =>
+                !ConfigFilter.TryDescribe(config, target.Entry.Member, out _, allowUnverifiedCustomEditors)))
             {
                 status = "ReadOnly";
                 return false;
             }
 
             bool remote = ConfigAccess.IsRemoteServerConfig(config);
+            bool complete = false;
+            var changes = remote ? CaptureChanges(config, pending, descriptor.Entries,
+                allowUnverifiedCustomEditors, out complete) : null;
             ConfigSaveResult result = config.SaveChanges(pending, silent: true, broadcast: remote);
             if (result == ConfigSaveResult.RequestSentToServer)
             {
-                pendingRequests[config] = new PendingRequest(changes, Stopwatch.GetTimestamp());
+                pendingRequests[config] = new PendingRequest(changes ?? Array.Empty<(ConfigEntry, object)>(), complete, Stopwatch.GetTimestamp());
                 status = "RequestSent";
                 return true;
             }

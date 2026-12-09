@@ -33,6 +33,7 @@ internal sealed class ConfigRow : UIPanel
     private readonly LiveConfigUIState state;
     private readonly Mod owner;
     private readonly ModConfig config;
+    private readonly ConfigDescriptor descriptor;
     private readonly ConfigEntry entry;
     private readonly Action<string> status;
     private readonly string label;
@@ -59,11 +60,12 @@ internal sealed class ConfigRow : UIPanel
     private object current;
     private bool failed;
 
-    internal ConfigRow(LiveConfigUIState state, Mod owner, ModConfig config, ConfigEntry entry, Action<string> status)
+    internal ConfigRow(LiveConfigUIState state, Mod owner, ConfigDescriptor descriptor, ConfigEntry entry, Action<string> status)
     {
         this.state = state;
         this.owner = owner;
-        this.config = config;
+        this.descriptor = descriptor;
+        config = descriptor.Config;
         this.entry = entry;
         nativeRowColor = ConfigPresentation.RowColor(entry) ?? new Color(38, 53, 81);
         this.status = status;
@@ -334,11 +336,9 @@ internal sealed class ConfigRow : UIPanel
 
     private bool Apply(object value)
     {
-        if (failed || !Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-            (Main.CurrentInputTextTakerOverride != null &&
-             !ReferenceEquals(Main.CurrentInputTextTakerOverride, state.FocusedInput)))
+        if (failed || !LiveConfigUISystem.CanInteract(state.FocusedInput))
             return false;
-        bool success = ConfigEditor.TrySave(owner, config, entry, value, out string result,
+        bool success = ConfigEditor.TrySave(owner, descriptor, entry, value, out string result,
             state.AllowUnverifiedCustomEditors);
         status(result);
         RefreshValue();
@@ -434,13 +434,25 @@ internal sealed class ConfigRow : UIPanel
     {
         if (IsMouseHovering && state.FocusedInput == null)
         {
-            string text = configCaption + "\n" + label + ": " + (entry.ValueType.IsEnum ? ChoiceCaption() : Format(current));
+            string shown = entry.ValueType.IsEnum ? ChoiceCaption() :
+                isFreeText && currentPalette is Color tint ? RichConfigText.PaletteCaption(Format(current), tint) :
+                ReadOnlySection.SafeCaption(Format(current));
+            string text = configCaption + "\n" + label + ": " + shown;
+            string providerHeading = declared.Heading;
+            string optionTooltip = entry.ValueType.IsEnum
+                ? ConfigLocalization.EnumText(config, entry.ValueType, current, true) : "";
+            var optionHeading = DeclaredPresentation.Extract(ref optionTooltip);
+            if (optionHeading.Heading != null && optionHeading.Heading != providerHeading)
+                providerHeading = string.IsNullOrEmpty(providerHeading) ? optionHeading.Heading :
+                    providerHeading + "\n" + optionHeading.Heading;
+            if (entry.UnverifiedCustomEditor)
+                text += "\n" + LiveConfigUIState.L("UnsafeEditorHint");
+            if (!string.IsNullOrEmpty(optionTooltip) && optionTooltip != tooltip)
+                text += "\n" + optionTooltip;
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
             if (tooltipCatalog != null)
                 text += "\n" + tooltipCatalog.Text;
-            if (entry.UnverifiedCustomEditor)
-                text += "\n" + LiveConfigUIState.L("UnsafeEditorHint");
             if (ConfigAccess.IsRemoteServerConfig(config))
                 text += "\n" + LiveConfigUIState.L("HostServerHint");
             if (isNumeric && !useSlider)
@@ -448,16 +460,10 @@ internal sealed class ConfigRow : UIPanel
                     numeric.Min.ToString("G", CultureInfo.InvariantCulture) + " - " +
                     numeric.Max.ToString("G", CultureInfo.InvariantCulture) + "  |  " +
                     LiveConfigUIState.L("Step") + ": " + numeric.Step.ToString("G", CultureInfo.InvariantCulture);
-            if (entry.ValueType.IsEnum)
-            {
-                string enumTooltip = ConfigLocalization.EnumText(config, entry.ValueType, current, true);
-                if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
-                    text += "\n" + enumTooltip;
-            }
             // Preserve provider heading and actual consumer editor risk independently.
             string risk = entry.UnverifiedCustomEditor && declared.Kind != DeclaredPresentationKind.Risk
                 ? LiveConfigUIState.L("RiskWarning") : null;
-            TooltipText.Show(text, risk, ConfigLocalization.OwnerFooter(config), declared.Heading);
+            TooltipText.Show(text, risk, ConfigLocalization.OwnerFooter(config), providerHeading);
         }
     }
 
@@ -525,7 +531,7 @@ internal sealed class ConfigRow : UIPanel
         public override void LeftMouseDown(UIMouseEvent evt)
         {
             base.LeftMouseDown(evt);
-            if (!Main.hasFocus || Main.drawingPlayerChat || PlayerInput.WritingText)
+            if (!LiveConfigUISystem.CanInteract())
                 return;
             dragging = true;
             rejected = false;
@@ -552,7 +558,7 @@ internal sealed class ConfigRow : UIPanel
                 return;
             // Losing OS focus cancels an unsubmitted preview. Never commit
             // a slider value using a stale pointer after alt-tab.
-            if (!Main.hasFocus || Main.drawingPlayerChat || PlayerInput.WritingText)
+            if (!LiveConfigUISystem.CanInteract())
             {
                 dragging = false;
                 return;
@@ -573,7 +579,7 @@ internal sealed class ConfigRow : UIPanel
         {
             if (!dragging)
                 return;
-            if (Main.hasFocus && !Main.drawingPlayerChat && !PlayerInput.WritingText)
+            if (LiveConfigUISystem.CanInteract())
                 Submit(x, true);
             dragging = false;
         }

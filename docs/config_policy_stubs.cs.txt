@@ -1,0 +1,33 @@
+// Test-only metadata and Color fixtures; no native save/loader emulation.
+using System;
+namespace Terraria.ModLoader.Config
+{
+    public class ModConfig { }
+    public sealed class RangeAttribute : Attribute
+    {
+        public object Min { get; }
+        public object Max { get; }
+        public RangeAttribute(int min,int max) { Min=min; Max=max; }
+        public RangeAttribute(float min,float max) { Min=min; Max=max; }
+    }
+    public sealed class IncrementAttribute : Attribute
+    {
+        public object Increment { get; }
+        public IncrementAttribute(int value) { Increment=value; }
+        public IncrementAttribute(float value) { Increment=value; }
+    }
+    public sealed class OptionStringsAttribute : Attribute
+    {
+        public string[] OptionLabels { get; }
+        public OptionStringsAttribute(params string[] values) { OptionLabels=values; }
+    }
+    public sealed class ColorNoAlphaAttribute : Attribute { }
+}
+namespace Microsoft.Xna.Framework
+{
+    public struct Color
+    {
+        public byte R,G,B,A;
+        public Color(byte r,byte g,byte b,byte a=255) { R=r; G=g; B=b; A=a; }
+    }
+}

@@ -23,6 +23,19 @@ internal static class LmcPolicy
         _ => 5
     };
 
+    internal static int SeriesPermissionBit(string owner, string name) => (owner, name) switch
+    {
+        ("SummonBuffManager", "MinionAuthorityConfig") => 1,
+        ("MovementSpeedLimiter", "MovementSpeedServerConfig") => 2,
+        ("EquipmentVanitySwitch", "EVSServerConfig") => 4,
+        ("SummonBuffManager", "BuffCapacityConfig") => 8,
+        _ => 0
+    };
+
+    internal static bool CanInteract(bool drawable, bool focused, bool nativeText,
+        bool foreignTextOwner, bool writingText, bool ownsInput) =>
+        drawable && focused && !nativeText && !foreignTextOwner && (!writingText || ownsInput);
+
     internal static bool CanEditOwnMember(bool showOwn, bool safetyMember, bool canChangeSafety,
         bool visibilityMember = false) =>
         showOwn && !visibilityMember && (!safetyMember || canChangeSafety);

@@ -39,12 +39,12 @@ internal sealed class LiveConfigUISystem : ModSystem
                 ui?.CurrentState == null && (!settings.LauncherInventoryOnly || Main.playerInventory),
                 launcher != null && interfaceAvailable && CanToggle(), launcherCommitted, launcherTick, Main.GameUpdateCount);
         return LmcPolicy.HudState(true, true, ui?.CurrentState != null,
-            interfaceAvailable && !Main.inFancyUI && !Main.mapFullscreen,
+            interfaceAvailable && CanDraw(),
             windowCommitted, windowTick, Main.GameUpdateCount);
     }
 
     private bool CanUseStatus() =>
-        ui != null && interfaceAvailable && CanToggle() && !Main.ingameOptionsWindow &&
+        ui != null && interfaceAvailable && CanToggle() &&
         LmcStatistics.TryLocalPlayer(out Player player) && !player.dead &&
         LiveModConfigClientConfig.Settings.ShowStatusBuff;
 
@@ -88,7 +88,7 @@ internal sealed class LiveConfigUISystem : ModSystem
 
     internal void Toggle()
     {
-        if (ui == null || !CanToggle())
+        if (ui == null || !interfaceAvailable || !CanToggle())
             return;
         if (ui.CurrentState != null)
         {
@@ -119,10 +119,19 @@ internal sealed class LiveConfigUISystem : ModSystem
         }
     }
 
-    internal static bool CanToggle() =>
-        Main.hasFocus && !Main.gameMenu && !Main.drawingPlayerChat && !Main.editSign &&
-        !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen && !PlayerInput.WritingText &&
-        Main.CurrentInputTextTakerOverride == null;
+    // Draw eligibility is independent of owned text and OS focus.
+    internal static bool CanDraw() =>
+        !Main.inFancyUI && !Main.mapFullscreen && !Main.ingameOptionsWindow &&
+        LmcStatistics.TryLocalPlayer(out _);
+
+    internal static bool CanInteract(NumericInput own = null) =>
+        LmcPolicy.CanInteract(CanDraw(), Main.hasFocus,
+            Main.drawingPlayerChat || Main.editSign || Main.editChest,
+            Main.CurrentInputTextTakerOverride != null &&
+                !ReferenceEquals(Main.CurrentInputTextTakerOverride, own),
+            PlayerInput.WritingText, own != null);
+
+    internal static bool CanToggle() => CanInteract();
 
     private bool ShowLauncher() =>
         launcher != null && interfaceAvailable && ui?.CurrentState == null && CanToggle() &&
@@ -177,6 +186,16 @@ internal sealed class LiveConfigUISystem : ModSystem
     {
         // Called immediately after PlayerInput.UpdateInput. Consume only
         // Escape handled by our open overlay, not unrelated keyboard keys.
+        if (ui == null) return;
+        if (!CanDraw())
+        {
+            if (ui?.CurrentState is LiveConfigUIState blocked) blocked.FocusInput(null);
+            consumeEnter = consumeEscape = false;
+            var blockedKeys = Keyboard.GetState();
+            enterWasDown = blockedKeys.IsKeyDown(Keys.Enter);
+            escapeWasDown = blockedKeys.IsKeyDown(Keys.Escape);
+            return;
+        }
         KeyboardState keys = Keyboard.GetState();
         bool down = Main.hasFocus && keys.IsKeyDown(Keys.Escape);
         bool enterDown = Main.hasFocus && keys.IsKeyDown(Keys.Enter);
@@ -189,11 +208,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         if (ui?.CurrentState is LiveConfigUIState editor &&
             editor.FocusedInput is NumericInput input)
         {
-            bool ownsText = Main.hasFocus && !Main.gameMenu &&
-                !Main.drawingPlayerChat && !Main.editSign && !Main.editChest &&
-                !Main.inFancyUI && !Main.mapFullscreen &&
-                (Main.CurrentInputTextTakerOverride == null ||
-                 ReferenceEquals(Main.CurrentInputTextTakerOverride, input));
+            bool ownsText = CanInteract(input);
             if (!ownsText)
             {
                 input.Cancel();
@@ -207,6 +222,11 @@ internal sealed class LiveConfigUISystem : ModSystem
                     input.ProcessInput(enterPressed);
             }
         }
+        if (Main.drawingPlayerChat || Main.editSign || Main.editChest ||
+            (Main.CurrentInputTextTakerOverride != null &&
+             !(ui?.CurrentState is LiveConfigUIState inputOwner &&
+               ReferenceEquals(Main.CurrentInputTextTakerOverride, inputOwner.FocusedInput))))
+            consumeEnter = consumeEscape = false;
         if (consumeEnter)
         {
             // Also suppress chat for the remainder of the physical Enter hold
@@ -217,10 +237,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         if (!down)
             consumeEscape = false;
         if (down && !escapeWasDown && ui?.CurrentState is LiveConfigUIState state && state.CanHandleEscape &&
-            !Main.gameMenu && !Main.drawingPlayerChat && !Main.editSign &&
-            !Main.editChest && !Main.inFancyUI && !Main.mapFullscreen &&
-            (Main.CurrentInputTextTakerOverride == null ||
-             ReferenceEquals(Main.CurrentInputTextTakerOverride, state.FocusedInput)))
+            CanInteract(state.FocusedInput))
         {
             consumeEscape = true;
             state.HandleEscape();
@@ -273,7 +290,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         if (ui.CurrentState == null)
             return;
 
-        if (Main.gameMenu || Main.inFancyUI || Main.mapFullscreen)
+        if (!CanDraw())
         {
             Close();
             return;
@@ -305,7 +322,7 @@ internal sealed class LiveConfigUISystem : ModSystem
             () =>
             {
                 windowCommitted = launcherCommitted = false;
-                if (ui?.CurrentState != null)
+                if (ui?.CurrentState != null && CanDraw())
                 {
                     ui.Draw(Main.spriteBatch, lastUpdate);
                     windowTick = Main.GameUpdateCount;

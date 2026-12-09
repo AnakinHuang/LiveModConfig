@@ -28,3 +28,5 @@ Use the same 34 UI-pixel gold-accent read-only section band as SBM/MSL, separate
 ## F.2 unified presentation candidate
 
 Full rows use 64 UI pixels, 5px insets and two 27px native-size bands; sections 34px, 4px vertical/8px horizontal insets, 4px within-group gap and 8px between groups. Group by first section occurrence, preserve relative row order within groups and original V1 payload. Values use actual provider identity, including EVS; complete literal tooltip, optional external owner footer. No V1 schema or permission change. Typed status and V2 negotiation remain joint review items. New isolated policy fixtures: 56 checks (not executed at source authoring); actual target rendering/scale/consumer regression pending.
+
+F.4 keeps empty V1 payload as unavailable and preserves legacy nonempty status rows literally. Row validation/copy is the same V1 contract in ReadOnlyPayloadPolicy. Selected panels are discarded if the current attachment is no longer eligible, and language changes rebuild localized presentation. No typed-state inference or version change. Joint V2 review remains required.

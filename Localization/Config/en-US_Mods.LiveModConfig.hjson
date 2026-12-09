@@ -18,7 +18,7 @@ Diagnostics: {
 	MetadataError: Third-party metadata/read failure
 	EditTitle: Edit not applied / diagnostic
 	RequestTitle: Server configuration request
-	Observed: Requested values observed; not a correlated acknowledgement.
+	Observed: Expected changed scalar values observed; not a correlated acknowledgement.
 	Unconfirmed: Not confirmed after 5 seconds; see the native server reply in chat.
 	SafetyTitle: Safety mode
 	PanelTitle: Read-only extension panel
@@ -62,7 +62,7 @@ UI: {
 	ResizeHint: Drag to resize window
 	ResizeLocked: Window is locked
 	RequestSent: Request sent / see server reply in chat
-	WaitingForServer: Waiting for server / try again after reply or 5 seconds
+	WaitingForServer: Waiting for accepted values / up to 5 seconds
 	HostServerHint: Server configuration: slider commits on release; the server decides whether to accept.
 	SearchPlaceholder: Search mods or settings...
 	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; the trash icon clears the filter.

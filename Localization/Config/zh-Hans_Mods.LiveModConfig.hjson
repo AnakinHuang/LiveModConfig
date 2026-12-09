@@ -18,7 +18,7 @@ Diagnostics: {
 	MetadataError: 第三方元数据或读取失败
 	EditTitle: 修改未应用 / 诊断
 	RequestTitle: 服务端配置请求
-	Observed: 已观测到请求值；不代表已关联确认。
+	Observed: 已观测到预期变化的标量值；不代表已关联确认。
 	Unconfirmed: 5 秒内未确认；请查看聊天栏原生服务端回复。
 	SafetyTitle: 安全模式
 	PanelTitle: 只读扩展面板
@@ -62,7 +62,7 @@ UI: {
 	ResizeHint: 拖动调整窗口大小
 	ResizeLocked: 窗口已锁定
 	RequestSent: 请求已发送 / 请查看聊天框中的服务器回复
-	WaitingForServer: 等待服务器回复 / 回复后或 5 秒后再试
+	WaitingForServer: 等待实际配置更新 / 最长 5 秒
 	HostServerHint: 服务端配置：滑块松开后提交，由服务器决定是否接受。
 	SearchPlaceholder: 搜索模组或设置...
 	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，垃圾桶图标清空筛选。

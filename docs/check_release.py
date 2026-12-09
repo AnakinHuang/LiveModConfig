@@ -140,7 +140,7 @@ ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
 require(all(token in localization for token in ('config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope"', 'RichConfigText.Normalize(config.DisplayName.Value)', 'return string.Join("\\n", nameLines) + "\\n" + scope;')), "Shared full caption and localized scope")
-require("ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope)" in ui_state and "ConfigLocalization.ConfigCaption(config, out _, out string scope);" in row and "configCaption = scope;" in row and "fullCaption = scope;" in ui_state and 'string text = configCaption + "\\n" + label' in row and "TooltipText.Show(text, risk, ConfigLocalization.OwnerFooter(config), declared.Heading)" in row, "Shared navigation and editable-row tooltip scope")
+require("ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope)" in ui_state and "ConfigLocalization.ConfigCaption(config, out _, out string scope);" in row and "configCaption = scope;" in row and "fullCaption = scope;" in ui_state and 'string text = configCaption + "\\n" + label' in row and "TooltipText.Show(text, risk, ConfigLocalization.OwnerFooter(config), providerHeading)" in row, "Shared navigation and editable-row tooltip scope")
 require("LiveModConfigClientConfig.Settings.ShowSourceMod" in localization and 'config.Mod.Name == "LiveModConfig"' in localization and "ConfigLocalization.OwnerFooter(config)" in row and "ConfigLocalization.OwnerFooter(Descriptor.Config)" in ui_state and "ownerFooter =" not in row and "ownerFooter =" not in ui_state, "Live optional external ownership footer")
 require("footer != lastFooter" in read("Common/UI/TooltipText.cs") and "lines - tailLines" in read("Common/UI/TooltipText.cs") and 'body + "\\n" + tail' in read("Common/UI/TooltipText.cs"), "Ownership footer cache, placement and reserved lines")
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
@@ -283,6 +283,18 @@ require("Report(" not in debug_log and "[LMC][DIAGNOSTICS][STATE]" in debug_log 
 require("WelcomeDelayTicks = 30" in read("Common/WelcomePlayer.cs") and
         "[c/AAAAAA:- v{Mod.Version}]" in read("Common/WelcomePlayer.cs") and
         "PlayerDisconnect()" in read("Common/WelcomePlayer.cs"), "Deferred welcome lifecycle")
+
+# F.4 native transaction and consumer contracts (runtime acceptance remains separate).
+editor = read("Common/Editing/ConfigEditor.cs")
+require(all(t in editor for t in ("GeneratePopulatedClone", "SaveChanges", "ConfigTransactionPolicy.ApplyTargets",
+        "CaptureChanges(config, pending", "ConfigTransactionPolicy.Observed", "ClearSeriesPermissionCache")),
+        "Native clone, complete default target validation and observed request")
+require("Main.ingameOptionsWindow" in ui_system and "LmcPolicy.CanInteract" in ui_system and
+        "CanInteract(state.FocusedInput)" in row, "Shared modal and owned-input context")
+require("discoveredCulture" in ui_state and "lastCulture" in read("Common/UI/TooltipCatalogPager.cs"),
+        "Language-aware presentation caches")
+require("ReadOnlyPayloadPolicy.TryCopy" in read("Common/Discovery/ReadOnlyPanelRegistry.cs"),
+        "Validated copied V1 payload")
 
 for error in errors:
     print("ERROR:", error)

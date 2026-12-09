@@ -26,10 +26,7 @@ internal static class ConfigAccess
     // Explicitly reviewed series capability only. No field-name reflection,
     // arbitrary third-party callbacks or alteration of native server validation.
     private static bool IsSeriesConfig(string owner, string name) =>
-        (owner, name) is ("SummonBuffManager", "MinionAuthorityConfig") or
-            ("SummonBuffManager", "BuffCapacityConfig") or
-            ("MovementSpeedLimiter", "MovementSpeedServerConfig") or
-            ("EquipmentVanitySwitch", "EVSServerConfig");
+        LmcPolicy.SeriesPermissionBit(owner, name) != 0;
 
     private static bool ReadGuestPermission(Mod mod, string configName)
     {
@@ -45,8 +42,12 @@ internal static class ConfigAccess
         }
     }
 
-    private static bool SeriesGuestAllowed(ModConfig config) =>
-        IsRemoteServerConfig(config) && ReadGuestPermission(config.Mod, config.Name);
+    private static bool SeriesGuestAllowed(ModConfig config)
+    {
+        if (!IsRemoteServerConfig(config)) return false;
+        int bit = LmcPolicy.SeriesPermissionBit(config.Mod.Name, config.Name);
+        return bit != 0 && (SeriesPermissionMask() & bit) != 0;
+    }
 
     internal static bool CanEditMember(ModConfig config, string memberName) =>
         !IsRemoteServerConfig(config) || CanChangeSafetyFilter() ||
@@ -71,9 +72,11 @@ internal static class ConfigAccess
             return permissionMask;
         permissionTick = now;
         permissionMask = 0;
-        if (ModLoader.TryGetMod("SummonBuffManager", out Mod sbm) &&
-            ReadGuestPermission(sbm, "MinionAuthorityConfig"))
-            permissionMask |= 1;
+        if (ModLoader.TryGetMod("SummonBuffManager", out Mod sbm))
+        {
+            if (ReadGuestPermission(sbm, "MinionAuthorityConfig")) permissionMask |= 1;
+            if (ReadGuestPermission(sbm, "BuffCapacityConfig")) permissionMask |= 8;
+        }
         if (ModLoader.TryGetMod("MovementSpeedLimiter", out Mod msl) &&
             ReadGuestPermission(msl, "MovementSpeedServerConfig"))
             permissionMask |= 2;

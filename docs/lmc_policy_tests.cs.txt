@@ -1,3 +1,6 @@
+using LiveModConfig.Common.Editing;
+using LiveModConfig.Common.Discovery;
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
 using LiveModConfig.Common.Diagnostics;
@@ -78,5 +81,138 @@ var firstHeading=new UIElement();
 Check("first section no spacer",ReferenceEquals(firstHeading,ReadOnlyStatisticsLayout.Section(firstHeading,false)));
 var text=new UIElement();var band=ReadOnlyStatisticsLayout.Band(text,27,27);
 Check("value band uses native vertical alignment",band.Height.Pixels==27 && band.Top.Pixels==27 && text.VAlign==.5f && band.Children.Single()==text);
-if (passed != 56) throw new Exception($"Unexpected LMC policy cases: {passed}/56");
-Console.WriteLine($"LMC navigation, HUD, status and presentation policy: {passed}/56 PASS");
+
+// F.4: actual runtime policies. Synthetic metadata/linked setter fixtures;
+// target native serializer, callbacks, network, and provider effects remain manual.
+Check("exact SBM authority page bit", LmcPolicy.SeriesPermissionBit("SummonBuffManager","MinionAuthorityConfig")==1);
+Check("exact SBM capacity page bit", LmcPolicy.SeriesPermissionBit("SummonBuffManager","BuffCapacityConfig")==8);
+Check("exact MSL server page bit", LmcPolicy.SeriesPermissionBit("MovementSpeedLimiter","MovementSpeedServerConfig")==2);
+Check("exact EVS server page bit", LmcPolicy.SeriesPermissionBit("EquipmentVanitySwitch","EVSServerConfig")==4);
+Check("unknown owner cannot borrow capability", LmcPolicy.SeriesPermissionBit("Other","EVSServerConfig")==0);
+Check("case-sensitive owner and page", LmcPolicy.SeriesPermissionBit("movementSpeedLimiter","MovementSpeedServerConfig")==0 &&
+    LmcPolicy.SeriesPermissionBit("MovementSpeedLimiter","movementspeedserverconfig")==0);
+Check("client page not a guest capability", LmcPolicy.SeriesPermissionBit("MovementSpeedLimiter","MovementSpeedClientConfig")==0);
+Check("ordinary input",LmcPolicy.CanInteract(true,true,false,false,false,false));
+Check("blocked world or modal",!LmcPolicy.CanInteract(false,true,false,false,false,false));
+Check("unfocused window",!LmcPolicy.CanInteract(true,false,false,false,false,false));
+Check("native chat/sign/chest wins",!LmcPolicy.CanInteract(true,true,true,false,false,true));
+Check("foreign input owner wins",!LmcPolicy.CanInteract(true,true,false,true,true,true));
+Check("unowned writing blocks",!LmcPolicy.CanInteract(true,true,false,false,true,false));
+Check("own input may submit",LmcPolicy.CanInteract(true,true,false,false,true,true));
+
+var linked=new Dictionary<string,object>{{"global",10},{"individual",0},{"unrelated",99}};
+var defaults=new (string Entry,object Value)[]{("global",0),("individual",0)};
+int writes=0;
+Check("initially equal target restored after linked setter",ConfigTransactionPolicy.ApplyTargets(defaults,
+    key=>linked[key],(key,val)=>{writes++; linked[key]=val;if(key=="global")linked["individual"]=42;}) &&
+    Equals(linked["global"],0) && Equals(linked["individual"],0) && writes==2);
+Check("unsupported values untouched by policy",Equals(linked["unrelated"],99));
+writes=0;
+Check("no-op targets do not invoke setter",ConfigTransactionPolicy.ApplyTargets(defaults,key=>linked[key],(key,val)=>writes++) && writes==0);
+linked["global"]=10; linked["individual"]=5;
+Check("later setter invalidates earlier target",!ConfigTransactionPolicy.ApplyTargets(defaults,
+    key=>linked[key],(key,val)=>{linked[key]=val;if(key=="individual")linked["global"]=3;}));
+Check("rejecting setter not force written",!ConfigTransactionPolicy.ApplyTargets(defaults,key=>linked[key],(key,val)=>{}));
+Check("empty target set is no-op",ConfigTransactionPolicy.ApplyTargets(Array.Empty<(string,object)>(),key=>linked[key],(key,val)=>throw new Exception()));
+var expected=new (string Entry,object Value)[]{("global",0),("individual",0)};
+linked["global"]=0;linked["individual"]=8;
+Check("primary value alone not observed",!ConfigTransactionPolicy.Observed(expected,true,key=>linked[key]));
+linked["individual"]=0;
+Check("all linked changes observed",ConfigTransactionPolicy.Observed(expected,true,key=>linked[key]));
+Check("incomplete capture never observed",!ConfigTransactionPolicy.Observed(expected,false,key=>linked[key]));
+Check("empty changes not fabricated observation",!ConfigTransactionPolicy.Observed(Array.Empty<(string,object)>(),true,key=>linked[key]));
+Check("server normalization differs remains unconfirmed",!ConfigTransactionPolicy.Observed(new (string,object)[]{("global",1)},true,key=>linked[key]));
+Check("dynamic localized default compared as actual value",ConfigTransactionPolicy.ApplyTargets(new (string,object)[]{("name","自定义合集 1")},
+    key=>linked.TryGetValue(key,out var v)?v:null,(key,val)=>linked[key]=val));
+Check("null value observed as null not empty",ConfigTransactionPolicy.Observed(new (string,object)[]{("name",null)},true,key=>null));
+
+ConfigEntry Meta(string name)=>new(typeof(ScalarFixtures).GetField(name),typeof(ScalarFixtures).GetField(name).FieldType);
+Check("MSL declared float step",NumericSpec.TryCreate(Meta("Movement"),out var movement) && movement.Min==-5 && movement.Max==10 && movement.Step==.1);
+Check("MSL negative decimal normalization",Equals(movement.Normalize(-.5,typeof(float)),-.5f));
+Check("MSL step arithmetic",Math.Abs(movement.Next(-.5,1)+.4)<1e-12);
+Check("MSL inclusive lower endpoint",Equals(movement.Normalize(-5,typeof(float)),-5f));
+Check("MSL inclusive upper endpoint",Equals(movement.Normalize(10,typeof(float)),10f));
+Check("percent float precision",NumericSpec.TryCreate(Meta("Scale"),out var scaleSpec) && scaleSpec.Step==1 &&
+    Equals(scaleSpec.Normalize(157.3,typeof(float)),157f));
+Check("OTC ordinary integer range",NumericSpec.TryCreate(Meta("Opacity"),out var opacitySpec) && opacitySpec.Min==0 && opacitySpec.Max==200);
+Check("OTC integer midpoint",Equals(opacitySpec.Normalize(45.5,typeof(int)),46));
+Check("OTC map special range",NumericSpec.TryCreate(Meta("Map"),out var mapSpec) && mapSpec.Min==20 && mapSpec.Max==100);
+Check("map lower clamp",Equals(mapSpec.Normalize(0,typeof(int)),20));
+Check("map upper clamp",Equals(mapSpec.Normalize(200,typeof(int)),100));
+Check("non-divisible endpoint legal",NumericSpec.TryCreate(Meta("Endpoint"),out var endpoint) && Equals(endpoint.Normalize(104,typeof(int)),104));
+Check("non-divisible endpoint idempotent",Equals(endpoint.Normalize(NumericSpec.ToNumber(endpoint.Normalize(104,typeof(int))),typeof(int)),104));
+Check("missing numeric range denied",!NumericSpec.TryCreate(Meta("NoRange"),out _));
+Check("inverted numeric range denied",!NumericSpec.TryCreate(Meta("Inverted"),out _));
+Check("zero increment denied",!NumericSpec.TryCreate(Meta("ZeroStep"),out _));
+Check("fractional int increment denied",!NumericSpec.TryCreate(Meta("FractionalInt"),out _));
+Check("float attribute precision conversion",NumericSpec.ToNumber(.1f)==.1d);
+bool nonFiniteRejected=false;try{movement.Normalize(double.NaN,typeof(float));}catch(ArgumentOutOfRangeException){nonFiniteRejected=true;}
+Check("nonfinite direct normalization denied",nonFiniteRejected);
+
+Check("text empty permitted",AdditionalValueTypes.IsValidText(""));
+Check("Unicode inline color preserved in stored text",AdditionalValueTypes.IsValidText("[c/FFAABB:合集]"));
+Check("control characters rejected",!AdditionalValueTypes.IsValidText("a\nb"));
+Check("text bound inclusive",AdditionalValueTypes.IsValidText(new string('a',4096))&&!AdditionalValueTypes.IsValidText(new string('a',4097)));
+Check("ordinary whitespace preserved",AdditionalValueTypes.IsValidText("  name  "));
+Check("RGB metadata",AdditionalValueTypes.NoAlpha(Meta("Rgb")));
+var originalColor=new Color(1,2,3,123);
+Check("RGB edit preserves alpha",AdditionalValueTypes.TryParseColor("#AABBCC",originalColor,true,out var rgb) && rgb.R==170&&rgb.G==187&&rgb.B==204&&rgb.A==123);
+Check("no-alpha rejects RGBA",!AdditionalValueTypes.TryParseColor("#AABBCCDD",originalColor,true,out _));
+Check("RGBA permitted",AdditionalValueTypes.TryParseColor("#AABBCCDD",originalColor,false,out var rgba)&&rgba.A==221);
+Check("bad hex rejected",!AdditionalValueTypes.TryParseColor("#XXBBCC",originalColor,true,out _));
+Check("hex formatting",AdditionalValueTypes.FormatColor(rgb,true)=="#AABBCC");
+Check("options remain ordinal distinct",AdditionalValueTypes.Options(Meta("Choice")).SequenceEqual(new[]{"a","A","b"}));
+
+string[] ValidRow(string id="Example.1")=>new[]{id,"Section","Label","Value","Tooltip"};
+var payload=new[]{ValidRow()};
+Check("valid V1 payload",ReadOnlyPayloadPolicy.TryCopy(payload,out var copy));
+Check("array and nested row independent",!ReferenceEquals(payload,copy)&&!ReferenceEquals(payload[0],copy[0]));
+copy[0][3]="changed";
+Check("copy mutation not provider mutation",payload[0][3]=="Value");
+Check("empty unavailable valid",ReadOnlyPayloadPolicy.TryCopy(Array.Empty<string[]>(),out var emptyRows)&&emptyRows.Length==0);
+Check("null malformed",!ReadOnlyPayloadPolicy.TryCopy(null,out _));
+Check("wrong runtime type malformed",!ReadOnlyPayloadPolicy.TryCopy(new object[0],out _));
+Check("null row malformed",!ReadOnlyPayloadPolicy.TryCopy(new string[][]{null},out _));
+Check("wrong arity malformed",!ReadOnlyPayloadPolicy.TryCopy(new[]{new[]{"ID","group","label","value"}},out _));
+Check("duplicate row ID rejected atomically",!ReadOnlyPayloadPolicy.TryCopy(new[]{ValidRow(),ValidRow()},out var invalidRows)&&invalidRows.Length==0);
+Check("exact case distinct ID",ReadOnlyPayloadPolicy.TryCopy(new[]{ValidRow("Example"),ValidRow("example")},out _));
+Check("bad ID rejected",!ReadOnlyPayloadPolicy.TryCopy(new[]{ValidRow("bad id")},out _));
+Check("128 rows accepted",ReadOnlyPayloadPolicy.TryCopy(Enumerable.Range(0,128).Select(i=>ValidRow("id"+i)).ToArray(),out _));
+Check("129 rows rejected",!ReadOnlyPayloadPolicy.TryCopy(Enumerable.Range(0,129).Select(i=>ValidRow("id"+i)).ToArray(),out _));
+var boundary=ValidRow(new string('a',128));boundary[1]=new string('a',128);boundary[2]=new string('a',256);boundary[3]=new string('a',256);boundary[4]=new string('a',1024);
+Check("V1 inclusive field bounds",ReadOnlyPayloadPolicy.TryCopy(new[]{boundary},out _));
+boundary[4]+="x";Check("overlong tooltip rejected",!ReadOnlyPayloadPolicy.TryCopy(new[]{boundary},out _));
+var multi=ValidRow();multi[4]="line 1\r\nline 2\t";
+Check("multiline tooltip allowed",ReadOnlyPayloadPolicy.TryCopy(new[]{multi},out _));
+multi[3]="line\nbreak";Check("control in value rejected",!ReadOnlyPayloadPolicy.TryCopy(new[]{multi},out _));
+multi[3]=null;Check("null value rejected",!ReadOnlyPayloadPolicy.TryCopy(new[]{multi},out _));
+Check("legacy MSL status row retained",ReadOnlyPayloadPolicy.TryCopy(new[]{new[]{"status","State","Status","Unavailable",""}},out var legacy)&&legacy[0][0]=="status");
+Check("unknown rich value is data not status",ReadOnlyPayloadPolicy.TryCopy(new[]{new[]{"id","","Label","[c/FF0000:Error]",""}},out var rich)&&rich[0][3]=="[c/FF0000:Error]");
+
+var catalog=new TooltipCatalogPage(Enumerable.Range(1,83).Select(i=>"• Mod "+i+" ("+i+")").ToArray());
+Check("83-entry catalog valid",catalog.Count==83 && catalog.PageCount==21);
+catalog.Resize(1);Check("small viewport page capacity",catalog.PageCount==83);
+catalog.Move(-1);Check("catalog lower bound",catalog.Page==1);
+catalog.Move(1);Check("catalog next page",catalog.Page==2);
+catalog.Resize(4);Check("resize preserves first visible item within page",catalog.Page==1);
+Check("empty catalog denied",!TooltipCatalogPage.Valid(Array.Empty<string>()));
+Check("oversized catalog denied",!TooltipCatalogPage.Valid(Enumerable.Repeat("mod",129).ToArray()));
+Check("markup in registration rejected",!TooltipCatalogPage.Valid(new[]{"[i:1]"}));
+Check("localized display does not change numeric identity",TooltipCatalogPage.Decorate("• Original (42)","[c/FFAA00:本地名称]").EndsWith(" (42)"));
+if (passed != 143) throw new Exception($"Unexpected LMC policy cases: {passed}/143");
+Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/143 PASS");
+
+internal sealed class ScalarFixtures
+{
+    [Terraria.ModLoader.Config.Range(-5f,10f), Terraria.ModLoader.Config.Increment(.1f)] public float Movement;
+    [Terraria.ModLoader.Config.Range(0f,200f), Terraria.ModLoader.Config.Increment(1f)] public float Scale;
+    [Terraria.ModLoader.Config.Range(0,200), Terraria.ModLoader.Config.Increment(1)] public int Opacity;
+    [Terraria.ModLoader.Config.Range(20,100), Terraria.ModLoader.Config.Increment(1)] public int Map;
+    [Terraria.ModLoader.Config.Range(0,104), Terraria.ModLoader.Config.Increment(10)] public int Endpoint;
+    public int NoRange;
+    [Terraria.ModLoader.Config.Range(10,0)] public int Inverted;
+    [Terraria.ModLoader.Config.Range(0,100), Terraria.ModLoader.Config.Increment(0)] public int ZeroStep;
+    [Terraria.ModLoader.Config.Range(0,100), Terraria.ModLoader.Config.Increment(.5f)] public int FractionalInt;
+    [Terraria.ModLoader.Config.ColorNoAlpha] public Color Rgb;
+    [Terraria.ModLoader.Config.OptionStrings("a","A","a","b")] public string Choice;
+}

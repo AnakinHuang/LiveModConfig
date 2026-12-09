@@ -16,7 +16,6 @@ internal static class ReadOnlyPanelRegistry
     internal static int Count => panels.Count;
     private const int MaxPanels = 128;
     private const int MaxPanelsPerMod = 16;
-    private const int MaxRows = 128;
     private static readonly List<Panel> panels = new();
     private static readonly Dictionary<Panel, long> retryAfter = new();
 
@@ -25,18 +24,14 @@ internal static class ReadOnlyPanelRegistry
         internal string Title => Language.Exists(TitleKey) ? Language.GetTextValue(TitleKey) : Id;
     }
 
-    private static bool ValidToken(string text, int max) =>
-        !string.IsNullOrWhiteSpace(text) && text.Length <= max &&
-        text.All(c => char.IsLetterOrDigit(c) || c is '_' or '.' or '-');
-
     private static bool IsLoaded(Mod owner) =>
         owner != null && ModLoader.TryGetMod(owner.Name, out Mod loaded) && ReferenceEquals(owner, loaded);
 
     internal static bool Register(Mod owner, string id, string titleKey, string[] configs, string dataCall)
     {
-        if (!IsLoaded(owner) || !ValidToken(id, 128) || !ValidToken(titleKey, 256) ||
-            !ValidToken(dataCall, 128) || configs == null || configs.Length is < 1 or > 32 ||
-            configs.Any(name => !ValidToken(name, 128)))
+        if (!IsLoaded(owner) || !ReadOnlyPayloadPolicy.ValidToken(id, 128) || !ReadOnlyPayloadPolicy.ValidToken(titleKey, 256) ||
+            !ReadOnlyPayloadPolicy.ValidToken(dataCall, 128) || configs == null || configs.Length is < 1 or > 32 ||
+            configs.Any(name => !ReadOnlyPayloadPolicy.ValidToken(name, 128)))
             return false;
 
         Panel previous = panels.FirstOrDefault(p => ReferenceEquals(p.Owner, owner) && p.Id == id);
@@ -59,10 +54,6 @@ internal static class ReadOnlyPanelRegistry
             p.ConfigNames.Contains(config.Name, StringComparer.Ordinal))
             .OrderBy(p => p.Id, StringComparer.Ordinal);
 
-    private static bool ValidText(string value, int max, bool multiline = false) =>
-        value != null && value.Length <= max &&
-        value.All(c => !char.IsControl(c) || (multiline && (c is '\r' or '\n' or '\t')));
-
     internal static bool TryRead(Mod logger, Panel panel, out string[][] result)
     {
         result = Array.Empty<string[]>();
@@ -73,21 +64,8 @@ internal static class ReadOnlyPanelRegistry
             long now = Environment.TickCount64;
             if (retryAfter.TryGetValue(panel, out long retry) && now < retry)
                 return false;
-            if (panel.Owner.Call(panel.DataCall) is not string[][] rows || rows.Length > MaxRows)
-                throw new InvalidOperationException("Invalid row payload.");
-
-            var ids = new HashSet<string>(StringComparer.Ordinal);
-            var copy = new string[rows.Length][];
-            for (int i = 0; i < rows.Length; i++)
-            {
-                string[] row = rows[i];
-                if (row == null || row.Length != 5 || !ValidToken(row[0], 128) ||
-                    !ids.Add(row[0]) || !ValidText(row[1], 128) ||
-                    !ValidText(row[2], 256) || !ValidText(row[3], 256) || !ValidText(row[4], 1024, multiline: true))
-                    throw new InvalidOperationException("Invalid row schema.");
-                copy[i] = (string[])row.Clone();
-            }
-            result = copy;
+            if (!ReadOnlyPayloadPolicy.TryCopy(panel.Owner.Call(panel.DataCall), out result))
+                throw new InvalidOperationException("Invalid row payload or schema.");
             retryAfter.Remove(panel);
             return true;
         }

@@ -19,3 +19,7 @@ Native Status Buff uses the exact root small icon asset and the accepted 180/60/
 Candidate pending target tests, Build + Reload, visual/functional acceptance and Strict HJSON.
 
 Final own-page refinement: ShowOwnSettings remains a default-off native-only visibility preference and is excluded from the live editable descriptors and defaults restoration. Own page is first when enabled; aggregate counts reflect eligible members only. No schema change. New presentation/filter changes are deferred to final joint validation per maintainer.
+
+## F.4 final individual candidate
+
+The eligible series sidebar order is LMC, SBM, MSL, OTC (internal ProjectileEffectOpacity), EVS, then other owners by name. ShowOwnSettings remains native-only/default off. The shared 34/64px layout and three semantic heading colors are defined in the canonical DS. Current V1 commands and return types are unchanged. Guest capabilities are cached for UI per tick, rechecked on native submission. Server request observation is scoped to actual changed eligible scalar values in the native pending clone; incomplete or differing observation is unconfirmed, not a correlated acknowledgement. No optimistic local write or new packet.

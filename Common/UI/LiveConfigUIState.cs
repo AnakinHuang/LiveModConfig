@@ -53,6 +53,8 @@ internal sealed class LiveConfigUIState : UIState
     private bool discoveredHost;
     private int discoveredSeriesPermissions;
     private bool discoveredOwnSettings;
+    private string discoveredCulture;
+    private UIAutoScaleTextTextPanel<string> resetLayout;
     private int lastSafetyButtonState = -1;
     private UIText title;
     private UIText status;
@@ -122,6 +124,7 @@ internal sealed class LiveConfigUIState : UIState
         discoveredHost = ConfigAccess.CanChangeSafetyFilter();
         discoveredSeriesPermissions = ConfigAccess.SeriesPermissionMask();
         discoveredOwnSettings = LiveModConfigClientConfig.Settings.ShowOwnSettings;
+        discoveredCulture = Language.ActiveCulture.Name;
     }
 
     internal static string L(string key) => Language.GetTextValue("Mods.LiveModConfig.UI." + key);
@@ -192,7 +195,7 @@ internal sealed class LiveConfigUIState : UIState
             layout.Save(owner);
         });
         lockButton.Left.Set(-216, 1);
-        var resetLayout = ToolButton(L("ResetLayout"), 0, 108, () =>
+        resetLayout = ToolButton(L("ResetLayout"), 0, 108, () =>
         {
             gesture = 0;
             layout.Reset();
@@ -242,7 +245,7 @@ internal sealed class LiveConfigUIState : UIState
         safetyButton.SetPadding(3);
         safetyButton.OnLeftClick += (_, _) =>
         {
-            if (!ConfigAccess.CanChangeSafetyFilter())
+            if (!LiveConfigUISystem.CanInteract(FocusedInput) || !ConfigAccess.CanChangeSafetyFilter())
             {
                 DebugLog.Edit("SafeMode", "ReadOnly");
                 return;
@@ -358,8 +361,11 @@ internal sealed class LiveConfigUIState : UIState
         bool host = ConfigAccess.CanChangeSafetyFilter();
         bool ownSettings = LiveModConfigClientConfig.Settings.ShowOwnSettings;
         int seriesPermissions = ConfigAccess.SeriesPermissionMask();
-        if (LmcPolicy.SameDiscoveryContext(discoveredRelaxed, discoveredHost, discoveredOwnSettings,
-                relaxed, host, ownSettings) && discoveredSeriesPermissions == seriesPermissions)
+        string culture = Language.ActiveCulture.Name;
+        bool languageChanged = discoveredCulture != culture;
+        bool samePolicy = LmcPolicy.SameDiscoveryContext(discoveredRelaxed, discoveredHost, discoveredOwnSettings,
+            relaxed, host, ownSettings) && discoveredSeriesPermissions == seriesPermissions;
+        if (samePolicy && !languageChanged)
             return;
 
         FocusInput(null);
@@ -368,11 +374,30 @@ internal sealed class LiveConfigUIState : UIState
         discoveredSeriesPermissions = seriesPermissions;
         discoveredOwnSettings = ownSettings;
         resetTarget = null;
+        string previousConfig = selected?.Config.FullName;
+        var previousPanel = samePolicy ? selectedPanel : null;
         selectedPanel = null;
+        discoveredCulture = culture;
+        if (languageChanged)
+        {
+            heading.SetText(RichConfigText.Normalize(owner.DisplayName));
+            resetLayout.SetText(L("ResetLayout"));
+            lastSafetyButtonState = lastResetButtonState = -1;
+            UpdateToolbar();
+            UpdateSafetyButton();
+            TooltipText.Clear();
+        }
         bool success = ConfigDiscovery.TryCollect(owner, out List<ConfigDescriptor> configs, relaxed);
         // If discovery fails, clear stale rows rather than retaining
         // unverified rows after a return to safe mode.
         IndexConfigs(success ? configs : Array.Empty<ConfigDescriptor>());
+        if (languageChanged && samePolicy && previousConfig != null)
+        {
+            selected = ordered.FirstOrDefault(c => c.Config.FullName == previousConfig) ?? selected;
+            if (selected?.Config.FullName == previousConfig && previousPanel != null)
+                selectedPanel = ReadOnlyPanelRegistry.ForConfig(selected.Config).FirstOrDefault(p =>
+                    ReferenceEquals(p.Owner, previousPanel.Owner) && p.Id == previousPanel.Id);
+        }
         RebuildSearch();
         if (!success)
             SetStatus("SaveFailed");
@@ -585,8 +610,14 @@ internal sealed class LiveConfigUIState : UIState
 
     private void PollPanel()
     {
-        if (selectedPanel == null || selected == null || layout.ShowFavorites || !ConfigAccess.CanEdit(selected.Config))
+        if (selectedPanel == null) return;
+        if (selected == null || layout.ShowFavorites || !ConfigAccess.CanEdit(selected.Config) ||
+            !ReadOnlyPanelRegistry.ForConfig(selected.Config).Contains(selectedPanel))
+        {
+            selectedPanel = null;
+            RebuildRows(SearchTerms());
             return;
+        }
         long now = Environment.TickCount64;
         if (!panelRefreshNeeded && now - lastPanelPoll < 100)
             return;
@@ -663,7 +694,7 @@ internal sealed class LiveConfigUIState : UIState
     {
         try
         {
-            rows.Add(new ConfigRow(this, owner, descriptor.Config, entry, SetStatus));
+            rows.Add(new ConfigRow(this, owner, descriptor, entry, SetStatus));
         }
         catch (Exception ex)
         {
@@ -714,9 +745,7 @@ internal sealed class LiveConfigUIState : UIState
 
     private void RestoreDefaultsClick()
     {
-        if (!CanRestoreDefaults() || !Main.hasFocus || Main.drawingPlayerChat || Main.editSign || Main.editChest ||
-            (Main.CurrentInputTextTakerOverride != null &&
-             !ReferenceEquals(Main.CurrentInputTextTakerOverride, FocusedInput)))
+        if (!CanRestoreDefaults() || !LiveConfigUISystem.CanInteract(FocusedInput))
             return;
 
         FocusInput(null);
