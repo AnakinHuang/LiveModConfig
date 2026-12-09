@@ -98,7 +98,7 @@ internal static class ReadOnlyPanelRegistry
             if (firstFailure)
             {
                 logger.Logger.Warn($"Live Mod Config read-only panel unavailable: {panel.Owner.Name}/{panel.Id}: {ex.GetType().Name}");
-                DebugLog.Event("PanelTitle", panel.Owner.Name + "/" + panel.Id, DebugLog.L("PanelFailed"));
+                DebugLog.Event("PanelTitle", panel.Owner.Name + "/" + panel.Id, "PanelFailed");
             }
             return false;
         }

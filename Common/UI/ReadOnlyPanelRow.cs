@@ -30,9 +30,8 @@ internal sealed class ReadOnlyPanelRow : UIPanel
             IgnoresMouseInteraction = true,
             TextColor = SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))
         };
-        value.Top.Set(27, 0);
-        Append(name);
-        Append(value);
+        Append(ReadOnlyStatisticsLayout.Band(name, 0, 27));
+        Append(ReadOnlyStatisticsLayout.Band(value, 27, 27));
     }
 
     internal void SetRow(string[] row)
@@ -61,12 +60,15 @@ internal sealed class ReadOnlyPanelRow : UIPanel
             RefreshText();
     }
 
+    private string ValueHex() => $"{value.TextColor.R:X2}{value.TextColor.G:X2}{value.TextColor.B:X2}";
+
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && state.FocusedInput == null)
             TooltipText.Show("[c/E3C989:" + ReadOnlySection.SafeCaption(label) + "]\n" +
-                ReadOnlySection.SafeCaption(formatted) + (tooltip.Length > 0 ? "\n" + tooltip : ""),
+                "[c/" + ValueHex() + ":" + ReadOnlySection.SafeCaption(formatted) + "]" +
+                (tooltip.Length > 0 ? "\n" + tooltip.Replace('[', '［').Replace(']', '］') : ""),
                 footer: ConfigLocalization.OwnerFooter(source));
     }
 }

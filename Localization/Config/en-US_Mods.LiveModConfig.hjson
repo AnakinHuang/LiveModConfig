@@ -97,9 +97,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] General"
 			Launcher: "[i:198] HUD launcher"
-			Appearance: "[i:289] Appearance"
 			Input: "[i:530] Input"
-			Safety: "[i:156] Safety"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3099] Diagnostics"
 		}
@@ -169,6 +167,25 @@ Configs: {
 			Tooltip: Use the original blue phaseblade appearance without changing position or interaction.
 		}
 
+		EscapeClosesWindow: {
+			Label: Escape Closes Window
+			Tooltip:
+				'''
+				When off, Escape still cancels an active text draft
+				but does not close the overlay.
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: Show Status Buff
+			Tooltip:
+				'''
+				Show the native status Buff shortcut to the live config window.
+				Uses one native slot; waits for a free slot when full.
+				Right-click to open or close the config window.
+				'''
+		}
+
 		ShowSourceMod: {
 			Label: Show source mod
 			Tooltip:
@@ -176,15 +193,6 @@ Configs: {
 				Default on.
 				Show the owning mod in tooltips for external content.
 				Does not affect warnings or the content itself.
-				'''
-		}
-
-		EscapeClosesWindow: {
-			Label: Escape Closes Window
-			Tooltip:
-				'''
-				When off, Escape still cancels an active text draft
-				but does not close the overlay.
 				'''
 		}
 
@@ -199,22 +207,12 @@ Configs: {
 				'''
 		}
 
-		ShowStatusBuff: {
-			Label: Show Status Buff
-			Tooltip:
-				'''
-				Show the native status Buff shortcut to the live config window.
-				Uses one native slot; waits for a free slot when full.
-				Right-click to open or close the config window.
-				'''
-		}
-
 		DebugMode: {
 			Label: Debug Mode
 			Tooltip:
 				'''
 				Default off. Report discovery skips, rejected edits
-				and pending requests in local chat and client.log.
+				and pending requests in client.log only.
 				Bounded, deduplicated metadata only; no config values.
 				Actual server replies remain native.
 				'''
@@ -305,19 +303,17 @@ Statistics: {
 Buffs: {
 	LiveConfigStatusBuff: {
 		DisplayName: "[c/83B9F5:Live Mod] [c/E3C989:Config]"
-		Description: Right-click to open or close the live config window.
+		Description: "[c/AAAAAA:Right-click to open or close the live config window.]"
 	}
 }
 
 Welcome: {
 	Title: "[c/83B9F5:［LMC］ Live Mod] [c/E3C989:Config]"
-	Greeting: "Welcome! "
-	Separator: "; "
-	End: "."
-	InventoryLauncher: Left-click the inventory launcher to open live config
-	Launcher: Left-click the launcher to open live config
-	Status: Right-click the Status Buff to toggle live config
-	Drag: Right-drag the launcher to reposition
-	Toggle: Press {0} to toggle live config
-	Settings: adjust preferences in Mod Configuration
+	Greeting: "Welcome!"
+	InventoryLauncher: Left-click the inventory launcher to open live config.
+	Launcher: Left-click the launcher to open live config.
+	Status: Right-click the Status Buff to toggle live config.
+	Drag: Right-drag the launcher to reposition.
+	Toggle: Press {0} to toggle live config.
+	Settings: Adjust preferences in Mod Configuration.
 }

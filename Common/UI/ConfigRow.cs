@@ -39,9 +39,9 @@ internal sealed class ConfigRow : UIPanel
     private readonly string configCaption;
     private readonly string tooltip;
     private readonly TooltipCatalogPager tooltipCatalog;
-    private readonly string declaredWarning;
+    private readonly DeclaredPresentation declared;
     private readonly Color nativeRowColor;
-    private bool HasRiskWarning => entry.UnverifiedCustomEditor || declaredWarning != null;
+    private bool HasRiskWarning => entry.UnverifiedCustomEditor || declared.Kind == DeclaredPresentationKind.Risk;
     private readonly NumericSpec numeric;
     private readonly bool isNumeric;
     private readonly bool useSlider;
@@ -73,7 +73,7 @@ internal sealed class ConfigRow : UIPanel
         string nativeTooltip = ConfigLocalization.Text(config, entry.Member, true);
         // Recognize the series' native, localized first-line warning format.
         // Presentation only: this must not change discovery or safety policy.
-        declaredWarning = ExtractDeclaredWarning(ref nativeTooltip);
+        declared = DeclaredPresentation.Extract(ref nativeTooltip);
         tooltip = nativeTooltip;
         var catalog = ScalarEditorRegistry.TooltipCatalog(config.Mod, config, entry.Member.Name);
         if (catalog != null) tooltipCatalog = new TooltipCatalogPager(catalog);
@@ -105,6 +105,10 @@ internal sealed class ConfigRow : UIPanel
             nameLabel.TextColor = new Color(255, 150, 150);
             BorderColor = new Color(185, 72, 72);
         }
+        else if (declared.Kind == DeclaredPresentationKind.Performance)
+            nameLabel.TextColor = new Color(240, 166, 110);
+        else if (declared.Kind == DeclaredPresentationKind.Maintained)
+            nameLabel.TextColor = new Color(125, 220, 155);
         nameLabel.IgnoresMouseInteraction = true;
         nameLabel.Left.Set(26, 0);
         Append(nameLabel);
@@ -413,7 +417,7 @@ internal sealed class ConfigRow : UIPanel
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
-        if (!HasRiskWarning)
+        if (!HasRiskWarning && declared.Kind == DeclaredPresentationKind.None)
             ShowRowTooltip();
     }
 
@@ -422,32 +426,8 @@ internal sealed class ConfigRow : UIPanel
         base.Draw(spriteBatch);
         // Child controls may provide their own tooltip. For a risky row,
         // render the warning last so the red heading is never replaced.
-        if (HasRiskWarning)
+        if (HasRiskWarning || declared.Kind != DeclaredPresentationKind.None)
             ShowRowTooltip();
-    }
-
-    private static string ExtractDeclaredWarning(ref string text)
-    {
-        const string prefix = "[c/FF6E6E:［";
-        const string suffix = "］]";
-        if (string.IsNullOrEmpty(text))
-            return null;
-
-        int newline = text.IndexOf('\n');
-        string first = (newline < 0 ? text : text[..newline]).TrimEnd('\r');
-        if (!first.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
-            !first.EndsWith(suffix, StringComparison.Ordinal) ||
-            first.Length <= prefix.Length + suffix.Length)
-            return null;
-
-        string warning = first.Substring(prefix.Length, first.Length - prefix.Length - suffix.Length);
-        // Bound the opt-in heading and reject nested rich text.
-        if (warning.Length > 80 || warning.IndexOf('[') >= 0 || warning.IndexOf(']') >= 0 ||
-            string.IsNullOrWhiteSpace(warning))
-            return null;
-
-        text = newline < 0 ? string.Empty : text[(newline + 1)..];
-        return warning;
     }
 
     private void ShowRowTooltip()
@@ -474,7 +454,10 @@ internal sealed class ConfigRow : UIPanel
                 if (!string.IsNullOrEmpty(enumTooltip) && enumTooltip != tooltip)
                     text += "\n" + enumTooltip;
             }
-            TooltipText.Show(text, declaredWarning ?? (entry.UnverifiedCustomEditor ? LiveConfigUIState.L("RiskWarning") : null), ConfigLocalization.OwnerFooter(config));
+            // Preserve provider heading and actual consumer editor risk independently.
+            string risk = entry.UnverifiedCustomEditor && declared.Kind != DeclaredPresentationKind.Risk
+                ? LiveConfigUIState.L("RiskWarning") : null;
+            TooltipText.Show(text, risk, ConfigLocalization.OwnerFooter(config), declared.Heading);
         }
     }
 

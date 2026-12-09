@@ -22,6 +22,9 @@ with tempfile.TemporaryDirectory(prefix="lmc_policy_tests_") as directory:
         '<RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>'
         '</PropertyGroup></Project>\n', encoding="utf-8")
     shutil.copyfile(root / "Common/Diagnostics/LmcPolicy.cs", p / "LmcPolicy.cs")
+    shutil.copyfile(root / "Common/UI/DeclaredPresentation.cs", p / "DeclaredPresentation.cs")
+    shutil.copyfile(root / "Common/UI/ReadOnlyStatisticsLayout.cs", p / "ReadOnlyStatisticsLayout.cs")
+    shutil.copyfile(root / "docs/read_only_layout_stubs.cs.txt", p / "LayoutStubs.cs")
     shutil.copyfile(root / "docs/lmc_policy_tests.cs.txt", p / "Program.cs")
     subprocess.run([dotnet, "run", "--project", str(p / "Tests.csproj"),
                     "--configuration", "Release"], check=True, cwd=p)

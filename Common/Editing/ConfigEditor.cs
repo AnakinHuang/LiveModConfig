@@ -150,7 +150,7 @@ internal static class ConfigEditor
         {
             pendingRequests.Remove(config);
             DebugLog.Event("RequestTitle", config.FullName,
-                DebugLog.L(observed ? "Observed" : "Unconfirmed"));
+                observed ? "Observed" : "Unconfirmed");
             return false;
         }
         return true;

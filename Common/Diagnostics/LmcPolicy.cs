@@ -11,7 +11,17 @@ internal static class LmcPolicy
 
     internal static bool IncludeOwner(bool own, bool showOwn) => !own || showOwn;
 
+    // Legacy pure fixture overload; actual sidebar uses stable Mod identity.
     internal static int OwnerOrder(bool own) => own ? 0 : 1;
+    internal static int OwnerOrder(string owner) => owner switch
+    {
+        "LiveModConfig" => 0,
+        "SummonBuffManager" => 1,
+        "MovementSpeedLimiter" => 2,
+        "ProjectileEffectOpacity" => 3,
+        "EquipmentVanitySwitch" => 4,
+        _ => 5
+    };
 
     internal static bool CanEditOwnMember(bool showOwn, bool safetyMember, bool canChangeSafety,
         bool visibilityMember = false) =>

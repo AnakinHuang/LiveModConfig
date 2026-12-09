@@ -125,11 +125,12 @@ internal static class LmcStatistics
     internal static string StatusSummary()
     {
         string Line(string key, string value, string color = "83B9F5") =>
-            L("Labels." + key) + ": [c/" + color + ":" + value + "]";
+            "[c/E3C989:" + L("Labels." + key) + ":] [c/" + color + ":" + value + "]";
         bool relaxed = LiveModConfigClientConfig.Relaxed;
-        return Line("LoadedMods", Count(loadedMods)) + "\n" +
+        var discovery = CurrentDiscovery;
+        return Line("LoadedMods", Count(loadedMods), loadedMods.HasValue ? "83B9F5" : "AAAAAA") + "\n" +
             Line("AccessMode", AccessMode) + "\n" +
-            Line("SafeMode", Toggle(!relaxed), relaxed ? "FF9696" : "83B9F5") + "\n" +
-            Line("EditableSettings", Count(CurrentDiscovery?.Editable));
+            Line("SafeMode", Toggle(!relaxed), relaxed ? "F0A66E" : "83B9F5") + "\n" +
+            Line("EditableSettings", Count(discovery?.Editable), discovery.HasValue ? "83B9F5" : "AAAAAA");
     }
 }

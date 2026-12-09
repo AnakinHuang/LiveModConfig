@@ -19,15 +19,14 @@ internal sealed class ReadOnlySection : UIElement
         Width.Set(0, 1);
         Height.Set(34, 0);
         heading = new UIText("", 1f) { TextColor = new Color(227, 201, 137), IgnoresMouseInteraction = true };
-        heading.Left.Set(8, 0);
-        heading.Top.Set(4, 0);
-        heading.Width.Set(-16, 1);
-        heading.Height.Set(28, 0);
-        Append(heading);
+        var band = AnakinsQoL.Internal.ReadOnlyStatisticsLayout.Band(heading, 4, 26);
+        band.Left.Set(8, 0);
+        band.Width.Set(-16, 1);
+        Append(band);
     }
 
     internal static string SafeCaption(string text) =>
-        ConfigLocalization.PlainDisplay(text).Replace('[', '［').Replace(']', '］');
+        (text ?? "").Replace('[', '［').Replace(']', '］');
 
     internal static string Fit(string text, float width) =>
         RichConfigText.Fit(SafeCaption(text), width, 1f);

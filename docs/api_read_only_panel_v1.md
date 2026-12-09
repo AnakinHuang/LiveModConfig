@@ -24,3 +24,7 @@ MSL v3.0.0 already registers MovementStatistics using this contract. No dependen
 ## IV-D-r1 presentation candidate
 
 Use the same 34 UI-pixel gold-accent read-only section band as SBM/MSL, separate from editable configuration headers. Native-size fitted label and value, two full text bands inside the existing padded row panel, complete hover text with source-owner footer. The row data, permission checks, polling, navigation and registration contract are unchanged. This presentation was accepted during MSL IV-D-r1-r2 and incorporated into the shared DS. Phase V additionally suppresses a zero-editable-entry page only when every attached panel is reachable from another eligible editable page; standalone or partly unique panels remain. The navigation change is a candidate pending Phase V runtime acceptance. No registration schema or permission change.
+
+## F.2 unified presentation candidate
+
+Full rows use 64 UI pixels, 5px insets and two 27px native-size bands; sections 34px, 4px vertical/8px horizontal insets, 4px within-group gap and 8px between groups. Group by first section occurrence, preserve relative row order within groups and original V1 payload. Values use actual provider identity, including EVS; complete literal tooltip, optional external owner footer. No V1 schema or permission change. Typed status and V2 negotiation remain joint review items. New isolated policy fixtures: 56 checks (not executed at source authoring); actual target rendering/scale/consumer regression pending.

@@ -238,6 +238,7 @@ internal sealed class LiveConfigUISystem : ModSystem
         lastUpdate = gameTime;
         if (ui == null)
             return;
+        DebugLog.ObserveToggle();
         if (ConsumeStatusToggle()) return;
         if (!Main.gameMenu)
             ConfigEditor.PollPending(Mod);

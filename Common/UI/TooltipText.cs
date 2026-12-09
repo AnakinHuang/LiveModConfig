@@ -26,9 +26,9 @@ internal static class TooltipText
     private static DynamicSpriteFont lastFont;
     private static int lastWidth, lastLines;
 
-    internal static void Show(string text, string warning = null, string footer = null)
+    internal static void Show(string text, string warning = null, string footer = null, string providerHeading = null)
     {
-        if (string.IsNullOrEmpty(text) && string.IsNullOrEmpty(warning) && string.IsNullOrEmpty(footer))
+        if (string.IsNullOrEmpty(text) && string.IsNullOrEmpty(warning) && string.IsNullOrEmpty(footer) && string.IsNullOrEmpty(providerHeading))
             return;
 
         text ??= "";
@@ -37,13 +37,16 @@ internal static class TooltipText
         int width = Math.Clamp((int)(Main.screenWidth / scale) - 100, 100, PreferredWidth);
         float lineHeight = Math.Max(20f, font.MeasureString("Ag").Y + 4f);
         int lines = Math.Clamp((int)((Main.screenHeight / scale - 100) / lineHeight), 2, MaxLines);
+        string headings = providerHeading ?? "";
         if (!string.IsNullOrEmpty(warning))
-            lines = Math.Max(1, lines - 1);
+            headings += (headings.Length == 0 ? "" : "\n") + "[c/FF6E6E:［" + warning + "］]";
+        if (headings.Length > 0)
+            lines = Math.Max(0, lines - headings.Split('\n').Length);
 
-        if (text != lastText || warning != lastWarning || footer != lastFooter || font != lastFont ||
+        if (text != lastText || headings != lastWarning || footer != lastFooter || font != lastFont ||
             width != lastWidth || lines != lastLines)
         {
-            string tail = string.IsNullOrEmpty(footer) ? "" : Wrap(footer, font, width, lines);
+            string tail = string.IsNullOrEmpty(footer) || lines == 0 ? "" : Wrap(footer, font, width, lines);
             int tailLines = tail.Length == 0 ? 0 : tail.Split('\n').Length;
             int bodyLines = Math.Max(0, lines - tailLines);
             string body = bodyLines == 0 ? "" : Wrap(text, font, width, bodyLines);
@@ -51,10 +54,9 @@ internal static class TooltipText
                 body = body.Length == 0 ? tail : body + "\n" + tail;
             // The vanilla tag parser treats ASCII ']' as the closing
             // delimiter. Fullwidth brackets keep the entire heading red.
-            lastResult = string.IsNullOrEmpty(warning) ? body :
-                "[c/FF6E6E:［" + warning + "］]\n" + body;
+            lastResult = headings.Length == 0 ? body : headings + (body.Length == 0 ? "" : "\n" + body);
             lastText = text;
-            lastWarning = warning;
+            lastWarning = headings;
             lastFooter = footer;
             lastFont = font;
             lastWidth = width;

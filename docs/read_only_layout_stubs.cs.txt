@@ -1,0 +1,16 @@
+// Test-only geometry fixture; native rendering is verified in tML separately.
+using System.Collections.Generic;
+namespace Terraria.UI;
+public struct StyleDimension
+{
+    public float Pixels, Percent;
+    public void Set(float pixels, float percent) { Pixels=pixels; Percent=percent; }
+}
+public class UIElement
+{
+    public StyleDimension Width, Height, Top;
+    public bool IgnoresMouseInteraction;
+    public float VAlign;
+    public readonly List<UIElement> Children = new();
+    public void Append(UIElement element) => Children.Add(element);
+}

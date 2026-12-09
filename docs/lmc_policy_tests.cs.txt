@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
 using LiveModConfig.Common.Diagnostics;
+using LiveModConfig.Common.UI;
+using AnakinsQoL.Internal;
+using System.Linq;
+using Terraria.UI;
 
 int passed = 0;
 void Check(string name, bool ok)
@@ -48,5 +52,31 @@ Check("discovery context reacts once to own toggle", LmcPolicy.SameDiscoveryCont
 Check("own page pinned first", LmcPolicy.OwnerOrder(true) < LmcPolicy.OwnerOrder(false));
 Check("own visibility switch native only even for host", !LmcPolicy.CanEditOwnMember(true, false, true, true));
 Check("own visibility switch native only for guest", !LmcPolicy.CanEditOwnMember(true, false, false, true));
-if (passed != 39) throw new Exception($"Unexpected LMC policy cases: {passed}/39");
-Console.WriteLine($"LMC navigation, HUD, status and self-edit policy: {passed}/39 PASS");
+Check("series owner order", new[]{"LiveModConfig","SummonBuffManager","MovementSpeedLimiter","ProjectileEffectOpacity","EquipmentVanitySwitch","Other"}.Select(LmcPolicy.OwnerOrder).SequenceEqual(new[]{0,1,2,3,4,5}));
+Check("exact internal identity only", LmcPolicy.OwnerOrder("OpacityTransparencyController")==5 && LmcPolicy.OwnerOrder("livemodconfig")==5);
+DeclaredPresentation Parse(string source, out string body) { body=source; return DeclaredPresentation.Extract(ref body); }
+var red=Parse("[c/FF6E6E:［后果自负］]\nBody",out var rest);
+Check("risk header and exact body", red.Kind==DeclaredPresentationKind.Risk && rest=="Body" && red.Heading=="[c/FF6E6E:［后果自负］]");
+var orange=Parse("[c/F0A66E:［Performance warning］]\r\nLine 1\nLine 2",out rest);
+Check("performance CRLF", orange.Kind==DeclaredPresentationKind.Performance && rest=="Line 1\nLine 2");
+var green=Parse("[c/7DDC9B:［持续更新］]",out rest);
+Check("maintained heading only",green.Kind==DeclaredPresentationKind.Maintained && rest=="");
+Check("plain body stays literal", Parse("plain",out rest).Kind==DeclaredPresentationKind.None && rest=="plain");
+Check("heading must be first line", Parse("body\n[c/FF6E6E:［Risk］]",out rest).Kind==DeclaredPresentationKind.None && rest.StartsWith("body"));
+Check("nested markup rejected", Parse("[c/FF6E6E:［[c/FFFFFF:Risk]］]\nBody",out rest).Kind==DeclaredPresentationKind.None && rest.StartsWith("[c/"));
+Check("unrecognized color stays untouched", Parse("[c/AAAAAA:［Other］]",out rest).Kind==DeclaredPresentationKind.None && rest=="[c/AAAAAA:［Other］]");
+Check("empty heading rejected", Parse("[c/FF6E6E:［ ］]",out rest).Kind==DeclaredPresentationKind.None);
+Check("control heading rejected", Parse("[c/FF6E6E:［Risk\tNow］]",out rest).Kind==DeclaredPresentationKind.None);
+string[][] rawRows={new[]{"A","Overview"},new[]{"B","Armor"},new[]{"C","Overview"},new[]{"D",""},new[]{"E","Armor"}};
+var grouped=ReadOnlyStatisticsLayout.GroupRows(rawRows);
+Check("first-section order and within-section order",grouped.Select(r=>r[0]).SequenceEqual(new[]{"A","C","B","E","D"}));
+Check("source API array preserved",rawRows.Select(r=>r[0]).SequenceEqual(new[]{"A","B","C","D","E"}));
+Check("empty data preserved",ReadOnlyStatisticsLayout.GroupRows(Array.Empty<string[]>()).Length==0);
+var heading=new UIElement();var wrapped=ReadOnlyStatisticsLayout.Section(heading,true);
+Check("subsequent section adds exactly four pixels",wrapped.Height.Pixels==38 && heading.Top.Pixels==4 && wrapped.Children.Single()==heading);
+var firstHeading=new UIElement();
+Check("first section no spacer",ReferenceEquals(firstHeading,ReadOnlyStatisticsLayout.Section(firstHeading,false)));
+var text=new UIElement();var band=ReadOnlyStatisticsLayout.Band(text,27,27);
+Check("value band uses native vertical alignment",band.Height.Pixels==27 && band.Top.Pixels==27 && text.VAlign==.5f && band.Children.Single()==text);
+if (passed != 56) throw new Exception($"Unexpected LMC policy cases: {passed}/56");
+Console.WriteLine($"LMC navigation, HUD, status and presentation policy: {passed}/56 PASS");

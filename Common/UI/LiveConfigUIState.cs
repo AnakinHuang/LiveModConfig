@@ -244,7 +244,7 @@ internal sealed class LiveConfigUIState : UIState
         {
             if (!ConfigAccess.CanChangeSafetyFilter())
             {
-                DebugLog.Edit(L("SafetyFilterOn"), "ReadOnly");
+                DebugLog.Edit("SafeMode", "ReadOnly");
                 return;
             }
             FocusInput(null);
@@ -253,7 +253,7 @@ internal sealed class LiveConfigUIState : UIState
                 if (!LiveModConfigClientConfig.ToggleSafety())
                     SetStatus("SaveFailed");
                 else
-                    DebugLog.Event("SafetyTitle", L("Title"), L(AllowUnverifiedCustomEditors ? "SafetyFilterOff" : "SafetyFilterOn"));
+                    DebugLog.Event("SafetyTitle", "SafeMode", AllowUnverifiedCustomEditors ? "SafetyFilterOff" : "SafetyFilterOn");
             }
             catch (Exception ex)
             {
@@ -309,8 +309,8 @@ internal sealed class LiveConfigUIState : UIState
     {
         searchIndex.Clear();
         // Stable ordering independent of translation/culture: mod internal name
-        // Own opt-in page first, then A-Z, client before server, config name.
-        ordered = configs.OrderBy(c => LmcPolicy.OwnerOrder(c.Config is LiveModConfigClientConfig))
+        // Eligible series owners first, then A-Z, client before server, config name.
+        ordered = configs.OrderBy(c => LmcPolicy.OwnerOrder(c.Config.Mod.Name))
             .ThenBy(c => c.Config.Mod.Name, StringComparer.OrdinalIgnoreCase)
             .ThenBy(c => c.Config.Mod.Name, StringComparer.Ordinal)
             .ThenBy(c => c.Config.Mode == ConfigScope.ClientSide ? 0 : 1)
@@ -595,6 +595,7 @@ internal sealed class LiveConfigUIState : UIState
         if (!ReadOnlyPanelRegistry.TryRead(owner, selectedPanel, out string[][] rows) || rows.Length == 0)
             rows = new[] { new[] { "lmc.status", "", L("PanelUnavailable"), "", "" } };
 
+        rows = ReadOnlyStatisticsLayout.GroupRows(rows);
         bool rebuild = lastPanelRows == null || lastPanelRows.Length != rows.Length;
         if (!rebuild)
             for (int i = 0; i < rows.Length; i++)
@@ -617,6 +618,7 @@ internal sealed class LiveConfigUIState : UIState
                 })
             };
             string group = null;
+            bool afterGroup = false;
             foreach (string[] row in rows)
             {
                 if (row[1] != group)
@@ -624,12 +626,13 @@ internal sealed class LiveConfigUIState : UIState
                     group = row[1];
                     if (!string.IsNullOrEmpty(group))
                     {
-                        elements.Add(new ReadOnlySection(group));
+                        elements.Add(ReadOnlyStatisticsLayout.Section(new ReadOnlySection(group), afterGroup));
                     }
                 }
                 var element = new ReadOnlyPanelRow(this, selected.Config);
                 panelRows.Add(element);
                 elements.Add(element);
+                afterGroup = true;
             }
             entries.AddRange(elements);
             entries.Goto(item => ReferenceEquals(item, elements[0]));
@@ -664,7 +667,7 @@ internal sealed class LiveConfigUIState : UIState
         }
         catch (Exception ex)
         {
-            DebugLog.Event("EditTitle", descriptor.Config.FullName + "/" + entry.Member.Name, DebugLog.L("MetadataError"));
+            DebugLog.Event("EditTitle", descriptor.Config.FullName + "/" + entry.Member.Name, "MetadataError");
             owner.Logger.Warn($"Live Mod Config skipped UI row {descriptor.Config.FullName}/{entry.Member.Name}: {ex.GetType().Name}");
         }
     }

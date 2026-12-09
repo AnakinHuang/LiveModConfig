@@ -97,9 +97,7 @@ Configs: {
 		Headers: {
 			General: "[i:509] 常规设置"
 			Launcher: "[i:198] 快捷按钮"
-			Appearance: "[i:289] 外观"
 			Input: "[i:530] 输入行为"
-			Safety: "[i:156] 安全模式"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3099] 调试诊断"
 		}
@@ -167,6 +165,25 @@ Configs: {
 			Tooltip: 使用原有蓝色光剑外观，不改变位置和交互。
 		}
 
+		EscapeClosesWindow: {
+			Label: Esc 关闭窗口
+			Tooltip:
+				'''
+				关闭后 Esc 仍可取消正在编辑的文本，
+				但不会关闭浮动窗口。
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: 显示状态 Buff
+			Tooltip:
+				'''
+				显示用于打开实时配置窗口的原生状态 Buff。
+				占用一个原生栏位；满栏时等待空位。
+				右键打开或关闭配置窗口。
+				'''
+		}
+
 		ShowSourceMod: {
 			Label: 显示所属模组
 			Tooltip:
@@ -174,15 +191,6 @@ Configs: {
 				默认开启。
 				在外部内容的悬停提示中显示其所属模组。
 				不影响警告提示及内容本身。
-				'''
-		}
-
-		EscapeClosesWindow: {
-			Label: Esc 关闭窗口
-			Tooltip:
-				'''
-				关闭后 Esc 仍可取消正在编辑的文本，
-				但不会关闭浮动窗口。
 				'''
 		}
 
@@ -197,21 +205,11 @@ Configs: {
 				'''
 		}
 
-		ShowStatusBuff: {
-			Label: 显示状态 Buff
-			Tooltip:
-				'''
-				显示用于打开实时配置窗口的原生状态 Buff。
-				占用一个原生栏位；满栏时等待空位。
-				右键打开或关闭配置窗口。
-				'''
-		}
-
 		DebugMode: {
 			Label: 调试模式
 			Tooltip:
 				'''
-				默认关闭。在本地聊天栏和 client.log 记录
+				默认关闭。仅在 client.log 记录
 				发现时跳过的设置、拒绝修改及待确认请求。
 				仅记录限量、去重的元数据，不记录配置值。
 				实际服务端回复仍由原生机制显示。
@@ -303,19 +301,17 @@ Statistics: {
 Buffs: {
 	LiveConfigStatusBuff: {
 		DisplayName: "[c/83B9F5:模组实时][c/E3C989:配置器]"
-		Description: 右键打开或关闭实时配置窗口。
+		Description: "[c/AAAAAA:右键打开或关闭实时配置窗口。]"
 	}
 }
 
 Welcome: {
 	Title: "[c/83B9F5:［LMC］模组实时][c/E3C989:配置器]"
 	Greeting: "欢迎使用！"
-	Separator: "；"
-	End: "。"
-	InventoryLauncher: 左键物品栏启动器打开实时配置
-	Launcher: 左键启动器打开实时配置
-	Status: 右键状态 Buff 开关实时配置
-	Drag: 右键拖动启动器调整位置
-	Toggle: 按 {0} 开关实时配置
-	Settings: 在模组设置中调整本模组偏好
+	InventoryLauncher: 左键物品栏启动器打开实时配置。
+	Launcher: 左键启动器打开实时配置。
+	Status: 右键状态 Buff 开关实时配置。
+	Drag: 右键拖动启动器调整位置。
+	Toggle: 按 {0} 开关实时配置。
+	Settings: 在模组设置中调整本模组偏好。
 }

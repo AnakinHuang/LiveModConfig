@@ -80,7 +80,7 @@ def keys(lang):
                 "UI.DefaultsRestored", "UI.ResetInvalidDefault", "UI.RiskWarning"):
         require(key in result, lang + ": missing " + key)
     require("UI.ClearSearch" in result, lang + ": localized search clear hint")
-    for section in ("General", "Launcher", "Appearance", "Input", "Safety", "StatusDisplay", "Diagnostics"):
+    for section in ("General", "Launcher", "Input", "StatusDisplay", "Diagnostics"):
         require("Configs.LiveModConfigClientConfig.Headers." + section in result,
                 lang + ": missing section " + section)
     return result
@@ -130,7 +130,7 @@ row = read("Common/UI/ConfigRow.cs")
 require("RichConfigText.Fit" in row, "Width-safe rich captions")
 require(all(token in row for token in ("RowHorizontalPadding = 5f", "RowVerticalPadding = 8f", "TwoBandOpticalTopInset = 2f", "TopBandHeight = 22f", "BandGap = 4f", "LowerBandHeight = 26f", "LowerBandTop = TopBandHeight + BandGap", "float topPadding = RowVerticalPadding + (singleBand ? 0f : TwoBandOpticalTopInset)", "PaddingTop = topPadding", "PaddingBottom = RowVerticalPadding", "Height.Set(topPadding + RowVerticalPadding + (singleBand ? TopBandHeight : LowerBandTop + LowerBandHeight), 0)")), "Balanced editable row layout")
 require(row.count("numericInput.Top.Set(LowerBandTop, 0)") == 2 and row.count("numericInput.Height.Set(LowerBandHeight, 0)") == 2 and all(token in row for token in ("slider.Top.Set(LowerBandTop + (LowerBandHeight - 24f) / 2f, 0)", "precisionHint.Top.Set(LowerBandTop + 4f, 0)", "swatch.HAlign = 1f", "swatch.Top.Set(LowerBandTop + (LowerBandHeight - 22f) / 2f, 0)", "swatch.Width.Set(22, 0)", "swatch.Height.Set(22, 0)", "button.Top.Set(LowerBandTop, 0)", "button.Height.Set(LowerBandHeight, 0)")), "Common lower control band")
-require("ExtractDeclaredWarning" in read("Common/UI/ConfigRow.cs"), "Declared risk presentation")
+require("DeclaredPresentation.Extract" in read("Common/UI/ConfigRow.cs"), "Declared risk presentation")
 require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spriteBatch, r" in row and "swatch.IgnoresMouseInteraction = true" in row, "Left-aligned input and right-aligned rounded checkbox-size color preview")
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
@@ -140,7 +140,7 @@ ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
 require(all(token in localization for token in ('config.Mode == ConfigScope.ClientSide ? "ClientScope" : "ServerScope"', 'RichConfigText.Normalize(config.DisplayName.Value)', 'return string.Join("\\n", nameLines) + "\\n" + scope;')), "Shared full caption and localized scope")
-require("ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope)" in ui_state and "ConfigLocalization.ConfigCaption(config, out _, out string scope);" in row and "configCaption = scope;" in row and "fullCaption = scope;" in ui_state and 'string text = configCaption + "\\n" + label' in row and "TooltipText.Show(text, declaredWarning ??" in row, "Shared navigation and editable-row tooltip scope")
+require("ConfigLocalization.ConfigCaption(descriptor.Config, out string[] nameLines, out string scope)" in ui_state and "ConfigLocalization.ConfigCaption(config, out _, out string scope);" in row and "configCaption = scope;" in row and "fullCaption = scope;" in ui_state and 'string text = configCaption + "\\n" + label' in row and "TooltipText.Show(text, risk, ConfigLocalization.OwnerFooter(config), declared.Heading)" in row, "Shared navigation and editable-row tooltip scope")
 require("LiveModConfigClientConfig.Settings.ShowSourceMod" in localization and 'config.Mod.Name == "LiveModConfig"' in localization and "ConfigLocalization.OwnerFooter(config)" in row and "ConfigLocalization.OwnerFooter(Descriptor.Config)" in ui_state and "ownerFooter =" not in row and "ownerFooter =" not in ui_state, "Live optional external ownership footer")
 require("footer != lastFooter" in read("Common/UI/TooltipText.cs") and "lines - tailLines" in read("Common/UI/TooltipText.cs") and 'body + "\\n" + tail' in read("Common/UI/TooltipText.cs"), "Ownership footer cache, placement and reserved lines")
 require("panel.BackgroundColor = new Color(23, 34, 56) * BackgroundOpacity;" in ui_state and "configBackdrop.BackgroundColor = pageColor * BackgroundOpacity;" in ui_state, "Independent shell and native right pane")
@@ -148,7 +148,7 @@ require("BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 6
 require("if (rows.Count == before)" in ui_state, "No empty section heading")
 read_only_section = (root / "Common/UI/ReadOnlySection.cs").read_text(encoding="utf-8")
 read_only_row = (root / "Common/UI/ReadOnlyPanelRow.cs").read_text(encoding="utf-8")
-require("elements.Add(new ReadOnlySection(group));" in ui_state and "Height.Set(34, 0);" in read_only_section and "new UIText(\"\", 1f)" in read_only_section and "0.78f" not in read_only_row and "ReadOnlySection.Fit(" in read_only_row and "footer: ConfigLocalization.OwnerFooter(source)" in read_only_row, "Read-only section and native-size statistics presentation")
+require("ReadOnlyStatisticsLayout.Section(new ReadOnlySection(group), afterGroup)" in ui_state and "Height.Set(34, 0);" in read_only_section and "new UIText(\"\", 1f)" in read_only_section and "0.78f" not in read_only_row and "ReadOnlySection.Fit(" in read_only_row and "footer: ConfigLocalization.OwnerFooter(source)" in read_only_row, "Read-only section and native-size statistics presentation")
 require("👈 <strong>Click / 点击</strong>" in read("README.md"), "HUD launcher direction hint")
 require("var clear = new ClearSearchButton();" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state and 'TooltipText.Show(L("ClearSearch"))' in ui_state and 'clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };' in ui_state and 'var dismiss = new UIAutoScaleTextTextPanel<string>("X", 1f);' in ui_state, "Native trash search-clear icon, distinct window close and unchanged clear action")
 section = read("Common/UI/ConfigSectionHeader.cs")
@@ -218,7 +218,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "3c607d630646b8a0c0f1929ae69d2d3446e83ad3", "Canonical five-mod standard blob")
+require(standard_hash == "f79c7c875c4089b9aab118b2e74c7316443e8f2f", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -245,17 +245,45 @@ for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc, lang + ": shared icons")
 value_palette_raw = (root / "Common/UI/SeriesValueColor.cs").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(value_palette_raw)).encode() + b"\0" + value_palette_raw).hexdigest() == "b4539cde726dfa87c0dd8350fc32dbf32c251e92", "Shared provider value palette")
+require(hashlib.sha1(b"blob " + str(len(value_palette_raw)).encode() + b"\0" + value_palette_raw).hexdigest() == "15711ae3236ea37cd24b91aebbc68494b785f4c8", "Shared provider value palette")
 require("SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))" in read("Common/UI/ReadOnlyPanelRow.cs"), "Read-only values use selected provider palette")
 
 debug_log = read("Common/Systems/DebugLog.cs")
-require(all(t in debug_log for t in ("[LMC][DEBUG] event=", "[LMC][DEBUG][SCAN]", "now - time < 3000", "ChatLimit = 12", "FileLimit = 256", "LogText(target)")), "Bounded metadata-only LMC debug file evidence")
+require(all(t in debug_log for t in ("[LMC][DIAGNOSTICS][EVENT] event=", "[LMC][DIAGNOSTICS][SCAN]", "now - time < 3000", "FileLimit = 256", "LogText(target)")), "Bounded metadata-only LMC debug file evidence")
 require("ShowSourceMod = true" in read("Common/LiveModConfigClientConfig.cs") and "LmcStatistics.StatusSummary()" in read("Common/UI/LauncherUIState.cs") and "LmcStatistics.StatusSummary()" in status_buff and "Mod.DisplayName" not in status_buff, "Shared launcher/status summary and no self footer")
 require("internal const int SeriesTooltipContract = 1;" in read("Common/Status/LiveConfigStatusBuff.cs"), "Reviewed local tooltip presentation capability")
 # Ten baseline ordinary rows (including ShowSourceMod), plus the welcome preference.
 require("public bool ShowWelcomeMessage = true;" in theme_config, "Default local welcome")
 require("GetServerConfigGuestEditV1" in read("Common/Editing/ConfigAccess.cs") and "RestrictServerConfigChanges" in read("Common/Editing/ConfigAccess.cs") and "ConfigAccess.CanEditMember" in read("Common/Discovery/ConfigDiscovery.cs"), "Explicit series capability and member protection")
 require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
+# F.2 layout and declaration contracts. Static checks, not target rendering evidence.
+layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(layout_raw)).encode() + b"\0" + layout_raw).hexdigest() == "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout")
+require("ReadOnlyStatisticsLayout.GroupRows(rows)" in ui_state and "ReadOnlyStatisticsLayout.Section" in ui_state and
+        "Height.Set(64, 0)" in read_only_row and "SetPadding(5)" in read_only_row and
+        "ReadOnlyStatisticsLayout.Band(value, 27, 27)" in read_only_row and
+        "ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in read_only_section,
+        "Full read-only bands and grouping")
+require(ordered_config.index("public bool ShowStatusBuff") < ordered_config.index("public bool ShowSourceMod") <
+        ordered_config.index("public bool SafeMode") < ordered_config.index("public bool DebugMode") and
+        '[Header("Appearance")]' not in ordered_config and '[Header("Safety")]' not in ordered_config,
+        "Status display includes ownership and safety; no empty sections")
+semantic = read("Common/UI/DeclaredPresentation.cs")
+require(all(t in semantic for t in ("FF6E6E", "F0A66E", "7DDC9B", "DeclaredPresentationKind.Risk",
+        "DeclaredPresentationKind.Performance", "DeclaredPresentationKind.Maintained")) and
+        "entry.UnverifiedCustomEditor || declared.Kind == DeclaredPresentationKind.Risk" in row and
+        "declared.Heading" in row and "providerHeading" in read("Common/UI/TooltipText.cs"),
+        "Independent source semantics and consumer risk")
+require("LmcPolicy.OwnerOrder(c.Config.Mod.Name)" in ui_state and all(
+        ('"' + owner + '" => ' + str(index)) in policy for index, owner in enumerate(
+            ("LiveModConfig", "SummonBuffManager", "MovementSpeedLimiter", "ProjectileEffectOpacity", "EquipmentVanitySwitch"))),
+        "Series priority only in sidebar ordering")
+require("Report(" not in debug_log and "[LMC][DIAGNOSTICS][STATE]" in debug_log and
+        "DebugLog.ObserveToggle()" in ui_system, "Log-only automatic diagnostics; explicit failure notice retained")
+require("WelcomeDelayTicks = 30" in read("Common/WelcomePlayer.cs") and
+        "[c/AAAAAA:- v{Mod.Version}]" in read("Common/WelcomePlayer.cs") and
+        "PlayerDisconnect()" in read("Common/WelcomePlayer.cs"), "Deferred welcome lifecycle")
+
 for error in errors:
     print("ERROR:", error)
 if errors:

@@ -185,11 +185,15 @@ internal sealed class LauncherUIState : UIState
         base.OnDeactivate();
     }
 
+    private static string NeutralHint(string hint) =>
+        string.Join("\n", System.Array.ConvertAll(hint.Replace("\r", "").Split('\n'),
+            line => "[c/AAAAAA:" + line.Replace('[', '［').Replace(']', '］') + "]"));
+
     public override void Draw(SpriteBatch spriteBatch)
     {
         base.Draw(spriteBatch);
         if (!dragging && button?.IsMouseHovering == true)
             TooltipText.Show(Lang.GetBuffName(ModContent.BuffType<LiveConfigStatusBuff>()) + "\n" +
-                LmcStatistics.StatusSummary() + "\n" + LiveConfigUIState.L("LauncherHint"));
+                LmcStatistics.StatusSummary() + "\n" + NeutralHint(LiveConfigUIState.L("LauncherHint")));
     }
 }
