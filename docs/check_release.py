@@ -37,7 +37,7 @@ expected_title = "[c/83B9F5:Live Mod] [c/E3C989:Config] [c/83B9F5:模组实时][
 require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
 clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
 require(clean_title == "Live Mod Config 模组实时配置器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
-require(build.get("version") == "3.0.0", "Expected v3.0.0")
+require(build.get("version") == "4.1.0", "Joint validation candidate version")
 require(build.get("side") == "Client", "Expected Client side")
 require(build.get("homepage") == "https://github.com/AnakinHuang/LiveModConfig", "Source homepage")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
@@ -100,9 +100,12 @@ require("TryRestoreDefaults" in read("Common/Editing/ConfigEditor.cs"), "Restore
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-3.0.0-" in readme, "README version")
+require("version-3.0.0-" in readme, "Historical released README badge retained until final publication")
+require("v4.1.0 Joint Validation Candidate" in readme, "Candidate notice (not a published version)")
+if args.final:
+    require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
-require("## 3.0.0 " in read("CHANGELOG.md"), "Changelog version")
+require("## 3.0.0 " in read("CHANGELOG.md"), "Historical release changelog retained")
 for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review_v3.0.0.md", "docs/development_standard.md"):
     require(bool(read(name).strip()), "Empty " + name)
 
@@ -218,7 +221,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "9b04ee5357c17ba90be7881c15654f7d9a916af5", "Canonical five-mod standard blob")
+require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
