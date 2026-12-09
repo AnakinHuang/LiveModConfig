@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -84,41 +85,44 @@ internal static class LmcStatistics
     private static string AccessMode => L(Main.netMode == NetmodeID.SinglePlayer
         ? "SinglePlayer" : ConfigAccess.CanChangeSafetyFilter() ? "Host" : "Guest");
 
-    private static string[] Row(string section, string key, string value) =>
-        new[] { section + "." + key, L("Sections." + section), L("Labels." + key),
-            value, L("Tooltips." + key) };
+    private static string[] Row(string section, string key, string value, StatisticsValueState state = StatisticsValueState.Normal) =>
+        StatisticsRows.Row(section + "." + key, L("Sections." + section), L("Labels." + key),
+            value, L("Tooltips." + key), state);
 
-    internal static string[][] GetRows()
+    internal static string[][] GetRows() => StatisticsRows.V1(GetRowsV2());
+
+    internal static string[][] GetRowsV2()
     {
         if (!TryLocalPlayer(out _)) return Array.Empty<string[]>();
         var scan = CurrentDiscovery;
         var settings = LiveModConfigClientConfig.Settings;
         var ui = ModContent.GetInstance<LiveConfigUISystem>();
+        string launcher = ui.PublicState("Launcher"), window = ui.PublicState("ConfigWindow");
         return new[] {
-            Row("Environment", "LoadedMods", Count(loadedMods)),
+            Row("Environment", "LoadedMods", Count(loadedMods), StatisticsRows.Available(loadedMods.HasValue)),
             Row("Environment", "AccessMode", AccessMode),
-            Row("Environment", "SafeMode", Toggle(!LiveModConfigClientConfig.Relaxed)),
+            Row("Environment", "SafeMode", Toggle(!LiveModConfigClientConfig.Relaxed), LiveModConfigClientConfig.Relaxed ? StatisticsValueState.Suppressed : StatisticsValueState.Normal),
             Row("Environment", "DebugMode", Toggle(settings.DebugMode)),
-            Row("Discovery", "Encountered", Count(scan?.Encountered)),
-            Row("Discovery", "Owners", Count(scan?.Owners)),
-            Row("Discovery", "EditablePages", Count(scan?.EditablePages)),
-            Row("Discovery", "PanelOnlyPages", Count(scan?.PanelOnlyPages)),
-            Row("Discovery", "EditableSettings", Count(scan?.Editable)),
-            Row("Discovery", "Unverified", Count(scan?.Unverified)),
-            Row("Discovery", "MetadataErrors", Count(scan?.Errors)),
-            Row("Types", "Boolean", Count(scan?.Boolean)),
-            Row("Types", "Enum", Count(scan?.Enum)),
-            Row("Types", "Int32", Count(scan?.Int32)),
-            Row("Types", "Single", Count(scan?.Single)),
-            Row("Types", "Double", Count(scan?.Double)),
-            Row("Types", "Color", Count(scan?.Color)),
-            Row("Types", "String", Count(scan?.String)),
+            Row("Discovery", "Encountered", Count(scan?.Encountered), StatisticsRows.Available(scan.HasValue)),
+            Row("Discovery", "Owners", Count(scan?.Owners), StatisticsRows.Available(scan.HasValue)),
+            Row("Discovery", "EditablePages", Count(scan?.EditablePages), StatisticsRows.Available(scan.HasValue)),
+            Row("Discovery", "PanelOnlyPages", Count(scan?.PanelOnlyPages), StatisticsRows.Available(scan.HasValue)),
+            Row("Discovery", "EditableSettings", Count(scan?.Editable), StatisticsRows.Available(scan.HasValue)),
+            Row("Discovery", "Unverified", Count(scan?.Unverified), StatisticsRows.Available(scan.HasValue)),
+            Row("Discovery", "MetadataErrors", Count(scan?.Errors), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "Boolean", Count(scan?.Boolean), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "Enum", Count(scan?.Enum), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "Int32", Count(scan?.Int32), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "Single", Count(scan?.Single), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "Double", Count(scan?.Double), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "Color", Count(scan?.Color), StatisticsRows.Available(scan.HasValue)),
+            Row("Types", "String", Count(scan?.String), StatisticsRows.Available(scan.HasValue)),
             Row("Registrations", "ScalarEditor", Count(ScalarEditorRegistry.ScalarCount)),
             Row("Registrations", "TextPalette", Count(ScalarEditorRegistry.PaletteCount)),
             Row("Registrations", "TooltipCatalog", Count(ScalarEditorRegistry.CatalogCount)),
             Row("Registrations", "ReadOnlyPanel", Count(ReadOnlyPanelRegistry.Count)),
-            Row("Hud", "Launcher", L("States." + ui.PublicState("Launcher"))),
-            Row("Hud", "ConfigWindow", L("States." + ui.PublicState("ConfigWindow")))
+            Row("Hud", "Launcher", L("States." + launcher), StatisticsRows.Hud(launcher)),
+            Row("Hud", "ConfigWindow", L("States." + window), StatisticsRows.Hud(window))
         };
     }
 

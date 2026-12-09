@@ -23,3 +23,6 @@ Final own-page refinement: ShowOwnSettings remains a default-off native-only vis
 ## F.4 final individual candidate
 
 The eligible series sidebar order is LMC, SBM, MSL, OTC (internal ProjectileEffectOpacity), EVS, then other owners by name. ShowOwnSettings remains native-only/default off. The shared 34/64px layout and three semantic heading colors are defined in the canonical DS. Current V1 commands and return types are unchanged. Guest capabilities are cached for UI per tick, rechecked on native submission. Server request observation is scoped to actual changed eligible scalar values in the native pending clone; incomplete or differing observation is unconfirmed, not a correlated acknowledgement. No optimistic local write or new packet.
+
+## Joint II
+See [Statistics V2](api_statistics_v2.md). All existing V1 calls and 24 IDs remain unchanged. Optional V2 read-only registration adds typed values, not authority or config editing. Target acceptance pending.

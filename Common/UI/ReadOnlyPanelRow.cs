@@ -15,6 +15,7 @@ internal sealed class ReadOnlyPanelRow : UIPanel
     private readonly UIText value;
     private string label = "", formatted = "", tooltip = "";
     private float lastWidth = -1;
+    private string semanticHex;
 
     internal ReadOnlyPanelRow(LiveConfigUIState state, ModConfig source)
     {
@@ -36,8 +37,12 @@ internal sealed class ReadOnlyPanelRow : UIPanel
 
     internal void SetRow(string[] row)
     {
-        if (label == row[2] && formatted == row[3] && tooltip == row[4])
+        Color accent = SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213));
+        string hex = StatisticsRows.Hex(row, $"{accent.R:X2}{accent.G:X2}{accent.B:X2}");
+        if (label == row[2] && formatted == row[3] && tooltip == row[4] && semanticHex == hex)
             return;
+        semanticHex = hex;
+        value.TextColor = new Color(System.Convert.ToInt32(hex[..2],16), System.Convert.ToInt32(hex[2..4],16), System.Convert.ToInt32(hex[4..],16));
         label = row[2];
         formatted = row[3];
         tooltip = row[4];

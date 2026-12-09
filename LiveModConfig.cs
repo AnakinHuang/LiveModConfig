@@ -20,6 +20,15 @@ public sealed class LiveModConfigMod : Mod
     // Versioned, optional interoperability API. Call during PostSetupContent.
     public override object Call(params object[] args)
     {
+        if (args is { Length: 1 } && args[0] is "GetStatisticsApiVersionV2" or "GetReadOnlyPanelApiVersionV2")
+            return 2;
+        if (args is { Length: 1 } && args[0] is "GetStatisticsRowsV2")
+            return LmcStatistics.GetRowsV2();
+        if (args is { Length: 7 } && args[0] is "RegisterReadOnlyPanelV2" &&
+            args[1] is Mod v2Owner && args[2] is string v2Id &&
+            args[3] is string v2Title && args[4] is string[] v2Configs &&
+            args[5] is string v1Call && args[6] is string v2Call)
+            return ReadOnlyPanelRegistry.RegisterV2(v2Owner, v2Id, v2Title, v2Configs, v1Call, v2Call);
         if (args is { Length: 1 } && args[0] is "GetStatisticsApiVersion" or "GetHudApiVersion")
             return 1;
         if (args is { Length: 1 } && args[0] is "GetStatisticsRowsV1")

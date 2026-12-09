@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,7 @@ internal static class ReadOnlyPanelRegistry
     private const int MaxPanelsPerMod = 16;
     private static readonly List<Panel> panels = new();
     private static readonly Dictionary<Panel, long> retryAfter = new();
+    private static readonly Dictionary<Panel, string> v2Calls = new();
 
     internal sealed record Panel(Mod Owner, string Id, string TitleKey, string[] ConfigNames, string DataCall)
     {
@@ -45,6 +47,19 @@ internal static class ReadOnlyPanelRegistry
         return true;
     }
 
+    internal static bool RegisterV2(Mod owner, string id, string titleKey, string[] configs, string dataCall, string dataCallV2)
+    {
+        if (!ReadOnlyPayloadPolicy.ValidToken(dataCallV2, 128) || dataCall == dataCallV2) return false;
+        if (!Register(owner, id, titleKey, configs, dataCall)) return false;
+        Panel panel = panels.First(p => ReferenceEquals(p.Owner, owner) && p.Id == id);
+        if (v2Calls.TryGetValue(panel, out string existing)) return existing == dataCallV2;
+        // Preserve selected panel identity and immutable dictionary-key fields.
+        // The version extension is stored separately, not in record equality.
+        v2Calls[panel] = dataCallV2;
+        retryAfter.Remove(panel);
+        return true;
+    }
+
     internal static bool HasPanel(ModConfig config) =>
         panels.Any(p => ReferenceEquals(p.Owner, config.Mod) &&
             p.ConfigNames.Contains(config.Name, StringComparer.Ordinal));
@@ -64,7 +79,10 @@ internal static class ReadOnlyPanelRegistry
             long now = Environment.TickCount64;
             if (retryAfter.TryGetValue(panel, out long retry) && now < retry)
                 return false;
-            if (!ReadOnlyPayloadPolicy.TryCopy(panel.Owner.Call(panel.DataCall), out result))
+            bool valid = v2Calls.TryGetValue(panel, out string v2Call)
+                ? StatisticsRows.TryCopy(panel.Owner.Call(v2Call), 128, out result)
+                : ReadOnlyPayloadPolicy.TryCopy(panel.Owner.Call(panel.DataCall), out result);
+            if (!valid)
                 throw new InvalidOperationException("Invalid row payload or schema.");
             retryAfter.Remove(panel);
             return true;
@@ -86,5 +104,6 @@ internal static class ReadOnlyPanelRegistry
     {
         panels.Clear();
         retryAfter.Clear();
+        v2Calls.Clear();
     }
 }

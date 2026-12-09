@@ -624,7 +624,7 @@ internal sealed class LiveConfigUIState : UIState
         panelRefreshNeeded = false;
         lastPanelPoll = now;
         if (!ReadOnlyPanelRegistry.TryRead(owner, selectedPanel, out string[][] rows) || rows.Length == 0)
-            rows = new[] { new[] { "lmc.status", "", L("PanelUnavailable"), "", "" } };
+            rows = new[] { new[] { "lmc.status", "", L("PanelUnavailable"), "", "", "Unavailable" } };
 
         rows = ReadOnlyStatisticsLayout.GroupRows(rows);
         bool rebuild = lastPanelRows == null || lastPanelRows.Length != rows.Length;
