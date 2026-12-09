@@ -218,7 +218,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "888860f948860e26efd535728479ee37fbd92fba", "Canonical five-mod standard blob")
+require(standard_hash == "3c607d630646b8a0c0f1929ae69d2d3446e83ad3", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -255,6 +255,7 @@ require("internal const int SeriesTooltipContract = 1;" in read("Common/Status/L
 # Ten baseline ordinary rows (including ShowSourceMod), plus the welcome preference.
 require("public bool ShowWelcomeMessage = true;" in theme_config, "Default local welcome")
 require("GetServerConfigGuestEditV1" in read("Common/Editing/ConfigAccess.cs") and "RestrictServerConfigChanges" in read("Common/Editing/ConfigAccess.cs") and "ConfigAccess.CanEditMember" in read("Common/Discovery/ConfigDiscovery.cs"), "Explicit series capability and member protection")
+require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
 for error in errors:
     print("ERROR:", error)
 if errors:

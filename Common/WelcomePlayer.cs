@@ -37,6 +37,6 @@ internal sealed class WelcomePlayer : ModPlayer
                 hints.Add(L("Toggle", string.Join(" / ", keys)));
         }
         hints.Add(L("Settings"));
-        Main.NewText($"{L("Title")} v{Mod.Version} · {L("Greeting")}{string.Join(L("Separator"), hints)}{L("End")}", Color.White);
+        Main.NewText($"{L("Title")} v{Mod.Version} · [c/E3C989:{L("Greeting")}]{string.Join(L("Separator"), hints)}{L("End")}", Color.White);
     }
 }
