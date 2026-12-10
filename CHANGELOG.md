@@ -7,7 +7,7 @@
 - Default series-icon launcher, optional legacy blue phaseblade, native Status Buff and optional SBM Native Action; native input and overlay input retain separate commit rules.
 - Add 24 aggregate LMC statistics, V2 provider panels and additive public APIs while preserving V1.
 - Honor explicit supported MSL/SBM/EVS guest edit capability, excluding the protection switch; native server authorization remains authoritative.
-- Unified bilingual localization, Icon v2, curated screenshots and publication resources.
+- Unified bilingual localization, Icon v3, curated screenshots and publication resources.
 
 ### 🇨🇳 中文更新日志
 
@@ -16,7 +16,7 @@
 - 默认系列图标快捷按钮、可选旧版蓝色光剑、原生状态 Buff 及可选 SBM 原生操作；原生输入与实时窗口输入保留各自的提交规则。
 - 24 项 LMC 汇总统计、V2 提供者面板及增量式公共 API，保留 V1。
 - 遵循 MSL/SBM/EVS 明确开放的受支持访客修改能力，排除权限保护开关；最终授权遵循原生服务端。
-- 统一双语本地化、Icon v2、精选截图及发行资源。
+- 统一双语本地化、Icon v3、精选截图及发行资源。
 
 ## 3.0.0 - Live Extensions & Diagnostics
 

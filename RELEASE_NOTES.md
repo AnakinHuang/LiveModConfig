@@ -13,7 +13,7 @@
 - Default series-icon launcher, optional original blue phaseblade and native Status Buff; optional SBM Native Action opens the same editor.
 - 24 aggregate LMC statistics and additive V2 read-only provider integration; existing V1 contracts retained.
 - Explicit series guest permission integration with MSL, SBM and EVS; native server authorization remains authoritative.
-- Unified bilingual localization, Icon v2, curated screenshots and series publication resources.
+- Unified bilingual localization, Icon v3, curated screenshots and series publication resources.
 
 ## 🇨🇳 中文更新日志
 
@@ -22,7 +22,7 @@
 - 默认系列图标快捷按钮、可选原始蓝色光剑及原生状态 Buff；可选 SBM 原生操作打开同一个实时窗口。
 - 24 项 LMC 汇总统计及增量式 V2 只读面板联动，保留原有 V1 协议。
 - 与 MSL、SBM、EVS 的明确访客权限联动，最终授权仍由原生服务端决定。
-- 统一双语本地化、Icon v2、精选截图及系列发行资源。
+- 统一双语本地化、Icon v3、精选截图及系列发行资源。
 
 ## 🛠️ Compatibility / 兼容性
 
