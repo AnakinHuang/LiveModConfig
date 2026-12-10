@@ -157,7 +157,7 @@ require("docs/assets/README.md" in readme and "historical" in read("docs/assets/
 # Both original and current launcher reference compositions are documentation-only.
 launcher_refs = {
     "icon_44x86_hud_launcher.png": "5432b1f811c0d3e3a08ea5c31ae047ce7896252d",
-    "icon_44x86_hud_launcher_v2.png": "af38adc95a64ddc692bc62862fc8749ac3ca1b4a",
+    "icon_44x86_hud_launcher_v3.png": "19578a3545604b60d4503cc9ca87b2a43ab2b446",
 }
 for name, expected_blob in launcher_refs.items():
     rel = "docs/assets/" + name
@@ -166,7 +166,7 @@ for name, expected_blob in launcher_refs.items():
         raw = (root / rel).read_bytes()
         require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected_blob, "Launcher composition bytes " + name)
 require("Still selectable / 仍可选用" in readme and "Default / 默认外观" in readme and "Enable alternate launcher appearance" in readme and "启用备用快捷按钮外观" in readme, "Classic and current appearance guidance")
-require("icon_44x86_hud_launcher_v2.png" in read("docs/assets/compose_hud_launcher.py"), "Current launcher reference reproducibility")
+require("icon_44x86_hud_launcher_v3.png" in read("docs/assets/compose_hud_launcher.py"), "Current launcher reference reproducibility")
 require("var clear = new ClearSearchButton();" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state and 'TooltipText.Show(L("ClearSearch"))' in ui_state and 'clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };' in ui_state and 'var dismiss = new UIAutoScaleTextTextPanel<string>("X", 1f);' in ui_state, "Native trash search-clear icon, distinct window close and unchanged clear action")
 section = read("Common/UI/ConfigSectionHeader.cs")
 require("ChatManager.DrawColorCodedStringWithShadow" in section and "Color.White" in section and "HeaderScale = 0.95f" in section and "RichConfigText.Fit(caption, textWidth, HeaderScale)" in section, "Native rich Section color and font hierarchy")
@@ -342,6 +342,38 @@ contract_raw = (root / "docs/native_section_contract.py").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "LiveModConfig"))
 require("ReadOnlyPayloadPolicy.ValueHoverLine(ReadOnlySection.SafeCaption(formatted), ValueHex())" in read_only_row, "Read-only hover omits empty color tags")
+# Icon v3 publication assets: exact original bytes, including sibling documentation copies.
+for rel, expected_blob in {
+    "docs/assets/movement_speed_limiter/icon.png": "fc3133c99785fbc09cc1e164ff7826844c9aff05",
+    "docs/assets/movement_speed_limiter/icon_small.png": "87a215f8d0781dd99eef5dbc27250c72716d397b",
+    "docs/assets/movement_speed_limiter/icon_workshop.png": "74176d7a3d01ede25ad8dfd7ad5a13b4d3868dbc",
+    "icon.png": "371a340efd5995f6f1715fc8d349f78df4699382",
+    "icon_small.png": "cb0f0dc2215988b149c98e4f996fcb32f44d4fc0",
+    "icon_workshop.png": "8573f86510be9bd3ca427550fc6fb708b7c23d8b",
+    "docs/assets/opacity_transparency_controller/icon.png": "3613e2ae7b4fe15b61da60f0538aa2076c7bab26",
+    "docs/assets/opacity_transparency_controller/icon_small.png": "da56d539b27cfe9b07a02875729d9b69dbe62650",
+    "docs/assets/opacity_transparency_controller/icon_workshop.png": "819311cb3375849589a8f591b3c2461fc76f880c",
+    "docs/assets/equipment_vanity_switch/icon.png": "1652bc577facbf2a39017af6490bd6a8979ad66d",
+    "docs/assets/equipment_vanity_switch/icon_small.png": "a95762f29f3867a9940b36cbc308f3c64084a101",
+    "docs/assets/equipment_vanity_switch/icon_workshop.png": "36a63fc9c56679ce92b8fcbabefb7c4e1722f8e9",
+    "docs/assets/summon_buff_manager/icon.png": "cf14505d16ddf9ed66485766dbd17ef5ea04219b",
+    "docs/assets/summon_buff_manager/icon_small.png": "821d0e38ab76febcc034245a780608a2c163059f",
+    "docs/assets/summon_buff_manager/icon_workshop.png": "39a2592c209df7d5f9bdde1b9cbdc59c4c1e6169",
+    "Common/Status/LiveConfigStatusBuff.png": "cb0f0dc2215988b149c98e4f996fcb32f44d4fc0",
+}.items():
+    asset = root / rel
+    raw = asset.read_bytes() if asset.is_file() else b""
+    size = 512 if rel.endswith("icon_workshop.png") else 80 if rel.endswith("/icon.png") or rel == "icon.png" else 30
+    require(raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) >= 24 and
+            int.from_bytes(raw[16:20], "big") == size and int.from_bytes(raw[20:24], "big") == size and
+            hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected_blob,
+            "Icon v3 exact asset " + rel)
+    if rel.startswith("docs/assets/") and rel.endswith("/icon_small.png"):
+        require(readme.count(rel) == 1, "Sibling icon reference " + rel)
+require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
+historical_launcher = root / "docs/assets/icon_44x86_hud_launcher_v2.png"
+raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
+require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 for error in errors:
     print("ERROR:", error)
 if errors:

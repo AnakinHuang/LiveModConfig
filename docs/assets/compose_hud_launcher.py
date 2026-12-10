@@ -56,4 +56,4 @@ small = Image.open(root.parents[1] / "icon_small.png").convert("RGBA")
 if small.size != (30, 30):
     raise ValueError("Expected the original 30x30 LMC small icon")
 current = compose(small, (3, 3))
-current.save(root / "icon_44x86_hud_launcher_v2.png")
+current.save(root / "icon_44x86_hud_launcher_v3.png")

@@ -122,7 +122,7 @@ LMC 为纯客户端，其他玩家及服务器无需安装，目标模组自身�
 
 <table>
 <tr><th>Classic Blue Phaseblade<br>经典蓝色光剑</th><th></th><th>Current LMC icon<br>新版 LMC 图标</th></tr>
-<tr><td align="center"><img src="docs/assets/icon_44x86_hud_launcher.png" width="44" height="86" alt="Classic blue phaseblade launcher below the native inventory trash slot"></td><td align="center"><strong>→</strong></td><td align="center"><img src="docs/assets/icon_44x86_hud_launcher_v2.png" width="44" height="86" alt="Current LMC icon launcher below the same native inventory trash slot"></td></tr>
+<tr><td align="center"><img src="docs/assets/icon_44x86_hud_launcher.png" width="44" height="86" alt="Classic blue phaseblade launcher below the native inventory trash slot"></td><td align="center"><strong>→</strong></td><td align="center"><img src="docs/assets/icon_44x86_hud_launcher_v3.png" width="44" height="86" alt="Current LMC icon launcher below the same native inventory trash slot"></td></tr>
 <tr><td align="center">Still selectable / 仍可选用</td><td></td><td align="center">Default / 默认外观</td></tr>
 </table>
 
@@ -183,10 +183,10 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- **Movement Speed Limiter 移动速度限制器** — [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- **Opacity & Transparency Controller 透明度控制器** — [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- **Summon & Buff Manager 召唤与Buff管理器** — [GitHub](https://github.com/AnakinHuang/SummonBuffManager) · Workshop link pending first publication / 工坊链接待首次发行
-- **Equipment & Vanity Switch 装备与时装切换器** — [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) · Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** — [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** — [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** — [GitHub](https://github.com/AnakinHuang/SummonBuffManager) · Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** — [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) · Workshop link pending first publication / 工坊链接待首次发行
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 
