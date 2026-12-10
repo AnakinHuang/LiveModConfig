@@ -199,8 +199,11 @@ Check("empty catalog denied",!TooltipCatalogPage.Valid(Array.Empty<string>()));
 Check("oversized catalog denied",!TooltipCatalogPage.Valid(Enumerable.Repeat("mod",129).ToArray()));
 Check("markup in registration rejected",!TooltipCatalogPage.Valid(new[]{"[i:1]"}));
 Check("localized display does not change numeric identity",TooltipCatalogPage.Decorate("• Original (42)","[c/FFAA00:本地名称]").EndsWith(" (42)"));
-if (passed != 143) throw new Exception($"Unexpected LMC policy cases: {passed}/143");
-Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/143 PASS");
+Check("empty read-only hover omits color tag",ReadOnlyPayloadPolicy.ValueHoverLine("","AAAAAA")=="");
+Check("blank read-only hover omits color tag",ReadOnlyPayloadPolicy.ValueHoverLine(" \t","AAAAAA")=="");
+Check("nonempty read-only hover retains literal value and semantic tint",ReadOnlyPayloadPolicy.ValueHoverLine("［literal］","AAAAAA")=="\n[c/AAAAAA:［literal］]");
+if (passed != 146) throw new Exception($"Unexpected LMC policy cases: {passed}/146");
+Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/146 PASS");
 
 internal sealed class ScalarFixtures
 {

@@ -108,7 +108,7 @@ Configs: {
 			Launcher: "[i:198] 快捷按钮"
 			Input: "[i:530] 输入行为"
 			StatusDisplay: "[i:395] 状态显示"
-			Diagnostics: "[i:3099] 调试诊断"
+			Diagnostics: "[i:3123] 调试诊断"
 		}
 
 		ShowWelcomeMessage: {

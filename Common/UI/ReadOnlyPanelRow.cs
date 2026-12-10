@@ -1,4 +1,5 @@
 using AnakinsQoL.Internal;
+using LiveModConfig.Common.Discovery;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent.UI.Elements;
@@ -71,8 +72,8 @@ internal sealed class ReadOnlyPanelRow : UIPanel
     {
         base.DrawSelf(spriteBatch);
         if (IsMouseHovering && state.FocusedInput == null)
-            TooltipText.Show("[c/E3C989:" + ReadOnlySection.SafeCaption(label) + "]\n" +
-                "[c/" + ValueHex() + ":" + ReadOnlySection.SafeCaption(formatted) + "]" +
+            TooltipText.Show("[c/E3C989:" + ReadOnlySection.SafeCaption(label) + "]" +
+                ReadOnlyPayloadPolicy.ValueHoverLine(ReadOnlySection.SafeCaption(formatted), ValueHex()) +
                 (tooltip.Length > 0 ? "\n" + tooltip.Replace('[', '［').Replace(']', '］') : ""),
                 footer: ConfigLocalization.OwnerFooter(source));
     }

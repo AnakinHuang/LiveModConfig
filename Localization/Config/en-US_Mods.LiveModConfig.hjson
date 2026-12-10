@@ -109,7 +109,7 @@ Configs: {
 			Launcher: "[i:198] HUD launcher"
 			Input: "[i:530] Input"
 			StatusDisplay: "[i:395] Status display"
-			Diagnostics: "[i:3099] Diagnostics"
+			Diagnostics: "[i:3123] Diagnostics"
 		}
 
 		ShowWelcomeMessage: {

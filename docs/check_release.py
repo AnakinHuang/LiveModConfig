@@ -221,7 +221,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
+require(standard_hash == "bf5a1e552604c883cf4e6bd21d1f5008b229817b", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -246,7 +246,7 @@ ordered_config = read("Common/LiveModConfigClientConfig.cs")
 require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
-    require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc, lang + ": shared icons")
+    require('Diagnostics: "[i:3123]' in loc and 'StatusDisplay: "[i:395]' in loc and 'General: "[i:509]' in loc, lang + ": shared icons")
 value_palette_raw = (root / "Common/UI/SeriesValueColor.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(value_palette_raw)).encode() + b"\0" + value_palette_raw).hexdigest() == "15711ae3236ea37cd24b91aebbc68494b785f4c8", "Shared provider value palette")
 require("SeriesValueColor.ForOwner(source.Mod.Name, new Color(179, 231, 213))" in read("Common/UI/ReadOnlyPanelRow.cs"), "Read-only values use selected provider palette")
@@ -305,9 +305,14 @@ require(all(t in api for t in ("GetStatisticsApiVersionV2", "GetStatisticsRowsV2
 require("StatisticsRows.TryCopy" in read("Common/Discovery/ReadOnlyPanelRegistry.cs") and "StatisticsRows.Hex" in read_only_row, "Typed validation and palette")
 require(theme_config.count("[CustomModConfigItem(typeof(IntegerPrecisionElement))]") == 2 and "ScalarEditorRegistry.Register(this, typeof(IntegerPrecisionElement), typeof(int))" in api, "Own native precision and scalar compatibility")
 require(all(token in row for token in ("NumericStepWidth = 22f", "NumericStepReserve = 48f", "numericInput.Left.Set(-NumericStepReserve, 0)", "button.Height.Set(TopBandHeight, 0)", "slider.Left.Set(0, 0)", "slider.Width.Set(0, 1)")), "Upper-band numeric input and step controls")
-for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "584bb7703e75ade7703c477815e79df2fa27e304"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
+for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "4d823604dc55adc60d6ba30d98954f41e90ebfd1"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
     raw = (root / rel).read_bytes()
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
+from native_section_contract import audit_native_sections
+contract_raw = (root / "docs/native_section_contract.py").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+errors.extend(audit_native_sections(root, "LiveModConfig"))
+require("ReadOnlyPayloadPolicy.ValueHoverLine(ReadOnlySection.SafeCaption(formatted), ValueHex())" in read_only_row, "Read-only hover omits empty color tags")
 for error in errors:
     print("ERROR:", error)
 if errors:

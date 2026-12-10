@@ -16,6 +16,11 @@ internal static class ReadOnlyPayloadPolicy
         value != null && value.Length <= max &&
         value.All(c => !char.IsControl(c) || (multiline && (c is '\r' or '\n' or '\t')));
 
+    // Caller supplies a literal, already escaped caption and a locally
+    // selected semantic color. Never emit an empty native color tag.
+    internal static string ValueHoverLine(string safeValue, string hex) =>
+        string.IsNullOrWhiteSpace(safeValue) ? "" : "\n[c/" + hex + ":" + safeValue + "]";
+
     internal static bool TryCopy(object payload, out string[][] result)
     {
         result = Array.Empty<string[]>();
