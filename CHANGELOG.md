@@ -9,6 +9,8 @@
 - Honor explicit supported MSL/SBM/EVS guest edit capability, excluding the protection switch; native server authorization remains authoritative.
 - Unified bilingual localization, Icon v3, curated screenshots and publication resources.
 
+- Preserve EVS native rich-text names in registered tooltip catalogs for local builds without Workshop metadata.
+
 ### 🇨🇳 中文更新日志
 
 - 整合非暂停式实时配置、搜索、收藏、安全模式及二次确认恢复标量默认值。
@@ -17,6 +19,7 @@
 - 24 项 LMC 汇总统计、V2 提供者面板及增量式公共 API，保留 V1。
 - 遵循 MSL/SBM/EVS 明确开放的受支持访客修改能力，排除权限保护开关；最终授权遵循原生服务端。
 - 统一双语本地化、Icon v3、精选截图及发行资源。
+- 本地构建缺少工坊元数据时，注册的悬停目录保留 EVS 原生富文本名称。
 
 ## 3.0.0 - Live Extensions & Diagnostics
 

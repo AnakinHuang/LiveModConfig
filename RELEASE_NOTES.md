@@ -15,6 +15,8 @@
 - Explicit series guest permission integration with MSL, SBM and EVS; native server authorization remains authoritative.
 - Unified bilingual localization, Icon v3, curated screenshots and series publication resources.
 
+- Preserve EVS native rich-text names in registered tooltip catalogs for local builds without Workshop metadata.
+
 ## 🇨🇳 中文更新日志
 
 - 整合非暂停式实时配置、精确输入、搜索、收藏、安全模式及二次确认恢复默认值。
@@ -23,6 +25,8 @@
 - 24 项 LMC 汇总统计及增量式 V2 只读面板联动，保留原有 V1 协议。
 - 与 MSL、SBM、EVS 的明确访客权限联动，最终授权仍由原生服务端决定。
 - 统一双语本地化、Icon v3、精选截图及系列发行资源。
+
+- 本地构建缺少工坊元数据时，注册的悬停目录保留 EVS 原生富文本名称。
 
 ## 🛠️ Compatibility / 兼容性
 
