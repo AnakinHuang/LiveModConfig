@@ -9,13 +9,13 @@
 
 ![Target version](https://img.shields.io/badge/target-v4.1.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 publication preparation / 正式发行准备** — v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
+> **v4.1.1 publication preparation / 正式发行准备** - v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) · [📦 Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [💬 Issues](https://github.com/AnakinHuang/LiveModConfig/issues) · [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [📦 Releases](https://github.com/AnakinHuang/LiveModConfig/releases) / [💬 Issues](https://github.com/AnakinHuang/LiveModConfig/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) · [简体中文](#simplified-chinese) · [HUD launcher / 快捷按钮](#hud-launcher) · [Screenshots / 游戏截图](#screenshots)
+[English](#english) / [简体中文](#simplified-chinese) / [HUD launcher / 快捷按钮](#hud-launcher) / [Screenshots / 游戏截图](#screenshots)
 
 </div>
 
@@ -30,11 +30,11 @@ In heavily modded Terraria, changing one setting often means opening several men
 
 ### ✨ Features
 
-- **Live configuration:** Automatically discover eligible loaded-mod settings in a non-pausing floating window. Checkboxes, bounded sliders, precise numeric input, ± buttons, enums, declared string choices, single-line text and RGB/RGBA hex colors.
+- **Live configuration:** Automatically discover eligible loaded-mod settings in a non-pausing floating window. Checkboxes, bounded sliders, precise numeric input, +/- buttons, enums, declared string choices, single-line text and RGB/RGBA hex colors.
 - **Search and favorites:** Search by mod, configuration, setting or tooltip using multiple keywords; save individual favorites across mods.
 - **Native presentation:** Mirror supported native sections, rich-text labels, item icons, page/row themes and slider colors. Keep a neutral shell, wrapped tooltips, optional source-mod attribution and distinct risk warnings.
 - **Safe editing:** Safe mode defaults on; only single-player users and Host & Play hosts may turn it off. Confirm restoration of the selected configuration's eligible defaults within five seconds.
-- **HUD and shortcuts:** Default-on inventory launcher with the series icon, optional original blue phaseblade appearance, right-drag positioning, native Status Buff and rebindable hotkey. Move, resize, lock or reset the window; background opacity 10–100%, default 75%.
+- **HUD and shortcuts:** Default-on inventory launcher with the series icon, optional original blue phaseblade appearance, right-drag positioning, native Status Buff and rebindable hotkey. Move, resize, lock or reset the window; background opacity 10-100%, default 75%.
 - **Optional integrations:** Versioned scalar editor, text palette, tooltip catalog and read-only panel registration. View registered providers' statistics with typed V2 states and legacy V1 support; SBM optionally preserves the native right-click action. LMC itself exposes 24 aggregate statistics, not a separate editable statistics configuration.
 - **Quality of life:** Bilingual tooltips, optional welcome guide, locally saved favorites/layout and opt-in bounded metadata diagnostics.
 
@@ -83,7 +83,7 @@ Client/single-player slider writes are throttled; remote server sliders submit o
 - **搜索与收藏：**按模组、配置、设置及悬停提示进行多关键词搜索，支持跨模组独立收藏。
 - **原生样式：**同步受支持的原生分区、富文本名称、物品图标、页面与设置行主题及滑块颜色。保持中性窗口外壳、自动换行提示、可选所属模组显示及独立风险提示。
 - **安全编辑：**安全模式默认开启，仅单人及 Host & Play 房主可关闭；五秒内二次确认恢复当前配置符合条件的默认值。
-- **HUD 与快捷操作：**默认开启的背包快捷按钮使用系列图标，可选原始蓝色光剑外观，支持右键拖动、原生状态 Buff 及可改键快捷键。窗口可拖动、缩放、锁定及重置；背景不透明度 10–100%，默认 75%。
+- **HUD 与快捷操作：**默认开启的背包快捷按钮使用系列图标，可选原始蓝色光剑外观，支持右键拖动、原生状态 Buff 及可改键快捷键。窗口可拖动、缩放、锁定及重置；背景不透明度 10-100%，默认 75%。
 - **可选联动：**版本化标量控件、文本调色板、悬停提示目录及只读面板注册协议。查看已注册模组的统计，支持 V2 类型化状态及旧版 V1；SBM 可选联动保留原生右键操作。LMC 自身提供 24 项汇总统计，而非独立的可编辑统计配置。
 - **体验优化：**双语悬停提示、可选欢迎语、本地保存收藏与布局、默认关闭且有界的元数据调试日志。
 
@@ -116,26 +116,26 @@ LMC 为纯客户端，其他玩家及服务器无需安装，目标模组自身�
 
 <a id="hud-launcher"></a>
 
-## 🎮 HUD launcher — classic to current / HUD 快捷按钮 · 从经典到新版
+## 🎮 HUD launcher - classic to current / HUD 快捷按钮 / 从经典到新版
 
 <div align="center">
 
 <table>
 <tr><th>Classic Blue Phaseblade<br>经典蓝色光剑</th><th></th><th>Current LMC icon<br>新版 LMC 图标</th></tr>
-<tr><td align="center"><img src="docs/assets/icon_44x86_hud_launcher.png" width="44" height="86" alt="Classic blue phaseblade launcher below the native inventory trash slot"></td><td align="center"><strong>→</strong></td><td align="center"><img src="docs/assets/icon_44x86_hud_launcher_v3.png" width="44" height="86" alt="Current LMC icon launcher below the same native inventory trash slot"></td></tr>
+<tr><td align="center"><img src="docs/assets/icon_44x86_hud_launcher.png" width="44" height="86" alt="Classic blue phaseblade launcher below the native inventory trash slot"></td><td align="center"><strong>-></strong></td><td align="center"><img src="docs/assets/icon_44x86_hud_launcher_v3.png" width="44" height="86" alt="Current LMC icon launcher below the same native inventory trash slot"></td></tr>
 <tr><td align="center">Still selectable / 仍可选用</td><td></td><td align="center">Default / 默认外观</td></tr>
 </table>
 
-👈 <strong>Left-click / 左键点击</strong> — Toggle live config / 打开或关闭实时配置  
-<strong>Right-drag / 右键拖动</strong> — Reposition / 调整位置
+👈 <strong>Left-click / 左键点击</strong> - Toggle live config / 打开或关闭实时配置  
+<strong>Right-drag / 右键拖动</strong> - Reposition / 调整位置
 
 </div>
 
-The original blue phaseblade is part of LMC's identity, not a removed feature. The v4.1.1 target defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings → Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
+The original blue phaseblade is part of LMC's identity, not a removed feature. The v4.1.1 target defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings -> Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
 
-蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 目标版本默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 → 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
+蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 目标版本默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 -> 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
 
-*Native texture reference compositions, not screenshots; 44 × 86 px each. Only the button icon differs. See [asset provenance and reproduction](docs/assets/README.md) and the real [in-game gallery](#screenshots). / 原生纹理合成示意，并非实机截图；每张 44 × 86 像素，仅按钮图标不同。资源来源及复现方式见上方链接。*
+*Native texture reference compositions, not screenshots; 44 x 86 px each. Only the button icon differs. See [asset provenance and reproduction](docs/assets/README.md) and the real [in-game gallery](#screenshots). / 原生纹理合成示意，并非实机截图；每张 44 x 86 像素，仅按钮图标不同。资源来源及复现方式见上方链接。*
 
 <a id="screenshots"></a>
 
@@ -171,24 +171,24 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 ## 📦 Installation / 安装
 
-- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) — subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) — install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
-- 🛠️ Source / 源码：place `LiveModConfig` under `ModSources`, keep the native `tModLoader.targets`, then Workshop → Develop Mods → Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
+- 🛠️ Source / 源码：place `LiveModConfig` under `ModSources`, keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
-[CHANGELOG.md](CHANGELOG.md) · [Release notes / 发行说明](RELEASE_NOTES.md) · [Development Standard / 开发规范](docs/development_standard.md) · [Historical releases / 历史版本](docs/releases/README.md)
+[CHANGELOG.md](CHANGELOG.md) / [Release notes / 发行说明](RELEASE_NOTES.md) / [Development Standard / 开发规范](docs/development_standard.md) / [Historical releases / 历史版本](docs/releases/README.md)
 
-[Scalar editor API / 标量控件协议](docs/api_scalar_editor.md) · [Read-only Panel API / 只读面板协议](docs/api_read_only_panel_v1.md) · [Statistics V2 / 统计协议](docs/api_statistics_v2.md) · [HUD & Statistics V1](docs/api_public_v1.md) · [HUD artwork / HUD 示意图与资源来源](docs/assets/README.md)
+[Scalar editor API / 标量控件协议](docs/api_scalar_editor.md) / [Read-only Panel API / 只读面板协议](docs/api_read_only_panel_v1.md) / [Statistics V2 / 统计协议](docs/api_statistics_v2.md) / [HUD & Statistics V1](docs/api_public_v1.md) / [HUD artwork / HUD 示意图与资源来源](docs/assets/README.md)
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** — [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** — [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** — [GitHub](https://github.com/AnakinHuang/SummonBuffManager) · Workshop link pending first publication / 工坊链接待首次发行
-- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** — [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) · Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
+- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / Workshop link pending first publication / 工坊链接待首次发行
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 

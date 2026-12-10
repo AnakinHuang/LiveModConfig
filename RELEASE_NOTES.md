@@ -1,6 +1,6 @@
 # Live Mod Config v4.1.1 - Series Consolidation
 
-> Publication preparation / 正式发行准备 — accepted v4.1.0 core; final v4.1.1 package and publication gates remain pending.
+> Publication preparation / 正式发行准备 - accepted v4.1.0 core; final v4.1.1 package and publication gates remain pending.
 
 **Your settings. Your control.**
 
@@ -32,13 +32,13 @@ Client-only; other players and servers need not install LMC. Target mods retain 
 
 ## 📦 Installation / 安装
 
-[Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) · [Published releases / 已发行版本](https://github.com/AnakinHuang/LiveModConfig/releases)
+[Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [Published releases / 已发行版本](https://github.com/AnakinHuang/LiveModConfig/releases)
 
 Subscribe and enable, or install a matching published `.tmod`. / 订阅后启用，或手动安装对应已发行编译包。
 
 ## 🔗 Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Issues / 反馈](https://github.com/AnakinHuang/LiveModConfig/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/main/CHANGELOG.md) · [MIT License](https://github.com/AnakinHuang/LiveModConfig/blob/main/LICENSE)
+[GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Issues / 反馈](https://github.com/AnakinHuang/LiveModConfig/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/LiveModConfig/blob/main/CHANGELOG.md) / [MIT License](https://github.com/AnakinHuang/LiveModConfig/blob/main/LICENSE)
 
 [Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 

@@ -1,4 +1,4 @@
-# LMC public Statistics and HUD V1 — Phase V candidate
+# LMC public Statistics and HUD V1 - Phase V candidate
 
 Use on the game thread. Unknown or malformed calls return null; unavailable valid lists return empty arrays. Existing scalar, text palette, tooltip catalog and read-only panel registration contracts remain unchanged.
 

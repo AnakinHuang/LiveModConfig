@@ -2,7 +2,7 @@
 [b]Your settings. Your control.[/b]
 [i]Fine-tune without interruption.[/i]
 
-Terraria · tModLoader 1.4.4 Stable · English / 简体中文
+Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
 In large modpacks, changing one setting often means navigating several menus and returning to the world to see the result. I wanted to fine-tune eligible settings while the world keeps running, using native configuration saving.
@@ -15,7 +15,7 @@ In large modpacks, changing one setting often means navigating several menus and
 [*]Default-on Safe mode and red risk hints; confirmed restore defaults for the selected configuration.
 [*]Native sections, supported rich text, themes, item icons and wrapped tooltips.
 [*]Series-icon launcher, optional original blue phaseblade, right-drag positioning and default-on Status Buff.
-[*]Move, resize, lock or reset layout; background opacity 10–100%, default 75%.
+[*]Move, resize, lock or reset layout; background opacity 10-100%, default 75%.
 [*]Optional read-only provider panels with V1/V2 statistics and 24 aggregate LMC statistics; optional SBM native action integration.
 [/list]
 
@@ -43,7 +43,7 @@ Client-only, no additional dependencies. Target mods keep their own installation
 [*]安全模式默认开启，红色风险提示；二次确认恢复当前配置默认值。
 [*]原生分区、受支持的富文本、主题、物品图标及自动换行提示。
 [*]系列图标快捷按钮、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
-[*]窗口可拖动、缩放、锁定、重置，背景不透明度 10–100%，默认 75%。
+[*]窗口可拖动、缩放、锁定、重置，背景不透明度 10-100%，默认 75%。
 [*]可选只读面板及 V1/V2 统计协议，LMC 自身 24 项汇总统计；可选 SBM 原生操作联动。
 [/list]
 
