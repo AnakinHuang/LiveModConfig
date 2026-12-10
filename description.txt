@@ -2,17 +2,13 @@ Live Mod Config
 Your settings. Your control.
 Fine-tune without interruption.
 
-A standalone, non-pausing configuration editor for tModLoader 1.4.4. Press the grave/tilde key (rebindable) in a world. Search, favorite and edit eligible scalar settings with precise input, Safe filter and confirmed default restoration. Movable, resizable window with automatic tooltip wrapping. Client-only, English and Simplified Chinese, no additional dependencies; host server changes use native approval.
-
-Configurable blue phaseblade HUD button, optional Escape close, local debug diagnostics, synchronized Safe mode with red risk warnings and generic read-only panel API.
+Non-pausing live editor for eligible mod settings: precise input, sliders, search, favorites, safe mode, confirmed default restoration and optional read-only statistics panels. Default-on launcher and Status Buff; native saving and server approval. Client-only; English and Simplified Chinese; no additional dependencies.
 
 模组实时配置器
 你的设置，由你掌控。
 不中断游戏，自由微调。
 
-进入世界后按反引号 / 波浪号键（可改键），实时搜索、收藏及精确调整符合条件的标量配置，支持安全过滤及二次确认恢复默认值。窗口可拖动、缩放，悬停提示自动换行。纯客户端，中英双语，无额外前置依赖；房主通过原生机制请求修改服务端配置。
-
-支持可配置蓝色光剑快捷按钮、Esc 关闭开关、本地调试日志、安全模式同步与红色风险警示、通用只读面板接口。
+非暂停式实时配置：精确输入、滑块、搜索、收藏、安全模式、二次确认恢复默认值及可选只读统计面板。默认开启快捷按钮及状态 Buff，遵循原生保存与服务端授权。纯客户端，中英双语，无额外前置依赖。
 
 Anakin's QoL Collection / 同系列模组合集:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

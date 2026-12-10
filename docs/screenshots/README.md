@@ -1,6 +1,6 @@
 # Real in-game screenshots
 
-These eight PNG files were supplied by us and are displayed in the root [README](../../README.md).
+The following eight historical PNG files were supplied by us and were displayed in earlier versions of the root [README](../../README.md). They remain unchanged. The current curated v4.1.1 gallery is ordered below (English, then Simplified Chinese within each group).
 
 - [demo_1.png](demo_1.png) - In-game demonstration 1.
 - [demo_2.png](demo_2.png) - In-game demonstration 2.
@@ -13,4 +13,13 @@ These eight PNG files were supplied by us and are displayed in the root [README]
 
 We corrected the duplicate demo_zh_3.png at 6bc7254. All eight screenshot blobs are distinct, and we reported the visual and static resource checks passed. Images are preserved byte-for-byte.
 
-Before publication, confirm readability, language, correct reset-button visibility, centered button text and absence of personal or server details. Refresh only images needed to represent the final UI. These docs are excluded from the runtime package.
+## Current selected gallery / 当前精选截图
+
+| Feature / 功能 | English | 简体中文 |
+| --- | --- | --- |
+| Live scalar editors / 实时标量编辑 | [EN](screenshot_scalar_editors_en.png) | [ZH](screenshot_scalar_editors_zh.png) |
+| Inventory launcher / 背包快捷按钮 | [EN](screenshot_launcher_en.png) | [ZH](screenshot_launcher_zh.png) |
+| Search and favorites / 搜索与收藏 | [EN](screenshot_search_favorites_en.png) | [ZH](screenshot_search_favorites_zh.png) |
+| Read-only statistics / 只读统计 | [EN](screenshot_read_only_panel_en.png) | [ZH](screenshot_read_only_panel_zh.png) |
+
+Selected real captures from the accepted core; pairs illustrate the same feature, not necessarily identical values, providers or search queries. No additional capture is required. Preserve original bytes and historical files. These docs are excluded from the runtime package.

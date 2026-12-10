@@ -5,7 +5,9 @@ Use `Live Mod Config vX.Y.Z - Update theme` and the same bilingual sections used
 | Version | Title | Notes |
 | --- | --- | --- |
 | v1.0.0 | Live Mod Config v1.0.0 - Initial Stable Release | [Notes](v1.0.0.md) |
-| v2.0.1 | Live Mod Config v2.0.1 - Series Integration | [Notes](../../RELEASE_NOTES.md) |
+| v2.0.1 | Live Mod Config v2.0.1 - Series Integration | [Notes at source tag](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/RELEASE_NOTES.md) |
+| v3.0.0 | Live Mod Config v3.0.0 - Live Extensions & Diagnostics | [Archived notes](v3.0.0.md) |
+| v4.1.1 | Live Mod Config v4.1.1 - Series Consolidation (preparation) | [Current notes](../../RELEASE_NOTES.md) |
 
 ## Repository About description
 
@@ -19,4 +21,4 @@ gh repo edit AnakinHuang/LiveModConfig --description "Live Mod Config - standalo
 gh release edit v1.0.0 --repo AnakinHuang/LiveModConfig --title "Live Mod Config v1.0.0 - Initial Stable Release" --notes-file docs/releases/v1.0.0.md
 ```
 
-Do not move a tag, replace an old binary or publish v2.0.1 yet. Version-specific v2.0.1 tag and binary links in the prepared release notes become active only upon publication. Final publication follows series acceptance.
+Do not move a historical tag or replace an old binary. Historical notes retain their version-specific links and claims. The v4.1.1 target notes are preparation only; final publication follows joint acceptance.

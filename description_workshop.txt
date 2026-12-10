@@ -2,64 +2,56 @@
 [b]Your settings. Your control.[/b]
 [i]Fine-tune without interruption.[/i]
 
-A lightweight, open-source quality-of-life mod for Terraria and tModLoader 1.4.4.
+Terraria · tModLoader 1.4.4 Stable · English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In large modpacks, changing one setting often means navigating several menus and returning to the world to see the result. I wanted a standalone editor that works while the world keeps running.
-
-[h2]⚡ What Makes It Different?[/h2]
-Uses native configuration discovery and saving instead of replacing tModLoader's config system. No custom network packets or extra dependencies.
+In large modpacks, changing one setting often means navigating several menus and returning to the world to see the result. I wanted to fine-tune eligible settings while the world keeps running, using native configuration saving.
 
 [h2]✨ Features[/h2]
 [list]
-[*]Non-pausing floating editor; automatically discovers eligible loaded mod settings.
-[*]Configurable blue phaseblade HUD button, optional Escape close, local debug diagnostics, synchronized Safe mode and red risk warnings.
-[*]Generic live read-only extension panel API (MSL v3.0.0 supports Movement Statistics).
-[*]Live search by mod, setting or tooltip; cross-mod per-setting favorites.
+[*]Non-pausing floating editor; automatically discovers eligible loaded-mod settings.
+[*]Search by mod, setting or tooltip; individual favorites across mods.
 [*]Checkboxes, sliders, precise input, step buttons, enums, string choices, text and hex colors.
-[*]Versioned optional scalar editor API; default-on Safe filter, adjustable by single-player users or hosts.
-[*]Restore eligible defaults for the selected config with a second click within five seconds; hidden on Favorites.
-[*]Native icons and localized labels; centered buttons and automatic tooltip wrapping.
-[*]Move, resize, lock or reset layout; 10-100% background opacity (default 75%); remembers layout, filter, favorites and last page.
-[*]Client-only; English and Simplified Chinese.
+[*]Default-on Safe mode and red risk hints; confirmed restore defaults for the selected configuration.
+[*]Native sections, supported rich text, themes, item icons and wrapped tooltips.
+[*]Series-icon launcher, optional original blue phaseblade, right-drag positioning and default-on Status Buff.
+[*]Move, resize, lock or reset layout; background opacity 10–100%, default 75%.
+[*]Optional read-only provider panels with V1/V2 statistics and 24 aggregate LMC statistics; optional SBM native action integration.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Enter a world and press grave/tilde (left of 1; rebindable). Select or search for a setting; click its star to favorite. Drag sliders or click a value to edit; Enter applies, Esc or clicking outside cancels the draft. Drag the title bar or bottom-right grip to move or resize.
+Left-click the inventory launcher, press grave/tilde (rebindable), or right-click the Status Buff to toggle live config. Right-drag the launcher to move it. Select a page, search or star settings. In the live overlay, Enter submits text; Esc or outside click cancels the draft. Esc-to-close defaults off. Click Restore defaults twice within five seconds to reset eligible settings; Favorites and read-only panels have no reset.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Other players and servers need not install this mod; target mod requirements remain. Host & Play hosts request server changes via native approval; guests cannot edit server settings. Client sliders apply periodically; remote server sliders submit on release. Reload-required, read-only and unsupported complex settings remain excluded. Disabling Safe filter may bypass custom editor logic, not native permissions or reload checks; guests always use safe mode. Reset preserves unsupported lists, other configs and layout. We passed v2.0.1 release and joint regression checks; third-party mods may reject or defer changes.
+Client-only, no additional dependencies. Target mods keep their own installation requirements. Native server approval remains authoritative: hosts can request eligible server changes; guests can request only supported series settings when explicitly permitted, not the protection switch. Guests always use Safe mode. Disabling it may bypass custom editor logic, not permissions or reload checks. Unsupported complex/reload-required settings stay excluded; third-party callbacks may reject or defer changes. Status Buff uses one native slot and gives no bonuses.
 
 [hr][/hr]
 [h1]🇨🇳 模组实时配置器[/h1]
 [b]你的设置，由你掌控。[/b]
 [i]不中断游戏，自由微调。[/i]
 
-适用于泰拉瑞亚和 tModLoader 1.4.4 的轻量开源体验优化模组。
+适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-大型整合包中，调整一个设置往往需要反复切换菜单和游戏。我希望能在世界继续运行时自由微调，而不替代原生配置系统。
-
-[h2]⚡ 它有什么不同？[/h2]
-复用原生配置发现及保存机制，无自定义网络包或额外前置依赖。
+大型整合包中，调整一个设置往往需要反复切换菜单和游戏。我希望在世界继续运行时自由微调符合条件的设置，并复用原生配置保存机制。
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*]非暂停式浮动窗口，自动发现已加载模组的可编辑设置。
-[*]实时搜索模组、设置及提示，跨模组独立收藏。
-[*]支持复选框、滑块、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
-[*]版本化可选标量控件协议；安全过滤默认开启，仅单人及房主可切换。
-[*]五秒内二次确认恢复当前配置符合条件的默认值，收藏页隐藏按钮。
-[*]原生图标和本地化名称、按钮居中、长提示自动换行。
-[*]窗口可拖动、缩放、锁定及重置，背景不透明度 10-100%（默认 75%）；记忆布局、过滤偏好、收藏及上次页面。
-[*]纯客户端，中英双语。
+[*]非暂停式浮动窗口，自动发现已加载模组符合条件的设置。
+[*]按模组、设置及悬停提示搜索，跨模组独立收藏。
+[*]复选框、滑块、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
+[*]安全模式默认开启，红色风险提示；二次确认恢复当前配置默认值。
+[*]原生分区、受支持的富文本、主题、物品图标及自动换行提示。
+[*]系列图标快捷按钮、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
+[*]窗口可拖动、缩放、锁定、重置，背景不透明度 10–100%，默认 75%。
+[*]可选只读面板及 V1/V2 统计协议，LMC 自身 24 项汇总统计；可选 SBM 原生操作联动。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-进入世界后按数字 1 左侧的反引号 / 波浪号键（可改键），选择或搜索设置，点击星标收藏。拖动滑块或点击数值编辑，回车应用，Esc 或点击外部取消草稿。拖动标题栏或右下角移动、缩放窗口。
+左键背包快捷按钮、反引号 / 波浪号键（可改键）或右键状态 Buff 打开或关闭实时配置；右键拖动快捷按钮调整位置。选择配置页、搜索或点击星标。实时窗口内回车提交文本，Esc 或点击外部取消草稿；Esc 关闭窗口默认关闭。五秒内二次确认恢复符合条件的默认值，收藏页及只读面板不提供恢复按钮。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-其他玩家及服务器无需安装，目标模组自身要求不变。房主通过原生授权请求修改服务端设置，普通玩家不可编辑服务端设置。客户端滑块限频生效，远程服务端松开时提交。需重载、只读及复杂类型仍被过滤；关闭安全过滤可能绕过自定义控件逻辑，但不绕过原生权限及重载检查，访客强制开启。恢复默认值保留不支持的列表、其他配置及布局。我们已通过 v2.0.1 发行及联合回归验收；第三方模组可能延迟或拒绝修改。
+纯客户端，无额外前置依赖，目标模组自身安装要求不变。最终授权遵循原生服务端：房主可请求修改符合条件的服务端设置，普通玩家仅可在系列模组明确允许时请求修改受支持的设置，不能修改权限保护开关。访客始终使用安全模式；关闭安全模式可能绕过自定义编辑逻辑，但不绕过权限或重载检查。不支持复杂及需重载设置，第三方回调可能延迟或拒绝修改。状态 Buff 占用一个原生栏位，不提供额外属性。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
@@ -71,17 +63,15 @@ Other players and servers need not install this mod; target mod requirements rem
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]View the complete collection / 查看完整合集[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+💻 [url=https://github.com/AnakinHuang/SummonBuffManager]Summon & Buff Manager 召唤与Buff管理器[/url]
+💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]Equipment & Vanity Switch 装备与时装切换器[/url]
 
-All three mods work independently. / 三个模组均可独立运行。
+All five mods work independently; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 
 Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url] for inspiration.
-感谢 tModLoader 社区、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url] 与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url] 带来的启发。
+感谢 tModLoader 社区、Quick Mod Config 与 Quality of Terraria 带来的启发。
 
 [b]Made for players who want to fine-tune Terraria without interrupting the game.[/b]
 [b]献给每一位希望不中断游戏、自由调整泰拉瑞亚体验的玩家。[/b]
-
-[h2]v3.0.0 实时扩展与诊断[/h2]
-支持本地调试模式、可配置蓝色光剑快捷按钮、Esc 关闭开关、同步安全模式与红色风险提示，以及通用实时只读面板（MSL v3.0.0 提供运动统计）。
-Native color labels and localized enum choices with narrow-window fitting; author-declared risk tooltips. / 原生彩色名称与本地化枚举，窄窗口适配及作者声明的风险提示。

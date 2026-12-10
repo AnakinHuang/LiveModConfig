@@ -100,8 +100,8 @@ require("TryRestoreDefaults" in read("Common/Editing/ConfigEditor.cs"), "Restore
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-3.0.0-" in readme, "Historical released README badge retained until final publication")
-require("v4.1.0 Joint Validation Candidate" in readme, "Candidate notice (not a published version)")
+require("target-v4.1.1-" in readme and "v4.1.1 publication preparation" in readme, "Explicit staged release target")
+require("v4.1.0 Joint Validation Candidate" in readme and "not a published v4.1.1 package" in readme, "Accepted core notice; not a published version")
 if args.final:
     require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
@@ -152,28 +152,44 @@ require("if (rows.Count == before)" in ui_state, "No empty section heading")
 read_only_section = (root / "Common/UI/ReadOnlySection.cs").read_text(encoding="utf-8")
 read_only_row = (root / "Common/UI/ReadOnlyPanelRow.cs").read_text(encoding="utf-8")
 require("ReadOnlyStatisticsLayout.Section(new ReadOnlySection(group), afterGroup)" in ui_state and "Height.Set(34, 0);" in read_only_section and "new UIText(\"\", 1f)" in read_only_section and "0.78f" not in read_only_row and "ReadOnlySection.Fit(" in read_only_row and "footer: ConfigLocalization.OwnerFooter(source)" in read_only_row, "Read-only section and native-size statistics presentation")
-require("👈 <strong>Click / 点击</strong>" in read("README.md"), "HUD launcher direction hint")
+require("left-click the launcher" in readme and "Right-drag the launcher" in readme and "左键点击背包垃圾桶下方的快捷按钮" in readme and "右键拖动快捷按钮" in readme, "Current bilingual launcher action guidance")
+require("docs/assets/README.md" in readme and "historical" in read("docs/assets/README.md").lower(), "Historical launcher illustration provenance linked")
 require("var clear = new ClearSearchButton();" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state and 'TooltipText.Show(L("ClearSearch"))' in ui_state and 'clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };' in ui_state and 'var dismiss = new UIAutoScaleTextTextPanel<string>("X", 1f);' in ui_state, "Native trash search-clear icon, distinct window close and unchanged clear action")
 section = read("Common/UI/ConfigSectionHeader.cs")
 require("ChatManager.DrawColorCodedStringWithShadow" in section and "Color.White" in section and "HeaderScale = 0.95f" in section and "RichConfigText.Fit(caption, textWidth, HeaderScale)" in section, "Native rich Section color and font hierarchy")
 if args.final:
     for name, size in (("icon_48x48_blue_phaseblade.png", (48, 48)), ("icon_32x32_trash_slot.png", (32, 32)), ("background_52x52_trash_slot.png", (52, 52)), ("background_28x28_panel.png", (28, 28)), ("frame_28x28_panel.png", (28, 28))):
         require(png_size("docs/assets/" + name) == size and name in read("docs/assets/README.md") and name in read("docs/assets/helper_export_native_icons.cs.txt"), "HUD asset/provenance/export reference " + name)
-    require(png_size("docs/assets/icon_44x86_hud_launcher.png") == (44, 86) and "docs/assets/icon_44x86_hud_launcher.png" in readme and "icon_44x86_hud_launcher.png" in read("docs/assets/README.md") and "icon_44x86_hud_launcher.png" in read("docs/assets/compose_hud_launcher.py"), "README composed HUD reference and reproducibility")
+    require(png_size("docs/assets/icon_44x86_hud_launcher.png") == (44, 86) and "docs/assets/README.md" in readme and 'src="icon_44x86_hud_launcher.png"' in read("docs/assets/README.md") and "icon_44x86_hud_launcher.png" in read("docs/assets/compose_hud_launcher.py"), "README composed HUD reference and reproducibility")
     for name in ("icon.png", "icon_workshop.png"):
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/README.md", "docs/api_scalar_editor.md"):
         require(bool(read(name).strip()), "Empty " + name)
-    expected = ["demo_1.png", "demo_2.png", "demo_en_3.png", "demo_zh_3.png", "settings_en_1.png", "settings_en_2.png", "settings_zh_1.png", "settings_zh_2.png"]
-    seen = {}
-    for name in expected:
-        rel = "docs/screenshots/" + name
-        require(png_size(rel) is not None and rel in readme, "Missing screenshot/reference " + rel)
-        if (root / rel).is_file():
-            digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
-            if digest in seen:
-                require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
-            seen[digest] = name
+# Selected publication screenshots are required on this staging branch.
+expected = {
+    "screenshot_scalar_editors_en.png": "715bc2d20b559322dcafca842859ab548dddb49463ed64b18c592c1cc826eac1",
+    "screenshot_scalar_editors_zh.png": "127bbb44b7f977d3c38a6db3b1e40df0c83c8b12ae9059ac77f808f56e39f5c5",
+    "screenshot_launcher_en.png": "3a6e27f512d2944d8428fb431be9d7215423b52beaa8636ad5d5ba031faa7307",
+    "screenshot_launcher_zh.png": "9f04a9968d96edfae9ca84b7f907efb31ed532368294842c65da440a3fa5a03a",
+    "screenshot_search_favorites_en.png": "c3d118954b6483470557e548c8852260fb78d3e6437bab463629718b74b1d78e",
+    "screenshot_search_favorites_zh.png": "d322ece363d8269f8d2c1ed299ba300b2b783e215b842fd3f49dbd031841d798",
+    "screenshot_read_only_panel_en.png": "8534aed424719b5305372910c42c7b0e3d0247f4acdac6cbc0ee6f0f9fb68380",
+    "screenshot_read_only_panel_zh.png": "15bac4e0684fe71816d994b185a084cb6e0b9d2bfc5dc5c0a15ae74b68321ca3",
+}
+seen = {}
+positions = []
+for name, expected_digest in expected.items():
+    rel = "docs/screenshots/" + name
+    require(png_size(rel) is not None and readme.count(rel) == 1, "Missing or repeated screenshot/reference " + rel)
+    if rel in readme:
+        positions.append(readme.index(rel))
+    if (root / rel).is_file():
+        digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+        require(digest == expected_digest, "Selected screenshot bytes differ: " + rel)
+        if digest in seen:
+            require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
+        seen[digest] = name
+require(positions == sorted(positions) and len(positions) == len(expected), "Selected screenshot order (EN then ZH)")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -221,7 +237,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "bf5a1e552604c883cf4e6bd21d1f5008b229817b", "Canonical five-mod standard blob")
+require(standard_hash == "ad38eff03646caae014185dd4d891da1d43d4ba8", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")

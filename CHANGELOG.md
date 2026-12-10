@@ -1,5 +1,23 @@
 # 📋 Changelog
 
+## 4.1.1 - Series Consolidation (publication preparation)
+
+- Consolidate non-pausing live configuration, search, favorites, safe mode and confirmed scalar default restoration.
+- Mirror eligible native sections, themes, rich labels, text palettes, tooltip catalogs and optional source attribution; unify typed read-only statistics presentation.
+- Default series-icon launcher, optional legacy blue phaseblade, native Status Buff and optional SBM Native Action; native input and overlay input retain separate commit rules.
+- Add 24 aggregate LMC statistics, V2 provider panels and additive public APIs while preserving V1.
+- Honor explicit supported MSL/SBM/EVS guest edit capability, excluding the protection switch; native server authorization remains authoritative.
+- Unified bilingual localization, Icon v2, curated screenshots and publication resources.
+
+### 🇨🇳 中文更新日志
+
+- 整合非暂停式实时配置、搜索、收藏、安全模式及二次确认恢复标量默认值。
+- 同步符合条件的原生分区、主题、富文本、文本调色板、悬停提示目录及可选所属模组提示；统一类型化只读统计显示。
+- 默认系列图标快捷按钮、可选旧版蓝色光剑、原生状态 Buff 及可选 SBM 原生操作；原生输入与实时窗口输入保留各自的提交规则。
+- 24 项 LMC 汇总统计、V2 提供者面板及增量式公共 API，保留 V1。
+- 遵循 MSL/SBM/EVS 明确开放的受支持访客修改能力，排除权限保护开关；最终授权遵循原生服务端。
+- 统一双语本地化、Icon v2、精选截图及发行资源。
+
 ## 3.0.0 - Live Extensions & Diagnostics
 
 - Lower window opacity to 10%; refine outlined pixel +/- icons; use a blue phaseblade launcher below the native trash slot with right-drag positioning and optional inventory-only visibility (on by default); Escape-to-close defaults off; red risk warnings appear only in hover tooltips, with red native Safe Mode row.
