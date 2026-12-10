@@ -10,13 +10,16 @@ The five source PNG files are unchanged copies from [Terraria 1.4.0.1 texture pa
 | background_28x28_panel.png | Images/UI/PanelBackground | 28 x 28 |
 | frame_28x28_panel.png | Images/UI/PanelBorder | 28 x 28 |
 
-The historical launcher used a native UIPanel and UIImage with BluePhaseblade; the trash slot uses InventoryBack7 and Trash. The accepted v4.1.0 core defaults to the series 30px icon in its 36px launcher hitbox; BluePhaseblade is the optional alternate appearance. See the [current real screenshot gallery](../../README.md#screenshots). The composition below illustrates the historical appearance only, not the current default.
+## Classic and current launcher appearances / 经典与新版快捷按钮
 
-<img src="icon_44x86_hud_launcher.png" width="44" height="86" alt="Historical offline blue phaseblade launcher reference">
+The historical launcher used a native UIPanel and UIImage with BluePhaseblade; the trash slot uses InventoryBack7 and Trash. The accepted v4.1.0 core defaults to the exact 30px root small icon in its 36px launcher hitbox; the original BluePhaseblade remains an independently selectable alternate appearance (default off), not a removed feature. See the [README comparison](../../README.md#hud-launcher) and [real screenshot gallery](../../README.md#screenshots).
 
-👈 <strong>Click / 点击</strong> — historical reference caption; current interactions are left-click to toggle and right-drag to reposition.
+| Classic blue phaseblade / 经典蓝色光剑 | Current series icon / 新版系列图标 |
+| :---: | :---: |
+| <img src="icon_44x86_hud_launcher.png" width="44" height="86" alt="Classic offline blue phaseblade launcher reference"> | <img src="icon_44x86_hud_launcher_v2.png" width="44" height="86" alt="Current offline series icon launcher reference"> |
+| Still selectable / 仍可选用 | Default / 默认外观 |
 
-The five individual source PNGs remain unchanged. `icon_44x86_hud_launcher.png` is a separate offline reference composition, not a resource-pack-aware screenshot. It uses the 52x52 slot scaled to 44x44 (0.85 default anchor scale, rounded to whole pixels), the 32x32 trash sprite scaled to 27x27 and centered, a 6-pixel gap, and a centered 36x36 UIPanel-style launcher with 12-pixel nine-slice corners, 2-pixel padding, a 32x32 blue phaseblade and actual normal-state colors (background RGBA 23,34,56,220; border RGB 190,155,75). Only the native white panel masks receive those runtime tints; original textures are unmodified. Nearest-neighbor scaling and alpha composition are used throughout. Recreate the composition from the five local textures with `python docs/assets/compose_hud_launcher.py` (Pillow required only for this optional documentation task). The runtime mod has no new dependency.
+Both are documentation-only offline reference compositions, not resource-pack-aware screenshots. The five source PNGs and the original classic composite are retained byte-for-byte. Both images use the 52x52 slot scaled to 44x44 (0.85 default anchor scale, rounded to whole pixels), the 32x32 trash sprite scaled to 27x27 and centered, a 6-pixel gap, and a centered 36x36 UIPanel-style launcher with 12-pixel nine-slice corners, 2-pixel padding and actual normal-state colors (background RGBA 23,34,56,220; border RGB 190,155,75). The classic blade is 32x32 at offset (2,2); the current original 30x30 root `icon_small.png` (also the byte-identical Status Buff texture) is centered at (3,3), without resampling. Only the native white panel masks receive the runtime tints; original textures are unmodified. Nearest-neighbor scaling and alpha composition are used. Recreate both with `python docs/assets/compose_hud_launcher.py` (optional Pillow). The script preserves the original classic file if its pixels match; it refuses silent replacement when they differ. No runtime dependency or AI artwork.
 
 ## Optional exact export from the installed target build
 

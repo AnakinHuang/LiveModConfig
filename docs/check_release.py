@@ -154,6 +154,19 @@ read_only_row = (root / "Common/UI/ReadOnlyPanelRow.cs").read_text(encoding="utf
 require("ReadOnlyStatisticsLayout.Section(new ReadOnlySection(group), afterGroup)" in ui_state and "Height.Set(34, 0);" in read_only_section and "new UIText(\"\", 1f)" in read_only_section and "0.78f" not in read_only_row and "ReadOnlySection.Fit(" in read_only_row and "footer: ConfigLocalization.OwnerFooter(source)" in read_only_row, "Read-only section and native-size statistics presentation")
 require("left-click the launcher" in readme and "Right-drag the launcher" in readme and "左键点击背包垃圾桶下方的快捷按钮" in readme and "右键拖动快捷按钮" in readme, "Current bilingual launcher action guidance")
 require("docs/assets/README.md" in readme and "historical" in read("docs/assets/README.md").lower(), "Historical launcher illustration provenance linked")
+# Both original and current launcher reference compositions are documentation-only.
+launcher_refs = {
+    "icon_44x86_hud_launcher.png": "5432b1f811c0d3e3a08ea5c31ae047ce7896252d",
+    "icon_44x86_hud_launcher_v2.png": "af38adc95a64ddc692bc62862fc8749ac3ca1b4a",
+}
+for name, expected_blob in launcher_refs.items():
+    rel = "docs/assets/" + name
+    require(png_size(rel) == (44, 86) and readme.count(rel) == 1 and ('src="' + name + '"') in read("docs/assets/README.md"), "Launcher comparison reference " + name)
+    if (root / rel).is_file():
+        raw = (root / rel).read_bytes()
+        require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected_blob, "Launcher composition bytes " + name)
+require("Still selectable / 仍可选用" in readme and "Default / 默认外观" in readme and "Enable alternate launcher appearance" in readme and "启用备用快捷按钮外观" in readme, "Classic and current appearance guidance")
+require("icon_44x86_hud_launcher_v2.png" in read("docs/assets/compose_hud_launcher.py"), "Current launcher reference reproducibility")
 require("var clear = new ClearSearchButton();" in ui_state and "new UIImage(TextureAssets.Trash)" in ui_state and 'TooltipText.Show(L("ClearSearch"))' in ui_state and 'clear.OnLeftClick += (_, _) => { FocusInput(null); SetQuery(""); };' in ui_state and 'var dismiss = new UIAutoScaleTextTextPanel<string>("X", 1f);' in ui_state, "Native trash search-clear icon, distinct window close and unchanged clear action")
 section = read("Common/UI/ConfigSectionHeader.cs")
 require("ChatManager.DrawColorCodedStringWithShadow" in section and "Color.White" in section and "HeaderScale = 0.95f" in section and "RichConfigText.Fit(caption, textWidth, HeaderScale)" in section, "Native rich Section color and font hierarchy")
@@ -237,7 +250,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "ad38eff03646caae014185dd4d891da1d43d4ba8", "Canonical five-mod standard blob")
+require(standard_hash == "dfff1891a20fac307e097c40f3c62f455caf68fb", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")

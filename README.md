@@ -15,7 +15,7 @@
 
 [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) · [📦 Releases](https://github.com/AnakinHuang/LiveModConfig/releases) · [💬 Issues](https://github.com/AnakinHuang/LiveModConfig/issues) · [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) · [简体中文](#simplified-chinese) · [Screenshots / 游戏截图](#screenshots)
+[English](#english) · [简体中文](#simplified-chinese) · [HUD launcher / 快捷按钮](#hud-launcher) · [Screenshots / 游戏截图](#screenshots)
 
 </div>
 
@@ -114,6 +114,29 @@ LMC 为纯客户端，其他玩家及服务器无需安装，目标模组自身�
 
 客户端及单人滑块限频保存，远程服务端滑块松开时提交。本地观察到预期值不等于收到对应的授权确认，实际回复以原生服务端消息为准。第三方 setter、序列化及回调可能延迟、拒绝修改或产生副作用；不支持的类型有意排除，敏感字符串不会自动遮盖。只读面板展示提供者的数据，不是可编辑设置；不可用数据不等于零。无自定义网络包或额外前置依赖，不保证兼容所有模组或零性能开销。中英双语。
 
+<a id="hud-launcher"></a>
+
+## 🎮 HUD launcher — classic to current / HUD 快捷按钮 · 从经典到新版
+
+<div align="center">
+
+<table>
+<tr><th>Classic Blue Phaseblade<br>经典蓝色光剑</th><th></th><th>Current LMC icon<br>新版 LMC 图标</th></tr>
+<tr><td align="center"><img src="docs/assets/icon_44x86_hud_launcher.png" width="44" height="86" alt="Classic blue phaseblade launcher below the native inventory trash slot"></td><td align="center"><strong>→</strong></td><td align="center"><img src="docs/assets/icon_44x86_hud_launcher_v2.png" width="44" height="86" alt="Current LMC icon launcher below the same native inventory trash slot"></td></tr>
+<tr><td align="center">Still selectable / 仍可选用</td><td></td><td align="center">Default / 默认外观</td></tr>
+</table>
+
+👈 <strong>Left-click / 左键点击</strong> — Toggle live config / 打开或关闭实时配置  
+<strong>Right-drag / 右键拖动</strong> — Reposition / 调整位置
+
+</div>
+
+The original blue phaseblade is part of LMC's identity, not a removed feature. The v4.1.1 target defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings → Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
+
+蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 目标版本默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 → 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
+
+*Native texture reference compositions, not screenshots; 44 × 86 px each. Only the button icon differs. See [asset provenance and reproduction](docs/assets/README.md) and the real [in-game gallery](#screenshots). / 原生纹理合成示意，并非实机截图；每张 44 × 86 像素，仅按钮图标不同。资源来源及复现方式见上方链接。*
+
 <a id="screenshots"></a>
 
 ## 📸 Screenshots / 游戏截图
@@ -154,7 +177,7 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 [CHANGELOG.md](CHANGELOG.md) · [Release notes / 发行说明](RELEASE_NOTES.md) · [Development Standard / 开发规范](docs/development_standard.md) · [Historical releases / 历史版本](docs/releases/README.md)
 
-[Scalar editor API / 标量控件协议](docs/api_scalar_editor.md) · [Read-only Panel API / 只读面板协议](docs/api_read_only_panel_v1.md) · [Statistics V2 / 统计协议](docs/api_statistics_v2.md) · [HUD & Statistics V1](docs/api_public_v1.md) · [Historical HUD artwork / 历史 HUD 示意图与资源来源](docs/assets/README.md)
+[Scalar editor API / 标量控件协议](docs/api_scalar_editor.md) · [Read-only Panel API / 只读面板协议](docs/api_read_only_panel_v1.md) · [Statistics V2 / 统计协议](docs/api_statistics_v2.md) · [HUD & Statistics V1](docs/api_public_v1.md) · [HUD artwork / HUD 示意图与资源来源](docs/assets/README.md)
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 

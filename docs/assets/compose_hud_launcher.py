@@ -1,4 +1,4 @@
-"""Rebuild the documentation-only native HUD reference. Optional Pillow; no runtime dependency."""
+"""Rebuild documentation-only native HUD references. Optional Pillow; no runtime dependency."""
 from pathlib import Path
 from PIL import Image, ImageChops
 
@@ -31,8 +31,29 @@ slot.alpha_composite(trash, ((44 - 27) // 2, (44 - 27) // 2))
 button = tinted(nine_slice(load("background_28x28_panel.png")), (23, 34, 56, 220))
 button.alpha_composite(tinted(nine_slice(load("frame_28x28_panel.png")), (190, 155, 75, 255)))
 blade = load("icon_48x48_blue_phaseblade.png").resize((32, 32), Image.Resampling.NEAREST)
-button.alpha_composite(blade, (2, 2))
-result = Image.new("RGBA", (44, 86))
-result.alpha_composite(slot, (0, 0))
-result.alpha_composite(button, (4, 50))
-result.save(root / "icon_44x86_hud_launcher.png")
+
+
+def compose(icon, offset):
+    panel = button.copy()
+    panel.alpha_composite(icon, offset)
+    result = Image.new("RGBA", (44, 86))
+    result.alpha_composite(slot, (0, 0))
+    result.alpha_composite(panel, (4, 50))
+    return result
+
+
+classic = compose(blade, (2, 2))
+classic_path = root / "icon_44x86_hud_launcher.png"
+# Retain the historical artifact bytes if its original pixels are reproduced.
+if classic_path.exists():
+    if classic.tobytes() != load(classic_path.name).tobytes():
+        raise ValueError("Historical launcher pixels differ; review source textures before replacing")
+else:
+    classic.save(classic_path)
+
+# Use the actual root small icon, not an enlarged/redrawn replacement.
+small = Image.open(root.parents[1] / "icon_small.png").convert("RGBA")
+if small.size != (30, 30):
+    raise ValueError("Expected the original 30x30 LMC small icon")
+current = compose(small, (3, 3))
+current.save(root / "icon_44x86_hud_launcher_v2.png")
