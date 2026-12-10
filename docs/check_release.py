@@ -37,7 +37,7 @@ expected_title = "[c/83B9F5:Live Mod] [c/E3C989:Config] [c/83B9F5:模组实时][
 require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
 clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
 require(clean_title == "Live Mod Config 模组实时配置器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
-require(build.get("version") == "4.1.0", "Joint validation candidate version")
+require(build.get("version") == "4.1.1", "IV.3 stable release candidate version")
 require(build.get("side") == "Client", "Expected Client side")
 require(build.get("homepage") == "https://github.com/AnakinHuang/LiveModConfig", "Source homepage")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
@@ -103,7 +103,7 @@ readme = read("README.md")
 require("target-v4.1.1-" in readme and "v4.1.1 publication preparation" in readme, "Explicit staged release target")
 require("v4.1.0 Joint Validation Candidate" in readme and "not a published v4.1.1 package" in readme, "Accepted core notice; not a published version")
 if args.final:
-    require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
+    require(False, "IV.3 candidate: package, runtime and publication acceptance remain pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
 require("## 3.0.0 " in read("CHANGELOG.md"), "Historical release changelog retained")
 for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review_v3.0.0.md", "docs/development_standard.md"):
