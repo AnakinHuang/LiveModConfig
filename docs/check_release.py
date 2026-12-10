@@ -250,7 +250,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "5bede2513ed9698e699a5c9429a342f4ba0fe2c6", "Canonical five-mod standard blob")
+require(standard_hash == "0387aa096713381a323ee55d5252beaac29e140a", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -377,7 +377,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "8f2748a3089065933e07cfe88ad17a61c41f79d1", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "8b2bcff9e5f8a0ade076ba68b135657b0335b9b9", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)

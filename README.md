@@ -133,7 +133,7 @@ LMC 为纯客户端，其他玩家及服务器无需安装，目标模组自身�
 
 The original blue phaseblade is part of LMC's identity, not a removed feature. v4.1.1 defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings -> Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
 
-蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 目标版本默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 -> 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
+蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 -> 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
 
 *Native texture reference compositions, not screenshots; 44 x 86 px each. Only the button icon differs. See [asset provenance and reproduction](docs/assets/README.md) and the real [in-game gallery](#screenshots). / 原生纹理合成示意，并非实机截图；每张 44 x 86 像素，仅按钮图标不同。资源来源及复现方式见上方链接。*
 
@@ -187,7 +187,7 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 - <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
 - <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)
 - <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368)
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
