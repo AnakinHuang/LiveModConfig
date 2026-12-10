@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-## 4.1.1 - Series Consolidation (publication preparation)
+## 4.1.1 - Series Consolidation
 
 - Consolidate non-pausing live configuration, search, favorites, safe mode and confirmed scalar default restoration.
 - Mirror eligible native sections, themes, rich labels, text palettes, tooltip catalogs and optional source attribution; unify typed read-only statistics presentation.

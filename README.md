@@ -7,9 +7,9 @@
 **Your settings. Your control.**  
 *Fine-tune without interruption.*
 
-![Target version](https://img.shields.io/badge/target-v4.1.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Version](https://img.shields.io/badge/version-v4.1.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 publication preparation / 正式发行准备** - v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
@@ -131,7 +131,7 @@ LMC 为纯客户端，其他玩家及服务器无需安装，目标模组自身�
 
 </div>
 
-The original blue phaseblade is part of LMC's identity, not a removed feature. The v4.1.1 target defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings -> Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
+The original blue phaseblade is part of LMC's identity, not a removed feature. v4.1.1 defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings -> Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
 
 蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 目标版本默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 -> 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
 

@@ -1,6 +1,6 @@
 # Live Mod Config v4.1.1 - Series Consolidation
 
-> Publication preparation / 正式发行准备 - accepted v4.1.0 core; final v4.1.1 package and publication gates remain pending.
+> v4.1.1 Stable / 稳定版 - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
 
 **Your settings. Your control.**
 
