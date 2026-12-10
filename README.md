@@ -9,11 +9,11 @@
 
 ![Version](https://img.shields.io/badge/version-v4.1.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update complete. / 最终维护者验收已完成，工坊更新完成。
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [📦 Releases](https://github.com/AnakinHuang/LiveModConfig/releases) / [💬 Issues](https://github.com/AnakinHuang/LiveModConfig/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 [English](#english) / [简体中文](#simplified-chinese) / [HUD launcher / 快捷按钮](#hud-launcher) / [Screenshots / 游戏截图](#screenshots)
 
@@ -48,7 +48,7 @@ On an editable configuration page, click **Restore defaults**, then **Confirm re
 
 LMC's own settings are hidden from its live list by default. Enable **Show own settings** in native Mod Configuration to pin the eligible page; the visibility switch itself is native-only.
 
-### 🛠️ Compatibility
+### 🛠️ Stability & Compatibility
 
 | Setting type | Supported control |
 | --- | --- |
@@ -97,7 +97,7 @@ Client/single-player slider writes are throttled; remote server sliders submit o
 
 LMC 自身设置默认不出现在实时列表；在原生模组配置启用「显示自身设置」后，符合条件的页面置顶，该显示开关只能在原生设置修改。
 
-### 🛠️ 兼容性
+### 🛠️ 稳定性与兼容性
 
 | 设置类型 | 支持的控件 |
 | --- | --- |
@@ -185,10 +185,10 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)
-- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368)
+- <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter)
+- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) / [💻 GitHub](https://github.com/AnakinHuang/SummonBuffManager)
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) / [💻 GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch)
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 
