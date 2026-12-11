@@ -1,0 +1,37 @@
+// Optional local development helper. Copy to Common/ExportNativeIcons.cs,
+// build, run /lmcexportnativeicons in a world, then remove before release.
+using System.IO;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+namespace LiveModConfig.Common;
+
+public sealed class ExportNativeIcons : ModCommand
+{
+    public override CommandType Type => CommandType.Chat;
+    public override string Command => "lmcexportnativeicons";
+    public override string Description => "Export native HUD textures for documentation.";
+
+    public override void Action(CommandCaller caller, string input, string[] args)
+    {
+        string folder = Path.Combine(Main.SavePath, "NativeIconExport");
+        Directory.CreateDirectory(folder);
+        Main.instance.LoadItem(ItemID.BluePhaseblade);
+        Save(TextureAssets.Item[ItemID.BluePhaseblade].Value, Path.Combine(folder, "icon_48x48_blue_phaseblade.png"));
+        Save(TextureAssets.Trash.Value, Path.Combine(folder, "icon_32x32_trash_slot.png"));
+        Save(TextureAssets.InventoryBack7.Value, Path.Combine(folder, "background_52x52_trash_slot.png"));
+        Save(Main.Assets.Request<Texture2D>("Images/UI/PanelBackground", AssetRequestMode.ImmediateLoad).Value, Path.Combine(folder, "background_28x28_panel.png"));
+        Save(Main.Assets.Request<Texture2D>("Images/UI/PanelBorder", AssetRequestMode.ImmediateLoad).Value, Path.Combine(folder, "frame_28x28_panel.png"));
+        caller.Reply("Native icon PNGs exported to " + folder);
+    }
+
+    private static void Save(Texture2D texture, string path)
+    {
+        using var stream = File.Create(path);
+        texture.SaveAsPng(stream, texture.Width, texture.Height);
+    }
+}
