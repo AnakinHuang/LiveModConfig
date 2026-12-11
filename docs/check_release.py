@@ -178,14 +178,25 @@ if args.final:
         require(name in readme, "Missing README icon reference " + name)
     for name in ("docs/releases/v1.0.0.md", "docs/releases/README.md", "docs/api_scalar_editor.md"):
         require(bool(read(name).strip()), "Empty " + name)
-# Selected publication screenshots are required on this staging branch.
+# Final collection artwork: preserve the exact uploaded bytes.
+for collection_rel, collection_blob in {
+    "docs/assets/collection/background/background.png": "8e716408a7b7e8de6cb38bdc3f41bcb173935186",
+    "docs/assets/collection/cover/cover.png": "9664dc5914e198ede7b10f831c2b55ede7ab4829",
+    "docs/assets/collection/title_divider.png": "85881916656f6e208a80ec0cefaaf9405f365e3d",
+    "docs/assets/collection/title_en.png": "96ccfb63cfe1419f55942970327a79bf1f0eec54",
+    "docs/assets/collection/title_slogan.png": "01dbab02583cb94d5efb922e879eb37d4af6b74d",
+    "docs/assets/collection/title_zh.png": "6c55c4ae0a6b4c24b79f84c0673df5f03264d46c",
+}.items():
+    collection_path = root / collection_rel
+    collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
+    require(hashlib.sha1(b"blob " + str(len(collection_raw)).encode() + b"\0" + collection_raw).hexdigest() == collection_blob, "Collection artwork bytes: " + collection_rel)
+require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
+# Selected publication screenshots follow the v4.2.0 Workshop gallery.
 expected = {
-    "screenshot_scalar_editors_en.png": "715bc2d20b559322dcafca842859ab548dddb49463ed64b18c592c1cc826eac1",
-    "screenshot_scalar_editors_zh.png": "127bbb44b7f977d3c38a6db3b1e40df0c83c8b12ae9059ac77f808f56e39f5c5",
+    "screenshot_map_portrait_v420_en.png": "eea130434f563cb126b3dbd79ad96864f163ad826f313193a907743355bfdafd",
+    "screenshot_map_portrait_v420_zh.png": "e31fc9d874ba6a590353abc2f0cf6e501feae5015a7309a9d622bd6bb4100dc8",
     "screenshot_launcher_en.png": "3a6e27f512d2944d8428fb431be9d7215423b52beaa8636ad5d5ba031faa7307",
     "screenshot_launcher_zh.png": "9f04a9968d96edfae9ca84b7f907efb31ed532368294842c65da440a3fa5a03a",
-    "screenshot_search_favorites_en.png": "c3d118954b6483470557e548c8852260fb78d3e6437bab463629718b74b1d78e",
-    "screenshot_search_favorites_zh.png": "d322ece363d8269f8d2c1ed299ba300b2b783e215b842fd3f49dbd031841d798",
     "screenshot_read_only_panel_en.png": "8534aed424719b5305372910c42c7b0e3d0247f4acdac6cbc0ee6f0f9fb68380",
     "screenshot_read_only_panel_zh.png": "15bac4e0684fe71816d994b185a084cb6e0b9d2bfc5dc5c0a15ae74b68321ca3",
 }

@@ -161,33 +161,25 @@ The original blue phaseblade is part of LMC's identity, not a removed feature. T
 
 ## 📸 Screenshots / 游戏截图
 
-> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
+> Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
-Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical settings, providers or search queries. / 已验收核心的真实实机画面；双语组展示同类功能，不一定采用相同设置、提供者或搜索条件。
-
-### Live scalar editors and precise input / 实时标量编辑与精确输入
+### Live configuration in gameplay / 实际游戏中的实时配置
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_scalar_editors_en.png" width="420" alt="Live scalar editors and precise input"> | <img src="docs/screenshots/screenshot_scalar_editors_zh.png" width="420" alt="实时标量编辑与精确输入"> |
+| <img src="docs/screenshots/screenshot_map_portrait_v420_en.png" width="420" alt="Live configuration in gameplay"> | <img src="docs/screenshots/screenshot_map_portrait_v420_zh.png" width="420" alt="实际游戏中的实时配置"> |
 
-### Inventory launcher and hover actions / 背包快捷按钮及悬停操作
-
-| English | 简体中文 |
-| --- | --- |
-| <img src="docs/screenshots/screenshot_launcher_en.png" width="420" alt="Inventory launcher and hover actions"> | <img src="docs/screenshots/screenshot_launcher_zh.png" width="420" alt="背包快捷按钮及悬停操作"> |
-
-### Search and favorite settings / 搜索与收藏设置
+### Inventory launcher and hover actions / 背包快捷按钮及悬停提示
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_search_favorites_en.png" width="420" alt="Search and favorite settings"> | <img src="docs/screenshots/screenshot_search_favorites_zh.png" width="420" alt="搜索与收藏设置"> |
+| <img src="docs/screenshots/screenshot_launcher_en.png" width="420" alt="Inventory launcher and hover actions"> | <img src="docs/screenshots/screenshot_launcher_zh.png" width="420" alt="背包快捷按钮及悬停提示"> |
 
-### External provider read-only statistics / 跨模组只读统计
+### Cross-mod read-only statistics / 跨模组只读统计
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_read_only_panel_en.png" width="420" alt="External provider read-only statistics"> | <img src="docs/screenshots/screenshot_read_only_panel_zh.png" width="420" alt="跨模组只读统计"> |
+| <img src="docs/screenshots/screenshot_read_only_panel_en.png" width="420" alt="Cross-mod read-only statistics"> | <img src="docs/screenshots/screenshot_read_only_panel_zh.png" width="420" alt="跨模组只读统计"> |
 
 ## 📦 Installation / 安装
 

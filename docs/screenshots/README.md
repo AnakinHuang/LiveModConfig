@@ -15,15 +15,19 @@ We corrected the duplicate demo_zh_3.png at 6bc7254. All eight screenshot blobs 
 
 ## Current selected gallery / 当前精选截图
 
+README and Workshop order, English then Simplified Chinese. / README 与工坊顺序一致，每组英文在前。
+
 | Feature / 功能 | English | 简体中文 |
 | --- | --- | --- |
-| Live scalar editors / 实时标量编辑 | [EN](screenshot_scalar_editors_en.png) | [ZH](screenshot_scalar_editors_zh.png) |
-| Inventory launcher / 背包快捷按钮 | [EN](screenshot_launcher_en.png) | [ZH](screenshot_launcher_zh.png) |
-| Search and favorites / 搜索与收藏 | [EN](screenshot_search_favorites_en.png) | [ZH](screenshot_search_favorites_zh.png) |
-| Read-only statistics / 只读统计 | [EN](screenshot_read_only_panel_en.png) | [ZH](screenshot_read_only_panel_zh.png) |
+| Live configuration in gameplay / 实际游戏中的实时配置 | [EN](screenshot_map_portrait_v420_en.png) | [ZH](screenshot_map_portrait_v420_zh.png) |
+| Inventory launcher and hover actions / 背包快捷按钮及悬停提示 | [EN](screenshot_launcher_en.png) | [ZH](screenshot_launcher_zh.png) |
+| Cross-mod read-only statistics / 跨模组只读统计 | [EN](screenshot_read_only_panel_en.png) | [ZH](screenshot_read_only_panel_zh.png) |
 
-Selected real captures from the accepted core; pairs illustrate the same feature, not necessarily identical values, providers or search queries. No additional capture is required. Preserve original bytes and historical files. These docs are excluded from the runtime package.
+Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
-Current selected captures retain their original Icon v2 appearance; current approved artwork uses Icon v3. No retouching or new capture is required for this documentation-only update. Bilingual pairs illustrate the same feature, not necessarily identical values or scenes. See the [current README gallery](../../README.md). Documentation images are excluded from the runtime package.
+### Archived gallery / 历史图册
 
-精选实机截图保留拍摄时的 Icon v2 外观，现行正式美术为 Icon v3。此次文档更新不修改图片或新增截图；双语组展示同类功能，不保证相同数值或场景。文档图片不进入运行包。
+- [EN](./screenshot_scalar_editors_en.png) / [ZH](./screenshot_scalar_editors_zh.png)
+- [EN](./screenshot_search_favorites_en.png) / [ZH](./screenshot_search_favorites_zh.png)
+
+[README gallery / 首页图册](../../README.md)
