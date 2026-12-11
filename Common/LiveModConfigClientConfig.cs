@@ -1,11 +1,15 @@
 using LiveModConfig.Common.UI;
 using System;
 using System.ComponentModel;
+using System.Runtime.Serialization;
+using Newtonsoft.Json;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using LiveModConfig.Common.Editing;
 
 namespace LiveModConfig.Common;
+
+public enum LauncherVisibilityMode { InventoryOnly = 0, Always = 1, Hidden = 2 }
 
 // Native client preferences; no extra packets or per-world configuration.
 [BackgroundColor(35, 59, 89, 216)]
@@ -23,17 +27,41 @@ public sealed class LiveModConfigClientConfig : ModConfig
     public bool ShowOwnSettings;
 
     [Header("Launcher")]
-    [DefaultValue(true)]
+    [DefaultValue(LauncherVisibilityMode.InventoryOnly)]
     [BackgroundColor(54, 84, 119, 224)]
-    public bool ShowLauncher;
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Include)]
+    public LauncherVisibilityMode LauncherVisibility = LauncherVisibilityMode.InventoryOnly;
+
+    internal bool ShowLauncher => LauncherVisibility is LauncherVisibilityMode.InventoryOnly or LauncherVisibilityMode.Always;
+    internal bool LauncherInventoryOnly => LauncherVisibility == LauncherVisibilityMode.InventoryOnly;
+
+    private bool? legacyShow, legacyInventory;
+    [JsonProperty("ShowLauncher", DefaultValueHandling = DefaultValueHandling.Include)]
+    private bool? LegacyShow { set => legacyShow = value; }
+    [JsonProperty("LauncherInventoryOnly", DefaultValueHandling = DefaultValueHandling.Include)]
+    private bool? LegacyInventory { set => legacyInventory = value; }
+
+    [OnDeserializing]
+    private void BeginLauncherMigration(StreamingContext _)
+    {
+        LauncherVisibility = (LauncherVisibilityMode)(-1);
+        legacyShow = legacyInventory = null;
+    }
+
+    [OnDeserialized]
+    private void CompleteLauncherMigration(StreamingContext _)
+    {
+        if (LauncherVisibility == (LauncherVisibilityMode)(-1))
+            LauncherVisibility = legacyShow == false ? LauncherVisibilityMode.Hidden :
+                legacyInventory == false ? LauncherVisibilityMode.Always : LauncherVisibilityMode.InventoryOnly;
+        else if (LauncherVisibility is not (LauncherVisibilityMode.InventoryOnly or LauncherVisibilityMode.Always or LauncherVisibilityMode.Hidden))
+            LauncherVisibility = LauncherVisibilityMode.InventoryOnly;
+        legacyShow = legacyInventory = null;
+    }
 
     [DefaultValue(true)]
     [BackgroundColor(54, 84, 119, 224)]
-    public bool LauncherInventoryOnly;
-
-    [DefaultValue(true)]
-    [BackgroundColor(54, 84, 119, 224)]
-    public bool AnchorLauncherToInventory;
+    public bool AnchorLauncherToInventory = true;
 
     [DefaultValue(-1)]
     [Range(-1, 100)]
@@ -41,7 +69,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [BackgroundColor(54, 84, 119, 224)]
     [SliderColor(131, 185, 245)]
     [CustomModConfigItem(typeof(IntegerPrecisionElement))]
-    public int LauncherX;
+    public int LauncherX = -1;
 
     [DefaultValue(-1)]
     [Range(-1, 100)]
@@ -49,7 +77,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [BackgroundColor(54, 84, 119, 224)]
     [SliderColor(131, 185, 245)]
     [CustomModConfigItem(typeof(IntegerPrecisionElement))]
-    public int LauncherY;
+    public int LauncherY = -1;
 
     [DefaultValue(false)]
     [BackgroundColor(54, 84, 119, 224)]
@@ -63,7 +91,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
     [Header("StatusDisplay")]
     [DefaultValue(true)]
     [BackgroundColor(54, 84, 119, 224)]
-    public bool ShowStatusBuff;
+    public bool ShowStatusBuff = true;
 
     [DefaultValue(true)]
     [BackgroundColor(54, 84, 119, 224)]
@@ -71,7 +99,7 @@ public sealed class LiveModConfigClientConfig : ModConfig
 
     [DefaultValue(true)]
     [BackgroundColor(116, 46, 53)]
-    public bool SafeMode;
+    public bool SafeMode = true;
 
     [Header("Diagnostics")]
     [DefaultValue(false)]

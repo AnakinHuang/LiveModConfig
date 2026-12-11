@@ -338,9 +338,15 @@ require(all(token in row for token in ("NumericStepWidth = 22f", "NumericStepRes
 for rel, digest in (("Common/UI/NativeIntegerPrecision.cs", "4d823604dc55adc60d6ba30d98954f41e90ebfd1"), ("Common/UI/IntegerPrecisionPolicy.cs", "d1b97fc832b3c71988073bd78a862f760766ff43"), ("Common/UI/NativePrecisionLabel.cs", "dbf18e2f02b432643682bf3c832f4f0651710c9b")):
     raw = (root / rel).read_bytes()
     require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest, "Shared native precision " + rel)
+require("LauncherVisibility = LauncherVisibilityMode.InventoryOnly" in theme_config and
+        "legacyShow == false ? LauncherVisibilityMode.Hidden" in theme_config and
+        "public bool SafeMode = true;" in theme_config and "public bool ShowStatusBuff = true;" in theme_config and
+        "public int LauncherX = -1;" in theme_config and "public int LauncherY = -1;" in theme_config,
+        "Launcher migration and explicit default initialization")
+require("!config.AnchorLauncherToInventory" in read("Common/UI/IntegerPrecisionElement.cs"), "Automatic launcher anchor guards manual coordinates")
 from native_section_contract import audit_native_sections
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "LiveModConfig"))
 require("ReadOnlyPayloadPolicy.ValueHoverLine(ReadOnlySection.SafeCaption(formatted), ValueHex())" in read_only_row, "Read-only hover omits empty color tags")
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.

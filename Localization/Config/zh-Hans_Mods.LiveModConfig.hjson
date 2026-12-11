@@ -100,6 +100,34 @@ UI: {
 }
 
 Configs: {
+	LauncherVisibilityMode: {
+		Tooltip: 选择快捷按钮显示方式。
+
+		InventoryOnly: {
+			Label: 仅在背包内
+			Tooltip:
+				'''
+				背包打开时显示快捷按钮。
+				'''
+		}
+
+		Always: {
+			Label: 始终显示
+			Tooltip:
+				'''
+				背包关闭时也显示快捷按钮。
+				'''
+		}
+
+		Hidden: {
+			Label: 隐藏
+			Tooltip:
+				'''
+				不显示快捷按钮；其他打开方式仍可使用。
+				'''
+		}
+	}
+
 	LiveModConfigClientConfig: {
 		DisplayName: 本地设置
 
@@ -108,7 +136,7 @@ Configs: {
 			Launcher: "[i:198] 快捷按钮"
 			Input: "[i:530] 输入行为"
 			StatusDisplay: "[i:395] 状态显示"
-			Diagnostics: "[i:3123] 调试诊断"
+			Diagnostics: "[i:3123] 调试模式"
 		}
 
 		ShowWelcomeMessage: {
@@ -133,28 +161,23 @@ Configs: {
 				'''
 		}
 
-		ShowLauncher: {
-			Label: 显示快捷按钮
-			Tooltip: 默认开启。显示用于打开或关闭实时配置窗口的快捷按钮。
-		}
-
-		LauncherInventoryOnly: {
-			Label: 仅在物品栏打开时显示快捷按钮
+		LauncherVisibility: {
+			Label: 快捷按钮显示方式
 			Tooltip:
 				'''
-				默认开启。
-				开启时仅在物品栏打开时显示；
-				关闭后在物品栏关闭时也保持同一位置显示。
+				选择实时配置快捷按钮的显示时机。
+				默认仅在背包打开时显示，也可始终显示或隐藏。
+				隐藏按钮不影响状态 Buff 或快捷键。
 				'''
 		}
 
 		AnchorLauncherToInventory: {
-			Label: 将快捷按钮定位于垃圾桶下方
+			Label: 自动定位快捷按钮
 			Tooltip:
 				'''
-				默认开启。
-				默认位于物品栏垃圾桶下方。
-				关闭后使用下面的相对坐标，也可右键拖动按钮。
+				默认开启，按钮跟随背包垃圾桶下方的位置。
+				关闭后可编辑下方坐标，也可直接右键拖动按钮。
+				重新开启会保留之前的手动坐标。
 				'''
 		}
 
@@ -163,9 +186,8 @@ Configs: {
 			Tooltip:
 				'''
 				范围 −1～100，默认 −1，步长 1。
-				−1 使用垃圾桶下方的默认参考位置。
-				0～100 相对于可用 UI 宽度。
-				关闭物品栏定位时生效。
+				−1 使用垃圾桶下方的参考位置，0～100 对应可用界面宽度。
+				关闭自动定位后可调整。
 				'''
 		}
 
@@ -174,9 +196,8 @@ Configs: {
 			Tooltip:
 				'''
 				范围 −1～100，默认 −1，步长 1。
-				−1 使用垃圾桶下方的默认参考位置。
-				0～100 相对于可用 UI 高度。
-				关闭物品栏定位时生效。
+				−1 使用垃圾桶下方的参考位置，0～100 对应可用界面高度。
+				关闭自动定位后可调整。
 				'''
 		}
 

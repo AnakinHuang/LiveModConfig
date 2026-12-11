@@ -101,6 +101,34 @@ UI: {
 }
 
 Configs: {
+	LauncherVisibilityMode: {
+		Tooltip: Choose when the launcher appears.
+
+		InventoryOnly: {
+			Label: Inventory only
+			Tooltip:
+				'''
+				Show the launcher while the inventory is open.
+				'''
+		}
+
+		Always: {
+			Label: Always
+			Tooltip:
+				'''
+				Keep the launcher visible even with the inventory closed.
+				'''
+		}
+
+		Hidden: {
+			Label: Hidden
+			Tooltip:
+				'''
+				Hide the launcher; other ways to open live config remain available.
+				'''
+		}
+	}
+
 	LiveModConfigClientConfig: {
 		DisplayName: Local Settings
 
@@ -109,7 +137,7 @@ Configs: {
 			Launcher: "[i:198] HUD launcher"
 			Input: "[i:530] Input"
 			StatusDisplay: "[i:395] Status display"
-			Diagnostics: "[i:3123] Diagnostics"
+			Diagnostics: "[i:3123] Debug Mode"
 		}
 
 		ShowWelcomeMessage: {
@@ -134,34 +162,23 @@ Configs: {
 				'''
 		}
 
-		ShowLauncher: {
-			Label: Show launcher
+		LauncherVisibility: {
+			Label: Launcher visibility
 			Tooltip:
 				'''
-				Default on. Show a small HUD button to open or close
-				the live config window.
-				'''
-		}
-
-		LauncherInventoryOnly: {
-			Label: Show only with inventory open
-			Tooltip:
-				'''
-				Default on.
-				When enabled, show the button only while the inventory is open.
-				When disabled, keep it visible at the same position
-				outside the inventory.
+				Choose when the live config HUD button appears.
+				Default: inventory only. You can also keep it visible or hide it.
+				Hiding the button does not disable the status Buff or keybind.
 				'''
 		}
 
 		AnchorLauncherToInventory: {
-			Label: Anchor launcher below trash slot
+			Label: Automatically position launcher
 			Tooltip:
 				'''
-				Default on.
-				Default position below the inventory trash slot.
-				Turn off to use the relative coordinates below,
-				or right-drag the button.
+				Default on. Keep the button below the inventory trash slot.
+				Turn off to edit the coordinates below, or right-drag the button.
+				Turning automatic positioning back on keeps your saved manual coordinates.
 				'''
 		}
 
@@ -170,9 +187,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range −1 to 100, default −1, step 1.
-				−1 uses the default trash-slot reference position.
-				0 to 100 is relative to available UI width.
-				Used when inventory anchoring is off.
+				−1 uses the trash-slot reference; 0–100 is relative to available UI width.
+				Editable when automatic positioning is off.
 				'''
 		}
 
@@ -181,9 +197,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range −1 to 100, default −1, step 1.
-				−1 uses the default trash-slot reference position.
-				0 to 100 is relative to available UI height.
-				Used when inventory anchoring is off.
+				−1 uses the trash-slot reference; 0–100 is relative to available UI height.
+				Editable when automatic positioning is off.
 				'''
 		}
 
