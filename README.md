@@ -9,7 +9,9 @@
 
 ![Version](https://img.shields.io/badge/version-v4.1.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update complete. / 最终维护者验收已完成，工坊更新完成。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete; GitHub package available. Workshop update submitted; public availability not yet verified. / 最终维护者验收已完成，GitHub 编译包已发布；工坊更新已提交，尚未确认公开可用。
+>
+> **v4.1.3** - Documentation & Publication Alignment in progress; not yet released. / 文档与发行规范统一进行中，尚未发行。
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
@@ -37,6 +39,14 @@ In heavily modded Terraria, changing one setting often means opening several men
 - **HUD and shortcuts:** Default-on inventory launcher with the series icon, optional original blue phaseblade appearance, right-drag positioning, native Status Buff and rebindable hotkey. Move, resize, lock or reset the window; background opacity 10-100%, default 75%.
 - **Optional integrations:** Versioned scalar editor, text palette, tooltip catalog and read-only panel registration. View registered providers' statistics with typed V2 states and legacy V1 support; SBM optionally preserves the native right-click action. LMC itself exposes 24 aggregate statistics, not a separate editable statistics configuration.
 - **Quality of life:** Bilingual tooltips, optional welcome guide, locally saved favorites/layout and opt-in bounded metadata diagnostics.
+
+### 🛠️ For mod developers
+
+LMC can serve as an in-game configuration and tuning companion during development. Ordinary eligible native configurations are discovered automatically; no LMC-specific integration is required. Test small parameter changes in a running world, inspect supported values and keep the native save, reload and authorization lifecycle intact.
+
+For deeper optional integration, probe LMC with `ModLoader.TryGetMod` and negotiate the relevant `Mod.Call` API version during the documented lifecycle. No hard or weak mod reference is required. Declare compatible custom scalar editors, supply supported text palette or tooltip catalog metadata, or register a read-only panel backed by your own data. LMC owns its editor and panel UI; the provider retains validation, side effects and data ownership. Custom-editor registration is a compatibility declaration, not an execution of the original editor or a bypass of Safe mode, native validation or server permissions.
+
+Start with the [scalar editor API](docs/api_scalar_editor.md), [read-only panel API](docs/api_read_only_panel_v1.md), [Statistics V2 contract](docs/api_statistics_v2.md) and [HUD & Statistics V1](docs/api_public_v1.md). The versioned panel and statistics contracts retain V1 compatibility and support typed V2 value states. Keep registration optional and handle absence or unsupported versions gracefully.
 
 ### 🎮 Getting started
 
@@ -87,6 +97,14 @@ Client/single-player slider writes are throttled; remote server sliders submit o
 - **可选联动：**版本化标量控件、文本调色板、悬停提示目录及只读面板注册协议。查看已注册模组的统计，支持 V2 类型化状态及旧版 V1；SBM 可选联动保留原生右键操作。LMC 自身提供 24 项汇总统计，而非独立的可编辑统计配置。
 - **体验优化：**双语悬停提示、可选欢迎语、本地保存收藏与布局、默认关闭且有界的元数据调试日志。
 
+### 🛠️ 面向模组开发者
+
+LMC 也可作为开发过程中的游戏内配置与参数微调工具。普通符合条件的原生配置可自动发现，无需针对 LMC 专门适配。可在世界继续运行时测试小幅参数变化、查看受支持的数值，并保留原生保存、重载与授权生命周期。
+
+如需更深入的可选联动，可通过 `ModLoader.TryGetMod` 探测 LMC，在协议约定的生命周期内协商相应 `Mod.Call` API 版本，无需强制或弱引用前置。可声明兼容的自定义标量控件、提供受支持的文本调色板或悬停提示目录元数据，或注册由自身数据支持的只读面板。LMC 负责编辑及面板 UI，提供者保留验证、副作用及数据归属。自定义控件注册是兼容性声明，不会执行原控件，也不会绕过安全模式、原生验证或服务端权限。
+
+从[标量控件协议](docs/api_scalar_editor.md)、[只读面板协议](docs/api_read_only_panel_v1.md)、[统计 V2 契约](docs/api_statistics_v2.md)及 [HUD 与统计 V1](docs/api_public_v1.md)入手。版本化面板及统计协议兼容 V1，并支持 V2 类型化数值状态。保持注册可选，并妥善处理未安装或版本不支持的情况。
+
 ### 🎮 使用方式
 
 进入世界后，左键点击背包垃圾桶下方的快捷按钮、按反引号 / 波浪号快捷键（可在控制设置修改），或右键状态 Buff，即可打开或关闭实时配置。右键拖动快捷按钮可调整位置。快捷按钮默认仅在背包打开时显示，可在原生本地设置调整可见性及备选外观。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。
@@ -131,9 +149,9 @@ LMC 为纯客户端，其他玩家及服务器无需安装，目标模组自身�
 
 </div>
 
-The original blue phaseblade is part of LMC's identity, not a removed feature. v4.1.1 defaults to the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings -> Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
+The original blue phaseblade is part of LMC's identity, not a removed feature. The current default is the series icon, but you can enable **Enable alternate launcher appearance** in Local Settings -> Launcher to keep the classic blade. Both appearances use the same launcher, placement and interactions.
 
-蓝色光剑是 LMC 的经典特色，并未被移除。v4.1.1 默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 -> 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
+蓝色光剑是 LMC 的经典特色，并未被移除。当前默认使用系列图标；喜欢经典光剑的玩家，可在本地设置 -> 快捷按钮中开启 **启用备用快捷按钮外观**。两种外观共用同一个快捷按钮，位置及交互方式完全一致。
 
 *Native texture reference compositions, not screenshots; 44 x 86 px each. Only the button icon differs. See [asset provenance and reproduction](docs/assets/hud/README.md) and the real [in-game gallery](#screenshots). / 原生纹理合成示意，并非实机截图；每张 44 x 86 像素，仅按钮图标不同。资源来源及复现方式见上方链接。*
 
@@ -141,7 +159,7 @@ The original blue phaseblade is part of LMC's identity, not a removed feature. v
 
 ## 📸 Screenshots / 游戏截图
 
-> These captures retain their original Icon v2 appearance; the approved v4.1.1 artwork is Icon v3. / 实机图保留拍摄时的 Icon v2 外观，v4.1.1 正式发行素材采用 Icon v3。
+> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
 
 Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical settings, providers or search queries. / 已验收核心的真实实机画面；双语组展示同类功能，不一定采用相同设置、提供者或搜索条件。
 
@@ -174,6 +192,7 @@ Real in-game captures from the accepted core. Paired images show the same featur
 - 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
 - 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
 - 🛠️ Source / 源码：place `LiveModConfig` under `ModSources`, keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
+- Multiplayer / 联机：client-only; other players and the server need not install this mod / 纯客户端，其他玩家及服务器无需安装本模组。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
@@ -183,7 +202,18 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
-[View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+<div align="center">
+
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><img src="docs/assets/collection/background/background.png" width="720" alt="Anakin's QoL Collection artwork / 模组合集美术"></a>
+
+**Your game. Your control. / 你的游戏，由你掌控。**
+
+*Five independent quality-of-life mods. One consistent experience.*  
+*五个独立的体验优化模组，一套统一的游玩体验。*
+
+[🎮 View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+</div>
 
 - <img src="docs/assets/movement_speed_limiter/icon_small.png" width="30" height="30" alt="MovementSpeedLimiter icon"> **Movement Speed Limiter 移动速度限制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter)
 - <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController)
