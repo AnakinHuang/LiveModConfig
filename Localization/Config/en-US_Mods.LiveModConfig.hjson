@@ -107,26 +107,17 @@ Configs: {
 
 		InventoryOnly: {
 			Label: Inventory only
-			Tooltip:
-				'''
-				Show the launcher while the inventory is open.
-				'''
+			Tooltip: Show the launcher while the inventory is open.
 		}
 
 		Always: {
 			Label: Always
-			Tooltip:
-				'''
-				Keep the launcher visible even with the inventory closed.
-				'''
+			Tooltip: Keep the launcher visible even with the inventory closed.
 		}
 
 		Hidden: {
 			Label: Hidden
-			Tooltip:
-				'''
-				Hide the launcher; other ways to open live config remain available.
-				'''
+			Tooltip: Hide the launcher; other ways to open live config remain available.
 		}
 	}
 
