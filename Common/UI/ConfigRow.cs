@@ -60,6 +60,9 @@ internal sealed class ConfigRow : UIPanel
     private float lastWidth = -1;
     private object current;
     private bool failed;
+    private bool dependencyDisabled;
+    private Color normalLabelColor;
+    private readonly System.Collections.Generic.Dictionary<UIElement, bool> numericMouse = new();
 
     internal ConfigRow(LiveConfigUIState state, Mod owner, ConfigDescriptor descriptor, ConfigEntry entry, Action<string> status)
     {
@@ -112,6 +115,7 @@ internal sealed class ConfigRow : UIPanel
             nameLabel.TextColor = new Color(240, 166, 110);
         else if (declared.Kind == DeclaredPresentationKind.Maintained)
             nameLabel.TextColor = new Color(125, 220, 155);
+        normalLabelColor = nameLabel.TextColor;
         nameLabel.IgnoresMouseInteraction = true;
         nameLabel.Left.Set(26, 0);
         Append(nameLabel);
@@ -216,6 +220,30 @@ internal sealed class ConfigRow : UIPanel
             choiceButton = AddButton(ConfigLocalization.PlainDisplay(Format(current)), 0, Cycle);
             choiceButton.Width.Set(0, 1);
         }
+        if (isNumeric)
+        {
+            foreach (var child in Children)
+                if (child is NumericInput or LiveSlider or UIAutoScaleTextTextPanel<string>)
+                    CaptureNumeric(child);
+            RefreshDependency();
+        }
+    }
+
+    private void CaptureNumeric(UIElement element)
+    {
+        numericMouse[element] = element.IgnoresMouseInteraction;
+        foreach (var child in element.Children) CaptureNumeric(child);
+    }
+
+    private void RefreshDependency()
+    {
+        if (!isNumeric) return;
+        bool disabled = !SeriesConfigControls.CanAdjust(config, entry.Member);
+        if (disabled && !dependencyDisabled) numericInput?.Cancel();
+        dependencyDisabled = disabled;
+        foreach (var pair in numericMouse)
+            pair.Key.IgnoresMouseInteraction = disabled || pair.Value;
+        nameLabel.TextColor = disabled ? Color.Gray : normalLabelColor;
     }
 
     private UIAutoScaleTextTextPanel<string> AddButton(string text, float left, Action click)
@@ -324,6 +352,11 @@ internal sealed class ConfigRow : UIPanel
         }
         else if (entry.ValueType.IsEnum)
         {
+            if (SeriesConfigControls.IsVisibilityBatch(config, entry.Member))
+            {
+                Apply(SeriesConfigControls.NextBatchChoice(entry.ValueType, current));
+                return;
+            }
             Array values = Enum.GetValues(entry.ValueType);
             if (values.Length == 0)
                 return;
@@ -421,6 +454,7 @@ internal sealed class ConfigRow : UIPanel
         tooltipCatalog?.Update(IsMouseHovering && state.FocusedInput == null);
         RefreshValue();
         RefreshPalette();
+        RefreshDependency();
         BackgroundColor = RowColor();
         base.Update(gameTime);
         UpdateLabels();
@@ -463,6 +497,8 @@ internal sealed class ConfigRow : UIPanel
                 text += "\n" + optionTooltip;
             if (!string.IsNullOrEmpty(tooltip))
                 text += "\n" + tooltip;
+            if (dependencyDisabled)
+                text += "\n" + LiveConfigUIState.L("DependencyDisabled");
             if (tooltipCatalog != null)
                 text += "\n" + tooltipCatalog.Text;
             if (ConfigAccess.IsRemoteServerConfig(config))

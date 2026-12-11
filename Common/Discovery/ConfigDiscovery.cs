@@ -153,7 +153,8 @@ internal static class ConfigFilter
         }
         if (member.DeclaringType == typeof(ModConfig))
             return false;
-        if (Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true))
+        if (Attribute.IsDefined(member, typeof(JsonIgnoreAttribute), true) &&
+            !SeriesConfigControls.IsVisibilityBatch(config, member))
         {
             reason = "IgnoredMember";
             return false;

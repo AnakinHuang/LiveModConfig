@@ -344,6 +344,10 @@ require("LauncherVisibility = LauncherVisibilityMode.InventoryOnly" in theme_con
         "public int LauncherX = -1;" in theme_config and "public int LauncherY = -1;" in theme_config,
         "Launcher migration and explicit default initialization")
 require("!config.AnchorLauncherToInventory" in read("Common/UI/IntegerPrecisionElement.cs"), "Automatic launcher anchor guards manual coordinates")
+require("SeriesConfigControls.IsVisibilityBatch(config, member)" in read("Common/Discovery/ConfigDiscovery.cs") and
+        "SeriesConfigControls.CanAdjust(config, current.Member)" in editor and
+        "SeriesConfigControls.NextBatchChoice" in row and "RefreshDependency();" in row,
+        "Scoped series linked controls, native transaction recheck and editor state")
 from native_section_contract import audit_native_sections
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")

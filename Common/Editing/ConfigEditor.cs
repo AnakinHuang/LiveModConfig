@@ -89,6 +89,13 @@ internal static class ConfigEditor
             if (!ConfigFilter.TryDescribe(config, entry.Member, out ConfigEntry current, allowUnverifiedCustomEditors))
                 return false;
 
+            if (!SeriesConfigControls.CanAdjust(config, current.Member) ||
+                !SeriesConfigControls.IsBatchChoice(config, current.Member, proposed))
+            {
+                status = "DependencyDisabled";
+                return false;
+            }
+
             bool remote = ConfigAccess.IsRemoteServerConfig(config);
             if (remote && IsWaiting(config))
             {
@@ -120,7 +127,8 @@ internal static class ConfigEditor
             ConfigAccess.ClearSeriesPermissionCache();
             allowUnverifiedCustomEditors &= LiveModConfigClientConfig.Relaxed;
             if (!ConfigAccess.CanEdit(config) ||
-                !ConfigFilter.TryDescribe(config, current.Member, out _, allowUnverifiedCustomEditors))
+                !ConfigFilter.TryDescribe(config, current.Member, out _, allowUnverifiedCustomEditors) ||
+                !SeriesConfigControls.CanAdjust(config, current.Member))
             {
                 status = "ReadOnly";
                 return false;
