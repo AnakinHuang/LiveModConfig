@@ -2,7 +2,7 @@ Live Mod Config
 Your settings. Your control.
 Fine-tune without interruption.
 
-Tired of opening and closing menus just to change one setting? Keep playing while you tweak eligible mod settings. Search, star favorites, use sliders or exact input, and restore defaults with confirmation. Safe mode, launcher and Status Buff start on. Explore 24 aggregate stats and optional read-only panels. Making a mod? Optional APIs and SBM integration are available.
+Tired of opening and closing menus just to change one setting? Keep playing while you tweak eligible mod settings. Search, star favorites, use sliders or exact input, and restore defaults with confirmation. Safe mode and Status Buff start on; choose when the launcher appears. Explore 24 aggregate stats and optional read-only panels. Making a mod? Optional APIs and SBM integration are available.
 
 Native saving, reload and server approval still apply. Client-only; others need not install it. No extra mod dependencies. English and Simplified Chinese.
 
@@ -10,7 +10,7 @@ Native saving, reload and server approval still apply. Client-only; others need 
 你的设置，由你掌控。
 不中断游戏，自由微调。
 
-改个设置就要反复开关菜单？边玩边调符合条件的模组设置吧。支持搜索、收藏、滑块、精确输入和二次确认恢复默认值；安全模式、快捷按钮及状态 Buff 默认开启。提供 24 项汇总统计和可选只读面板。自己也在做模组？还有可选 API 及 SBM 联动。
+改个设置就要反复开关菜单？边玩边调符合条件的模组设置吧。支持搜索、收藏、滑块、精确输入和二次确认恢复默认值；安全模式及状态 Buff 默认开启，快捷按钮可选显示方式。提供 24 项汇总统计和可选只读面板。自己也在做模组？还有可选 API 及 SBM 联动。
 
 原生保存、重载和服务端授权规则不变。纯客户端，其他玩家及服务器无需安装。无额外模组前置依赖，中英双语。
 

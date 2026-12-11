@@ -14,7 +14,7 @@ Change a setting, close the menu, try it, open the menu again... sound familiar?
 [*][b]Checkboxes, sliders[/b], precise input, step buttons, enums, string choices, text and hex colors.
 [*][b]Safe mode (on by default)[/b] and red risk hints; confirmed restore defaults for the selected configuration.
 [*][b]Native sections[/b], supported rich text, themes, item icons and wrapped tooltips.
-[*][b]Series-icon launcher[/b], optional original blue phaseblade, right-drag positioning and default-on Status Buff.
+[*][b]Series-icon launcher (inventory-only, always or hidden)[/b], optional original blue phaseblade, right-drag positioning and default-on Status Buff.
 [*][b]Move, resize, lock or reset your window[/b]; background opacity 10-100%, default 75%.
 [*][b]Optional read-only panels[/b] with V1/V2 statistics and 24 aggregate LMC statistics; optional SBM native action integration.
 [/list]
@@ -45,7 +45,7 @@ Client-only, no additional dependencies. Target mods keep their own installation
 [*][b]复选框、滑块[/b]、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
 [*][b]安全模式默认开启[/b]，红色风险提示；二次确认恢复当前配置默认值。
 [*][b]原生分区[/b]、受支持的富文本、主题、物品图标及自动换行提示。
-[*][b]系列图标快捷按钮[/b]、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
+[*][b]系列图标快捷按钮（仅背包、始终显示或隐藏）[/b]、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
 [*][b]窗口位置自己定：拖动、缩放、锁定、重置[/b]，背景不透明度 10-100%，默认 75%。
 [*][b]可选只读面板[/b]及 V1/V2 统计协议，LMC 自身 24 项汇总统计；可选 SBM 原生操作联动。
 [/list]

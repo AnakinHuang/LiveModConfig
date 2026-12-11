@@ -7,7 +7,7 @@
 **Your settings. Your control.**  
 *Fine-tune without interruption.*
 
-![Source version](https://img.shields.io/badge/version-v4.1.3-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.2.0-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
@@ -22,7 +22,7 @@
 
 ## 🌐 English
 
-### 💡 Why I made this mod
+### 💡 Why we made this mod
 
 In heavily modded Terraria, changing one setting often means opening several menus, scrolling through long configuration pages and returning to the world to see the result. I wanted a standalone editor that lets me fine-tune eligible settings while the world keeps running, without replacing the native configuration system.
 
@@ -32,7 +32,7 @@ In heavily modded Terraria, changing one setting often means opening several men
 - **Search and favorites:** Search by mod, configuration, setting or tooltip using multiple keywords; save individual favorites across mods.
 - **Native presentation:** Mirror supported native sections, rich-text labels, item icons, page/row themes and slider colors. Keep a neutral shell, wrapped tooltips, optional source-mod attribution and distinct risk warnings.
 - **Safe editing:** Safe mode defaults on; only single-player users and Host & Play hosts may turn it off. Confirm restoration of the selected configuration's eligible defaults within five seconds.
-- **HUD and shortcuts:** Default-on inventory launcher with the series icon, optional original blue phaseblade appearance, right-drag positioning, native Status Buff and rebindable hotkey. Move, resize, lock or reset the window; background opacity 10-100%, default 75%.
+- **HUD and shortcuts:** Inventory-only (default), always visible or hidden launcher with the series icon, optional original blue phaseblade appearance, right-drag positioning, native Status Buff and rebindable hotkey. Move, resize, lock or reset the window; background opacity 10-100%, default 75%.
 - **Optional integrations:** Versioned scalar editor, text palette, tooltip catalog and read-only panel registration. View registered providers' statistics with typed V2 states and legacy V1 support; SBM optionally preserves the native right-click action. LMC itself exposes 24 aggregate statistics, not a separate editable statistics configuration.
 - **Quality of life:** Bilingual tooltips, optional welcome guide, locally saved favorites/layout and opt-in bounded metadata diagnostics.
 
@@ -44,9 +44,11 @@ For deeper optional integration, probe LMC with `ModLoader.TryGetMod` and negoti
 
 Start with the [scalar editor API](docs/api_scalar_editor.md), [read-only panel API](docs/api_read_only_panel_v1.md), [Statistics V2 contract](docs/api_statistics_v2.md) and [HUD & Statistics V1](docs/api_public_v1.md). The versioned panel and statistics contracts retain V1 compatibility and support typed V2 value states. Keep registration optional and handle absence or unsupported versions gracefully.
 
+- **Linked series controls:** LMC respects the AQoL scaling and slot-limit guards and supports EVS batch appearance controls without relaxing Safe Mode.
+
 ### 🎮 Getting started
 
-Enter a world, left-click the launcher below the inventory trash slot, press the grave/tilde hotkey (rebindable in Controls), or right-click the Status Buff to open or close live config. Right-drag the launcher to reposition it. The launcher defaults to inventory-only; its visibility and alternate appearance can be changed in native Local Settings. The Status Buff occupies one native slot, waits when full and grants no gameplay bonuses.
+Enter a world, left-click the launcher below the inventory trash slot, press the grave/tilde hotkey (rebindable in Controls), or right-click the Status Buff to open or close live config. Right-drag the launcher to reposition it. The launcher defaults to inventory-only; choose always visible or hidden in Local Settings. Automatic positioning protects manual coordinates; right-drag to move it. The Status Buff occupies one native slot, waits when full and grants no gameplay bonuses.
 
 Select an eligible page on the left, search or star individual settings. Drag a slider, use step buttons or click the value to edit. In the **LMC overlay**, Enter submits; Esc or clicking outside cancels the draft. The optional Esc-to-close setting defaults off; Esc still cancels active text input. The trash icon clears search, not the window. Native configuration inputs supplied by series mods have their own commit rules.
 
@@ -89,7 +91,7 @@ Client/single-player slider writes are throttled; remote server sliders submit o
 - **搜索与收藏：** 按模组、配置、设置及悬停提示进行多关键词搜索，支持跨模组独立收藏。
 - **原生样式：** 同步受支持的原生分区、富文本名称、物品图标、页面与设置行主题及滑块颜色。保持中性窗口外壳、自动换行提示、可选所属模组显示及独立风险提示。
 - **安全编辑：** 安全模式默认开启，仅单人及 Host & Play 房主可关闭；五秒内二次确认恢复当前配置符合条件的默认值。
-- **HUD 与快捷操作：** 默认开启的背包快捷按钮使用系列图标，可选原始蓝色光剑外观，支持右键拖动、原生状态 Buff 及可改键快捷键。窗口可拖动、缩放、锁定及重置；背景不透明度 10-100%，默认 75%。
+- **HUD 与快捷操作：** 快捷按钮可选仅在背包内（默认）、始终显示或隐藏，使用系列图标，可选原始蓝色光剑外观，支持右键拖动、原生状态 Buff 及可改键快捷键。窗口可拖动、缩放、锁定及重置；背景不透明度 10-100%，默认 75%。
 - **可选联动：** 版本化标量控件、文本调色板、悬停提示目录及只读面板注册协议。查看已注册模组的统计，支持 V2 类型化状态及旧版 V1；SBM 可选联动保留原生右键操作。LMC 自身提供 24 项汇总统计，而非独立的可编辑统计配置。
 - **体验优化：** 双语悬停提示、可选欢迎语、本地保存收藏与布局、默认关闭且有界的元数据调试日志。
 
@@ -101,9 +103,11 @@ LMC 也可作为开发过程中的游戏内配置与参数微调工具。普通�
 
 从[标量控件协议](docs/api_scalar_editor.md)、[只读面板协议](docs/api_read_only_panel_v1.md)、[统计 V2 契约](docs/api_statistics_v2.md)及 [HUD 与统计 V1](docs/api_public_v1.md)入手。版本化面板及统计协议兼容 V1，并支持 V2 类型化数值状态。保持注册可选，并妥善处理未安装或版本不支持的情况。
 
+- **系列设置联动：** 支持 AQoL 倍率及栏位数量保护、EVS 批量外观控制，不放宽安全模式。
+
 ### 🎮 使用方式
 
-进入世界后，左键点击背包垃圾桶下方的快捷按钮、按反引号 / 波浪号快捷键（可在控制设置修改），或右键状态 Buff，即可打开或关闭实时配置。右键拖动快捷按钮可调整位置。快捷按钮默认仅在背包打开时显示，可在原生本地设置调整可见性及备选外观。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。
+进入世界后，左键点击背包垃圾桶下方的快捷按钮、按反引号 / 波浪号快捷键（可在控制设置修改），或右键状态 Buff，即可打开或关闭实时配置。右键拖动快捷按钮可调整位置。快捷按钮默认仅在背包打开时显示，也可始终显示或隐藏。自动定位时保护手动坐标，右键拖动可调整位置。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。
 
 在左侧选择符合条件的配置页，搜索或点击星标收藏。拖动滑块、点击加减按钮或数值输入框进行编辑。**LMC 实时窗口内**回车提交，Esc 或点击外部取消草稿；Esc 关闭窗口默认关闭，但仍可取消正在编辑的文本。垃圾桶图标清空搜索，不关闭窗口。系列模组提供的原生配置输入框遵循各自的提交规则。
 

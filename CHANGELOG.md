@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 4.2.0 - Refined Live Controls
+
+- Choose inventory-only, always visible or hidden for the launcher; automatic positioning protects saved manual coordinates.
+- Keep Safe Mode and the Status Buff enabled by default, with consistent initial and reset values.
+- Support linked AQoL controls: MSL/OTC scaling, EVS visibility batch actions and accessory limits, and launcher coordinates.
+- Improve bilingual tooltips without weakening third-party editor filtering or server permissions.
+
+### 🇨🇳 中文更新日志
+
+- 快捷按钮支持仅在背包内、始终显示或隐藏；自动定位时保护已保存的手动坐标。
+- 安全模式及状态 Buff 默认开启，初始化与恢复默认值保持一致。
+- 支持系列设置联动：MSL/OTC 倍率、EVS 批量外观控制及饰品数量、快捷按钮坐标。
+- 优化双语提示，保留第三方控件安全过滤及服务端权限。
+
 ## 4.1.3 - Documentation & Publication Alignment
 
 > Package and in-game checks accepted on 2026-12-11. / 编译包及实机专项验收于 2026-12-11 完成。
