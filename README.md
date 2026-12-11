@@ -4,7 +4,9 @@
 
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/title_light.svg"><img src="docs/assets/live_mod_config/title_light.svg" width="486" alt="Live Mod Config 模组实时配置器"></picture></h1>
 
-**Your settings. Your control.**  
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/slogan_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/slogan_light.svg"><img src="docs/assets/live_mod_config/slogan_light.svg" alt="Your settings. Your control."></picture>
+
+**你的设置，由你掌控。**  
 *Fine-tune without interruption.*
 
 ![Source version](https://img.shields.io/badge/version-v4.2.0-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -24,7 +26,7 @@
 
 ### 💡 Why we made this mod
 
-In heavily modded Terraria, changing one setting often means opening several menus, scrolling through long configuration pages and returning to the world to see the result. I wanted a standalone editor that lets me fine-tune eligible settings while the world keeps running, without replacing the native configuration system.
+In heavily modded Terraria, changing one setting often means opening several menus, scrolling through long configuration pages and returning to the world to see the result. We wanted a standalone editor that lets me fine-tune eligible settings while the world keeps running, without replacing the native configuration system.
 
 ### ✨ Features
 
@@ -83,7 +85,7 @@ Client/single-player slider writes are throttled; remote server sliders submit o
 
 ### 💡 开发初衷
 
-在大型泰拉瑞亚整合包中，想修改一个设置，往往需要层层打开菜单、翻找配置，再回到游戏观察效果。我希望拥有一个独立的配置工具，在世界继续运行时自由微调符合条件的设置，而不替代原生配置系统。
+在大型泰拉瑞亚整合包中，想修改一个设置，往往需要层层打开菜单、翻找配置，再回到游戏观察效果。我们希望拥有一个独立的配置工具，在世界继续运行时自由微调符合条件的设置，而不替代原生配置系统。
 
 ### ✨ 主要功能
 

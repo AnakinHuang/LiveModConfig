@@ -4,7 +4,7 @@
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
-[h2]💡 Why I Made This Mod[/h2]
+[h2]💡 Why We Made This Mod[/h2]
 Change a setting, close the menu, try it, open the menu again... sound familiar? LMC lets you tweak eligible settings while the world keeps running, using native config saving.
 
 [h2]✨ Features[/h2]
@@ -20,7 +20,7 @@ Change a setting, close the menu, try it, open the menu again... sound familiar?
 [/list]
 
 [h2]🛠️ For Mod Developers[/h2]
-Making a mod yourself? Try eligible settings live without an adapter. Optional versioned APIs support compatible scalar editors, palettes, tooltip catalogs and read-only panels, without a required dependency. Native validation and authority still apply. See GitHub API docs.
+Making a mod yourself? Try eligible settings live without an adapter. Optional versioned APIs support compatible scalar editors, palettes, tooltip catalogs and read-only panels, without a required dependency. Native validation and authority still apply. [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]API documentation[/url].
 
 [h2]🎮 Getting Started[/h2]
 Left-click the inventory launcher, press grave/tilde (rebindable), or right-click the Status Buff to toggle live config. Right-drag the launcher to move it. Pick a config, search or star a setting. In the live overlay, Enter submits text; Esc or outside click cancels the draft. Esc-to-close defaults off. Click Restore defaults, then Confirm reset within five seconds to reset eligible settings; Favorites and read-only panels have no reset.
@@ -40,24 +40,24 @@ Client-only, no additional dependencies. Target mods keep their own installation
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*][b]非暂停浮动窗口[/b]，自动发现已加载模组符合条件的设置。
+[*][b]边玩边调[/b]，浮动窗口不会暂停游戏，自动列出已加载模组支持实时修改的设置。
 [*][b]按模组、设置和提示搜索[/b]，跨模组独立收藏。
 [*][b]复选框、滑块[/b]、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
 [*][b]安全模式默认开启[/b]，红色风险提示；二次确认恢复当前配置默认值。
-[*][b]原生分区[/b]、受支持的富文本、主题、物品图标及自动换行提示。
+[*][b]熟悉的设置界面[/b]，尽量保留各模组原有分区、颜色、图标和悬停提示。
 [*][b]系列图标快捷按钮（仅背包、始终显示或隐藏）[/b]、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
 [*][b]窗口位置自己定：拖动、缩放、锁定、重置[/b]，背景不透明度 10-100%，默认 75%。
-[*][b]可选只读面板[/b]及 V1/V2 统计协议，LMC 自身 24 项汇总统计；可选 SBM 原生操作联动。
+[*][b]查看统计[/b]，LMC 自带 24 项统计，也能展示其他模组注册的只读面板，可搭配 SBM 使用。
 [/list]
 
 [h2]🛠️ 面向模组开发者[/h2]
-自己也在做模组？不用先写适配就能实时试调符合条件的设置。想进一步联动，有可选版本化 API，支持兼容标量控件、调色板、悬停提示目录及只读面板。无需强制前置，原生验证和权限不变，详细接口见 GitHub。
+自己也在做模组？支持的设置不用写适配就能实时调试。还可以通过可选 API 注册自定义数值控件、颜色、提示和统计面板，无需把 LMC 设为前置。原有配置验证和权限不变。[url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]查看 API 文档[/url]。
 
 [h2]🎮 使用方式[/h2]
 左键背包快捷按钮、反引号 / 波浪号键（可改键）或右键状态 Buff 打开或关闭实时配置；右键拖动快捷按钮调整位置。选个配置页、搜索或点星标。实时窗口内回车提交文本，Esc 或点击外部取消草稿；Esc 关闭窗口默认关闭。五秒内二次确认恢复符合条件的默认值，收藏页及只读面板不提供恢复按钮。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-纯客户端，无额外前置依赖，目标模组自身安装要求不变。最终授权遵循原生服务端：房主可请求修改符合条件的服务端设置，普通玩家仅可在系列模组明确允许时请求修改受支持的设置，不能修改权限保护开关。访客始终使用安全模式；仅单人及 Host & Play 房主可关闭，可能绕过自定义编辑逻辑，但不绕过权限或重载检查。不支持复杂及需重载设置，第三方回调可能延迟或拒绝修改。状态 Buff 占用一个原生栏位，不提供额外属性。
+纯客户端，无额外前置依赖，目标模组自身安装要求不变。联机设置仍由服务端决定。普通玩家只能修改明确开放的系列设置，不能更改权限保护；访客始终使用安全模式。仅单人及房主可关闭安全模式，可能绕过自定义控件的部分逻辑，但不会绕过权限或重载要求。复杂设置和需要重载的设置仍请在游戏自带菜单中修改。状态 Buff 占用一个原生栏位，不提供额外属性。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
