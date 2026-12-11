@@ -138,7 +138,7 @@ require("numericInput.Width.Set(-28, 1)" in row and "ConfigControlFrame.Draw(spr
 require("ConfigManager.GetFieldsAndProperties(config)" in read("Common/Discovery/ConfigDiscovery.cs"), "Native member order")
 require("AddGroupedRows" in read("Common/UI/LiveConfigUIState.cs"), "Visible native sections")
 theme_config = read("Common/LiveModConfigClientConfig.cs")
-require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 11 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
+require("BackgroundColor(35, 59, 89, 216)" in theme_config and theme_config.count("BackgroundColor(54, 84, 119, 224)") == 10 and theme_config.count("SliderColor(131, 185, 245)") == 2, "Native blue theme")
 ui_state = read("Common/UI/LiveConfigUIState.cs")
 localization = read("Common/UI/ConfigLocalization.cs")
 require("RichConfigText.SplitBilingualTitle(config.Mod.DisplayName)" in localization and "RichConfigText.FitTitleLines" in ui_state and "RichConfigText.Fit(selectedTitle" in ui_state, "Width-safe bilingual rich mod/config title captions")
@@ -233,7 +233,7 @@ require("HeaderTopInset = 4f" in section and "Height.Set(29 + HeaderTopInset, 0)
 require("CreateContentTopInset" not in ui_state and "groupHeader.Height.Set(27, 0)" in ui_state and "groupHeader.Append(header)" in ui_state and "header.Top.Set(4, 0)" in ui_state, "No extra list-start inset; balanced favorites headings")
 launcher = read("Common/UI/LauncherUIState.cs")
 for axis in ("X", "Y"):
-    require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + ";", theme_config) is not None, "Automatic launcher coordinate " + axis)
+    require(re.search(r"\[DefaultValue\(-1\)\]\s*\[Range\(-1, 100\)\](?:\s*\[[^\]\r\n]+\])*\s*public int Launcher" + axis + r"\s*=\s*-1;", theme_config) is not None, "Automatic launcher coordinate " + axis)
     require("settings.AnchorLauncherToInventory || settings.Launcher" + axis + " < 0" in launcher, "Automatic launcher reference " + axis)
 require("InventoryAnchor(settings.AnchorLauncherToInventory)" in launcher and "if (followInventory &&" in launcher and "else if (followInventory &&" in launcher, "Independent launcher reference")
 # V-D-r1: optional self-editing, with the same permission and refresh boundaries.
