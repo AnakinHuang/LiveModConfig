@@ -2,13 +2,17 @@ Live Mod Config
 Your settings. Your control.
 Fine-tune without interruption.
 
-Non-pausing live editor for eligible mod settings: precise input, sliders, search, favorites, safe mode, confirmed default restoration and optional read-only statistics panels. Default-on launcher and Status Buff; native saving and server approval. Client-only; English and Simplified Chinese; no additional dependencies.
+Fine-tune eligible mod settings without pausing: automatic discovery, precise input, sliders, search, favorites, Safe mode and confirmed default restoration. Default-on launcher and Status Buff; 24 aggregate statistics and optional provider read-only panels. Useful for players and mod developers, with optional versioned integration APIs and SBM support.
+
+Native save, reload and server approval rules remain authoritative. Client-only; other players and the server need not install it. No additional mod dependencies. English and Simplified Chinese.
 
 模组实时配置器
 你的设置，由你掌控。
 不中断游戏，自由微调。
 
-非暂停式实时配置：精确输入、滑块、搜索、收藏、安全模式、二次确认恢复默认值及可选只读统计面板。默认开启快捷按钮及状态 Buff，遵循原生保存与服务端授权。纯客户端，中英双语，无额外前置依赖。
+不中断游戏，实时微调符合条件的模组设置：自动发现、精确输入、滑块、搜索、收藏、安全模式及二次确认恢复默认值。快捷按钮和状态 Buff 默认开启，提供 24 项汇总统计及可选提供者只读面板。适用于玩家及模组开发者，支持可选版本化联动 API 与 SBM 联动。
+
+遵循原生保存、重载及服务端授权规则。纯客户端，其他玩家及服务器无需安装。无额外模组前置依赖，中英双语。
 
 Anakin's QoL Collection / 同系列模组合集:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975
