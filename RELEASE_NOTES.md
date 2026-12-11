@@ -2,6 +2,8 @@
 
 **Your settings. Your control.**
 
+*Fine-tune without interruption.*
+
 ## ✨ What's new
 
 - Choose inventory-only, always visible or hidden for the launcher; automatic positioning protects saved manual coordinates.
