@@ -26,4 +26,4 @@ Client-only; other players and servers need not install LMC. Target mods retain 
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases)
 
- update the existing Workshop subscription or install the published `.tmod`. Other players and the server need not install this mod. / 更新原有工坊订阅或安装已发行编译包；其他玩家及服务器无需安装本模组。
+Update the existing Workshop subscription or install the published `.tmod`. Other players and the server need not install this mod. / 更新原有工坊订阅或安装已发行编译包；其他玩家及服务器无需安装本模组。
