@@ -158,8 +158,8 @@ Configs: {
 				Default off.
 				Pin this mod's own local settings to the top of the live config list.
 				Changing the editor's own settings may affect its behavior.
-				This switch is hidden from the live editor to prevent self-removal.
-				Enable or disable it in native Mod Configuration only.
+				To keep the settings page from disappearing while editing,
+				this switch is only available in the game's Mod Configuration menu.
 				'''
 		}
 
@@ -249,9 +249,9 @@ Configs: {
 			Tooltip:
 				'''
 				[c/FF6E6E:［Take your own risk］]
-				Default on: show verified scalar editors only.
-				Turning off permits eligible unverified custom scalars
-				with red warnings; multiplayer guests remain in safe mode.
+				Default on. Only show settings with supported editors.
+				Turning it off reveals eligible settings with unverified custom editors,
+				marked in red. Guests in multiplayer remain in safe mode.
 				'''
 		}
 
