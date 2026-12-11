@@ -2,7 +2,7 @@
 
 <img src="icon.png" width="80" alt="Live Mod Config icon">
 
-# $`\bf\color{#83B9F5}{\text{Live Mod}}\ \color{#E3C989}{\text{Config}}\ \color{#83B9F5}{\text{模组实时}}\color{#E3C989}{\text{配置器}}`$
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/title_light.svg"><img src="docs/assets/live_mod_config/title_light.svg" width="486" alt="Live Mod Config 模组实时配置器"></picture></h1>
 
 **Your settings. Your control.**  
 *Fine-tune without interruption.*
