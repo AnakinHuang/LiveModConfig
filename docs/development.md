@@ -1,6 +1,6 @@
 # Development roadmap
 
-> Historical development record. For current v2.0.1 status, see [final review](review_v2.0.1.md). Historical checklists describe their respective candidates.
+> Historical development record. The [v2.0.1 review](review_v2.0.1.md) describes that version only. See [current release notes](../RELEASE_NOTES.md), [release index](releases/README.md) and [current shared standard](development_standard.md) for present release scope. Historical checklists describe their respective candidates, not current gates.
 
 ## First gate
 
