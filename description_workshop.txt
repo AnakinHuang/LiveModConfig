@@ -36,7 +36,7 @@ Client-only, no additional dependencies. Target mods keep their own installation
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-改设置、关菜单、进游戏试一下、再打开菜单……是不是很熟悉？LMC 就是为了少折腾这几步。边玩边调符合条件的设置，仍然使用原生配置保存机制。
+改设置、关菜单、进游戏试一下、再打开菜单...是不是很熟悉？LMC 就是为了少折腾这几步。边玩边调符合条件的设置，仍然使用原生配置保存机制。
 
 [h2]✨ 主要功能[/h2]
 [list]
