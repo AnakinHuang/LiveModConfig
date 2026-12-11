@@ -26,7 +26,7 @@
 
 ### 💡 Why we made this mod
 
-In heavily modded Terraria, changing one setting often means opening several menus, scrolling through long configuration pages and returning to the world to see the result. We wanted a standalone editor that lets me fine-tune eligible settings while the world keeps running, without replacing the native configuration system.
+In heavily modded Terraria, changing one setting often means opening several menus, scrolling through long configuration pages and returning to the world to see the result. We wanted a standalone editor that lets us fine-tune eligible settings while the world keeps running, without replacing the native configuration system.
 
 ### ✨ Features
 
