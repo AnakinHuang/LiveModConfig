@@ -1,8 +1,8 @@
 # Release metadata / 发行文档规范
 
-Use `Live Mod Config vX.Y.Z - Update theme` and the shared bilingual publication format. The current v4.1.3 notes are in [RELEASE_NOTES.md](../../RELEASE_NOTES.md); the source version is prepared, but package validation and publication are pending. The latest GitHub package is [v4.1.1](https://github.com/AnakinHuang/LiveModConfig/releases/tag/v4.1.1). Earlier Workshop updates were submitted; public availability has not yet been verified. Historical archives retain their original wording and do not establish current availability.
+Use `Live Mod Config vX.Y.Z - Update theme` and the shared bilingual publication format. The current v4.1.3 notes are in [RELEASE_NOTES.md](../../RELEASE_NOTES.md); the package and in-game checks were accepted on 2026-12-11. See GitHub Releases for current availability. The preceding GitHub package is [v4.1.1](https://github.com/AnakinHuang/LiveModConfig/releases/tag/v4.1.1). The preceding Workshop update was confirmed public by the maintainer. Historical archives retain their original wording and do not establish current availability.
 
-现行 v4.1.3 源码已准备，编译包验收及发行待完成；上一 GitHub 编译包为 v4.1.1。此前工坊更新已提交，公开可用性尚待确认。历史归档保留原始口径，不代表当前发行状态。
+现行 v4.1.3 编译包及实机专项验收于 2026-12-11 完成；上一 GitHub 编译包为 v4.1.1。维护者已确认上一版本工坊公开可用，当前发行状态见 GitHub Releases。历史归档保留原始口径，不代表当前发行状态。
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Use `Live Mod Config vX.Y.Z - Update theme` and the shared bilingual publication
 | v2.0.1 | Live Mod Config v2.0.1 - Series Integration | [Notes at source tag](https://github.com/AnakinHuang/LiveModConfig/blob/v2.0.1/RELEASE_NOTES.md) |
 | v3.0.0 | Live Mod Config v3.0.0 - Live Extensions & Diagnostics | [Archived notes](v3.0.0.md) |
 | v4.1.1 | Live Mod Config v4.1.1 - Series Consolidation | [Archived notes](v4.1.1.md) |
-| v4.1.3 | Live Mod Config v4.1.3 - Documentation & Publication Alignment (package validation pending) | [Current notes](../../RELEASE_NOTES.md) |
+| v4.1.3 | Live Mod Config v4.1.3 - Documentation & Publication Alignment (package accepted) | [Current notes](../../RELEASE_NOTES.md) |
 
 ## Historical release metadata / 历史发行元数据
 
