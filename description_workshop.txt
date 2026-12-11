@@ -9,21 +9,24 @@ In large modpacks, changing one setting often means navigating several menus and
 
 [h2]✨ Features[/h2]
 [list]
-[*]Non-pausing floating editor; automatically discovers eligible loaded-mod settings.
-[*]Search by mod, setting or tooltip; individual favorites across mods.
-[*]Checkboxes, sliders, precise input, step buttons, enums, string choices, text and hex colors.
-[*]Default-on Safe mode and red risk hints; confirmed restore defaults for the selected configuration.
-[*]Native sections, supported rich text, themes, item icons and wrapped tooltips.
-[*]Series-icon launcher, optional original blue phaseblade, right-drag positioning and default-on Status Buff.
-[*]Move, resize, lock or reset layout; background opacity 10-100%, default 75%.
-[*]Optional read-only provider panels with V1/V2 statistics and 24 aggregate LMC statistics; optional SBM native action integration.
+[*][b]Non-pausing floating editor[/b]; automatically discovers eligible loaded-mod settings.
+[*][b]Search[/b] by mod, setting or tooltip; individual favorites across mods.
+[*][b]Checkboxes, sliders[/b], precise input, step buttons, enums, string choices, text and hex colors.
+[*][b]Default-on Safe mode[/b] and red risk hints; confirmed restore defaults for the selected configuration.
+[*][b]Native sections[/b], supported rich text, themes, item icons and wrapped tooltips.
+[*][b]Series-icon launcher[/b], optional original blue phaseblade, right-drag positioning and default-on Status Buff.
+[*][b]Move, resize, lock or reset layout[/b]; background opacity 10-100%, default 75%.
+[*][b]Optional read-only provider panels[/b] with V1/V2 statistics and 24 aggregate LMC statistics; optional SBM native action integration.
 [/list]
 
+[h2]🛠️ For Mod Developers[/h2]
+Tune eligible settings live without adaptation. Optional versioned APIs register compatible scalar editors, palettes, tooltip catalogs and read-only panels without a required dependency. Native validation and authority remain intact. See GitHub API docs.
+
 [h2]🎮 Getting Started[/h2]
-Left-click the inventory launcher, press grave/tilde (rebindable), or right-click the Status Buff to toggle live config. Right-drag the launcher to move it. Select a page, search or star settings. In the live overlay, Enter submits text; Esc or outside click cancels the draft. Esc-to-close defaults off. Click Restore defaults twice within five seconds to reset eligible settings; Favorites and read-only panels have no reset.
+Left-click the inventory launcher, press grave/tilde (rebindable), or right-click the Status Buff to toggle live config. Right-drag the launcher to move it. Select a page, search or star settings. In the live overlay, Enter submits text; Esc or outside click cancels the draft. Esc-to-close defaults off. Click Restore defaults, then Confirm reset within five seconds to reset eligible settings; Favorites and read-only panels have no reset.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only, no additional dependencies. Target mods keep their own installation requirements. Native server approval remains authoritative: hosts can request eligible server changes; guests can request only supported series settings when explicitly permitted, not the protection switch. Guests always use Safe mode. Disabling it may bypass custom editor logic, not permissions or reload checks. Unsupported complex/reload-required settings stay excluded; third-party callbacks may reject or defer changes. Status Buff uses one native slot and gives no bonuses.
+Client-only, no additional dependencies. Target mods keep their own installation requirements. Native server approval remains authoritative: hosts can request eligible server changes; guests can request only supported series settings when explicitly permitted, not the protection switch. Guests always use Safe mode. Only single-player users and Host & Play hosts may disable Safe mode; this may bypass custom editor logic, not permissions or reload checks. Unsupported complex/reload-required settings stay excluded; third-party callbacks may reject or defer changes. Status Buff uses one native slot and gives no bonuses.
 
 [hr][/hr]
 [h1]🇨🇳 模组实时配置器[/h1]
@@ -37,21 +40,24 @@ Client-only, no additional dependencies. Target mods keep their own installation
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*]非暂停式浮动窗口，自动发现已加载模组符合条件的设置。
-[*]按模组、设置及悬停提示搜索，跨模组独立收藏。
-[*]复选框、滑块、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
-[*]安全模式默认开启，红色风险提示；二次确认恢复当前配置默认值。
-[*]原生分区、受支持的富文本、主题、物品图标及自动换行提示。
-[*]系列图标快捷按钮、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
-[*]窗口可拖动、缩放、锁定、重置，背景不透明度 10-100%，默认 75%。
-[*]可选只读面板及 V1/V2 统计协议，LMC 自身 24 项汇总统计；可选 SBM 原生操作联动。
+[*][b]非暂停式浮动窗口[/b]，自动发现已加载模组符合条件的设置。
+[*][b]按模组、设置及悬停提示搜索[/b]，跨模组独立收藏。
+[*][b]复选框、滑块[/b]、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
+[*][b]安全模式默认开启[/b]，红色风险提示；二次确认恢复当前配置默认值。
+[*][b]原生分区[/b]、受支持的富文本、主题、物品图标及自动换行提示。
+[*][b]系列图标快捷按钮[/b]、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
+[*][b]窗口可拖动、缩放、锁定、重置[/b]，背景不透明度 10-100%，默认 75%。
+[*][b]可选只读面板[/b]及 V1/V2 统计协议，LMC 自身 24 项汇总统计；可选 SBM 原生操作联动。
 [/list]
+
+[h2]🛠️ 面向模组开发者[/h2]
+无需专门适配即可实时微调符合条件的设置。可选版本化 API 支持兼容标量控件、调色板、悬停提示目录及只读面板注册，无需强制前置。保留原生验证及权限，详见 GitHub API 文档。
 
 [h2]🎮 使用方式[/h2]
 左键背包快捷按钮、反引号 / 波浪号键（可改键）或右键状态 Buff 打开或关闭实时配置；右键拖动快捷按钮调整位置。选择配置页、搜索或点击星标。实时窗口内回车提交文本，Esc 或点击外部取消草稿；Esc 关闭窗口默认关闭。五秒内二次确认恢复符合条件的默认值，收藏页及只读面板不提供恢复按钮。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-纯客户端，无额外前置依赖，目标模组自身安装要求不变。最终授权遵循原生服务端：房主可请求修改符合条件的服务端设置，普通玩家仅可在系列模组明确允许时请求修改受支持的设置，不能修改权限保护开关。访客始终使用安全模式；关闭安全模式可能绕过自定义编辑逻辑，但不绕过权限或重载检查。不支持复杂及需重载设置，第三方回调可能延迟或拒绝修改。状态 Buff 占用一个原生栏位，不提供额外属性。
+纯客户端，无额外前置依赖，目标模组自身安装要求不变。最终授权遵循原生服务端：房主可请求修改符合条件的服务端设置，普通玩家仅可在系列模组明确允许时请求修改受支持的设置，不能修改权限保护开关。访客始终使用安全模式；仅单人及 Host & Play 房主可关闭，可能绕过自定义编辑逻辑，但不绕过权限或重载检查。不支持复杂及需重载设置，第三方回调可能延迟或拒绝修改。状态 Buff 占用一个原生栏位，不提供额外属性。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
