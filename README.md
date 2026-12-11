@@ -7,11 +7,11 @@
 **Your settings. Your control.**  
 *Fine-tune without interruption.*
 
-![Version](https://img.shields.io/badge/version-v4.1.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.1.3-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete; GitHub package available. Workshop update submitted; public availability not yet verified. / 最终维护者验收已完成，GitHub 编译包已发布；工坊更新已提交，尚未确认公开可用。
+> **v4.1.3 - Documentation & Publication Alignment** - Source prepared; package validation and publication pending. / 文档与发行规范统一，源码已准备，编译包验收及发行待完成。
 >
-> **v4.1.3** - Documentation & Publication Alignment in progress; not yet released. / 文档与发行规范统一进行中，尚未发行。
+> Previous GitHub release: v4.1.1; prior maintainer acceptance retained. Earlier Workshop update submitted; public availability not yet verified. / 上一 GitHub 正式版本为 v4.1.1，保留此前维护者验收；此前工坊更新已提交，尚未确认公开可用。
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
