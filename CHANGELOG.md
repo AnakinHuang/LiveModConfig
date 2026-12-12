@@ -8,7 +8,7 @@
 
 - 随合集更新至 v4.2.1，实时设置和统计功能保持不变。
 
-[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility_and_artwork.md)
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md)
 
 ## 4.2.0 - Refined Live Controls
 
