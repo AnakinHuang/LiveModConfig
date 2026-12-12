@@ -180,12 +180,12 @@ if args.final:
         require(bool(read(name).strip()), "Empty " + name)
 # Final collection artwork: preserve the exact uploaded bytes.
 for collection_rel, collection_blob in {
-    "docs/assets/collection/background/background.png": "984b71913edd36f2567ed11124e8cf6656c88a98",
-    "docs/assets/collection/cover/cover.png": "a7f6c9463ff68c0a121d745eb8e744fb499f734d",
-    "docs/assets/collection/collection_title_divider.png": "85881916656f6e208a80ec0cefaaf9405f365e3d",
-    "docs/assets/collection/collection_title_en.png": "96ccfb63cfe1419f55942970327a79bf1f0eec54",
-    "docs/assets/collection/collection_title_slogan.png": "01dbab02583cb94d5efb922e879eb37d4af6b74d",
-    "docs/assets/collection/collection_title_zh.png": "6c55c4ae0a6b4c24b79f84c0673df5f03264d46c",
+    "docs/assets/collection/background.png": "984b71913edd36f2567ed11124e8cf6656c88a98",
+    "docs/assets/collection/cover.png": "a7f6c9463ff68c0a121d745eb8e744fb499f734d",
+    "docs/assets/divider/cover.png": "5a9086e2d60300bbc9cb186fa17b07a5436d8923",
+    "docs/assets/collection/cover/title/en.png": "41f00cca5420d779b608b8431eff90d81516c609",
+    "docs/assets/collection/cover/title/slogan.png": "c009f0f86f3ee97368f966db5d2a40e24b5bd2ef",
+    "docs/assets/collection/cover/title/zh.png": "4977fae05319efd760ef102646e67795782a31fb",
 }.items():
     collection_path = root / collection_rel
     collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
@@ -261,7 +261,7 @@ require((root / "docs/test_lmc_policy.py").is_file() and "Unexpected LMC policy 
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.LiveModConfig.hjson")
     require(all(token in loc for token in ("UseLegacyLauncherIcon:", "ShowStatusBuff:", "ShowOwnSettings:", "LiveConfigStatusBuff:", "MetadataErrors:", "Statistics:", "States:")), lang + ": LMC status and statistics localization")
-require(standard_hash == "0aa6fa5a704fdcb9840795c4a5de8414f63c8694", "Canonical five-mod standard blob")
+require(standard_hash == "b4d68ac56db8e23bdc1f3df3697a73913795228b", "Canonical five-mod standard blob")
 # Shared owned UI icon renderer; other native item sprites remain unchanged.
 rounded_raw = (root / "Common/UI/RoundedIconGeometry.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(rounded_raw)).encode() + b"\0" + rounded_raw).hexdigest() == "b51802a587a97bd3bd576927d7fc5a72fcd07aaf", "Shared rounded icon RoundedIconGeometry.cs blob")
@@ -367,30 +367,30 @@ require("ReadOnlyPayloadPolicy.ValueHoverLine(ReadOnlySection.SafeCaption(format
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.
 for rel, expected_blob in {
     "docs/assets/movement_speed_limiter/icon.png": "fc3133c99785fbc09cc1e164ff7826844c9aff05",
-    "docs/assets/movement_speed_limiter/icon_small.png": "87a215f8d0781dd99eef5dbc27250c72716d397b",
-    "docs/assets/movement_speed_limiter/icon_workshop.png": "74176d7a3d01ede25ad8dfd7ad5a13b4d3868dbc",
+    "docs/assets/movement_speed_limiter/icon/small.png": "87a215f8d0781dd99eef5dbc27250c72716d397b",
+    "docs/assets/movement_speed_limiter/icon/workshop.png": "74176d7a3d01ede25ad8dfd7ad5a13b4d3868dbc",
     "icon.png": "371a340efd5995f6f1715fc8d349f78df4699382",
     "icon_small.png": "cb0f0dc2215988b149c98e4f996fcb32f44d4fc0",
     "icon_workshop.png": "8573f86510be9bd3ca427550fc6fb708b7c23d8b",
     "docs/assets/opacity_transparency_controller/icon.png": "3613e2ae7b4fe15b61da60f0538aa2076c7bab26",
-    "docs/assets/opacity_transparency_controller/icon_small.png": "da56d539b27cfe9b07a02875729d9b69dbe62650",
-    "docs/assets/opacity_transparency_controller/icon_workshop.png": "819311cb3375849589a8f591b3c2461fc76f880c",
+    "docs/assets/opacity_transparency_controller/icon/small.png": "da56d539b27cfe9b07a02875729d9b69dbe62650",
+    "docs/assets/opacity_transparency_controller/icon/workshop.png": "819311cb3375849589a8f591b3c2461fc76f880c",
     "docs/assets/equipment_vanity_switch/icon.png": "1652bc577facbf2a39017af6490bd6a8979ad66d",
-    "docs/assets/equipment_vanity_switch/icon_small.png": "a95762f29f3867a9940b36cbc308f3c64084a101",
-    "docs/assets/equipment_vanity_switch/icon_workshop.png": "36a63fc9c56679ce92b8fcbabefb7c4e1722f8e9",
+    "docs/assets/equipment_vanity_switch/icon/small.png": "a95762f29f3867a9940b36cbc308f3c64084a101",
+    "docs/assets/equipment_vanity_switch/icon/workshop.png": "36a63fc9c56679ce92b8fcbabefb7c4e1722f8e9",
     "docs/assets/summon_buff_manager/icon.png": "cf14505d16ddf9ed66485766dbd17ef5ea04219b",
-    "docs/assets/summon_buff_manager/icon_small.png": "821d0e38ab76febcc034245a780608a2c163059f",
-    "docs/assets/summon_buff_manager/icon_workshop.png": "39a2592c209df7d5f9bdde1b9cbdc59c4c1e6169",
+    "docs/assets/summon_buff_manager/icon/small.png": "821d0e38ab76febcc034245a780608a2c163059f",
+    "docs/assets/summon_buff_manager/icon/workshop.png": "39a2592c209df7d5f9bdde1b9cbdc59c4c1e6169",
     "Common/Status/LiveConfigStatusBuff.png": "cb0f0dc2215988b149c98e4f996fcb32f44d4fc0",
 }.items():
     asset = root / rel
     raw = asset.read_bytes() if asset.is_file() else b""
-    size = 512 if rel.endswith("icon_workshop.png") else 80 if rel.endswith("/icon.png") or rel == "icon.png" else 30
+    size = 512 if rel.endswith(("icon_workshop.png", "/icon/workshop.png")) else 80 if rel.endswith("/icon.png") or rel == "icon.png" else 30
     require(raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) >= 24 and
             int.from_bytes(raw[16:20], "big") == size and int.from_bytes(raw[20:24], "big") == size and
             hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected_blob,
             "Icon v3 exact asset " + rel)
-    if rel.startswith("docs/assets/") and rel.endswith("/icon_small.png"):
+    if rel.startswith("docs/assets/") and rel.endswith("/icon/small.png"):
         require(readme.count(rel) == 1, "Sibling icon reference " + rel)
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 historical_launcher = root / "docs/assets/hud/icon_44x86_hud_launcher_v2.png"
@@ -398,7 +398,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "9c88277f64a21df1ca162aba37542db254d14116", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "d344b9ff65c04c44c10b35b104037b1c20a83872", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)
