@@ -8,6 +8,8 @@
 
 - 随合集更新至 v4.2.1，实时设置和统计功能保持不变。
 
+[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility_and_artwork.md)
+
 ## 4.2.0 - Refined Live Controls
 
 - Choose when to show the launcher. It can appear with your inventory, stay visible or stay hidden. Automatic placement remembers where you put it.
