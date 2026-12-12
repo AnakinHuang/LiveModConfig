@@ -4,9 +4,9 @@
 
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/title_light.svg"><img src="docs/assets/live_mod_config/title_light.svg" width="486" alt="Live Mod Config 模组实时配置器"></picture></h1>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/slogan_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/slogan_light.svg"><img src="docs/assets/live_mod_config/slogan_light.svg" alt="Your settings. Your control."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/live_mod_config/slogan_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/live_mod_config/slogan_light.svg"><img src="docs/assets/live_mod_config/slogan_light.svg" alt="Your mods. Your control."></picture>
 
-**你的设置，由你掌控。**  
+**你的模组，由你掌控。**  
 *Fine-tune without interruption.*
 
 ![Source version](https://img.shields.io/badge/version-v4.2.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -15,7 +15,7 @@
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/LiveModConfig/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) / [简体中文](#simplified-chinese) / [HUD launcher / 快捷按钮](#hud-launcher) / [Screenshots / 游戏截图](#screenshots)
+[English](#english) / [简体中文](#simplified-chinese) / [HUD launcher / 快捷按钮](#hud-launcher) / [Screenshots / 游戏截图](#screenshots) / [Compatibility & artwork / 兼容与美术](docs/compatibility_and_artwork.md)
 
 </div>
 
@@ -80,7 +80,7 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 
 ## 🇨🇳 简体中文
 
-**你的设置，由你掌控。**  
+**你的模组，由你掌控。**  
 *不中断游戏，自由微调。*
 
 ### 💡 开发初衷
