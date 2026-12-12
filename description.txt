@@ -2,17 +2,17 @@ Live Mod Config
 Your settings. Your control.
 Fine-tune without interruption.
 
-Tired of reopening menus just to change one setting? Keep playing while you tweak supported mod settings. Search, star favorites, use sliders or exact input, and restore defaults with confirmation. Choose when the launcher appears. Safe Mode and the Status Buff start on. Includes 24 stats and optional developer APIs.
+Change mod settings while you play. Click the button below your inventory trash slot or right-click the Status Buff. Search across mods, star favorites and type exact values. Safe mode and the Status Buff are on by default. LMC includes 24 stats and optional APIs for mod authors.
 
-Native saving, reload and server approval still apply. Client-only; others need not install it. No extra mod dependencies. English and Simplified Chinese.
+Confirm a reset within five seconds. It includes settings hidden by search on that page. Server permissions and reload rules still apply. Only your client needs LMC. Other mods keep their own installation requirements. No dependencies. English and Simplified Chinese.
 
 模组实时配置器
 你的设置，由你掌控。
 不中断游戏，自由微调。
 
-改个设置就要反复开关菜单？边玩边调就好。搜索想改的设置，收藏常用选项，用滑块或直接输入数值，还能二次确认恢复默认值。快捷按钮什么时候显示由你决定，安全模式和状态 Buff 默认开启。提供 24 项统计及可选开发者接口。
+边玩边调模组设置。点背包垃圾桶下方的按钮或右键状态 Buff，就能跨模组搜索、收藏常用设置、直接输入数值。安全模式和状态 Buff 默认开启。提供 24 项统计和可选开发接口。
 
-原生保存、重载和服务端授权规则不变。纯客户端，其他玩家及服务器无需安装。无额外模组前置依赖，中英双语。
+恢复默认值要在五秒内确认，当前页被搜索隐藏的可重置项也会一起恢复。权限和重载要求不变。只需自己安装 LMC，其他模组仍按各自要求安装。无需其他前置模组，支持中英双语。
 
-Anakin's QoL Collection / 同系列模组合集:
+Anakin's QoL Collection / Anakin的自制模组合集
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

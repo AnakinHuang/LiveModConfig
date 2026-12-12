@@ -1,6 +1,6 @@
-# Real in-game screenshots
+# In-game screenshots / 实机截图
 
-The following eight historical PNG files were supplied by us and were displayed in earlier versions of the root [README](../../README.md). They remain unchanged. The current curated gallery from the accepted core is ordered below (English, then Simplified Chinese within each group).
+These eight original PNG files appeared in earlier versions of the [README](../../README.md). The current gallery follows the archive. / 以下八张图来自早期首页，当前选图列在下方。
 
 - [demo_1.png](demo_1.png) - In-game demonstration 1.
 - [demo_2.png](demo_2.png) - In-game demonstration 2.
@@ -13,9 +13,9 @@ The following eight historical PNG files were supplied by us and were displayed 
 
 We corrected the duplicate demo_zh_3.png at 6bc7254. All eight screenshot blobs are distinct, and we reported the visual and static resource checks passed. Images are preserved byte-for-byte.
 
-## Current selected gallery / 当前精选截图
+## Current gallery / 当前精选截图
 
-README and Workshop order, English then Simplified Chinese. / README 与工坊顺序一致，每组英文在前。
+Each pair follows the README order, English first, then Simplified Chinese. Use the same order on the Workshop. / 每组先放英文，再放简体中文。创意工坊沿用首页的顺序。
 
 | Feature / 功能 | English | 简体中文 |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ README and Workshop order, English then Simplified Chinese. / README 与工坊�
 | Inventory launcher and hover actions / 背包快捷按钮及悬停提示 | [EN](screenshot_launcher_en.png) | [ZH](screenshot_launcher_zh.png) |
 | Cross-mod read-only statistics / 跨模组只读统计 | [EN](screenshot_read_only_panel_en.png) | [ZH](screenshot_read_only_panel_zh.png) |
 
-Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
+Older screenshots may show Icon v2 or earlier setting names. The current artwork is Icon v3. Only the crop has changed in the latest captures. / 部分旧图仍使用 Icon v2 和旧版设置名，当前图标为 Icon v3。新增截图只做了裁切。
 
 ### Archived gallery / 历史图册
 

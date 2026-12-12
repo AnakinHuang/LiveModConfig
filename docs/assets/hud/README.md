@@ -12,7 +12,9 @@ The five source PNG files are unchanged copies from [Terraria 1.4.0.1 texture pa
 
 ## Classic and current launcher appearances / 经典与新版快捷按钮
 
-The historical launcher used a native UIPanel and UIImage with BluePhaseblade; the trash slot uses InventoryBack7 and Trash. The accepted v4.1.0 core defaults to the exact 30px root small icon in its 36px launcher hitbox; the original BluePhaseblade remains an independently selectable alternate appearance (default off), not a removed feature. See the [README comparison](../../../README.md#hud-launcher) and [real screenshot gallery](../../../README.md#screenshots).
+The historical launcher used a UIPanel and UIImage with BluePhaseblade. The trash slot uses InventoryBack7 and Trash. Since the v4.1.0 core, the default launcher has used the 30px series icon inside a 36px hitbox. To switch back to the blade, select **Enable alternate launcher appearance** in Local Settings -> Launcher. See the [README comparison](../../../README.md#hud-launcher) and [in-game gallery](../../../README.md#screenshots).
+
+默认按钮用 30 像素的系列图标，点击范围是 36 像素。想换回蓝色光剑，在本地设置 -> 快捷按钮里勾选「启用备用快捷按钮外观」。两种外观的操作相同。
 
 | Classic blue phaseblade / 经典蓝色光剑 | Current series icon / 新版系列图标 |
 | :---: | :---: |

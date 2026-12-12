@@ -1,5 +1,9 @@
 # LMC v4 — Phase V development plan and baseline review
 
+> Historical record. The versions, defaults and test status below apply to that stage. For current behavior, see the [player guide](../README.md), [release notes](../RELEASE_NOTES.md) and [development standard](development_standard.md).
+>
+> 以下记录保留了当时的版本、默认值和测试进度。当前行为和开发要求请以上面的使用说明、发行说明和开发规范为准。
+
 Date: 2026-12-08. Target series v4.1.1 Stable on tML 1.4.4 Stable, branch dev/v3.0.1. LMC baseline 3fa263fb68aa15814030c46bdb35d1a290e8468a; accepted runtime 8b08666ceac587db6cdd172749cb41dc240145aa (read-only presentation). MSL accepted runtime f2653db9167d5b32bd76cba77678c8c03d147517 / freeze docs 3441752c66a7d0d2516cd119f6a71e9809aa02ef; SBM accepted runtime 74d8c0cac3076868aabe3a9863ca95a67a3bf6c3 / docs a54d25182678bcfd6eb87c039bab8c8626e7ce1e; OTC db81605ee28c4438b5fe8eea92b096da294a57bc. Canonical DS 2786912641fc0887966b39386f5f1f19cb04d8a9. All four remote refs and DS verified. Local IV-E source-only sync evidence not yet supplied; perform it or verify descendant-only approved source changes in next combined preflight. No target build/release claim.
 
 ## V-A — baseline and design review

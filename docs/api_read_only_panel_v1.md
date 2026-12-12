@@ -1,8 +1,10 @@
 # Read-only Panel API v1
 
-Optional extension for already loaded client mods, independent of the existing scalar API.
+Use this client-side API to show your mod's data in LMC without exposing editable settings. LMC queries the selected panel only while it is visible, at most once every 100 ms. A reset on a configuration page leaves panel data alone. For an extra field describing availability and other states, see [Statistics V2](api_statistics_v2.md).
 
-During PostSetupContent:
+通过这个客户端接口，可以在 LMC 里展示模组数据。只读面板显示时才会查询，每 100 毫秒最多一次。恢复配置默认值不会修改面板里的数据。
+
+Register the panel in `PostSetupContent`.
 
 ```csharp
 if (ModLoader.TryGetMod("LiveModConfig", out Mod lmc) &&
@@ -25,11 +27,11 @@ MSL v3.0.0 already registers MovementStatistics using this contract. No dependen
 
 Use the same 34 UI-pixel gold-accent read-only section band as SBM/MSL, separate from editable configuration headers. Native-size fitted label and value, two full text bands inside the existing padded row panel, complete hover text with source-owner footer. The row data, permission checks, polling, navigation and registration contract are unchanged. This presentation was accepted during MSL IV-D-r1-r2 and incorporated into the shared DS. Phase V additionally suppresses a zero-editable-entry page only when every attached panel is reachable from another eligible editable page; standalone or partly unique panels remain. This describes the Phase V navigation refinement. No registration schema or permission change.
 
-## F.2 unified presentation
+## Panel layout / 面板布局
 
 Full rows use 64 UI pixels, 5px insets and two 27px native-size bands; sections 34px, 4px vertical/8px horizontal insets, 4px within-group gap and 8px between groups. Group by first section occurrence, preserve relative row order within groups and original V1 payload. Values use actual provider identity, including EVS; complete literal tooltip, optional external owner footer. No V1 schema or permission change. At F.2 source authoring, 56 isolated policy fixtures had been added but not executed; typed status and V2 negotiation followed in Joint II. See the historical evidence for actual validation.
 
 F.4 keeps empty V1 payload as unavailable and preserves legacy nonempty status rows literally. Row validation/copy is the same V1 contract in ReadOnlyPayloadPolicy. Selected panels are discarded if the current attachment is no longer eligible, and language changes rebuild localized presentation. No typed-state inference or version change. Joint II subsequently added V2.
 
-## Joint II additive V2 panel contract
+## V2 panel registration / V2 面板注册
 `GetReadOnlyPanelApiVersionV2` returns 2. `RegisterReadOnlyPanelV2`, Mod owner, string panelId, string titleKey, string[] configNames, string dataCallV1, string dataCallV2 returns bool. An identical V1 registration may be upgraded once; conflict rejects without overwrite. Only the advertised V2 data method is polled for a V2 registration; malformed/throwing/empty data does not fall back. All V1 registrations and validators remain unchanged. See [Statistics V2](api_statistics_v2.md). See [current release notes](../RELEASE_NOTES.md) for package-specific acceptance; this is the shipped additive V2 contract.
