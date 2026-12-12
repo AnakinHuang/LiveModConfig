@@ -4,29 +4,29 @@
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
-[h2]💡 Why We Made This Mod[/h2]
-Change a setting, close the menu, try it, open the menu again... sound familiar? LMC lets you tweak eligible settings while the world keeps running, using native config saving.
+[h2]💡 Why I Made This Mod[/h2]
+I kept reopening the config menu to move a slider just a little further. LMC lets me leave the window open and try changes while I play.
 
 [h2]✨ Features[/h2]
 [list]
-[*][b]Non-pausing floating editor[/b] finds eligible loaded-mod settings automatically.
-[*][b]Search[/b] by mod, setting or tooltip; star favorites across mods.
-[*][b]Checkboxes, sliders[/b], precise input, step buttons, enums, string choices, text and hex colors.
-[*][b]Safe mode (on by default)[/b] and red risk hints; confirmed restore defaults for the selected configuration.
-[*][b]Native sections[/b], supported rich text, themes, item icons and wrapped tooltips.
-[*][b]Series-icon launcher (inventory-only, always or hidden)[/b], optional original blue phaseblade, right-drag positioning and default-on Status Buff.
-[*][b]Move, resize, lock or reset your window[/b]; background opacity 10-100%, default 75%.
-[*][b]Optional read-only panels[/b] with V1/V2 statistics and 24 aggregate LMC statistics; optional SBM native action integration.
+[*][b]Edit settings as you play.[/b] LMC automatically lists supported settings without pausing the game.
+[*][b]Search[/b] by mod, setting or tooltip. Star the ones you use often to keep them together.
+[*][b]Type exact values[/b] or use sliders, step buttons, checkboxes and menus. Text and hex colors work too.
+[*][b]Safe mode[/b] is on by default. Check the red warnings. Resetting a config requires confirmation.
+[*][b]Familiar controls[/b] keep the original mod's headings, colors, item icons and tooltips where possible.
+[*][b]The launcher[/b] appears in your inventory by default. Keep it visible, hide it or switch to the blue phaseblade. The Status Buff is on by default.
+[*][b]Move, resize, lock or reset the window.[/b] Background opacity ranges from 10% to 100% and starts at 75%.
+[*][b]View 24 LMC stats[/b] and read-only panels from other mods. The Status Buff still opens LMC with SBM installed.
 [/list]
 
 [h2]🛠️ For Mod Developers[/h2]
-Making a mod yourself? Try eligible settings live without an adapter. Optional versioned APIs support compatible scalar editors, palettes, tooltip catalogs and read-only panels, without a required dependency. Native validation and authority still apply. [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]API documentation[/url].
+Test supported settings without an adapter. Optional APIs let you register scalar editors, palettes, tooltips and read-only panels. Validation and permissions still apply. Your mod can run without LMC. [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]API documentation[/url].
 
 [h2]🎮 Getting Started[/h2]
-Left-click the inventory launcher, press grave/tilde (rebindable), or right-click the Status Buff to toggle live config. Right-drag the launcher to move it. Pick a config, search or star a setting. In the live overlay, Enter submits text; Esc or outside click cancels the draft. Esc-to-close defaults off. Click Restore defaults, then Confirm reset within five seconds to reset eligible settings; Favorites and read-only panels have no reset.
+Click the button below the inventory trash slot, press the grave/tilde key (rebindable) or right-click the Status Buff. Right-drag the button to move it. Enter submits text. Esc or clicking outside cancels the edit. Esc leaves the window open by default. Click Restore defaults, then Confirm reset within five seconds. This includes settings hidden by search on that page. Favorites and read-only panels have no reset.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only, no additional dependencies. Target mods keep their own installation requirements. Native server approval remains authoritative: hosts can request eligible server changes; guests can request only supported series settings when explicitly permitted, not the protection switch. Guests always use Safe mode. Only single-player users and Host & Play hosts may disable Safe mode; this may bypass custom editor logic, not permissions or reload checks. Unsupported complex/reload-required settings stay excluded; third-party callbacks may reject or defer changes. Status Buff uses one native slot and gives no bonuses.
+Client-only. Each mod keeps its install requirements. The server approves changes. Guests always use Safe mode. They can request only explicitly allowed AQoL server changes and can't edit protection. Only single players and Host & Play hosts can disable Safe mode. This may skip custom editor checks. Permissions and reload rules still apply. Use the original menu for complex settings or changes requiring a reload. Mods may delay or reject changes. The Status Buff takes one slot and gives no bonuses.
 
 [hr][/hr]
 [h1]🇨🇳 模组实时配置器[/h1]
@@ -36,28 +36,28 @@ Client-only, no additional dependencies. Target mods keep their own installation
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-改设置、关菜单、进游戏试一下、再打开菜单...是不是很熟悉？LMC 就是为了少折腾这几步。边玩边调符合条件的设置，仍然使用原生配置保存机制。
+改个数值，关掉菜单，试了两步觉得还差一点，又得把菜单翻出来。我做 LMC 就是想让这个窗口一直开着，拖一下滑块，马上试试手感。
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*][b]边玩边调[/b]，浮动窗口不会暂停游戏，自动列出已加载模组支持实时修改的设置。
-[*][b]按模组、设置和提示搜索[/b]，跨模组独立收藏。
-[*][b]复选框、滑块[/b]、精确输入、加减按钮、枚举、限定选项、文本及十六进制颜色。
-[*][b]安全模式默认开启[/b]，红色风险提示；二次确认恢复当前配置默认值。
-[*][b]熟悉的设置界面[/b]，尽量保留各模组原有分区、颜色、图标和悬停提示。
-[*][b]系列图标快捷按钮（仅背包、始终显示或隐藏）[/b]、可选原始蓝色光剑、右键拖动及默认开启的状态 Buff。
-[*][b]窗口位置自己定：拖动、缩放、锁定、重置[/b]，背景不透明度 10-100%，默认 75%。
-[*][b]查看统计[/b]，LMC 自带 24 项统计，也能展示其他模组注册的只读面板，可搭配 SBM 使用。
+[*][b]边玩边调。[/b]窗口不会暂停游戏，自动列出能实时调整的设置。
+[*][b]搜索和收藏。[/b]可以搜模组名、设置名和提示文字。点星标就能把不同模组的常用设置放在一起。
+[*][b]直接输入[/b]数字、文本或十六进制颜色，也能勾选、拖滑块、点加减按钮或从列表里选。
+[*][b]安全模式默认开启。[/b]留意红色风险提示。恢复当前配置的默认值前，还要再点一次确认。
+[*][b]熟悉的界面。[/b]尽量保留各模组原来的分区、文字颜色、物品图标和悬停提示。
+[*][b]打开窗口。[/b]默认从背包里的快捷按钮或状态 Buff 打开。按钮可以常驻、隐藏，也可以换回经典蓝色光剑。
+[*][b]窗口可以移动、缩放、锁定和重置。[/b]背景不透明度可调至 10-100%，默认 75%。
+[*][b]查看 24 项 LMC 统计[/b]和其他模组提供的只读面板。装了 SBM，右键 LMC 的状态 Buff 仍会打开实时配置窗口。
 [/list]
 
 [h2]🛠️ 面向模组开发者[/h2]
-自己也在做模组？支持的设置不用写适配就能实时调试。还可以通过可选 API 注册自定义数值控件、颜色、提示和统计面板，无需把 LMC 设为前置。原有配置验证和权限不变。[url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]查看 API 文档[/url]。
+自己也在做模组？支持的设置不用专门适配，进世界就能调。也可以通过可选 API 注册单项设置的自定义控件、调色板、提示和只读面板。原有的配置验证和服务端权限仍然有效，无需把 LMC 设为前置。[url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]查看 API 文档[/url]。
 
 [h2]🎮 使用方式[/h2]
-左键背包快捷按钮、反引号 / 波浪号键（可改键）或右键状态 Buff 打开或关闭实时配置；右键拖动快捷按钮调整位置。选个配置页、搜索或点星标。实时窗口内回车提交文本，Esc 或点击外部取消草稿；Esc 关闭窗口默认关闭。五秒内二次确认恢复符合条件的默认值，收藏页及只读面板不提供恢复按钮。
+左键点背包垃圾桶下的按钮、按反引号键（可改键）或右键状态 Buff，都能开关窗口。按住右键可以拖动按钮。编辑文本时，回车提交，按 Esc 或点外面取消。默认按 Esc 会保留窗口。点「恢复默认值」后，在五秒内点「确认重置」。当前页被搜索隐藏的可重置项也会一起恢复。收藏页和只读面板不能重置。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-纯客户端，无额外前置依赖，目标模组自身安装要求不变。联机设置仍由服务端决定。普通玩家只能修改明确开放的系列设置，不能更改权限保护；访客始终使用安全模式。仅单人及房主可关闭安全模式，可能绕过自定义控件的部分逻辑，但不会绕过权限或重载要求。复杂设置和需要重载的设置仍请在游戏自带菜单中修改。状态 Buff 占用一个原生栏位，不提供额外属性。
+只需自己安装 LMC，其他模组的安装要求不变。服务端决定是否接受修改。普通玩家始终使用安全模式，只能申请修改系列模组明确开放的服务端设置，不能改保护开关。只有单人玩家和 Host & Play 房主能关闭安全模式。关闭后可能跳过自定义控件的部分检查，权限和重载要求仍有效。复杂设置和需重载的设置请用原配置菜单。其他模组可能延迟或拒绝修改。状态 Buff 占一格，不加属性。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
@@ -74,7 +74,7 @@ Client-only, no additional dependencies. Target mods keep their own installation
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
-All five mods work independently; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
+Integrations are optional. / 联动功能按需使用。
 
 Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url] for inspiration.
 感谢 tModLoader 社区、Quick Mod Config 与 Quality of Terraria 带来的启发。
