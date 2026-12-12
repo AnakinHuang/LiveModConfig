@@ -9,7 +9,7 @@
 **你的模组，由你掌控。**  
 *Fine-tune without interruption.*
 
-![Source version](https://img.shields.io/badge/version-v4.2.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.2.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
