@@ -1,6 +1,6 @@
 # Live Mod Config v4.2.1 - Stable Maintenance Release
 
-**Your settings. Your control.**
+**Your mods. Your control.**
 
 *Fine-tune without interruption.*
 
@@ -23,3 +23,5 @@ You only need LMC on your client. Other mods keep their own install requirements
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/LiveModConfig/releases)
 
 Subscribe on the Workshop or install the released `.tmod` on your client. No other mods are required. / 在创意工坊订阅，或在自己的客户端安装发行版 `.tmod`。无需其他前置模组。
+
+[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility_and_artwork.md)
