@@ -1,5 +1,13 @@
 # 📋 Changelog
 
+## 4.2.1 - Stable Maintenance Release
+
+- Updated to v4.2.1 alongside the collection. Live settings and statistics work as before.
+
+### 🇨🇳 中文更新日志
+
+- 随合集更新至 v4.2.1，实时设置和统计功能保持不变。
+
 ## 4.2.0 - Refined Live Controls
 
 - Choose when to show the launcher. It can appear with your inventory, stay visible or stay hidden. Automatic placement remembers where you put it.

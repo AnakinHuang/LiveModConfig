@@ -1,4 +1,4 @@
-# Live Mod Config v4.2.0 - Refined Live Controls
+# Live Mod Config v4.2.1 - Stable Maintenance Release
 
 **Your settings. Your control.**
 
@@ -6,17 +6,11 @@
 
 ## ✨ What's new
 
-- Choose when to show the launcher. It can appear with your inventory, stay visible or stay hidden. Automatic placement remembers where you put it.
-- Safe mode and the Status Buff are on both at first launch and after a reset.
-- Adjust MSL and OTC scaling, toggle EVS visibility in groups and set accessory limits from LMC. The launcher position and these controls follow the same rules as their original settings.
-- Clearer English and Chinese tooltips explain each option. Safe mode still filters unsupported custom editors, and server permissions still apply.
+- Updated to v4.2.1 alongside the collection. Live settings and statistics work as before.
 
 ## 🇨🇳 中文更新日志
 
-- 快捷按钮可以只在打开背包时显示、始终显示或隐藏。使用自动定位时，上次手动摆放的位置会保留。
-- 初次使用和恢复默认值后，安全模式和状态 Buff 都会开启。
-- 可以在 LMC 里调 MSL 和 OTC 的倍率、批量切换 EVS 外观、设置饰品栏上限。这些设置和快捷按钮坐标都遵循原配置页的开关规则。
-- 中英文提示更清楚地说明了每项的用法。安全模式仍会过滤未支持的自定义控件，服务端权限不变。
+- 随合集更新至 v4.2.1，实时设置和统计功能保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
