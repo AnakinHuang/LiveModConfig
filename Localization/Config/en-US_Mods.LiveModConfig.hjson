@@ -8,21 +8,21 @@ Diagnostics: {
 	ScanSummary: "{0} eligible configs, {1} settings; {2} skipped entries/configs."
 	MoreSkipped: "{0} additional skipped entries; detailed examples in client.log."
 	Permission: Server configuration not editable in this session
-	CustomReload: Custom reload predicate
-	ReadOnlyMember: Read-only or non-editable member
-	IgnoredMember: Ignored by serialization
+	CustomReload: This mod decides when a reload is needed
+	ReadOnlyMember: This setting is read-only
+	IgnoredMember: This setting is excluded from saved configs
 	ReloadMember: Requires reload
 	UnsupportedType: Unsupported value type
 	CustomEditor: Unregistered custom editor (Safe mode)
 	InvalidMetadata: Unsupported or invalid validation metadata
 	MetadataError: Third-party metadata/read failure
-	EditTitle: Edit not applied / diagnostic
+	EditTitle: Change not applied
 	RequestTitle: Server configuration request
-	Observed: Expected changed scalar values observed; not a correlated acknowledgement.
-	Unconfirmed: Not confirmed after 5 seconds; see the native server reply in chat.
+	Observed: The values now match your request. Check chat for the server's reply.
+	Unconfirmed: No confirmation after 5 seconds. Check chat for the server's reply.
 	SafetyTitle: Safe mode
 	PanelTitle: Read-only extension panel
-	PanelFailed: Provider unavailable or returned invalid data.
+	PanelFailed: The mod didn't return usable data for this panel.
 }
 
 UI: {
@@ -50,16 +50,16 @@ UI: {
 	ConfirmDefaults: Click again within 5 seconds to restore this configuration's eligible settings
 	RestoreDefaultsHint:
 		'''
-		Restore this configuration's eligible scalar settings
-		to native defaults, including settings hidden by search.
-		Unsupported settings and lists are not reset.
-		Click twice to confirm.
+		Reset supported settings on this page,
+		including those hidden by your search.
+		Lists and unsupported settings stay as they are.
+		Click Confirm reset within 5 seconds.
 		'''
-	DefaultsRestored: Eligible defaults restored
+	DefaultsRestored: Supported settings reset
 	ResetInvalidDefault: Reset cancelled; a default cannot be safely applied
 	SafetyFilterOn: Safe mode: On
 	SafetyFilterOff: Safe mode: Off
-	SafetyFilterHint: When off, eligible unregistered custom scalar editors are shown. Their custom behavior may be bypassed. Range, reload and permission checks remain active.
+	SafetyFilterHint: Turn this off to show more custom controls. LMC may skip some of their behavior. Range, reload and permission checks still apply.
 	SafetyFilterLockedHint:
 		'''
 		Safe mode is required for multiplayer guests.
@@ -95,7 +95,7 @@ UI: {
 		'''
 	RiskWarning: Take your own risk
 	UnverifiedConfigHint: Contains {0} eligible unverified settings.
-	UnsafeEditorHint: Unverified custom editor. LMC uses a generic scalar editor and may bypass the author's custom UI logic.
+	UnsafeEditorHint: Unverified control. LMC's standard controls may skip checks built into this mod's custom interface.
 	BackToSettings: Back to settings
 	PanelUnavailable: No current data available
 	PanelReadOnly: Read-only / Live updating
@@ -313,7 +313,7 @@ Statistics: {
 		EditablePages: Retained pages with at least one eligible editable member.
 		PanelOnlyPages: Retained pages with no editable members but an independent panel.
 		EditableSettings: Eligible members from the last discovery, independent of search and favorites.
-		Unverified: Eligible unverified custom scalar editors exposed by the last discovery.
+		Unverified: Unverified custom controls found in the last scan and shown in LMC.
 		MetadataErrors: Caught config or member metadata exceptions in the last discovery only; not global mod errors.
 		Boolean: Eligible Boolean settings in the last discovery.
 		Enum: Eligible enum settings; unsupported flags enums excluded.
@@ -326,8 +326,8 @@ Statistics: {
 		TextPalette: Actual text palette registration records this load.
 		TooltipCatalog: Actual tooltip catalog registration records this load.
 		ReadOnlyPanel: Actual read-only panel registrations, not attachment count.
-		Launcher: Observed launcher surface state, not merely the preference.
-		ConfigWindow: Observed editor surface state, not merely an existing UI instance.
+		Launcher: Whether the launcher is actually showing.
+		ConfigWindow: Whether the editor window is actually showing.
 	}
 
 	States: {

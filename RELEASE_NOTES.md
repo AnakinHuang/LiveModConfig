@@ -6,11 +6,11 @@
 
 ## ✨ What's new
 
-- Updated to v4.2.1 alongside the collection. Live settings and statistics work as before.
+- Added links to the compatibility and artwork guides. Live editing and stats work as before.
 
 ## 🇨🇳 中文更新日志
 
-- 随合集更新至 v4.2.1，实时设置和统计功能保持不变。
+- 新增模组兼容和美术设计页面的链接。实时修改设置和查看统计的方式不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

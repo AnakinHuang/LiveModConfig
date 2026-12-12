@@ -4,7 +4,7 @@ Fine-tune without interruption.
 
 Change mod settings while you play. Click the button below your inventory trash slot or right-click the Status Buff. Search across mods, star favorites and type exact values. Safe mode and the Status Buff are on by default. LMC includes 24 stats and optional APIs for mod authors.
 
-Confirm a reset within five seconds. It includes settings hidden by search on that page. Server permissions and reload rules still apply. Only your client needs LMC. Other mods keep their own installation requirements. No dependencies. English and Simplified Chinese.
+Click Restore defaults, then Confirm reset within five seconds. This also resets supported settings hidden by your search. Server permissions and reload rules still apply. Only your client needs LMC. Other mods keep their own installation requirements. No dependencies. English and Simplified Chinese.
 
 模组实时配置器
 你的模组，由你掌控。
@@ -12,7 +12,7 @@ Confirm a reset within five seconds. It includes settings hidden by search on th
 
 边玩边调模组设置。点背包垃圾桶下方的按钮或右键状态 Buff，就能跨模组搜索、收藏常用设置、直接输入数值。安全模式和状态 Buff 默认开启。提供 24 项统计和可选开发接口。
 
-恢复默认值要在五秒内确认，当前页被搜索隐藏的可重置项也会一起恢复。权限和重载要求不变。只需自己安装 LMC，其他模组仍按各自要求安装。无需其他前置模组，支持中英双语。
+点「恢复默认值」后，五秒内点「确认恢复」。本页可重置的设置都会恢复，搜索时隐藏的也一样。权限和重载要求不变。只需自己安装 LMC，其他模组仍按各自要求安装。无需其他前置模组，支持中英双语。
 
 Anakin's QoL Collection / Anakin的自制模组合集
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

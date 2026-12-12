@@ -20,10 +20,10 @@ I kept reopening the config menu to move a slider just a little further. LMC let
 [/list]
 
 [h2]🛠️ For Mod Developers[/h2]
-Test supported settings without an adapter. Optional APIs let you register scalar editors, palettes, tooltips and read-only panels. Validation and permissions still apply. Your mod can run without LMC. [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]API documentation[/url].
+Supported settings work out of the box. Register custom controls, palettes, tooltips or read-only panels via the optional API. Validation and permissions still apply. LMC stays optional. [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]API documentation[/url].
 
 [h2]🎮 Getting Started[/h2]
-Click the button below the inventory trash slot, press the grave/tilde key (rebindable) or right-click the Status Buff. Right-drag the button to move it. Enter submits text. Esc or clicking outside cancels the edit. Esc leaves the window open by default. Click Restore defaults, then Confirm reset within five seconds. This includes settings hidden by search on that page. Favorites and read-only panels have no reset.
+Click the button below the inventory trash slot, press the grave/tilde key (rebindable) or right-click the Status Buff. Right-drag the button to move it. Enter submits text. Esc or clicking outside cancels. Esc leaves LMC open by default. Click Restore defaults, then Confirm reset within five seconds. This includes settings hidden by search. Favorites and read-only panels have no reset.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Client-only. Each mod keeps its install requirements. The server approves changes. Guests always use Safe mode. They can request only explicitly allowed AQoL server changes and can't edit protection. Only single players and Host & Play hosts can disable Safe mode. This may skip custom editor checks. Permissions and reload rules still apply. Use the original menu for complex settings or changes requiring a reload. Mods may delay or reject changes. The Status Buff takes one slot and gives no bonuses.
@@ -54,14 +54,14 @@ Client-only. Each mod keeps its install requirements. The server approves change
 自己也在做模组？支持的设置不用专门适配，进世界就能调。也可以通过可选 API 注册单项设置的自定义控件、调色板、提示和只读面板。原有的配置验证和服务端权限仍然有效，无需把 LMC 设为前置。[url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/api_public_v1.md]查看 API 文档[/url]。
 
 [h2]🎮 使用方式[/h2]
-左键点背包垃圾桶下的按钮、按反引号键（可改键）或右键状态 Buff，都能开关窗口。按住右键可以拖动按钮。编辑文本时，回车提交，按 Esc 或点外面取消。默认按 Esc 会保留窗口。点「恢复默认值」后，在五秒内点「确认重置」。当前页被搜索隐藏的可重置项也会一起恢复。收藏页和只读面板不能重置。
+左键点背包垃圾桶下的按钮、按反引号键（可改键）或右键状态 Buff，都能开关窗口。按住右键可以拖动按钮。编辑文本时，回车提交，按 Esc 或点外面取消。默认按 Esc 会保留窗口。点「恢复默认值」后，五秒内点「确认恢复」。本页可重置的设置都会恢复，搜索时隐藏的也一样。收藏页和只读面板不能重置。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-只需自己安装 LMC，其他模组的安装要求不变。服务端决定是否接受修改。普通玩家始终使用安全模式，只能申请修改系列模组明确开放的服务端设置，不能改保护开关。只有单人玩家和 Host & Play 房主能关闭安全模式。关闭后可能跳过自定义控件的部分检查，权限和重载要求仍有效。复杂设置和需重载的设置请用原配置菜单。其他模组可能延迟或拒绝修改。状态 Buff 占一格，不加属性。
+只需自己装 LMC。其他模组照常安装。服务端决定是否接受修改。普通玩家始终使用安全模式，只能申请修改系列模组明确开放的服务端设置，不能改保护开关。只有单人玩家和 Host & Play 房主能关闭安全模式。关闭后可能跳过自定义控件的部分检查，权限和重载要求仍有效。复杂设置和需重载的设置请用原配置菜单。其他模组可能延迟或拒绝修改。状态 Buff 占一格，不加属性。
 
 [hr][/hr]
-[h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub / 开源项目主页[/url]
+[h2]💬 Project Links / 项目链接[/h2]
+💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub / 源码[/url]
 📦 [url=https://github.com/AnakinHuang/LiveModConfig/releases]Releases / 正式版本[/url]
 💬 [url=https://github.com/AnakinHuang/LiveModConfig/issues]Issues / 问题反馈[/url]
 📋 [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
@@ -69,13 +69,13 @@ Client-only. Each mod keeps its install requirements. The server approves change
 📜 [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/LICENSE]MIT License / 开源协议[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
-🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]View the complete collection / 查看完整合集[/url]
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Movement Speed Limiter 移动速度限制器[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
-Integrations are optional. / 联动功能按需使用。
+Each works on its own. / 都能单独使用。
 
 Thanks to the tModLoader community, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url] for inspiration.
 感谢 tModLoader 社区、Quick Mod Config 与 Quality of Terraria 带来的启发。
