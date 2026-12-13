@@ -3,7 +3,7 @@ Keybinds.ScanConfigs.DisplayName: Open / close Live Mod Config
 
 Diagnostics: {
 	Unavailable: Live Mod Config: registry unavailable. See client.log.
-	ScanComplete: Live Mod Config: {0} mods, {1} configs, {2} candidate settings. See client.log for details.
+	ScanComplete: Live Mod Config found {0} mods, {1} configs and {2} candidates. See client.log.
 	ScanTitle: Configuration discovery
 	ScanSummary: "{0} eligible configs, {1} settings; {2} skipped entries/configs."
 	MoreSkipped: "{0} additional skipped entries; detailed examples in client.log."
@@ -34,7 +34,7 @@ UI: {
 	SaveFailed: Edit failed; see client.log
 	NeedsReload: Change requires a reload
 	ReadOnly: Read-only in this session
-	DependencyDisabled: Enable the related feature or turn off unlimited/automatic positioning before editing.
+	DependencyDisabled: Enable the related feature or turn off unlimited mode or auto-positioning.
 	ClientScope: Client
 	SourceMod: Source Mod:
 	ServerScope: Server
@@ -59,13 +59,17 @@ UI: {
 	ResetInvalidDefault: Reset cancelled; a default cannot be safely applied
 	SafetyFilterOn: Safe mode: On
 	SafetyFilterOff: Safe mode: Off
-	SafetyFilterHint: Turn this off to show more custom controls. LMC may skip some of their behavior. Range, reload and permission checks still apply.
+	SafetyFilterHint:
+		'''
+		Turn off to show more custom controls. Some features may stop working.
+		Range limits, reload requirements and permissions still apply.
+		'''
 	SafetyFilterLockedHint:
 		'''
 		Safe mode is required for multiplayer guests.
 		Only single-player or the host can change this local preference.
 		'''
-	NumericHint: Click to enter a number. Enter: apply; Esc or click outside: cancel.
+	NumericHint: Click a value to type. Press Enter to apply. Esc or a click outside cancels.
 	InvalidNumber: Invalid number or outside allowed range
 	PreciseMode: Direct input
 	WideRangeHint: Wide range: click the value to type, or use + / -.
@@ -74,9 +78,13 @@ UI: {
 	ResizeLocked: Window is locked
 	RequestSent: Request sent / see server reply in chat
 	WaitingForServer: Waiting for accepted values / up to 5 seconds
-	HostServerHint: Server configuration: slider commits on release; the server decides whether to accept.
+	HostServerHint: Release the slider to submit your change. The server can reject it.
 	SearchPlaceholder: Search mods or settings...
-	SearchHint: Search loaded mods, settings and tooltips. Enter exits search input; the trash icon clears the filter.
+	SearchHint:
+		'''
+		Search mods, settings and tooltips.
+		Press Enter to finish typing. Click the trash can to clear your search.
+		'''
 	ClearSearch: Clear search
 	Favorites: Favorites
 	Favorite: Add to favorites
@@ -86,7 +94,11 @@ UI: {
 	ColorRGBHint: Enter #RRGGBB. Existing alpha is preserved.
 	ColorRGBAHint: Enter #RRGGBB or #RRGGBBAA. Six digits preserve alpha.
 	InvalidColor: Invalid hex color
-	TextHint: Edit current text. Enter: apply; Esc or click outside: cancel. Single line, up to 4096 characters.
+	TextHint:
+		'''
+		Enter up to 4096 characters on one line.
+		Press Enter to apply. Press Esc or click outside to cancel.
+		'''
 	InvalidText: Invalid text: single line, up to 4096 characters
 	LauncherHint:
 		'''
@@ -95,7 +107,7 @@ UI: {
 		'''
 	RiskWarning: Take your own risk
 	UnverifiedConfigHint: Contains {0} eligible unverified settings.
-	UnsafeEditorHint: Unverified control. LMC's standard controls may skip checks built into this mod's custom interface.
+	UnsafeEditorHint: Unverified control. LMC may skip some checks in the original control.
 	BackToSettings: Back to settings
 	PanelUnavailable: No current data available
 	PanelReadOnly: Read-only / Live updating
@@ -136,8 +148,8 @@ Configs: {
 			Label: Show welcome message
 			Tooltip:
 				'''
-				Default on. Show a short entry guide on entering a world.
-				Independent of debug mode.
+				Default on. Show a quick guide when you enter a world.
+				Works even with debug mode off.
 				'''
 		}
 
@@ -198,8 +210,8 @@ Configs: {
 			Label: Enable alternate launcher appearance
 			Tooltip:
 				'''
-				Default off.
-				Use the original blue phaseblade appearance without changing position or interaction.
+				Default off. Switch back to the blue phaseblade icon.
+				The button stays in place and works the same way.
 				'''
 		}
 
@@ -308,13 +320,17 @@ Statistics: {
 		AccessMode: Current local editing context. Native server authorization still applies.
 		SafeMode: Guests always use safe filtering regardless of the saved preference.
 		DebugMode: Local optional diagnostic output preference.
-		Encountered: Last discovery, before permission filtering; excludes loader configs and includes LMC only when own settings are enabled.
+		Encountered:
+			'''
+			Configs scanned before checking permissions. Excludes loader configs.
+			LMC is included when “Show own settings” is on.
+			'''
 		Owners: Distinct owners with retained pages after permission and navigation filtering.
 		EditablePages: Retained pages with at least one eligible editable member.
 		PanelOnlyPages: Retained pages with no editable members but an independent panel.
 		EditableSettings: Eligible members from the last discovery, independent of search and favorites.
 		Unverified: Unverified custom controls found in the last scan and shown in LMC.
-		MetadataErrors: Caught config or member metadata exceptions in the last discovery only; not global mod errors.
+		MetadataErrors: Errors reading config or setting details during the last scan.
 		Boolean: Eligible Boolean settings in the last discovery.
 		Enum: Eligible enum settings; unsupported flags enums excluded.
 		Int32: Eligible integer settings.

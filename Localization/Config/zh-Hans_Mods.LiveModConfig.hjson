@@ -34,7 +34,7 @@ UI: {
 	SaveFailed: 修改失败，请查看 client.log
 	NeedsReload: 此修改需要重载
 	ReadOnly: 当前环境不可修改
-	DependencyDisabled: 请先开启对应功能或关闭无限制／自动定位，再调整此项。
+	DependencyDisabled: 请先开启对应功能，或关闭无限制／自动定位。
 	ClientScope: 本地
 	SourceMod: 所属模组：
 	ServerScope: 服务端
@@ -58,13 +58,17 @@ UI: {
 	ResetInvalidDefault: 已取消恢复，存在无法安全应用的默认值
 	SafetyFilterOn: 安全模式：开启
 	SafetyFilterOff: 安全模式：关闭
-	SafetyFilterHint: 关闭后可以看到更多自定义控件，但它们的部分功能可能失效。数值范围、重载要求和权限限制仍然有效。
+	SafetyFilterHint:
+		'''
+		关闭后可显示更多自定义控件，部分功能可能失效。
+		数值范围、重载要求和权限限制仍然有效。
+		'''
 	SafetyFilterLockedHint:
 		'''
 		普通联机玩家必须使用安全模式。
 		仅单人游戏或房主可修改此本地偏好。
 		'''
-	NumericHint: 点击输入数值，回车应用；Esc 或点击外部取消。
+	NumericHint: 点击数值直接输入。按回车应用，按 Esc 或点击外部取消。
 	InvalidNumber: 数值无效或超出允许范围
 	PreciseMode: 精确输入
 	WideRangeHint: 数值范围过大：点击数值输入，或使用加减按钮。
@@ -73,9 +77,13 @@ UI: {
 	ResizeLocked: 窗口已锁定
 	RequestSent: 请求已发送 / 请查看聊天框中的服务器回复
 	WaitingForServer: 等待实际配置更新 / 最长 5 秒
-	HostServerHint: 服务端配置：滑块松开后提交，由服务器决定是否接受。
+	HostServerHint: 松开滑块后提交更改，由服务器决定是否接受。
 	SearchPlaceholder: 搜索模组或设置...
-	SearchHint: 搜索已加载的模组、设置及提示。回车退出输入，垃圾桶图标清空筛选。
+	SearchHint:
+		'''
+		搜索模组、设置和提示。
+		按回车结束输入，点击垃圾桶清空搜索。
+		'''
 	ClearSearch: 清空搜索
 	Favorites: 收藏
 	Favorite: 添加收藏
@@ -85,7 +93,11 @@ UI: {
 	ColorRGBHint: 输入 #RRGGBB，保留原有 Alpha。
 	ColorRGBAHint: 输入 #RRGGBB 或 #RRGGBBAA，六位保留 Alpha。
 	InvalidColor: 无效的十六进制颜色
-	TextHint: 在原值上编辑，回车应用；Esc 或点击外部取消。单行文本，最多 4096 字符。
+	TextHint:
+		'''
+		单行文本，最多 4096 个字符。
+		按回车应用，按 Esc 或点击外部取消。
+		'''
 	InvalidText: 文本无效：仅支持单行，最多 4096 字符
 	LauncherHint:
 		'''
@@ -94,7 +106,7 @@ UI: {
 		'''
 	RiskWarning: 风险自负
 	UnverifiedConfigHint: 包含 {0} 项符合条件的未验证设置。
-	UnsafeEditorHint: 这个控件尚未验证。使用 LMC 的通用控件可能跳过原控件的部分检查。
+	UnsafeEditorHint: 此控件尚未验证。LMC 可能跳过原控件的部分检查。
 	BackToSettings: 返回设置
 	PanelUnavailable: 当前数据不可用
 	PanelReadOnly: 只读 · 实时更新
@@ -195,11 +207,7 @@ Configs: {
 
 		UseLegacyLauncherIcon: {
 			Label: 启用备用快捷按钮外观
-			Tooltip:
-				'''
-				默认关闭。
-				使用原有蓝色光剑外观，不改变位置和交互。
-				'''
+			Tooltip: 默认关闭。换回蓝色光剑图标，位置和操作方式不变。
 		}
 
 		EscapeClosesWindow: {
@@ -306,13 +314,17 @@ Statistics: {
 		AccessMode: 当前本地编辑权限环境，服务端仍执行原生审批。
 		SafeMode: 普通联机玩家始终使用安全过滤，不受本地保存偏好影响。
 		DebugMode: 本地可选诊断输出设置。
-		Encountered: 上次配置发现中检查的实例数，权限过滤前；不含加载器配置，自身设置按显示开关计入。
+		Encountered:
+			'''
+			上次扫描时，在检查权限前统计的配置数。
+			不含加载器配置。开启「显示实时配置器自身设置」才计入 LMC。
+			'''
 		Owners: 权限及导航过滤后保留配置页的不同模组数量。
 		EditablePages: 至少有一个符合条件的可编辑成员的保留配置页。
 		PanelOnlyPages: 没有可编辑成员但保留独立面板的配置页。
 		EditableSettings: 上次发现中符合条件的成员数量，不受搜索和收藏影响。
 		Unverified: 上次扫描后，LMC 显示了多少个未经验证的自定义控件。
-		MetadataErrors: 仅统计上次配置发现捕获的配置或成员元数据异常，不是全局模组报错数。
+		MetadataErrors: 上次扫描时读取配置或设置项信息遇到的错误数。
 		Boolean: 上次发现符合条件的布尔值设置。
 		Enum: 符合条件的枚举设置，不含不支持的位标志枚举。
 		Int32: 符合条件的整数设置。

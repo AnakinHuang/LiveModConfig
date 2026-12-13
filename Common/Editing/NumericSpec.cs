@@ -67,7 +67,11 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
         {
             try
             {
-                decimal snapped = min + decimal.Round((number - min) / step,
+                // On signed grids containing zero, a negative half step
+                // should round away from zero just like a positive one.
+                // Shifted grids retain their declared origin.
+                decimal origin = min < 0 && max >= 0 && min % step == 0 ? 0 : min;
+                decimal snapped = origin + decimal.Round((number - origin) / step,
                     0, MidpointRounding.AwayFromZero) * step;
                 return (double)Math.Clamp(snapped, min, max);
             }
@@ -89,6 +93,15 @@ internal readonly record struct NumericSpec(double Min, double Max, double Step)
         {
             try
             {
+                // Max may be a legal endpoint between grid ticks. A single
+                // minus click should go 104 -> 100, not 104 -> 94 -> 90.
+                if (direction == -1 && value == Max && TryExactDecimal(Min, out decimal min))
+                {
+                    decimal remainder = (number - min) % step;
+                    if (remainder != 0)
+                        return (double)(number - remainder);
+                }
+
                 return Math.Clamp((double)(number + direction * step), Min, Max);
             }
             catch (OverflowException) { }

@@ -1,4 +1,4 @@
-# Live Mod Config v4.2.1 - Stable Maintenance Release
+# Live Mod Config v4.3.1 - Number Input and Step Buttons
 
 **Your mods. Your control.**
 
@@ -6,11 +6,15 @@
 
 ## ✨ What's new
 
-- Added links to the compatibility and artwork guides. Live editing and stats work as before.
+- The minus button now goes to the nearest lower step from a maximum between steps. With a range of 0 to 104 and a step of 10, one click takes you from 104 to 100.
+- For settings that include zero as a step, negative halfway values now round away from zero. Entering -0.35 in MSL gives you -0.4 in both menus.
+- Shortened the hints for search, text input, safe mode and server settings.
 
 ## 🇨🇳 中文更新日志
 
-- 新增模组兼容和美术设计页面的链接。实时修改设置和查看统计的方式不变。
+- 修正从上限往下调时跳过一档的问题。例如范围为 0 到 104、步长为 10 时，从 104 按一次减号就回到 100。
+- 如果 0 也是一档，负数刚好落在两档之间时会向远离 0 的方向取整。例如在 LMC 或 MSL 原生设置里输入 -0.35，都会得到 -0.4。
+- 精简了搜索、文本输入、安全模式和服务端设置的操作提示。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
