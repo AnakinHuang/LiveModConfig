@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-Current release / 当前版本: [v5.0.0](../../RELEASE_NOTES.md)
+[v5.0.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ Current release / 当前版本: [v5.0.0](../../RELEASE_NOTES.md)
 
 ## Repository About / 仓库简介
 
-Find and change mod settings while you play. Star the ones you use often and check stats in the same window. / 边玩边调模组设置，收藏常用选项，在同一个窗口查看统计。
+Find and change mod settings while you play. Pin favorite mods, star individual settings and check stats in the same window. / 边玩边调模组设置，置顶常用模组，收藏单个选项，在同一个窗口查看统计。

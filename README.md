@@ -56,7 +56,7 @@ Pick a page on the left. Search or star a setting, drag a slider, use the step b
 
 Choose **Restore defaults**, then **Confirm reset** within five seconds. This resets supported values on the current config page, including those hidden by search. Other configs, unsupported lists and settings that need a reload are left alone. Favorites and read-only panels have no reset button. Drag the title bar to move the window or the grip to resize it. Resetting the layout preserves favorites. The layout, favorites and last page are stored locally in `<tModLoader SavePath>/LiveModConfig/layout.json`. Safe mode is saved in Local Settings.
 
-To pin LMC's own settings at the top of the list, turn on **Show own settings** in tModLoader's Mod Configuration. It starts off and you can only change it there.
+To see LMC's local settings in the list, turn on **Show own settings** in tModLoader's Mod Configuration. It's off by default. Star LMC if you want it above your other favorites.
 
 ### 🛠️ Stability & Compatibility
 
@@ -90,7 +90,7 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 ### ✨ 主要功能
 
 - **实时配置** - 打开窗口不会暂停游戏。LMC 会列出已加载模组中能实时修改的设置。可以勾选、拖滑块、点加减按钮、从列表选择，或直接输入数字、单行文本和 RGB/RGBA 十六进制颜色。
-- **搜索与收藏** - 可以用多个关键词搜索模组名、配置页、设置名和提示文字。给常用设置点星标，就能把不同模组的设置放在一起。 点模组旁的星标可置顶整组配置页。点搜索框旁的箭头可以收起或展开列表。
+- **搜索与收藏** - 可以用多个关键词搜索模组名、配置页、设置名和提示文字。给常用设置点星标，就能把不同模组的设置放在一起。点模组旁的星标可置顶整组配置页。点搜索框旁的箭头可以收起或展开列表。
 - **熟悉的界面** - 尽量保留各模组原来的分区、富文本、物品图标、页面和设置行的配色、滑块颜色。长提示会自动换行，风险提示单独显示，还可以选择是否显示所属模组。
 - **安全模式** - 默认开启，只有单人玩家和 Host & Play 房主可以关闭。恢复当前配置的默认值时，需要在五秒内再次确认。
 - **窗口与快捷操作** - 快捷按钮默认在背包里，可以常驻、隐藏或换回经典蓝色光剑。也可以用状态 Buff 或快捷键开关窗口。窗口能拖动、缩放、锁定和重置。背景不透明度可调至 10-100%，默认 75%。
@@ -115,7 +115,7 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 
 点「恢复默认值」后，五秒内点「确认恢复」。本页支持重置的设置都会恢复默认值，搜索时隐藏的也一样。其他配置、不支持的列表和需要重载的设置保持原样。收藏页和只读面板没有重置按钮。拖标题栏移动窗口，拖边角调整大小。重置布局会保留收藏。布局、收藏和上次打开的页面保存在本地 `<tModLoader SavePath>/LiveModConfig/layout.json`，安全模式单独保存在本地设置里。
 
-想把 LMC 自己的设置放到列表最上方，可以在 tModLoader 的模组配置里打开「显示实时配置器自身设置」。这项默认关闭，只能在那里修改。
+想在列表里看到 LMC 自己的设置，先到游戏自带的模组配置里打开「显示实时配置器自身设置」。这项默认关闭。想让它排在其他收藏的模组前面，再给 LMC 点个星标。
 
 ### 🛠️ 稳定性与兼容性
 
