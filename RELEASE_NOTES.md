@@ -1,4 +1,4 @@
-# Live Mod Config v4.3.1 - Number Input and Step Buttons
+# Live Mod Config v5.0.0 - Favorite Mods and a Collapsible List
 
 **Your mods. Your control.**
 
@@ -6,15 +6,13 @@
 
 ## ✨ What's new
 
-- The minus button now goes to the nearest lower step from a maximum between steps. With a range of 0 to 104 and a step of 10, one click takes you from 104 to 100.
-- For settings that include zero as a step, negative halfway values now round away from zero. Entering -0.35 in MSL gives you -0.4 in both menus.
-- Shortened the hints for search, text input, safe mode and server settings.
+- Click the star next to a mod to pin its pages above the AQoL mods. Pinned mods keep the usual order. You can still star individual settings.
+- Use the arrow next to search to hide the mod list and give sliders more room. Click again to bring it back. LMC remembers your choice.
 
 ## 🇨🇳 中文更新日志
 
-- 修正从上限往下调时跳过一档的问题。例如范围为 0 到 104、步长为 10 时，从 104 按一次减号就回到 100。
-- 如果 0 也是一档，负数刚好落在两档之间时会向远离 0 的方向取整。例如在 LMC 或 MSL 原生设置里输入 -0.35，都会得到 -0.4。
-- 精简了搜索、文本输入、安全模式和服务端设置的操作提示。
+- 点模组旁的星标，整组配置页就会排到 AQoL 系列前面。收藏的模组之间沿用原来的顺序，单项设置也可以照常收藏。
+- 点搜索框旁的箭头收起模组列表，给滑块多留点空间。再点一次就能展开，下次打开时会记住你的选择。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

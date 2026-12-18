@@ -10,7 +10,7 @@ I kept reopening the config menu to move a slider just a little further. LMC let
 [h2]✨ Features[/h2]
 [list]
 [*][b]Edit settings as you play.[/b] LMC automatically lists supported settings without pausing the game.
-[*][b]Search[/b] by mod, setting or tooltip. Star the ones you use often to keep them together.
+[*][b]Search[/b] by mod, setting or tooltip. Star a setting to save it or a mod to pin it. Use the arrow next to search to hide the list.
 [*][b]Type exact values[/b] or use sliders, step buttons, checkboxes and menus. Text and hex colors work too.
 [*][b]Safe mode[/b] is on by default. Check the red warnings. Resetting a config requires confirmation.
 [*][b]Familiar controls[/b] keep the original mod's headings, colors, item icons and tooltips where possible.
@@ -41,7 +41,7 @@ Client-only. Each mod keeps its install requirements. The server approves change
 [h2]✨ 主要功能[/h2]
 [list]
 [*][b]边玩边调。[/b]窗口不会暂停游戏，自动列出能实时调整的设置。
-[*][b]搜索和收藏。[/b]可以搜模组名、设置名和提示文字。点星标就能把不同模组的常用设置放在一起。
+[*][b]搜索和收藏。[/b]可以搜模组名、设置名和提示文字。点星标可以收藏单项设置，也能置顶整个模组。点搜索框旁的箭头收起列表。
 [*][b]直接输入[/b]数字、文本或十六进制颜色，也能勾选、拖滑块、点加减按钮或从列表里选。
 [*][b]安全模式默认开启。[/b]留意红色风险提示。恢复当前配置的默认值前，还要再点一次确认。
 [*][b]熟悉的界面。[/b]尽量保留各模组原来的分区、文字颜色、物品图标和悬停提示。

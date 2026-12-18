@@ -9,7 +9,7 @@
 **你的模组，由你掌控。**  
 *Fine-tune without interruption.*
 
-![Source version](https://img.shields.io/badge/version-v4.3.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.0.0-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
@@ -31,7 +31,7 @@ I'd change one setting, close the menu, try it out and immediately want to move 
 ### ✨ Features
 
 - **Live settings** - LMC lists settings you can change while you play. The window doesn't pause the game. Use checkboxes, sliders, exact numbers, step buttons, menus, single-line text or RGB/RGBA hex colors.
-- **Search and favorites** - Search mod names, config pages, settings and tooltips with multiple keywords. Star settings from different mods to keep them together.
+- **Search and favorites** - Search mod names, config pages, settings and tooltips with multiple keywords. Star settings from different mods to keep them together. Star a mod to pin all its pages at the top. The arrow next to search hides or shows the list.
 - **Familiar controls** - Where supported, LMC keeps the mod's section headings, formatted text, item icons, page and row themes and slider colors. Long tooltips wrap. You can show the source mod, and risk warnings appear separately.
 - **Safe mode** - On by default. Only single players and Host & Play hosts can turn it off. To restore defaults for a config, confirm within five seconds.
 - **Window and shortcuts** - The launcher appears in your inventory by default. You can keep it visible, hide it or switch to the original blue phaseblade. Use the Status Buff or a hotkey as well. Move, resize, lock or reset the window. Background opacity ranges from 10% to 100% and starts at 75%.
@@ -90,7 +90,7 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 ### ✨ 主要功能
 
 - **实时配置** - 打开窗口不会暂停游戏。LMC 会列出已加载模组中能实时修改的设置。可以勾选、拖滑块、点加减按钮、从列表选择，或直接输入数字、单行文本和 RGB/RGBA 十六进制颜色。
-- **搜索与收藏** - 可以用多个关键词搜索模组名、配置页、设置名和提示文字。给常用设置点星标，就能把不同模组的设置放在一起。
+- **搜索与收藏** - 可以用多个关键词搜索模组名、配置页、设置名和提示文字。给常用设置点星标，就能把不同模组的设置放在一起。 点模组旁的星标可置顶整组配置页。点搜索框旁的箭头可以收起或展开列表。
 - **熟悉的界面** - 尽量保留各模组原来的分区、富文本、物品图标、页面和设置行的配色、滑块颜色。长提示会自动换行，风险提示单独显示，还可以选择是否显示所属模组。
 - **安全模式** - 默认开启，只有单人玩家和 Host & Play 房主可以关闭。恢复当前配置的默认值时，需要在五秒内再次确认。
 - **窗口与快捷操作** - 快捷按钮默认在背包里，可以常驻、隐藏或换回经典蓝色光剑。也可以用状态 Buff 或快捷键开关窗口。窗口能拖动、缩放、锁定和重置。背景不透明度可调至 10-100%，默认 75%。

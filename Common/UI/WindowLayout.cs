@@ -18,6 +18,8 @@ internal sealed class WindowLayout
     public bool Locked;
     public string SelectedConfig = "";
     public bool ShowFavorites;
+    public bool ModListCollapsed;
+    public HashSet<string> FavoriteMods = new(StringComparer.Ordinal);
     public HashSet<string> Favorites = new(StringComparer.Ordinal);
 
     private static string PathName => Path.Combine(Main.SavePath, "LiveModConfig", "layout.json");
@@ -38,6 +40,7 @@ internal sealed class WindowLayout
                     result.Opacity = Math.Clamp(result.Opacity, 10, 100);
                     result.SelectedConfig ??= "";
                     result.Favorites = new HashSet<string>(result.Favorites ?? new HashSet<string>(), StringComparer.Ordinal);
+                    result.FavoriteMods = new HashSet<string>(result.FavoriteMods ?? new HashSet<string>(), StringComparer.Ordinal);
                     return result;
                 }
             }
@@ -75,6 +78,7 @@ internal sealed class WindowLayout
         Height = 500;
         Opacity = 75;
         Locked = false;
+        ModListCollapsed = false;
         // Preserve selected configuration and favorites. Safety mode lives in ModConfig.
     }
 }

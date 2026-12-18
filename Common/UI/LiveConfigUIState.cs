@@ -31,6 +31,9 @@ internal sealed class LiveConfigUIState : UIState
     private UIPanel configBackdrop;
     private Color pageColor = Color.Transparent;
     private UIList modList;
+    private UIScrollbar modScroll, entryScroll;
+    private SafetyFilterButton sidebarButton;
+    private string revealMod;
     private IReadOnlyList<ConfigDescriptor> ordered;
     private readonly Dictionary<(string ConfigName, ConfigEntry Entry), string> searchIndex = new();
     private ConfigDescriptor selected;
@@ -199,6 +202,7 @@ internal sealed class LiveConfigUIState : UIState
         {
             gesture = 0;
             layout.Reset();
+            ArrangeSidebar();
             ApplyLayout();
             UpdateToolbar();
             layout.Save(owner);
@@ -219,9 +223,22 @@ internal sealed class LiveConfigUIState : UIState
             null, SetStatus, textSubmit: _ => true, initialDraft: () => query,
             changed: SetQuery, hintKey: "SearchHint", maxLength: 120);
         search.HAlign = 0;
-        search.Left.Set(0, 0);
+        sidebarButton = new SafetyFilterButton(() => L(layout.ModListCollapsed ? "ShowModList" : "HideModList"));
+        sidebarButton.Top.Set(69, 0);
+        sidebarButton.Width.Set(32, 0);
+        sidebarButton.Height.Set(26, 0);
+        sidebarButton.SetPadding(2);
+        sidebarButton.OnLeftClick += (_, _) =>
+        {
+            FocusInput(null);
+            layout.ModListCollapsed = !layout.ModListCollapsed;
+            ArrangeSidebar();
+            layout.Save(owner);
+        };
+        panel.Append(sidebarButton);
+        search.Left.Set(38, 0);
         search.Top.Set(69, 0);
-        search.Width.Set(-38, 1);
+        search.Width.Set(-76, 1);
         search.Height.Set(26, 0);
         panel.Append(search);
 
@@ -303,6 +320,7 @@ internal sealed class LiveConfigUIState : UIState
         status.Top.Set(-22, 1);
         panel.Append(status);
 
+        ArrangeSidebar();
         IndexConfigs(initialConfigs);
         RebuildSearch();
         UpdateRestoreDefaultsButton();
@@ -420,7 +438,53 @@ internal sealed class LiveConfigUIState : UIState
         scroll.Height.Set(height, 1);
         panel.Append(scroll);
         list.SetScrollbar(scroll);
+        if (widthPercent == 0) modScroll = scroll;
+        else entryScroll = scroll;
         return list;
+    }
+
+    // Both lists have the same right edge in either layout. Keep the safety
+    // switch and the search field reachable while editing in a narrow window.
+    private void ArrangeSidebar()
+    {
+        bool folded = layout.ModListCollapsed;
+        sidebarButton.SetText(folded ? ">" : "<");
+        if (folded && modList.Parent != null)
+        {
+            modList.Remove();
+            modScroll.Remove();
+        }
+        else if (!folded && modList.Parent == null)
+        {
+            panel.Append(modList);
+            panel.Append(modScroll);
+        }
+        // In compact mode the first row also sits below the taller safety button.
+        int top = folded ? 144 : 136;
+        configBackdrop.Top.Set(top - 4, 0);
+        configBackdrop.Height.Set(-top - 24, 1);
+        configBackdrop.Left.Set(folded ? 0 : 206, 0);
+        configBackdrop.Width.Set(folded ? -16 : -222, 1);
+        entries.Top.Set(top, 0);
+        entries.Height.Set(-top - 32, 1);
+        entryScroll.Top.Set(top, 0);
+        entryScroll.Height.Set(-top - 32, 1);
+        entries.Left.Set(folded ? 4 : 210, 0);
+        entries.Width.Set(folded ? -24 : -230, 1);
+        panel.Recalculate();
+        if (layout.ShowFavorites) rowsRefreshNeeded = true;
+    }
+
+    private void ToggleModFavorite(string name)
+    {
+        FocusInput(null);
+        if (!layout.FavoriteMods.Remove(name))
+        {
+            layout.FavoriteMods.Add(name);
+            revealMod = name;
+        }
+        layout.Save(owner);
+        refreshNeeded = true;
     }
 
     internal static string FavoriteKey(ModConfig config, ConfigEntry entry) =>
@@ -473,7 +537,10 @@ internal sealed class LiveConfigUIState : UIState
         string[] terms = SearchTerms();
         var visible = ordered.Where(c => ConfigAccess.CanEdit(c.Config) &&
             (c.Entries.Any(entry => Matches(c.Config, entry, terms)) ||
-             ReadOnlyPanelRegistry.ForConfig(c.Config).Any(p => MatchesPanel(c.Config, p, terms)))).ToList();
+             ReadOnlyPanelRegistry.ForConfig(c.Config).Any(p => MatchesPanel(c.Config, p, terms))));
+        // Stable partition after filtering. Preserve the existing series and
+        // client/server order within both groups and leave setting favorites alone.
+        var pages = LmcPolicy.PinnedFirst(visible, c => c.Config.Mod.Name, layout.FavoriteMods);
 
         modList.Clear();
         var buttons = new List<UIElement>();
@@ -492,13 +559,13 @@ internal sealed class LiveConfigUIState : UIState
         };
         buttons.Add(favoritePage);
 
-        if (!visible.Any(c => ReferenceEquals(c, selected)))
+        if (!pages.Any(c => ReferenceEquals(c, selected)))
         {
             selectedPanel = null;
-            selected = visible.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? visible.FirstOrDefault();
+            selected = pages.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? pages.FirstOrDefault();
         }
 
-        foreach (ConfigDescriptor descriptor in visible)
+        foreach (ConfigDescriptor descriptor in pages)
             buttons.Add(new ConfigButton(descriptor, () =>
             {
                 FocusInput(null);
@@ -509,10 +576,15 @@ internal sealed class LiveConfigUIState : UIState
                 UpdateFavoritesButton();
                 rowsRefreshNeeded = true;
             }, () => !layout.ShowFavorites && ReferenceEquals(selected, descriptor),
-                AllowUnverifiedCustomEditors));
+                AllowUnverifiedCustomEditors, this));
 
         modList.AddRange(buttons);
-        if (!layout.ShowFavorites && selected != null)
+        if (revealMod != null)
+        {
+            modList.Goto(item => item is ConfigButton button && button.Descriptor.Config.Mod.Name == revealMod);
+            revealMod = null;
+        }
+        else if (!layout.ShowFavorites && selected != null)
             modList.Goto(item => item is ConfigButton button && ReferenceEquals(button.Descriptor, selected));
         else
             modList.Goto(item => item == favoritePage);
@@ -562,7 +634,7 @@ internal sealed class LiveConfigUIState : UIState
                 if (rows.Count == before)
                     continue;
                 var header = new UIText(RichConfigText.Fit(RichConfigText.Normalize(descriptor.Config.Mod.DisplayName) + " / " +
-                    RichConfigText.Normalize(descriptor.Config.DisplayName.Value), Math.Max(0, panel.GetInnerDimensions().Width - 230), 0.75f), 0.75f);
+                    RichConfigText.Normalize(descriptor.Config.DisplayName.Value), Math.Max(0, entries.GetDimensions().Width), 0.75f), 0.75f);
                 header.Height.Set(23, 0);
                 header.Width.Set(0, 1);
                 header.Top.Set(4, 0);
@@ -992,9 +1064,10 @@ internal sealed class LiveConfigUIState : UIState
         private readonly Func<bool> selected;
         private readonly int unverifiedCount;
         internal ConfigDescriptor Descriptor { get; }
+        private readonly FavoriteMark pin;
 
         internal ConfigButton(ConfigDescriptor descriptor, Action choose, Func<bool> selected,
-            bool allowUnverified)
+            bool allowUnverified, LiveConfigUIState window)
         {
             this.selected = selected;
             Descriptor = descriptor;
@@ -1027,9 +1100,8 @@ internal sealed class LiveConfigUIState : UIState
                 inset = 38;
             }
 
-            // Reserve a small right gutter only for pages containing
-            // unverified editors; the existing row remains one click target.
-            float gutter = unverifiedCount > 0 ? 20f : 0f;
+            // Share a gutter vertically with the non-interactive warning.
+            float gutter = 24f;
             float captionWidth = 174 - inset - gutter;
             string[] fittedName = RichConfigText.FitTitleLines(nameLines, captionWidth, 0.67f);
             if (nameLines.Length > 1)
@@ -1048,18 +1120,25 @@ internal sealed class LiveConfigUIState : UIState
             Append(caption);
             if (unverifiedCount > 0)
             {
-                var mark = new RiskMark { IgnoresMouseInteraction = true, VAlign = 0.5f };
-                mark.Left.Set(-16f, 1f);
+                var mark = new RiskMark { IgnoresMouseInteraction = true, VAlign = 1f };
+                mark.Left.Set(-19f, 1f);
                 Append(mark);
             }
-            OnLeftClick += (_, _) => choose();
+            pin = new FavoriteMark(() => window.layout.FavoriteMods.Contains(mod.Name),
+                () => window.ToggleModFavorite(mod.Name), mod: true)
+            {
+                HAlign = 1f,
+                VAlign = unverifiedCount > 0 ? 0 : 0.5f
+            };
+            Append(pin);
+            OnLeftClick += (evt, _) => { if (evt.Target != pin) choose(); };
         }
 
         protected override void DrawSelf(Microsoft.Xna.Framework.Graphics.SpriteBatch spriteBatch)
         {
             BackgroundColor = selected() ? new Color(65, 97, 143) : new Color(48, 67, 103);
             base.DrawSelf(spriteBatch);
-            if (IsMouseHovering)
+            if (IsMouseHovering && !pin.IsMouseHovering)
             {
                 if (unverifiedCount > 0)
                     TooltipText.Show(fullCaption + "\n" +

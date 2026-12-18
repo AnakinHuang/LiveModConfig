@@ -52,6 +52,16 @@ Check("guest can edit ordinary own local settings", LmcPolicy.CanEditOwnMember(t
 Check("guest cannot change own safety preference", !LmcPolicy.CanEditOwnMember(true, true, false));
 Check("host can change own safety preference", LmcPolicy.CanEditOwnMember(true, true, true));
 Check("discovery context reacts once to own toggle", LmcPolicy.SameDiscoveryContext(false, true, true, false, true, true) && !LmcPolicy.SameDiscoveryContext(false, true, false, false, true, true));
+var priorityPages = new[] { "LiveModConfig", "SummonBuffManager", "MovementSpeedLimiter", "ProjectileEffectOpacity", "EquipmentVanitySwitch", "Abacus.Client", "Abacus.Server", "Zen.Client", "Zen.Server" };
+var pinned = new HashSet<string>(StringComparer.Ordinal);
+string[] SidebarOrder() => LmcPolicy.PinnedFirst(priorityPages, name => name.Split('.')[0], pinned).ToArray();
+Check("legacy order", SidebarOrder().SequenceEqual(priorityPages));
+pinned.Add("Zen");
+Check("all pinned pages precede series", SidebarOrder().SequenceEqual(priorityPages.Skip(7).Concat(priorityPages.Take(7))));
+pinned.Add("Abacus"); pinned.Add("EquipmentVanitySwitch");
+Check("within-group ordering independent of pin time", SidebarOrder().SequenceEqual(priorityPages.Skip(4).Concat(priorityPages.Take(4))));
+pinned.Clear(); pinned.Add("zen");
+Check("exact mod identity", SidebarOrder().SequenceEqual(priorityPages));
 Check("own page pinned first", LmcPolicy.OwnerOrder(true) < LmcPolicy.OwnerOrder(false));
 Check("own visibility switch native only even for host", !LmcPolicy.CanEditOwnMember(true, false, true, true));
 Check("own visibility switch native only for guest", !LmcPolicy.CanEditOwnMember(true, false, false, true));
@@ -210,8 +220,8 @@ Check("localized display does not change numeric identity",TooltipCatalogPage.De
 Check("empty read-only hover omits color tag",ReadOnlyPayloadPolicy.ValueHoverLine("","AAAAAA")=="");
 Check("blank read-only hover omits color tag",ReadOnlyPayloadPolicy.ValueHoverLine(" \t","AAAAAA")=="");
 Check("nonempty read-only hover retains literal value and semantic tint",ReadOnlyPayloadPolicy.ValueHoverLine("［literal］","AAAAAA")=="\n[c/AAAAAA:［literal］]");
-if (passed != 154) throw new Exception($"Unexpected LMC policy cases: {passed}/154");
-Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/154 PASS");
+if (passed != 158) throw new Exception($"Unexpected LMC policy cases: {passed}/158");
+Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/158 PASS");
 
 internal sealed class ScalarFixtures
 {

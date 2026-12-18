@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 5.0.0 - Favorite Mods and a Collapsible List
+
+- Click the star next to a mod to pin its pages above the AQoL mods. Pinned mods keep the usual order. You can still star individual settings.
+- Use the arrow next to search to hide the mod list and give sliders more room. Click again to bring it back. LMC remembers your choice.
+
+### 🇨🇳 中文更新日志
+
+- 点模组旁的星标，整组配置页就会排到 AQoL 系列前面。收藏的模组之间沿用原来的顺序，单项设置也可以照常收藏。
+- 点搜索框旁的箭头收起模组列表，给滑块多留点空间。再点一次就能展开，下次打开时会记住你的选择。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md)
+
 ## 4.3.1 - Number Input and Step Buttons
 
 - The minus button now goes to the nearest lower step from a maximum between steps. With a range of 0 to 104 and a step of 10, one click takes you from 104 to 100.

@@ -11,15 +11,17 @@ namespace LiveModConfig.Common.UI;
 internal sealed class FavoriteMark : UIElement
 {
     private readonly Func<bool> selected;
+    private readonly bool mod;
     private static readonly string[] Pixels =
     {
         "000010000", "000111000", "000111000", "111111111",
         "011111110", "001111100", "001111100", "011000110", "010000010"
     };
 
-    internal FavoriteMark(Func<bool> selected, Action toggle)
+    internal FavoriteMark(Func<bool> selected, Action toggle, bool mod = false)
     {
         this.selected = selected;
+        this.mod = mod;
         Width.Set(22, 0);
         Height.Set(22, 0);
         OnLeftClick += (_, _) => toggle();
@@ -45,6 +47,7 @@ internal sealed class FavoriteMark : UIElement
                 if (Pixels[y][x] == '1')
                     spriteBatch.Draw(pixel, new Rectangle(r.X + 2 + x * 2, r.Y + 2 + y * 2, 2, 2), color);
         if (IsMouseHovering)
-            UICommon.TooltipMouseText(LiveConfigUIState.L(active ? "Unfavorite" : "Favorite"));
+            UICommon.TooltipMouseText(LiveConfigUIState.L(mod
+                ? (active ? "UnpinMod" : "PinMod") : (active ? "Unfavorite" : "Favorite")));
     }
 }

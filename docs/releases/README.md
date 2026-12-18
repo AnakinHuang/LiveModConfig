@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-Current release / 当前版本: [v4.3.1](../../RELEASE_NOTES.md)
+Current release / 当前版本: [v5.0.0](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -11,7 +11,8 @@ Current release / 当前版本: [v4.3.1](../../RELEASE_NOTES.md)
 | v4.1.3 | Live Mod Config v4.1.3 - Documentation & Publication Alignment | [Archived notes](v4.1.3.md) / [Original / 原文](https://github.com/AnakinHuang/LiveModConfig/blob/4e4acf4c4cb449f0decd27a2b640438366bd714f/docs/releases/v4.1.3.md) |
 | v4.2.0 | Live Mod Config v4.2.0 - Refined Live Controls | [Archived notes](v4.2.0.md) |
 | v4.2.1 | Live Mod Config v4.2.1 - Stable Maintenance Release | [Archived notes](v4.2.1.md) |
-| v4.3.1 | Live Mod Config v4.3.1 - Number Input and Step Buttons | [Current notes](../../RELEASE_NOTES.md) |
+| v4.3.1 | Live Mod Config v4.3.1 - Number Input and Step Buttons | [Archived notes](v4.3.1.md) |
+| v5.0.0 | Live Mod Config v5.0.0 - Favorite Mods and a Collapsible List | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/LiveModConfig/blob/4e4acf4c4cb449f0decd27a2b640438366bd714f/RELEASE_NOTES.md)
 

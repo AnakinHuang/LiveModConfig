@@ -87,6 +87,10 @@ UI: {
 		'''
 	ClearSearch: Clear search
 	Favorites: Favorites
+	PinMod: Favorite this mod and pin all its pages
+	UnpinMod: Remove this mod from favorites
+	HideModList: Hide mod list
+	ShowModList: Show mod list
 	Favorite: Add to favorites
 	Unfavorite: Remove from favorites
 	NoFavorites: No matching favorites

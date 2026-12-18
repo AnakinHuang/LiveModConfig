@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LiveModConfig.Common.Diagnostics;
 
@@ -22,6 +23,10 @@ internal static class LmcPolicy
         "EquipmentVanitySwitch" => 4,
         _ => 5
     };
+
+    internal static List<T> PinnedFirst<T>(IEnumerable<T> ordered, System.Func<T, string> owner,
+        HashSet<string> favorites) => favorites.Count == 0 ? ordered.ToList() :
+        ordered.OrderByDescending(page => favorites.Contains(owner(page))).ToList();
 
     internal static int SeriesPermissionBit(string owner, string name) => (owner, name) switch
     {
