@@ -162,11 +162,10 @@ Configs: {
 			Tooltip:
 				'''
 				[c/FF6E6E:［Take your own risk］]
-				Default off.
-				Pin this mod's own local settings to the top of the live config list.
-				Changing the editor's own settings may affect its behavior.
-				To keep the settings page from disappearing while editing,
-				this switch is only available in the game's Mod Configuration menu.
+				Off by default. Show LMC's local settings in the mod list.
+				Favorite mods always come first.
+				Changing these settings can affect the editor itself.
+				Toggle this option in tModLoader's Mod Configuration menu.
 				'''
 		}
 
