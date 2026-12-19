@@ -2,7 +2,7 @@ Live Mod Config
 Your mods. Your control.
 Fine-tune without interruption.
 
-Change mod settings while you play. Click the button below your inventory trash slot or right-click the Status Buff. Pin mods, hide the list, search across mods, star favorites and type exact values. Safe mode and the Status Buff are on by default. LMC includes 24 stats and optional APIs for mod authors.
+Change mod settings while you play. Click the button below your inventory trash slot or right-click the Status Buff. Star a mod to pin all its pages. Star a setting to keep it in Favorites. Search across mods, collapse the list or type an exact value. Safe mode and the Status Buff are on by default. LMC includes 24 stats and optional APIs for mod authors.
 
 Click Restore defaults, then Confirm reset within five seconds. This also resets supported settings hidden by your search. Server permissions and reload rules still apply. Only your client needs LMC. Other mods keep their own installation requirements. No dependencies. English and Simplified Chinese.
 
@@ -10,7 +10,7 @@ Click Restore defaults, then Confirm reset within five seconds. This also resets
 你的模组，由你掌控。
 不中断游戏，自由微调。
 
-边玩边调模组设置。点背包垃圾桶下方的按钮或右键状态 Buff，就能置顶模组、收起列表、跨模组搜索、收藏常用设置、直接输入数值。安全模式和状态 Buff 默认开启。提供 24 项统计和可选开发接口。
+边玩边调模组设置。点背包垃圾桶下方的按钮或右键状态 Buff，就能打开窗口。点模组旁的星标置顶，点设置旁的星标加入收藏。还可以收起列表、跨模组搜索、直接输入数值。安全模式和状态 Buff 默认开启。提供 24 项统计和可选开发接口。
 
 点「恢复默认值」后，五秒内点「确认恢复」。本页可重置的设置都会恢复，搜索时隐藏的也一样。权限和重载要求不变。只需自己安装 LMC，其他模组仍按各自要求安装。无需其他前置模组，支持中英双语。
 

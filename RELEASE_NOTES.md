@@ -1,4 +1,4 @@
-# Live Mod Config v5.0.0 - Favorite Mods and a Collapsible List
+# Live Mod Config v5.0.1 - Live Settings in Pictures
 
 **Your mods. Your control.**
 
@@ -6,19 +6,21 @@
 
 ## ✨ What's new
 
-- Click the star next to a mod to pin its pages above the AQoL mods. Pinned mods keep the usual order. You can still star individual settings.
-- Use the arrow next to search to hide the mod list and give sliders more room. Click again to bring it back. LMC remembers your choice.
+- See how to pin mods, collect favorite settings from several mods and collapse the sidebar while you play.
+- The guide shows the inventory shortcut, risk warnings and hex color input. Safe mode and multiplayer permissions are unchanged.
 
 ## 🇨🇳 中文更新日志
 
-- 点模组旁的星标，整组配置页就会排到 AQoL 系列前面。收藏的模组之间沿用原来的顺序，单项设置也可以照常收藏。
-- 点搜索框旁的箭头收起模组列表，给滑块多留点空间。再点一次就能展开，下次打开时会记住你的选择。
+- 新图展示了如何置顶模组、跨模组收藏设置，以及收起侧栏。
+- 补充了背包快捷按钮、风险提示和十六进制颜色输入示例。安全模式和联机权限保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
 You only need LMC on your client. Other mods keep their own install requirements. Guests always use Safe mode. They can request changes only to settings that supported AQoL mods explicitly open to them on the server. They cannot edit the protection switch. Complex or reload-required settings may need the original menu. Other mods may reject or delay changes. In LMC, Enter submits text. Esc or a click outside the field cancels the edit. By default, Esc leaves the window open.
 
 只需自己安装 LMC，其他模组仍按各自要求安装。普通联机玩家始终使用安全模式，只能申请修改系列模组明确开放的服务端设置，不能改保护开关。复杂设置和需要重载的设置请用原配置菜单。其他模组可能拒绝或延后应用修改。输入文本时，回车提交，按 Esc 或点输入框外面会取消编辑。默认按 Esc 会保留窗口。
+
+[📸 In-game screenshots / 实机截图](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/screenshots/README.md)
 
 ## 📦 Installation / 安装
 

@@ -191,29 +191,9 @@ for collection_rel, collection_blob in {
     collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
     require(hashlib.sha1(b"blob " + str(len(collection_raw)).encode() + b"\0" + collection_raw).hexdigest() == collection_blob, "Collection artwork bytes: " + collection_rel)
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
-# Selected publication screenshots follow the v4.2.0 Workshop gallery.
-expected = {
-    "screenshot_map_portrait_v420_en.png": "eea130434f563cb126b3dbd79ad96864f163ad826f313193a907743355bfdafd",
-    "screenshot_map_portrait_v420_zh.png": "e31fc9d874ba6a590353abc2f0cf6e501feae5015a7309a9d622bd6bb4100dc8",
-    "screenshot_launcher_en.png": "3a6e27f512d2944d8428fb431be9d7215423b52beaa8636ad5d5ba031faa7307",
-    "screenshot_launcher_zh.png": "9f04a9968d96edfae9ca84b7f907efb31ed532368294842c65da440a3fa5a03a",
-    "screenshot_read_only_panel_en.png": "8534aed424719b5305372910c42c7b0e3d0247f4acdac6cbc0ee6f0f9fb68380",
-    "screenshot_read_only_panel_zh.png": "15bac4e0684fe71816d994b185a084cb6e0b9d2bfc5dc5c0a15ae74b68321ca3",
-}
-seen = {}
-positions = []
-for name, expected_digest in expected.items():
-    rel = "docs/screenshots/" + name
-    require(png_size(rel) is not None and readme.count(rel) == 1, "Missing or repeated screenshot/reference " + rel)
-    if rel in readme:
-        positions.append(readme.index(rel))
-    if (root / rel).is_file():
-        digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
-        require(digest == expected_digest, "Selected screenshot bytes differ: " + rel)
-        if digest in seen:
-            require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
-        seen[digest] = name
-require(positions == sorted(positions) and len(positions) == len(expected), "Selected screenshot order (EN then ZH)")
+# Pin the gallery index, archive and both languages to the reviewed crops.
+require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
+        "e4d6697f11caf612db7e3c9b48ebaeebdd9ffd35e803de7ff3b2d07d0b39b0c1", "Reviewed screenshot manifest")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -398,7 +378,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "0a730527cc6a37a6e429e17a05bf723da05a134b", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "f3d8a41a26397fab9aaba490d71470d6d5102aa8", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)

@@ -9,7 +9,7 @@
 **你的模组，由你掌控。**  
 *Fine-tune without interruption.*
 
-![Source version](https://img.shields.io/badge/version-v5.0.0-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.0.1-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
@@ -26,7 +26,9 @@
 
 ### 💡 Why I made this mod
 
-I'd change one setting, close the menu, try it out and immediately want to move the slider a little further. LMC lets me keep the window open while I play. Changes still go through tModLoader's usual config system.
+I'd close Mod Configuration, take three steps and realize the slider needed one more nudge. LMC keeps the controls beside the action. Leave the window open and try the change on the spot.
+
+The star beside a mod pins all its pages. The star beside a setting puts just that control in Favorites, alongside settings from other mods.
 
 ### ✨ Features
 
@@ -35,7 +37,7 @@ I'd change one setting, close the menu, try it out and immediately want to move 
 - **Familiar controls** - Where supported, LMC keeps the mod's section headings, formatted text, item icons, page and row themes and slider colors. Long tooltips wrap. You can show the source mod, and risk warnings appear separately.
 - **Safe mode** - On by default. Only single players and Host & Play hosts can turn it off. To restore defaults for a config, confirm within five seconds.
 - **Window and shortcuts** - The launcher appears in your inventory by default. You can keep it visible, hide it or switch to the original blue phaseblade. Use the Status Buff or a hotkey as well. Move, resize, lock or reset the window. Background opacity ranges from 10% to 100% and starts at 75%.
-- **Optional integrations** - View 24 LMC stats and read-only panels from other mods. LMC supports V1 and V2 stats, including V2 value states. With SBM installed, right-clicking LMC's Status Buff still opens the editor.
+- **Optional integrations** - View 24 LMC stats and read-only panels from other mods. LMC supports V1 and V2 stats, including V2 value states. With [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) installed, right-clicking LMC's Status Buff still opens the editor.
 - **Preferences** - Tooltips are bilingual, and you can turn on the welcome guide. Layout and favorites stay on your device. Local diagnostic logs have a size limit and start off.
 
 ### 🛠️ For mod developers
@@ -46,9 +48,11 @@ For optional integrations, use `ModLoader.TryGetMod` to check for LMC and reques
 
 See the [scalar editor API](docs/api_scalar_editor.md), [read-only panel API](docs/api_read_only_panel_v1.md), [Statistics V2 contract](docs/api_statistics_v2.md) and [HUD & Statistics V1](docs/api_public_v1.md). Panels and stats still support V1. V2 adds typed value states. Allow your mod to run if LMC is absent or the requested API version is unavailable.
 
-- **Linked controls** - LMC respects the switches that enable AQoL multipliers and slot limits. EVS can also toggle several appearance settings at once with Safe mode on.
+- **Linked controls** - LMC respects the switches that enable AQoL multipliers and slot limits. [EVS](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) can also toggle several appearance settings at once with Safe mode on.
 
 ### 🎮 Getting started
+
+**Try it with [OTC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)** - Keep a minion on screen while you move its opacity slider. Save that slider to Favorites so you can bring it back mid-fight.
 
 Once in a world, left-click the launcher below the inventory trash slot, press the grave/tilde key or right-click the Status Buff to toggle LMC. You can rebind the key in Controls. Right-drag the launcher to move it. Automatic placement remembers your manual position. Change when the button appears in Local Settings. The buff takes one slot, waits if the bar is full and gives no bonuses.
 
@@ -71,7 +75,7 @@ To see LMC's local settings in the list, turn on **Show own settings** in tModLo
 
 Six-digit RGB keeps the current alpha. Eight-digit RGBA changes it where allowed. ColorNoAlpha always preserves it. If the mod hasn't specified a step, LMC uses 1 for int and 0.01 for float or double. The live list omits settings with reload requirements or custom reload checks, read-only or ignored fields, complex collections, nested objects, flags enums and specialized HSL colors. Safe mode hides unregistered custom scalar editors. Turning it off may skip the editor's checks. Permissions and reload checks still apply. Guests always use Safe mode.
 
-Only you need LMC. Each mod you edit still has its own installation requirements. In single-player or as the Host & Play host, you can request changes to supported server settings. Guests can only request changes to MSL, SBM and EVS server settings that the owner has opened to them. They can't change the protection switch. The server decides whether to accept each request. LMC doesn't grant remote admin access on dedicated servers.
+Only you need LMC. Each mod you edit still has its own installation requirements. In single-player or as the Host & Play host, you can request changes to supported server settings. Guests can only request changes to [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) and [EVS](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) server settings that the owner has opened to them. They can't change the protection switch. The server decides whether to accept each request. LMC doesn't grant remote admin access on dedicated servers.
 
 LMC limits how often it saves local slider changes. For remote server settings, it sends the value when you release the slider. Check the server reply to confirm a change, even if the slider already shows the value you chose. Other mods may delay or reject edits or trigger additional changes. Sensitive text stays visible. Read-only panels show data supplied by other mods. A missing value means the data is unavailable. LMC uses no custom packets and requires no other mods. Compatibility and performance depend on your setup.
 
@@ -85,7 +89,9 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 
 ### 💡 开发初衷
 
-改个数值，关掉菜单，试了两步觉得还差一点，又得把菜单翻出来。我想让窗口一直开着，边玩边调，设置还是照常交给 tModLoader 保存。
+关掉模组配置，走两步，发现滑块还得往回拉一点。我想调到顺手再关窗口，所以做了 LMC。窗口开着也能继续玩，改完就能试。
+
+模组名旁边的星标用来置顶整组页面。只常改其中一项，就点那一行的星标，和其他模组的设置放在同一个收藏页。
 
 ### ✨ 主要功能
 
@@ -94,7 +100,7 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 - **熟悉的界面** - 尽量保留各模组原来的分区、富文本、物品图标、页面和设置行的配色、滑块颜色。长提示会自动换行，风险提示单独显示，还可以选择是否显示所属模组。
 - **安全模式** - 默认开启，只有单人玩家和 Host & Play 房主可以关闭。恢复当前配置的默认值时，需要在五秒内再次确认。
 - **窗口与快捷操作** - 快捷按钮默认在背包里，可以常驻、隐藏或换回经典蓝色光剑。也可以用状态 Buff 或快捷键开关窗口。窗口能拖动、缩放、锁定和重置。背景不透明度可调至 10-100%，默认 75%。
-- **可选联动** - 可以查看 LMC 的 24 项统计和其他模组提供的只读面板。统计兼容 V1 和 V2，支持 V2 的数值状态。装了 SBM，右键 LMC 的状态 Buff 仍会打开实时配置。
+- **可选联动** - 可以查看 LMC 的 24 项统计和其他模组提供的只读面板。统计兼容 V1 和 V2，支持 V2 的数值状态。装了 [SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)，右键 LMC 的状态 Buff 仍会打开实时配置。
 - **偏好设置** - 悬停提示支持中英文，欢迎指南可选。收藏和窗口布局保存在本地。诊断日志默认关闭，记录量有上限。
 
 ### 🛠️ 面向模组开发者
@@ -105,9 +111,11 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 
 详见[标量控件协议](docs/api_scalar_editor.md)、[只读面板协议](docs/api_read_only_panel_v1.md)、[统计 V2 契约](docs/api_statistics_v2.md)和 [HUD 与统计 V1](docs/api_public_v1.md)。面板和统计仍兼容 V1，V2 增加了带类型的数值状态。未安装 LMC 或版本不匹配时，你的模组也应能独立运行。
 
-- **系列联动** - 倍率和栏位上限仍要先打开对应的开关才能调整。开启安全模式也能批量切换 EVS 的外观设置。
+- **系列联动** - 倍率和栏位上限仍要先打开对应的开关才能调整。开启安全模式也能批量切换 [EVS](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) 的外观设置。
 
 ### 🎮 使用方式
+
+**搭配 [OTC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 试试** - 召一只随从，边看画面边拉不透明度滑块。把这一项加进收藏，下次打 Boss 时就不用翻配置页了。
 
 进入世界后，左键点击背包垃圾桶下方的快捷按钮、按反引号键，或右键状态 Buff，都能开关窗口。快捷键可在控制设置里修改。右键拖动快捷按钮可以调整位置，自动定位会保留上次手动摆放的位置。按钮何时显示可以在本地设置里选。状态 Buff 占一格，满栏时等待空位，不加属性。
 
@@ -130,7 +138,7 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 
 六位 RGB 会保留原来的 Alpha，八位 RGBA 在允许时可以改 Alpha。ColorNoAlpha 始终保留原值。步长按模组设置，未指定时 int 每次调 1，float 和 double 每次调 0.01。实时列表会跳过需要重载或自行判断重载的设置、只读或被忽略的字段、复杂集合、嵌套对象、Flags 枚举和特殊 HSL 颜色。安全模式会隐藏未注册的自定义标量控件。关闭后可能跳过控件自身的检查，权限和重载要求仍然有效。普通联机玩家始终使用安全模式。
 
-只需自己安装 LMC，其他模组仍按各自要求安装。单人玩家和 Host & Play 房主可以申请修改支持实时调整的服务端设置。普通联机玩家只能申请修改 MSL、SBM 和 EVS 明确开放的服务端设置，不能改保护开关。是否生效以服务端回复为准。LMC 不提供专用服务器的远程管理员权限。
+只需自己安装 LMC，其他模组仍按各自要求安装。单人玩家和 Host & Play 房主可以申请修改支持实时调整的服务端设置。普通联机玩家只能申请修改 [MSL](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)、[SBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) 和 [EVS](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) 明确开放的服务端设置，不能改保护开关。是否生效以服务端回复为准。LMC 不提供专用服务器的远程管理员权限。
 
 单人和客户端设置的滑块在拖动时会限制保存频率。远程服务端设置在松开滑块时才提交。即使本地已经显示新数值，也请看服务端回复，确认修改是否获准。其他模组可能推迟或拒绝修改，也可能触发其他变化。敏感文本不会自动打码。只读面板显示模组提供的数据，暂时读不到的数值不能当成零。LMC 不使用自定义数据包，无需其他前置模组。兼容性和性能取决于实际安装的模组。
 
@@ -161,25 +169,37 @@ Prefer the original blue phaseblade? In Local Settings -> Launcher, select **Ena
 
 ## 📸 Screenshots / 游戏截图
 
-> Screenshots span several versions. Some icons and setting names have changed. New screenshots have only been cropped. / 截图来自不同版本，部分旧图中的图标和设置名称与当前版本有出入。新增截图只做了裁切。
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v5/update/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v5/update/light.svg">
+    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.0.1">
+  </picture>
+</div>
 
-### Live configuration in gameplay / 实际游戏中的实时配置
+Leave the window open, try a setting and pin the ones you keep coming back to. Collapse the list for more slider space.
+
+开着窗口边玩边调，把常改的几项放进同一个收藏页。收起左栏，滑块就有更多空间。
+
+[**All v5 screenshots / 完整图册**](docs/screenshots/README.md) / [Earlier versions / 历史截图](docs/screenshots/v4/README.md)
+
+### Edit while you play / 边玩边调
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_map_portrait_v420_en.png" width="420" alt="Live configuration in gameplay"> | <img src="docs/screenshots/screenshot_map_portrait_v420_zh.png" width="420" alt="实际游戏中的实时配置"> |
+| <img src="docs/screenshots/v5/screenshot_live_editing_en.png" width="420" alt="Edit while you play"> | <img src="docs/screenshots/v5/screenshot_live_editing_zh.png" width="420" alt="边玩边调"> |
 
-### Inventory launcher and hover actions / 背包快捷按钮及悬停提示
-
-| English | 简体中文 |
-| --- | --- |
-| <img src="docs/screenshots/screenshot_launcher_en.png" width="420" alt="Inventory launcher and hover actions"> | <img src="docs/screenshots/screenshot_launcher_zh.png" width="420" alt="背包快捷按钮及悬停提示"> |
-
-### Cross-mod read-only statistics / 跨模组只读统计
+### Favorites across mods / 跨模组收藏
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_read_only_panel_en.png" width="420" alt="Cross-mod read-only statistics"> | <img src="docs/screenshots/screenshot_read_only_panel_zh.png" width="420" alt="跨模组只读统计"> |
+| <img src="docs/screenshots/v5/screenshot_setting_favorites_en.png" width="420" alt="Favorites across mods"> | <img src="docs/screenshots/v5/screenshot_setting_favorites_zh.png" width="420" alt="跨模组收藏"> |
+
+### Collapse the mod list / 收起模组列表
+
+| English | 简体中文 |
+| --- | --- |
+| <img src="docs/screenshots/v5/screenshot_collapsed_list_en.png" width="420" alt="Collapse the mod list"> | <img src="docs/screenshots/v5/screenshot_collapsed_list_zh.png" width="420" alt="收起模组列表"> |
 
 ## 📦 Installation / 安装
 
@@ -252,7 +272,7 @@ Integrations are optional. / 联动功能按需使用。
 
 ## 💬 Feedback & credits / 反馈与致谢
 
-[GitHub Issues](https://github.com/AnakinHuang/LiveModConfig/issues). Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) for conceptual inspiration and [Quality of Terraria](https://github.com/487666123/ImproveGame) for native UI interaction patterns. Controls were independently implemented; no third-party source copied. / 感谢 tModLoader 社区、Quick Mod Config 带来的概念启发及 Quality of Terraria 的原生 UI 交互参考；控件独立实现，未复制第三方源码。
+[GitHub Issues](https://github.com/AnakinHuang/LiveModConfig/issues). Thanks to the tModLoader community, [Quick Mod Config](https://github.com/Valks-Terraria-Mods/QuickModConfig) for conceptual inspiration and [Quality of Terraria](https://github.com/487666123/ImproveGame) for native UI interaction patterns. I wrote the controls independently. They include no third-party source. / 感谢 tModLoader 社区、Quick Mod Config 带来的概念启发及 Quality of Terraria 的原生 UI 交互参考；控件独立实现，未复制第三方源码。
 
 ## 📜 License / 授权说明
 

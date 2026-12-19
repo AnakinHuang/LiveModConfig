@@ -1,3 +1,16 @@
+v5.0.1 - Live Settings in Pictures
+
+- See how to pin mods, collect favorite settings from several mods and collapse the sidebar while you play.
+- The guide shows the inventory shortcut, risk warnings and hex color input. Safe mode and multiplayer permissions are unchanged.
+
+v5.0.1 - 实时配置实机图解
+
+- 新图展示了如何置顶模组、跨模组收藏设置，以及收起侧栏。
+- 补充了背包快捷按钮、风险提示和十六进制颜色输入示例。安全模式和联机权限保持不变。
+
+Compatibility / 模组兼容: https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md
+Artwork / 美术设计: https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md
+
 v5.0.0 - Favorite Mods and a Collapsible List
 
 - Click the star next to a mod to pin its pages above the AQoL mods. Pinned mods keep the usual order. You can still star individual settings.
