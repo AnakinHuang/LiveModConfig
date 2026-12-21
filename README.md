@@ -218,7 +218,7 @@ Leave the window open, try a setting and pin the ones you keep coming back to. C
 
 <div align="center">
 
-<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><img src="docs/assets/collection/background.png" width="720" alt="Anakin's QoL Collection artwork / 模组合集美术"></a>
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/collection/background.png"><img src="docs/assets/collection/background.gif" width="720" alt="Anakin's QoL Collection artwork / 模组合集美术"></picture></a>
 
 **Your game. Your control. / 你的游戏，由你掌控。**
 
