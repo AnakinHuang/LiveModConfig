@@ -379,7 +379,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "f2171468bc2e1ea73d55b32aad58642fa540db26", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "4b5c59ac1e3cb8d0ee1e06f2478cbce6ff7a005d", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)
