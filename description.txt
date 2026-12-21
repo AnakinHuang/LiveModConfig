@@ -14,5 +14,10 @@ Click Restore defaults, then Confirm reset within five seconds. This also resets
 
 点「恢复默认值」后，五秒内点「确认恢复」。本页可重置的设置都会恢复，搜索时隐藏的也一样。权限和重载要求不变。只需自己安装 LMC，其他模组仍按各自要求安装。无需其他前置模组，支持中英双语。
 
+Project Zenith / 天顶计划
+Edit Zenith Reforging values here.
+可调整天顶重铸数值。
+https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726
+
 Anakin's QoL Collection / Anakin的自制模组合集
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

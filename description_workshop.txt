@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-Open the config, move a slider, close the menu, try it, repeat. I'd rather leave the window open. With LMC you can watch a setting take effect while you play.
+Keep the window open as you play. Try adjusting Zenith Reforging in Project Zenith.
 
 [h2]✨ Features[/h2]
 [list]
@@ -36,7 +36,7 @@ Client-only. Each mod keeps its install requirements. The server approves change
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-打开配置，拉一下滑块，关掉菜单，走两步，又得调。现在可以让窗口一直开着，边看效果边调，顺手了再关。
+边玩边调，不用反复打开配置。试试天顶计划的天顶重铸设置。
 
 [h2]✨ 主要功能[/h2]
 [list]
@@ -70,7 +70,7 @@ Client-only. Each mod keeps its install requirements. The server approves change
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
-💻 [url=https://github.com/AnakinHuang/ProjectZenith]Project Zenith 天顶计划[/url] / Optional gear / 可选毕业装备
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726]Project Zenith 天顶计划[/url] / 💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
 
 Thanks / 致谢 - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3719994375]Quick Mod Config[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634]Quality of Terraria[/url]
 

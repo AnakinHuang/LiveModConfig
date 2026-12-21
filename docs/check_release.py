@@ -193,7 +193,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "e4d6697f11caf612db7e3c9b48ebaeebdd9ffd35e803de7ff3b2d07d0b39b0c1", "Reviewed screenshot manifest")
+        "1376806ad4ccf9cd5fd727e5f47297f76316804e8964a67928330246b736fe3c", "Reviewed screenshot manifest")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -256,6 +256,7 @@ require("lockButton.Left.Set(-216, 1)" in ui_state and "resetLayout.Left.Set(-10
 require("RegisterTooltipCatalog" in api and "RegisterTooltipCatalog" in read("Common/Discovery/ScalarEditorRegistry.cs") and "catalogs.Clear()" in read("Common/Discovery/ScalarEditorRegistry.cs") and "tooltipCatalog?.Update" in row and "tooltipCatalog.Text" in row and "Keys.PageUp" in read("Common/UI/TooltipCatalogPager.cs"), "Bounded metadata-only hover catalog paging")
 require("RegisterTextPalette" in api and "RegisterTextPalette" in read("Common/Discovery/ScalarEditorRegistry.cs") and "RefreshPalette()" in row and "ScalarEditorRegistry.TextPalette(config.Mod, config, entry.Member.Name)" in row and "numericInput.HAlign = 0" in row and "ConfigControlFrame.Draw" in row and "PaletteCaption" in read("Common/UI/NumericInput.cs") and "Size = 22, Border = 2" in read("Common/UI/ConfigControlFrame.cs"), "Scoped linked text palette and shared rounded control styling")
 require(row.count("numericInput.HAlign = 0;") == 2 and row.count("numericInput.Left.Set(0, 0);") == 2 and "numericInput.Width.Set(-28, 1)" in row and "swatch.HAlign = 1f" in row and "HAlign = 0.5f," in read("Common/UI/NumericInput.cs") and "leftAligned" not in row and "leftAligned" not in read("Common/UI/NumericInput.cs"), "Left outer editor and right swatch with centered input text")
+require('3860534726UL => "ProjectZenith"' in read("Common/UI/TooltipCatalogPager.cs"), "Project Zenith local catalog identity")
 require("TooltipCatalogPage.Decorate" in read("Common/UI/TooltipCatalogPager.cs") and "GetPublishIdLocal" in read("Common/UI/TooltipCatalogPager.cs") and "mod.DisplayName" in read("Common/UI/TooltipCatalogPager.cs") and "page.Render(display)" in read("Common/UI/TooltipCatalogPager.cs"), "Identity-separated local rich catalog captions")
 require('3854015368UL => "EquipmentVanitySwitch"' in read("Common/UI/TooltipCatalogPager.cs"), "Published EVS rich-text local alias")
 # Shared canonical localization lint (read-only, never rewrite translations).
@@ -378,7 +379,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "bf2950c9a9d8a89f8aee82e9b5fee786c597b09a", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "8669cd97eba78b44ba661fcae95836d95f88257d", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)

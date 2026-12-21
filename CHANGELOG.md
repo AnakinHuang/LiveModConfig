@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 5.0.2 - Project Zenith Settings and HUD Names
+
+- The SBM HUD whitelist now shows the colored Project Zenith name for Workshop and local copies.
+- Open Zenith Reforging in Live Mod Config to adjust supported numbers. Server permissions and reload requirements still apply.
+
+### 🇨🇳 中文更新日志
+
+- 查看 SBM 的 HUD 白名单时，工坊版和本地版天顶计划都能显示彩色模组名。
+- 在模组实时配置器中打开天顶重铸，即可调整支持的数值。服务端权限和重载要求保持不变。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.0.1 - Live Settings in Pictures
 
 - See how to pin mods, collect favorite settings from several mods and collapse the sidebar while you play.

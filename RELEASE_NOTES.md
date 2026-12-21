@@ -1,4 +1,4 @@
-# Live Mod Config v5.0.1 - Live Settings in Pictures
+# Live Mod Config v5.0.2 - Project Zenith Settings and HUD Names
 
 **Your mods. Your control.**
 
@@ -6,13 +6,13 @@
 
 ## ✨ What's new
 
-- See how to pin mods, collect favorite settings from several mods and collapse the sidebar while you play.
-- The guide shows the inventory shortcut, risk warnings and hex color input. Safe mode and multiplayer permissions are unchanged.
+- The SBM HUD whitelist now shows the colored Project Zenith name for Workshop and local copies.
+- Open Zenith Reforging in Live Mod Config to adjust supported numbers. Server permissions and reload requirements still apply.
 
 ## 🇨🇳 中文更新日志
 
-- 新图展示了如何置顶模组、跨模组收藏设置，以及收起侧栏。
-- 补充了背包快捷按钮、风险提示和十六进制颜色输入示例。安全模式和联机权限保持不变。
+- 查看 SBM 的 HUD 白名单时，工坊版和本地版天顶计划都能显示彩色模组名。
+- 在模组实时配置器中打开天顶重铸，即可调整支持的数值。服务端权限和重载要求保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -28,4 +28,4 @@ You only need LMC on your client. Other mods keep their own install requirements
 
 Subscribe on the Workshop or install the released `.tmod` on your client. No other mods are required. / 在创意工坊订阅，或在自己的客户端安装发行版 `.tmod`。无需其他前置模组。
 
-[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md)
+[🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md)
