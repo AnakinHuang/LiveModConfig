@@ -14,6 +14,16 @@ internal static class SeriesConfigControls
         config.GetType().FullName == type && config.GetType().Assembly == config.Mod.Code &&
         ModLoader.TryGetMod(mod, out var loaded) && ReferenceEquals(loaded, config.Mod);
 
+    // A page-scoped editor tab is independent of the preset equipped by
+    // the player. Only the two reviewed MSL public enum properties qualify.
+    internal static bool IsMovementEditor(ModConfig config, ConfigEntry entry) =>
+        entry.Member is PropertyInfo property && property.Name == "EditingProfile" &&
+        property.DeclaringType == config.GetType() && entry.ValueType.IsEnum &&
+        entry.ValueType.FullName == "MovementSpeedLimiter.Common.MovementProfileId" &&
+        (Owns(config, "MovementSpeedLimiter", "MovementSpeedLimiter.Common.MovementSpeedClientConfig") ||
+         Owns(config, "MovementSpeedLimiter", "MovementSpeedLimiter.Common.MovementSpeedServerConfig")) &&
+        entry.ValueType.Assembly == config.Mod.Code;
+
     internal static bool IsVisibilityBatch(ModConfig config, MemberInfo member)
     {
         if (!Owns(config, "EquipmentVanitySwitch", "EquipmentVanitySwitch.Common.EVSClientConfig") ||

@@ -21,7 +21,31 @@ internal static class LmcPolicy
         "MovementSpeedLimiter" => 2,
         "ProjectileEffectOpacity" => 3,
         "EquipmentVanitySwitch" => 4,
-        _ => 5
+        "ProjectZenith" => 5,
+        _ => 6
+    };
+
+    // Search synonyms influence presentation only, never access to a page.
+    internal static string Aliases(string owner) => owner switch
+    {
+        "LiveModConfig" => "LMC",
+        "MovementSpeedLimiter" => "MSL",
+        "ProjectileEffectOpacity" => "OTC",
+        "SummonBuffManager" => "SBM",
+        "ProjectZenith" => "PZ 天顶计划",
+        "EquipmentVanitySwitch" => "EVS",
+        "ThoriumMod" => "Thorium 瑟银",
+        "Fargowiltas" => "Fargo 法狗 突变",
+        "FargowiltasSouls" => "Fargo 法狗 魂灵",
+        "FargowiltasCrossmod" => "Fargo 法狗 灾厄 DLC",
+        "FargoSeeds" => "Fargo 法狗 种子",
+        "CalamityMod" => "Calamity 灾厄",
+        "BossFocus" => "HPE 隐藏弹幕",
+        "ConciseModList" => "简洁模组列表",
+        "ModFolder" => "模组文件夹",
+        "StarsAbove" => "The Stars Above",
+        "ImproveGame" => "QoT 更好的体验",
+        _ => ""
     };
 
     internal static List<T> PinnedFirst<T>(IEnumerable<T> ordered, System.Func<T, string> owner,

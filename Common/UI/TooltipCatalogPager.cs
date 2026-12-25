@@ -34,8 +34,10 @@ internal sealed class TooltipCatalogPager
         }
     }
 
-    internal TooltipCatalogPager(string[] entries)
+    private int reveal;
+    internal TooltipCatalogPager(string[] entries, int reveal = -1)
     {
+        this.reveal = reveal;
         page = new TooltipCatalogPage(entries);
         this.entries = (string[])entries.Clone();
     }
@@ -72,7 +74,8 @@ internal sealed class TooltipCatalogPager
         var ids = new Dictionary<string, ulong>(StringComparer.Ordinal);
         foreach (Mod mod in ModLoader.Mods)
         {
-            ulong id = PublishId(mod);
+            ulong id = ReviewedHudCopies.Resolve(PublishId(mod), mod.Name, mod.Version.ToString(),
+                mod.Code?.ManifestModule.ModuleVersionId ?? Guid.Empty);
             ids[mod.Name] = id;
             if (id == 0) continue;
             if (!local.TryAdd(id, mod)) ambiguous.Add(id);
@@ -115,6 +118,11 @@ internal sealed class TooltipCatalogPager
         int capacity = Math.Clamp((lines - 14) / 2, 1, TooltipCatalogPage.DefaultPageSize);
         if (Main.screenWidth / scale < 480f) capacity = 1;
         page.Resize(capacity);
+        if (reveal >= 0)
+        {
+            page.Reveal(reveal);
+            reveal = -1;
+        }
         int width = Math.Clamp((int)(Main.screenWidth / scale) - 100, 100, 480);
         string culture = Terraria.Localization.Language.ActiveCulture.Name;
         if (display == null || lastWidth != width || lastCulture != culture)

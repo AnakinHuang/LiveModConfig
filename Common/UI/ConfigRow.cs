@@ -55,6 +55,9 @@ internal sealed class ConfigRow : UIPanel
     private Color? currentPalette;
     private UIText precisionHint;
     private NumericInput numericInput;
+    private readonly MovementEditorScope preset;
+    private int presetRevision;
+    private readonly LiveSlider slider;
     private UIText nameLabel;
     private UIAutoScaleTextTextPanel<string> choiceButton;
     private float lastWidth = -1;
@@ -70,6 +73,8 @@ internal sealed class ConfigRow : UIPanel
         this.owner = owner;
         this.descriptor = descriptor;
         config = descriptor.Config;
+        preset = state.MovementEditor(config);
+        presetRevision = preset?.Revision ?? 0;
         this.entry = entry;
         nativeRowColor = ConfigPresentation.RowColor(entry) ?? new Color(38, 53, 81);
         this.status = status;
@@ -82,7 +87,7 @@ internal sealed class ConfigRow : UIPanel
         declared = DeclaredPresentation.Extract(ref nativeTooltip);
         tooltip = nativeTooltip;
         var catalog = ScalarEditorRegistry.TooltipCatalog(config.Mod, config, entry.Member.Name);
-        if (catalog != null) tooltipCatalog = new TooltipCatalogPager(catalog);
+        if (catalog != null) tooltipCatalog = new TooltipCatalogPager(catalog, state.CatalogHit(config, entry));
         current = ConfigEditor.Read(config, entry);
         isNumeric = NumericSpec.TryCreate(entry, out numeric);
         isColor = entry.ValueType == typeof(Color);
@@ -140,7 +145,7 @@ internal sealed class ConfigRow : UIPanel
             minus.HAlign = 1f;
             if (useSlider)
             {
-                var slider = new LiveSlider(numeric, entry.ValueType,
+                slider = new LiveSlider(numeric, entry.ValueType,
                     () => NumericSpec.ToNumber(current),
                     Apply, ConfigAccess.IsRemoteServerConfig(config), () => state.PointerPosition,
                     HasRiskWarning ? new Color(255, 150, 150) :
@@ -383,6 +388,11 @@ internal sealed class ConfigRow : UIPanel
     {
         if (failed || !LiveConfigUISystem.CanInteract(state.FocusedInput))
             return false;
+        if (preset != null && (presetRevision != preset.Revision || !preset.Current))
+        {
+            status("PresetChanged");
+            return false;
+        }
         bool success = ConfigEditor.TrySave(owner, descriptor, entry, value, out string result,
             state.AllowUnverifiedCustomEditors);
         status(result);
@@ -451,6 +461,16 @@ internal sealed class ConfigRow : UIPanel
 
     public override void Update(GameTime gameTime)
     {
+        if (preset != null && presetRevision != preset.Revision)
+        {
+            presetRevision = preset.Revision;
+            if (numericInput?.Focused == true || slider?.Dragging == true)
+            {
+                numericInput?.Cancel();
+                slider?.Cancel();
+                status("PresetChanged");
+            }
+        }
         tooltipCatalog?.Update(IsMouseHovering && state.FocusedInput == null);
         RefreshValue();
         RefreshPalette();
@@ -562,6 +582,8 @@ internal sealed class ConfigRow : UIPanel
         private readonly Func<Vector2> pointer;
         private float previewFraction;
         private bool dragging;
+        internal bool Dragging => dragging;
+        internal void Cancel() => dragging = false;
         private bool rejected;
         private object lastSubmitted;
 

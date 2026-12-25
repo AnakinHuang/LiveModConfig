@@ -1,4 +1,4 @@
-# Live Mod Config v5.0.2 - Project Zenith Settings and HUD Names
+# Live Mod Config v5.1.0 - Find the Right Setting
 
 **Your mods. Your control.**
 
@@ -6,13 +6,15 @@
 
 ## ✨ What's new
 
-- The SBM HUD whitelist now shows the colored Project Zenith name for Workshop and local copies.
-- Open Zenith Reforging in Live Mod Config to adjust supported numbers. Server permissions and reload requirements still apply.
+- Find Project Zenith alongside the other five mods. Search by short name, or try SBM plus a mod name or Workshop ID. Hover the whitelist setting to open the matching page.
+- The MSL title shows which preset you are editing. A preset switch cancels unfinished input, slider previews and reset confirmation on that page.
+- Search text is prepared on demand, so opening a large mod list skips unnecessary tooltip work. Existing safety filters and server permissions still apply.
 
 ## 🇨🇳 中文更新日志
 
-- 查看 SBM 的 HUD 白名单时，工坊版和本地版天顶计划都能显示彩色模组名。
-- 在模组实时配置器中打开天顶重铸，即可调整支持的数值。服务端权限和重载要求保持不变。
+- 天顶计划与其余五个模组一起排列。支持简称搜索，输入 SBM 加模组名或工坊 ID，悬停白名单设置即可查看匹配页。
+- MSL 页面标题会标出正在编辑的预设。切换预设时，本页尚未提交的输入、滑块预览和恢复确认都会取消。
+- 有搜索内容时再整理搜索文本，减少打开大型模组列表时的提示处理。沿用原有安全过滤和联机权限。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

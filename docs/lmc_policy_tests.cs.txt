@@ -65,8 +65,8 @@ Check("exact mod identity", SidebarOrder().SequenceEqual(priorityPages));
 Check("own page pinned first", LmcPolicy.OwnerOrder(true) < LmcPolicy.OwnerOrder(false));
 Check("own visibility switch native only even for host", !LmcPolicy.CanEditOwnMember(true, false, true, true));
 Check("own visibility switch native only for guest", !LmcPolicy.CanEditOwnMember(true, false, false, true));
-Check("series owner order", new[]{"LiveModConfig","SummonBuffManager","MovementSpeedLimiter","ProjectileEffectOpacity","EquipmentVanitySwitch","Other"}.Select(LmcPolicy.OwnerOrder).SequenceEqual(new[]{0,1,2,3,4,5}));
-Check("exact internal identity only", LmcPolicy.OwnerOrder("OpacityTransparencyController")==5 && LmcPolicy.OwnerOrder("livemodconfig")==5);
+Check("series owner order", new[]{"LiveModConfig","SummonBuffManager","MovementSpeedLimiter","ProjectileEffectOpacity","EquipmentVanitySwitch","ProjectZenith","Other"}.Select(LmcPolicy.OwnerOrder).SequenceEqual(new[]{0,1,2,3,4,5,6}));
+Check("exact internal identity only", LmcPolicy.OwnerOrder("OpacityTransparencyController")==6 && LmcPolicy.OwnerOrder("livemodconfig")==6);
 DeclaredPresentation Parse(string source, out string body) { body=source; return DeclaredPresentation.Extract(ref body); }
 var red=Parse("[c/FF6E6E:［后果自负］]\nBody",out var rest);
 Check("risk header and exact body", red.Kind==DeclaredPresentationKind.Risk && rest=="Body" && red.Heading=="[c/FF6E6E:［后果自负］]");
@@ -224,8 +224,30 @@ const string zenithRow = "• Project Zenith 天顶计划 (3860534726|ProjectZen
 Check("PZ identity survives catalog decoration",TooltipCatalogPage.TryIdentity(zenithRow, out ulong zenithId, out string zenithAlias) &&
     zenithId == 3860534726UL && zenithAlias == "ProjectZenith" &&
     TooltipCatalogPage.Decorate(zenithRow,"[c/83E5E5:Project] [c/E3C989:Zenith]").EndsWith(" (3860534726|ProjectZenith)"));
-if (passed != 159) throw new Exception($"Unexpected LMC policy cases: {passed}/159");
-Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/159 PASS");
+Check("PZ addressable by short name", LmcPolicy.Aliases("ProjectZenith").Contains("PZ"));
+Check("HPE alias", LmcPolicy.Aliases("BossFocus").Contains("HPE"));
+Check("unknown short name", LmcPolicy.Aliases("Fake").Length==0);
+Check("ranking grants no privilege", LmcPolicy.SeriesPermissionBit("ProjectZenith","ZenithBalance")==0);
+var reviewedRows=Enumerable.Range(1,118).Select(i=>"• Mod "+i+" ("+(1000000000L+i)+")").ToArray();
+reviewedRows[101]="• DAYBREAK (3478363753)";
+reviewedRows[116]="• Hide Projectiles & Effects (3858586480)";
+var pages510=new TooltipCatalogPage(reviewedRows);
+Check("search same entry",TooltipCatalogPage.FindRow("SBM 白名单",reviewedRows,new[]{"SBM","daybreak","3478363753"})==101);
+Check("search by ID",TooltipCatalogPage.FindRow("SBM",reviewedRows,new[]{"3858586480"})==116);
+Check("unrelated rows",TooltipCatalogPage.FindRow("SBM",reviewedRows,new[]{"DAYBREAK","3858586480"})==-1);
+Check("no unnecessary jump",TooltipCatalogPage.FindRow("SBM",reviewedRows,new[]{"SBM"})==-1);
+for(int width=1;width<=4;width++)
+{
+    pages510.Resize(width);
+    for(int row=0;row<reviewedRows.Length;row++){
+        pages510.Reveal(row);
+        Check($"page {width} row {row+1}",pages510.Text.Contains(reviewedRows[row]));
+    }
+    pages510.Reveal(-1); pages510.Reveal(118);
+    Check("invalid reveal leaves page "+width,pages510.Page==pages510.PageCount);
+}
+if (passed != 643) throw new Exception($"Unexpected LMC policy cases: {passed}/643");
+Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/643 PASS");
 
 internal sealed class ScalarFixtures
 {

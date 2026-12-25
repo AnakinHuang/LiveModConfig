@@ -41,6 +41,36 @@ internal sealed class TooltipCatalogPage
         Refresh();
     }
 
+    internal void Reveal(int index)
+    {
+        if ((uint)index >= (uint)entries.Length || page == index / pageSize) return;
+        page = index / pageSize;
+        Refresh();
+    }
+
+    // All tokens absent from the setting itself must match the SAME catalog
+    // entry. Mixing two rows could send the player to an unrelated page.
+    internal static int FindRow(string setting, string[] rows, string[] terms)
+    {
+        if (rows == null || terms.Length == 0) return -1;
+        for (int i = 0; i < rows.Length; i++)
+        {
+            bool matches = true, used = false;
+            foreach (string term in terms)
+            {
+                if (setting.Contains(term, StringComparison.OrdinalIgnoreCase)) continue;
+                if (!rows[i].Contains(term, StringComparison.OrdinalIgnoreCase))
+                {
+                    matches = false;
+                    break;
+                }
+                used = true;
+            }
+            if (used && matches) return i;
+        }
+        return -1;
+    }
+
     internal void Move(int direction)
     {
         int next = Math.Clamp(page + Math.Sign(direction), 0, PageCount - 1);

@@ -71,6 +71,37 @@ internal sealed class LiveConfigUIState : UIState
     private Vector2 gestureMouse;
     private Rectangle gestureBounds;
     private string selectedTitle = "";
+    private readonly Dictionary<ModConfig, MovementEditorScope> movementEditors = new(ReferenceEqualityComparer.Instance);
+    internal MovementEditorScope MovementEditor(ModConfig config) => movementEditors.GetValueOrDefault(config);
+
+    private void RefreshMovementEditors()
+    {
+        foreach (var pair in movementEditors)
+        {
+            if (!layout.ShowFavorites && (selected?.Config != pair.Key || selectedPanel != null)) continue;
+            if (!pair.Value.Refresh()) continue;
+            if (resetTarget?.Config == pair.Key)
+            {
+                resetTarget = null;
+                if (statusKey == "ConfirmDefaults") SetStatus("Ready");
+            }
+            if (!layout.ShowFavorites)
+            {
+                selectedTitle = PageTitle();
+                lastTitleWidth = -1;
+            }
+        }
+    }
+
+    private string PageTitle()
+    {
+        if (layout.ShowFavorites) return L("Favorites");
+        if (selected == null) return L("ChooseConfig");
+        var config = selected.Config;
+        string preset = MovementEditor(config)?.Caption;
+        string prefix = string.IsNullOrWhiteSpace(preset) ? "" : L("EditingPreset") + " " + preset + " / ";
+        return prefix + RichConfigText.Normalize(config.Mod.DisplayName) + " / " + RichConfigText.Normalize(config.DisplayName.Value);
+    }
     private string statusKey = "Ready";
     private float lastTitleWidth = -1;
     internal Vector2 PointerPosition => mousePosition();
@@ -339,22 +370,13 @@ internal sealed class LiveConfigUIState : UIState
             .ThenBy(c => c.Config.Name, StringComparer.Ordinal)
             .ToList();
 
-        foreach (ConfigDescriptor descriptor in ordered)
+        movementEditors.Clear();
+        catalogSearch.Clear();
+        foreach (ConfigDescriptor page in ordered)
         {
-            foreach (ConfigEntry entry in descriptor.Entries)
-            {
-                string prefix = descriptor.Config.Mod.Name + " " + ConfigLocalization.PlainDisplay(descriptor.Config.Mod.DisplayName) + " " +
-                    descriptor.Config.Name + " " + ConfigLocalization.PlainDisplay(descriptor.Config.DisplayName.Value) + " " + entry.Member.Name;
-                try
-                {
-                    searchIndex[(descriptor.Config.FullName, entry)] = prefix + " " + ConfigLocalization.Text(descriptor.Config, entry.Member) +
-                        " " + ConfigLocalization.PlainDisplay(ConfigLocalization.Text(descriptor.Config, entry.Member, true)) + " " + ConfigLocalization.PlainDisplay(entry.Section);
-                }
-                catch (Exception)
-                {
-                    searchIndex[(descriptor.Config.FullName, entry)] = prefix;
-                }
-            }
+            if (page.Config.Mod.Name != "MovementSpeedLimiter") continue;
+            var editor = page.Entries.FirstOrDefault(e => SeriesConfigControls.IsMovementEditor(page.Config, e));
+            if (editor != null) movementEditors[page.Config] = new MovementEditorScope(page, editor);
         }
 
         selected = ordered.FirstOrDefault(c => c.Config.FullName == layout.SelectedConfig) ?? ordered.FirstOrDefault();
@@ -516,9 +538,52 @@ internal sealed class LiveConfigUIState : UIState
         refreshNeeded = true;
     }
 
-    private bool Matches(ModConfig config, ConfigEntry entry, string[] terms) =>
-        searchIndex.TryGetValue((config.FullName, entry), out string value) &&
-        terms.All(term => value.Contains(term, StringComparison.OrdinalIgnoreCase));
+    private readonly Dictionary<(string, ConfigEntry), string[]> catalogSearch = new();
+    private readonly Dictionary<(string, ConfigEntry), int> catalogHits = new();
+    internal int CatalogHit(ModConfig config, ConfigEntry entry) => catalogHits.GetValueOrDefault((config.FullName, entry), -1);
+
+    private bool Matches(ModConfig config, ConfigEntry entry, string[] terms)
+    {
+        if (terms.Length == 0) return true;
+        var key = (config.FullName, entry);
+        // Opening an unfiltered window does not have to localize the whole
+        // mod pack. Cache strings only while this discovery snapshot is valid.
+        if (!searchIndex.TryGetValue(key, out string value))
+        {
+            value = config.Mod.Name + " " + LmcPolicy.Aliases(config.Mod.Name) + " " + config.Name + " " + entry.Member.Name;
+            try
+            {
+                value += " " + ConfigLocalization.PlainDisplay(config.Mod.DisplayName) +
+                    " " + ConfigLocalization.PlainDisplay(config.DisplayName.Value) +
+                    " " + ConfigLocalization.Text(config, entry.Member) +
+                    " " + ConfigLocalization.PlainDisplay(ConfigLocalization.Text(config, entry.Member, true)) +
+                    " " + ConfigLocalization.PlainDisplay(entry.Section);
+            }
+            catch (Exception) { /* Internal names remain searchable. */ }
+            searchIndex[key] = value;
+            var rows = ScalarEditorRegistry.TooltipCatalog(config.Mod, config, entry.Member.Name);
+            if (rows != null)
+            {
+                for (int i = 0; i < rows.Length; i++)
+                    if (TooltipCatalogPage.TryIdentity(rows[i], out ulong id, out _))
+                    {
+                        string name = ReviewedHudCopies.SearchName(id);
+                        rows[i] += " " + name + " " + LmcPolicy.Aliases(name);
+                    }
+                catalogSearch[key] = rows;
+            }
+        }
+        foreach (string term in terms)
+        {
+            if (value.Contains(term, StringComparison.OrdinalIgnoreCase)) continue;
+            if (!catalogSearch.TryGetValue(key, out var rows)) return false;
+            int index = TooltipCatalogPage.FindRow(value, rows, terms);
+            if (index < 0) return false;
+            catalogHits[key] = index;
+            return true;
+        }
+        return true;
+    }
 
     private string[] SearchTerms() => query.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
 
@@ -526,7 +591,7 @@ internal sealed class LiveConfigUIState : UIState
     {
         if (terms.Length == 0)
             return true;
-        string text = config.Mod.Name + " " + ConfigLocalization.PlainDisplay(config.Mod.DisplayName) + " " + config.Name + " " + panel.Id + " " + ConfigLocalization.PlainDisplay(panel.Title);
+        string text = config.Mod.Name + " " + LmcPolicy.Aliases(config.Mod.Name) + " " + ConfigLocalization.PlainDisplay(config.Mod.DisplayName) + " " + config.Name + " " + panel.Id + " " + ConfigLocalization.PlainDisplay(panel.Title);
         return terms.All(term => text.Contains(term, StringComparison.OrdinalIgnoreCase));
     }
 
@@ -534,6 +599,7 @@ internal sealed class LiveConfigUIState : UIState
     {
         refreshNeeded = false;
         rowsRefreshNeeded = false;
+        catalogHits.Clear();
         string[] terms = SearchTerms();
         var visible = ordered.Where(c => ConfigAccess.CanEdit(c.Config) &&
             (c.Entries.Any(entry => Matches(c.Config, entry, terms)) ||
@@ -616,8 +682,8 @@ internal sealed class LiveConfigUIState : UIState
         lastPanelRows = null;
         entries.Clear();
         var rows = new List<UIElement>();
-        selectedTitle = layout.ShowFavorites ? L("Favorites") : selected == null ?
-            L("ChooseConfig") : RichConfigText.Normalize(selected.Config.Mod.DisplayName) + " / " + RichConfigText.Normalize(selected.Config.DisplayName.Value);
+        RefreshMovementEditors();
+        selectedTitle = PageTitle();
         title.SetText(RichConfigText.Fit(selectedTitle, ConfigTitleWidth(), 0.8f));
 
         if (layout.ShowFavorites)
@@ -780,7 +846,8 @@ internal sealed class LiveConfigUIState : UIState
 
     private bool CanRestoreDefaults() =>
         !layout.ShowFavorites && selectedPanel == null && selected != null && selected.Entries.Count > 0 &&
-        !refreshNeeded && !rowsRefreshNeeded && ConfigAccess.CanEdit(selected.Config);
+        !refreshNeeded && !rowsRefreshNeeded && ConfigAccess.CanEdit(selected.Config) &&
+        MovementEditor(selected.Config)?.Current != false;
 
     private void UpdateRestoreDefaultsButton()
     {
@@ -967,6 +1034,7 @@ internal sealed class LiveConfigUIState : UIState
             RebuildSearch();
         else if (rowsRefreshNeeded)
             RebuildRows(SearchTerms());
+        RefreshMovementEditors();
         UpdateRestoreDefaultsButton();
         if (selectedPanel != null)
             PollPanel();

@@ -47,6 +47,8 @@ UI: {
 	ResetLayout: 重置窗口
 	RestoreDefaults: 恢复默认值
 	ConfirmDefaultsButton: 确认恢复
+	EditingPreset: 正在编辑
+	PresetChanged: 编辑预设已切换，请在新预设中重新输入。
 	ConfirmDefaults: 5 秒内再次点击，恢复当前配置中符合条件的设置
 	RestoreDefaultsHint:
 		'''
@@ -81,7 +83,8 @@ UI: {
 	SearchPlaceholder: 搜索模组或设置...
 	SearchHint:
 		'''
-		搜索模组、设置和提示。
+		搜索模组、设置和提示。可输入 PZ、MSL 等简称。
+			输入 SBM 加模组名或工坊 ID，悬停白名单设置即可查看匹配页。
 		按回车结束输入，点击垃圾桶清空搜索。
 		'''
 	ClearSearch: 清空搜索

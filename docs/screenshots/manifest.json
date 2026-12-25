@@ -60,7 +60,29 @@
     "v5/screenshot_search_warnings_zh.png": "fba4d5f58ed1de44f73dd02eee84ef20d15296bb50cec3ba8a8247db4d02559d",
     "v5/screenshot_setting_favorites_en.png": "a18bdd88f549a055a666f806b1c2d88fbfcb57ea92ff8240148f1288466951c3",
     "v5/screenshot_setting_favorites_zh.png": "fe16276bfd90dec2029fd9323f63600adef477103f2229b52339f96f15f3f5e0",
-    "v5/update/dark.svg": "7e1776346d33948ada14b8a7b543f6b7829c870877d61c4eaf0ec39990c0f212",
-    "v5/update/light.svg": "3a3e1d2c868ab012538be611a7861fa4969dab66bea900b914bd366262424417"
-  }
+    "v5/update/dark.svg": "a6ed2fdd626d1807383f2ea4450d39111ac7286af1d32d9feb5472b562f6362c",
+    "v5/update/light.svg": "d6067e0508ac4839c3251ed5ae150807136ac76ccc2a8288179fbb7755c6e9ce",
+    "v5_1/screenshot_pz_en_01.png": "67b95b73f570a80f4fa33ae0955222525608fe61ccf48c6d25bbe429ee076626",
+    "v5_1/screenshot_pz_zh_01.png": "8d95372f4d0093e3d0ff6b0e8c0fabadcaf82c401da306ed08618d13513f3012",
+    "v5_1/screenshot_msl_preset_en_02.png": "724c46efff7f59115ba0da2152f6b6b2d3c8a39415802578585821a415bcac8a",
+    "v5_1/screenshot_msl_preset_zh_02.png": "b8774a07185d44b828826f420dc89003efa7a50bb9b4e9191807f548236471d8",
+    "v5_1/screenshot_sbm_daybreak_en_03.png": "7f0e6cc6a2b72161745d2bb68d152c9ced7cfacc90866fb7c77f4eafdbb81308",
+    "v5_1/screenshot_sbm_daybreak_zh_03.png": "e4bd3d653892bd0ce8c3934eed910d736448336163b98848563b02fb861a678c",
+    "v5_1/screenshot_series_en_04.png": "0ec4972d8838f653ca66a1abe83bf19677e2008b895bf77b2cd688ded55ab4a0",
+    "v5_1/screenshot_series_zh_04.png": "a4e9d61275ccb89e09a29b49f4b404777333b2b1cd86ee2195d5af7b5f366d36",
+    "v5_1/screenshot_collapsed_en_05.png": "8a1826bf78dcdd08b88826e5d26f2c9b3852e4a4d500d0a2da26149f7090052a",
+    "v5_1/screenshot_collapsed_zh_05.png": "67fd82577a365e9b54f585857f7817780bfc73713e78edce84b23bb38ddc0f27"
+  },
+  "v5_1": [
+    "screenshot_pz_en_01.png",
+    "screenshot_pz_zh_01.png",
+    "screenshot_msl_preset_en_02.png",
+    "screenshot_msl_preset_zh_02.png",
+    "screenshot_sbm_daybreak_en_03.png",
+    "screenshot_sbm_daybreak_zh_03.png",
+    "screenshot_series_en_04.png",
+    "screenshot_series_zh_04.png",
+    "screenshot_collapsed_en_05.png",
+    "screenshot_collapsed_zh_05.png"
+  ]
 }

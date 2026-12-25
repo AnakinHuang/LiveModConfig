@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-[v5.0.2 Release Notes / 发行说明](../../RELEASE_NOTES.md)
+[v5.1.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -14,7 +14,8 @@
 | v4.3.1 | Live Mod Config v4.3.1 - Number Input and Step Buttons | [Archived notes](v4.3.1.md) |
 | v5.0.0 | Live Mod Config v5.0.0 - Favorite Mods and a Collapsible List | [Archived notes](v5.0.0.md) |
 | v5.0.1 | Live Mod Config v5.0.1 - Live Settings in Pictures | [Archived notes](v5.0.1.md) |
-| v5.0.2 | Live Mod Config v5.0.2 - Project Zenith Settings and HUD Names | [Current notes](../../RELEASE_NOTES.md) |
+| v5.0.2 | Live Mod Config v5.0.2 - Project Zenith Settings and HUD Names | [Archived notes](v5.0.2.md) |
+| v5.1.0 | Live Mod Config v5.1.0 - Find the Right Setting | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/LiveModConfig/blob/4e4acf4c4cb449f0decd27a2b640438366bd714f/RELEASE_NOTES.md)
 

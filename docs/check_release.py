@@ -193,7 +193,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "1376806ad4ccf9cd5fd727e5f47297f76316804e8964a67928330246b736fe3c", "Reviewed screenshot manifest")
+        "5d2eefe96486c48a80a3423565d637fdccbe33c20ed6e384201f56d66365645f", "Reviewed screenshot manifest")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -301,7 +301,7 @@ require(all(t in semantic for t in ("FF6E6E", "F0A66E", "7DDC9B", "DeclaredPrese
         "Independent source semantics and consumer risk")
 require("LmcPolicy.OwnerOrder(c.Config.Mod.Name)" in ui_state and all(
         ('"' + owner + '" => ' + str(index)) in policy for index, owner in enumerate(
-            ("LiveModConfig", "SummonBuffManager", "MovementSpeedLimiter", "ProjectileEffectOpacity", "EquipmentVanitySwitch"))),
+            ("LiveModConfig", "SummonBuffManager", "MovementSpeedLimiter", "ProjectileEffectOpacity", "EquipmentVanitySwitch", "ProjectZenith"))),
         "Series priority only in sidebar ordering")
 require("Report(" not in debug_log and "[LMC][DIAGNOSTICS][STATE]" in debug_log and
         "DebugLog.ObserveToggle()" in ui_system, "Log-only automatic diagnostics; explicit failure notice retained")
@@ -379,7 +379,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "4b5c59ac1e3cb8d0ee1e06f2478cbce6ff7a005d", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "c62d58f20e6afc7c8d3266c45edb6ffda6cc040d", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)

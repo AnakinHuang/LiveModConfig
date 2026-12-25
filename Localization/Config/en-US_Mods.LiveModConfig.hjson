@@ -47,6 +47,8 @@ UI: {
 	ResetLayout: Reset layout
 	RestoreDefaults: Restore defaults
 	ConfirmDefaultsButton: Confirm reset
+	EditingPreset: Editing
+	PresetChanged: The preset changed. Enter a value again on the new preset.
 	ConfirmDefaults: Click again within 5 seconds to restore this configuration's eligible settings
 	RestoreDefaultsHint:
 		'''
@@ -82,7 +84,8 @@ UI: {
 	SearchPlaceholder: Search mods or settings...
 	SearchHint:
 		'''
-		Search mods, settings and tooltips.
+		Search mods, settings and tooltips. Short names like PZ and MSL work too.
+			Try SBM plus a mod name or Workshop ID. Hover the whitelist setting for the matching page.
 		Press Enter to finish typing. Click the trash can to clear your search.
 		'''
 	ClearSearch: Clear search

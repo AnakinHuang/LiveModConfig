@@ -9,7 +9,7 @@
 **你的模组，由你掌控。**  
 *Fine-tune without interruption.*
 
-![Source version](https://img.shields.io/badge/version-v5.0.2-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.1.0-83B9F5) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Live Mod Config artwork">
 
@@ -31,6 +31,8 @@ I'd close Mod Configuration, take three steps and realize the slider needed one 
 The star beside a mod pins all its pages. The star beside a setting puts just that control in Favorites, alongside settings from other mods.
 
 ### ✨ Features
+
+Search by short name, such as PZ or MSL. Try SBM DAYBREAK, then hover the whitelist setting to see its page. The MSL title identifies the preset being edited.
 
 - **Live settings** - LMC lists settings you can change while you play. The window doesn't pause the game. Use checkboxes, sliders, exact numbers, step buttons, menus, single-line text or RGB/RGBA hex colors.
 - **Search and favorites** - Search mod names, config pages, settings and tooltips with multiple keywords. Star settings from different mods to keep them together. Star a mod to pin all its pages at the top. The arrow next to search hides or shows the list.
@@ -94,6 +96,8 @@ LMC limits how often it saves local slider changes. For remote server settings, 
 模组名旁边的星标用来置顶整组页面。只常改其中一项，就点那一行的星标，和其他模组的设置放在同一个收藏页。
 
 ### ✨ 主要功能
+
+支持 PZ、MSL 等简称。试试搜索 SBM DAYBREAK，悬停白名单设置即可查看对应页。MSL 页面标题会标出正在编辑的预设。
 
 - **实时配置** - 打开窗口不会暂停游戏。LMC 会列出已加载模组中能实时修改的设置。可以勾选、拖滑块、点加减按钮、从列表选择，或直接输入数字、单行文本和 RGB/RGBA 十六进制颜色。
 - **搜索与收藏** - 可以用多个关键词搜索模组名、配置页、设置名和提示文字。给常用设置点星标，就能把不同模组的设置放在一起。点模组旁的星标可置顶整组配置页。点搜索框旁的箭头可以收起或展开列表。
@@ -173,9 +177,17 @@ Prefer the original blue phaseblade? In Local Settings -> Launcher, select **Ena
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v5/update/dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v5/update/light.svg">
-    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.0.2">
+    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.1.0">
   </picture>
 </div>
+
+### [v5.1.0 / All 5 views / 全部 5 组实机截图](docs/screenshots/v5_1/README.md)
+
+| Find Project Zenith | 搜索天顶计划 |
+| :---: | :---: |
+| <a href="docs/screenshots/v5_1/screenshot_pz_en_01.png"><img src="docs/screenshots/v5_1/screenshot_pz_en_01.png" width="420" alt="Find Project Zenith"></a> | <a href="docs/screenshots/v5_1/screenshot_pz_zh_01.png"><img src="docs/screenshots/v5_1/screenshot_pz_zh_01.png" width="420" alt="搜索天顶计划"></a> |
+
+### More examples / 更多示例
 
 Leave the window open, try a setting and pin the ones you keep coming back to. Collapse the list for more slider space.
 

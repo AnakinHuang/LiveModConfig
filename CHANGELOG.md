@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 5.1.0 - Find the Right Setting
+
+- Find Project Zenith alongside the other five mods. Search by short name, or try SBM plus a mod name or Workshop ID. Hover the whitelist setting to open the matching page.
+- The MSL title shows which preset you are editing. A preset switch cancels unfinished input, slider previews and reset confirmation on that page.
+- Search text is prepared on demand, so opening a large mod list skips unnecessary tooltip work. Existing safety filters and server permissions still apply.
+
+### 🇨🇳 中文更新日志
+
+- 天顶计划与其余五个模组一起排列。支持简称搜索，输入 SBM 加模组名或工坊 ID，悬停白名单设置即可查看匹配页。
+- MSL 页面标题会标出正在编辑的预设。切换预设时，本页尚未提交的输入、滑块预览和恢复确认都会取消。
+- 有搜索内容时再整理搜索文本，减少打开大型模组列表时的提示处理。沿用原有安全过滤和联机权限。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.0.2 - Project Zenith Settings and HUD Names
 
 - The SBM HUD whitelist now shows the colored Project Zenith name for Workshop and local copies.

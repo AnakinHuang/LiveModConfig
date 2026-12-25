@@ -5,12 +5,14 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-Keep the window open as you play. Try adjusting Zenith Reforging in Project Zenith.
+Too many effects on screen? Keep LMC open and adjust them as you play.
 
 [h2]✨ Features[/h2]
+
+Search PZ for Zenith Reforging. Try [b]SBM DAYBREAK[/b] or SBM plus a Workshop ID, then hover the whitelist. MSL shows the preset you are editing. Switching cancels unfinished input.
 [list]
 [*][b]Edit settings as you play.[/b] Keep a minion in view while you adjust its opacity in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]OTC[/url]. The game keeps running.
-[*][b]Search[/b] by mod, setting or tooltip. Star a mod to pin all its pages. Star a setting to put it in Favorites with controls from other mods. Click the arrow beside search for wider sliders.
+[*][b]Search[/b] mods, settings and tooltips. Star a mod to pin it or a setting to save it. Collapse the list for wider sliders.
 [*][b]Type exact values[/b] or use sliders, step buttons, checkboxes and menus. For colors, six hex digits keep the current alpha. Use eight to edit it where supported.
 [*][b]Safe mode[/b] is on by default. Check the red warnings. Resetting a config requires confirmation.
 [*][b]Familiar controls[/b] keep the original mod's headings, colors, item icons and tooltips where possible.
@@ -26,7 +28,7 @@ Supported settings work out of the box. Register custom controls, palettes, tool
 Click the button below the inventory trash slot, press the grave/tilde key (rebindable) or right-click the Status Buff. Right-drag the button to move it. Enter saves your edit. Esc or clicking outside cancels. Esc keeps the window open by default. Click Restore defaults, then Confirm reset within five seconds. This includes settings hidden by search. Favorites and read-only panels have no reset.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Client-only. Each mod keeps its install requirements. The server approves changes. Guests always use Safe mode. Guests can request only the AQoL changes the host allows. They can't edit protection. Only single players and Host & Play hosts can disable Safe mode. This may skip custom editor checks. Permissions and reload rules still apply. Use the original menu for complex settings or changes requiring a reload. Mods may delay or reject changes. The Status Buff takes one slot and gives no bonuses.
+Client-only. Other mods keep their install requirements. Servers approve changes. Guests use Safe mode and can only request host-approved series edits. Protection stays locked. Only single players and Host & Play hosts can relax editor checks. Permissions and reload rules still apply. Use native menus for complex or reload-only settings. The Status Buff uses one slot and gives no bonuses.
 
 [hr][/hr]
 [h1]🇨🇳 模组实时配置器[/h1]
@@ -36,9 +38,11 @@ Client-only. Each mod keeps its install requirements. The server approves change
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-边玩边调，不用反复打开配置。试试天顶计划的天顶重铸设置。
+刚把召唤物调淡，回到战场才发现淡过头了？把窗口留在屏幕边上，边打边调。
 
 [h2]✨ 主要功能[/h2]
+
+搜 PZ 找到天顶重铸。输入 [b]SBM DAYBREAK[/b] 或 SBM 加工坊 ID，悬停白名单看对应页。MSL 标题会显示正在编辑的预设，切换时会取消未提交的输入。
 [list]
 [*][b]边玩边调。[/b]比如用 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]OTC[/url] 调随从不透明度，可以一边拉滑块一边看效果，游戏照常进行。
 [*][b]搜索和收藏。[/b]可以搜模组名、设置名和提示文字。点星标可以收藏单项设置，也能置顶整个模组。点搜索框旁的箭头收起列表。
@@ -60,9 +64,7 @@ Client-only. Each mod keeps its install requirements. The server approves change
 只需自己装 LMC。其他模组照常安装。服务端决定是否接受修改。普通玩家始终使用安全模式，只能申请修改系列模组明确开放的服务端设置，不能改保护开关。只有单人玩家和 Host & Play 房主能关闭安全模式。关闭后可能跳过自定义控件的部分检查，权限和重载要求仍有效。复杂设置和需重载的设置请用原配置菜单。其他模组可能延迟或拒绝修改。状态 Buff 占一格，不加属性。
 
 [hr][/hr]
-[h2]💬 Project Links / 项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub / 源码[/url]
-🧩 [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md]Artwork / 美术[/url]
+💬 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub - Guides & Feedback / 指南与反馈[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]

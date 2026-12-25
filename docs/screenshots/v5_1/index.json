@@ -1,0 +1,125 @@
+{
+  "version": "5.1.0",
+  "screens": [
+    {
+      "path": "screenshot_pz_en_01.png",
+      "sha256": "67b95b73f570a80f4fa33ae0955222525608fe61ccf48c6d25bbe429ee076626",
+      "source_sha256": "09d135815eb3aff815701f932ed459e6724c50e35473afd63595e9a827219e73",
+      "caption": "Find Project Zenith",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_pz_zh_01.png",
+      "sha256": "8d95372f4d0093e3d0ff6b0e8c0fabadcaf82c401da306ed08618d13513f3012",
+      "source_sha256": "74fd3f50bf51cb214184ea38b68dbf14cf690af469c54f8e30f91e81489231df",
+      "caption": "搜索天顶计划",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_msl_preset_en_02.png",
+      "sha256": "724c46efff7f59115ba0da2152f6b6b2d3c8a39415802578585821a415bcac8a",
+      "source_sha256": "d3861bdc4ecdbed536629c0a696ae4427bcea9b6a9f73a65a64e73a3a0144172",
+      "caption": "Look up MSL presets",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_msl_preset_zh_02.png",
+      "sha256": "b8774a07185d44b828826f420dc89003efa7a50bb9b4e9191807f548236471d8",
+      "source_sha256": "2871dcca8bd673a9781caac3e539ed5268fe26800b5439e82c86565fe687ebc8",
+      "caption": "查找 MSL 预设",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_sbm_daybreak_en_03.png",
+      "sha256": "7f0e6cc6a2b72161745d2bb68d152c9ced7cfacc90866fb7c77f4eafdbb81308",
+      "source_sha256": "29088c99ad67ef08ecdada0e6f61a57ee921323bfc3a0d33fda0bb6b9927df7e",
+      "caption": "Search across settings",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_sbm_daybreak_zh_03.png",
+      "sha256": "e4bd3d653892bd0ce8c3934eed910d736448336163b98848563b02fb861a678c",
+      "source_sha256": "6145a708660e1fb2f9753a8299eb0294d05d48a4ab170cf79574607f1b0e8c1b",
+      "caption": "跨模组搜索",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_series_en_04.png",
+      "sha256": "0ec4972d8838f653ca66a1abe83bf19677e2008b895bf77b2cd688ded55ab4a0",
+      "source_sha256": "302ccd00818ec3b995633f831ace3d74e0c902b97cf486b7ffbb0c404da90f38",
+      "caption": "Browse the collection",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_series_zh_04.png",
+      "sha256": "a4e9d61275ccb89e09a29b49f4b404777333b2b1cd86ee2195d5af7b5f366d36",
+      "source_sha256": "493dbb2ac4996358c2dcbd88d5116677e48000b58d1950f92549f258d28b99ca",
+      "caption": "浏览系列模组",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_collapsed_en_05.png",
+      "sha256": "8a1826bf78dcdd08b88826e5d26f2c9b3852e4a4d500d0a2da26149f7090052a",
+      "source_sha256": "182239d6293c9519ec2ce833e8f0447ff95a2656c81546150c05ee2ac2bd9729",
+      "caption": "Collapse the sidebar",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_collapsed_zh_05.png",
+      "sha256": "67fd82577a365e9b54f585857f7817780bfc73713e78edce84b23bb38ddc0f27",
+      "source_sha256": "7e23b4f6b55e4c160f3aef748d7777824ce4caed3ace74a73bea9e35dfc6eb82",
+      "caption": "收起侧栏",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    }
+  ]
+}
