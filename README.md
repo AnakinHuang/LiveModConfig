@@ -181,14 +181,6 @@ Prefer the original blue phaseblade? In Local Settings -> Launcher, select **Ena
   </picture>
 </div>
 
-### [v5.1.0 / All 5 views / 全部 5 组实机截图](docs/screenshots/v5_1/README.md)
-
-| Find Project Zenith | 搜索天顶计划 |
-| :---: | :---: |
-| <a href="docs/screenshots/v5_1/screenshot_pz_en_01.png"><img src="docs/screenshots/v5_1/screenshot_pz_en_01.png" width="420" alt="Find Project Zenith"></a> | <a href="docs/screenshots/v5_1/screenshot_pz_zh_01.png"><img src="docs/screenshots/v5_1/screenshot_pz_zh_01.png" width="420" alt="搜索天顶计划"></a> |
-
-### More examples / 更多示例
-
 Leave the window open, try a setting and pin the ones you keep coming back to. Collapse the list for more slider space.
 
 开着窗口边玩边调，把常改的几项放进同一个收藏页。收起左栏，滑块就有更多空间。
