@@ -18,6 +18,8 @@
 
 ## 🌐 English
 
+The SBM catalog uses the same Workshop IDs and local aliases in both settings screens. Updating a mod keeps its local listing recognizable. LMC only formats the list here. SBM decides how to draw the Buff bar.
+
 ### 🎮 Playing with other mods
 
 I've tested the five QoL tools with [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), and community players have tried them too. All six mods work independently. Project Zenith has its own test notes. The whitelist below covers changes to the Buff bar. It makes no guarantees about other features.
@@ -67,6 +69,8 @@ I've tested the five QoL tools with [Fargo's Souls](https://steamcommunity.com/s
 <a id="chinese"></a>
 
 ## 🇨🇳 简体中文
+
+LMC 和 SBM 的设置界面使用相同的工坊 ID 和本地别名。模组更新后，本地副本仍可按已收录的内部名显示。LMC 只负责展示名单，Buff 栏的实际绘制由 SBM 决定。
 
 ### 🎮 和其他模组一起玩
 

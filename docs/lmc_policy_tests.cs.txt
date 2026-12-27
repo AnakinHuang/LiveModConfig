@@ -246,8 +246,15 @@ for(int width=1;width<=4;width++)
     pages510.Reveal(-1); pages510.Reveal(118);
     Check("invalid reveal leaves page "+width,pages510.Page==pages510.PageCount);
 }
-if (passed != 643) throw new Exception($"Unexpected LMC policy cases: {passed}/643");
-Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/643 PASS");
+Check("Fargo local copy", ReviewedHudCopies.Resolve(0, "FargowiltasSouls") == 2815540735UL);
+Check("Calamity local copy", ReviewedHudCopies.Resolve(0, "CalamityMod") == 2824688072UL);
+Check("Published ID has priority", ReviewedHudCopies.Resolve(123, "FargowiltasSouls") == 123);
+Check("Localized display name has no authority", ReviewedHudCopies.Resolve(0, "Fargo's Souls") == 0);
+Check("Exact internal name", ReviewedHudCopies.Resolve(0, "calamitymod") == 0 &&
+    ReviewedHudCopies.Resolve(0, "CalamityModExtra") == 0);
+Check("Translation catalog search", ReviewedHudCopies.SearchName(3863511478UL) == "StarsAboveCNUltra");
+if (passed != 649) throw new Exception($"Unexpected LMC policy cases: {passed}/649");
+Console.WriteLine($"LMC navigation, HUD, presentation, transaction and V1 policy: {passed}/649 PASS");
 
 internal sealed class ScalarFixtures
 {

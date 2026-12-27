@@ -89,6 +89,13 @@ def keys(lang):
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
 require({p.relative_to(root).as_posix() for p in (root / "Localization").rglob("*.hjson")} == {"Localization/Config/en-US_Mods.LiveModConfig.hjson", "Localization/Config/zh-Hans_Mods.LiveModConfig.hjson"}, "Exact native localization paths; review and back up obsolete duplicates")
 require(root.name == "LiveModConfig", "Source folder must be LiveModConfig")
+# Versions describe the test environment. Match a real release by ID and a local copy by its registered name.
+copies = read("Common/UI/ReviewedHudCopies.cs")
+pager = read("Common/UI/TooltipCatalogPager.cs")
+require("ReviewedHudCopies.Resolve(PublishId(mod), mod.Name)" in pager and
+        "if (published != 0) return published;" in copies and
+        not any(k in copies + pager for k in ("mod.Version", "ModuleVersionId", "Guid module")),
+        "Workshop ID and stable fallback for local HUD entries")
 api = read("LiveModConfig.cs")
 require("GetScalarEditorApiVersion" in api and "RegisterScalarEditor" in api, "Scalar API commands")
 require("ApiVersion = 1" in read("Common/Discovery/ScalarEditorRegistry.cs"), "Scalar API version")
@@ -193,7 +200,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "5d2eefe96486c48a80a3423565d637fdccbe33c20ed6e384201f56d66365645f", "Reviewed screenshot manifest")
+        "c4aab0cfad666e0537cd86eed500e6426a5b2243f62be0378ecda7b9aa53d451", "Reviewed screenshot manifest")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -379,7 +386,7 @@ raw = historical_launcher.read_bytes() if historical_launcher.is_file() else b""
 require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == "af38adc95a64ddc692bc62862fc8749ac3ca1b4a", "Retain original v2 launcher history")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "c62d58f20e6afc7c8d3266c45edb6ffda6cc040d", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "9102786c25d26570455a4d6203d3dd346a054cbd", "Canonical publication contract")
 errors.extend(audit_publication(root, "LiveModConfig"))
 for error in errors:
     print("ERROR:", error)

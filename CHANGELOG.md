@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 5.1.2 - HUD Catalog Names
+
+- LMC now recognizes local copies of supported mods in SBM's HUD catalog after an update. A Workshop ID takes priority. When it is missing, LMC checks the registered internal name.
+- Search for StarsAboveCNUltra to find the Simplified Chinese translation in the catalog. Editing permissions and Safe mode are unchanged.
+
+### 🇨🇳 中文更新日志
+
+- 在 LMC 中查看 SBM 的 HUD 白名单时，更新后的本地模组仍能显示对应名称。优先匹配工坊 ID，缺少工坊信息时按已收录的内部名识别。
+- 搜索 StarsAboveCNUltra 即可找到星海苍穹个人深度汉化。设置编辑权限和安全模式保持不变。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/LiveModConfig/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.1.0 - Find the Right Setting
 
 - Find Project Zenith alongside the other five mods. Search by short name, or try SBM plus a mod name or Workshop ID. Hover the whitelist setting to open the matching page.

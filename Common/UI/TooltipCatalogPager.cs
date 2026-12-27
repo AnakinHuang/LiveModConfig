@@ -63,7 +63,7 @@ internal sealed class TooltipCatalogPager
         2797518634UL => "ImproveGame", 3036601662UL => "ZenithArmor", 3119712528UL => "HighFPSSupport",
         3849511589UL => "MovementSpeedLimiter", 3850014669UL => "ProjectileEffectOpacity",
         3850561384UL => "LiveModConfig", 3854015368UL => "EquipmentVanitySwitch",
-        3860534726UL => "ProjectZenith", _ => ""
+        3860534726UL => "ProjectZenith", 3863511478UL => "StarsAboveCNUltra", _ => ""
     };
 
     internal static string[] FormatEntries(string[] entries, int width)
@@ -74,8 +74,7 @@ internal sealed class TooltipCatalogPager
         var ids = new Dictionary<string, ulong>(StringComparer.Ordinal);
         foreach (Mod mod in ModLoader.Mods)
         {
-            ulong id = ReviewedHudCopies.Resolve(PublishId(mod), mod.Name, mod.Version.ToString(),
-                mod.Code?.ManifestModule.ModuleVersionId ?? Guid.Empty);
+            ulong id = ReviewedHudCopies.Resolve(PublishId(mod), mod.Name);
             ids[mod.Name] = id;
             if (id == 0) continue;
             if (!local.TryAdd(id, mod)) ambiguous.Add(id);

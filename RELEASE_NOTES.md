@@ -1,4 +1,4 @@
-# Live Mod Config v5.1.0 - Find the Right Setting
+# Live Mod Config v5.1.2 - HUD Catalog Names
 
 **Your mods. Your control.**
 
@@ -6,15 +6,13 @@
 
 ## ✨ What's new
 
-- Find Project Zenith alongside the other five mods. Search by short name, or try SBM plus a mod name or Workshop ID. Hover the whitelist setting to open the matching page.
-- The MSL title shows which preset you are editing. A preset switch cancels unfinished input, slider previews and reset confirmation on that page.
-- Search text is prepared on demand, so opening a large mod list skips unnecessary tooltip work. Existing safety filters and server permissions still apply.
+- LMC now recognizes local copies of supported mods in SBM's HUD catalog after an update. A Workshop ID takes priority. When it is missing, LMC checks the registered internal name.
+- Search for StarsAboveCNUltra to find the Simplified Chinese translation in the catalog. Editing permissions and Safe mode are unchanged.
 
 ## 🇨🇳 中文更新日志
 
-- 天顶计划与其余五个模组一起排列。支持简称搜索，输入 SBM 加模组名或工坊 ID，悬停白名单设置即可查看匹配页。
-- MSL 页面标题会标出正在编辑的预设。切换预设时，本页尚未提交的输入、滑块预览和恢复确认都会取消。
-- 有搜索内容时再整理搜索文本，减少打开大型模组列表时的提示处理。沿用原有安全过滤和联机权限。
+- 在 LMC 中查看 SBM 的 HUD 白名单时，更新后的本地模组仍能显示对应名称。优先匹配工坊 ID，缺少工坊信息时按已收录的内部名识别。
+- 搜索 StarsAboveCNUltra 即可找到星海苍穹个人深度汉化。设置编辑权限和安全模式保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

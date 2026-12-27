@@ -9,7 +9,7 @@ Too many effects on screen? Keep LMC open and adjust them as you play.
 
 [h2]✨ Features[/h2]
 
-Search PZ for Zenith Reforging. Try [b]SBM DAYBREAK[/b] or SBM plus a Workshop ID, then hover the whitelist. MSL shows the preset you are editing. Switching cancels unfinished input.
+Search PZ for Zenith Reforging. Try [b]SBM DAYBREAK[/b] or SBM plus a Workshop ID. The whitelist recognizes local mods by internal name after updates. MSL shows your active preset. Switching cancels pending input.
 [list]
 [*][b]Edit settings as you play.[/b] Keep a minion in view while you adjust its opacity in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]OTC[/url]. The game keeps running.
 [*][b]Search[/b] mods, settings and tooltips. Star a mod to pin it or a setting to save it. Collapse the list for wider sliders.
@@ -42,7 +42,7 @@ Client-only. Other mods keep their install requirements. Servers approve changes
 
 [h2]✨ 主要功能[/h2]
 
-搜 PZ 找到天顶重铸。输入 [b]SBM DAYBREAK[/b] 或 SBM 加工坊 ID，悬停白名单看对应页。MSL 标题会显示正在编辑的预设，切换时会取消未提交的输入。
+搜 PZ 找到天顶重铸。输入 [b]SBM DAYBREAK[/b] 或 SBM 加工坊 ID，悬停查看白名单。已收录的本地模组更新后仍可按内部名识别。MSL 标题显示当前预设，切换时取消未提交的输入。
 [list]
 [*][b]边玩边调。[/b]比如用 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]OTC[/url] 调随从不透明度，可以一边拉滑块一边看效果，游戏照常进行。
 [*][b]搜索和收藏。[/b]可以搜模组名、设置名和提示文字。点星标可以收藏单项设置，也能置顶整个模组。点搜索框旁的箭头收起列表。
